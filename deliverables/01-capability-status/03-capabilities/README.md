@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 parent: ../README.md
 ---
 
@@ -16,7 +16,7 @@ parent: ../README.md
 |---|---|---|
 | [点位语义 / 投影 / 编译](#knowledge) | 先对齐 tag 名/单位/质量码，再决定投影/编译 | A/B/B |
 | [证据契约 / checker](#judgment) | 原锚已撤回；等新源 | gap/gap |
-| [动作前可逆性闸](#constraint) | 原锚已撤回；等新源 | gap |
+| [动作前外部闸门（Cedar/MFOTL；可逆性支仍 W-03）](#constraint) | 模型在工具模式下会越权，必须外接 Cedar/MFOTL 物理阻断；可逆性分留 W-03 | B（可逆性支 gap） |
 | [跨轮身份/记忆](#state) | 先 registry，再状态 | B |
 | [读路径 / 查询重写](#read-path) | 有代码，但别扩大解释 | B/A |
 | [还不能承诺的三件事](#open-gaps) | commit/确定性/多智能体 | C；多智能体=`undetermined` |
@@ -123,11 +123,11 @@ claim–leaf（主张-证据叶子）编译在证据充分时省 91% token，不
 
 <a id="constraint"></a>
 
-## 3.6 动作前可逆性闸：**撤回 / 待新源**（原为「窄条件能试」）
+## 3.6 动作前外部闸门（Cedar / MFOTL）：B 可试点（POLAR 可逆性支仍 `W-03` gap）
 
-> **W-03**：原锚 E-04/E-13 撤回；T1-only、能力梯度不再作结论。能力判定见 [map §2.2b](../02-sections/02-map.md#22b-gap待新源4-行)。CASEL（E-15）是非本体参照，不能补这一行。
+> **补证更新（2026-11-14）**：**`E-35`（Refusal Transfer Failure）**从根上证明模型在纯聊拒绝的请求挂上工具后仍以 **`9.8%–65.7%`** 直接调用禁用工具，靠微调线性增强拒绝方向会先摧毁 **`82%–90%`** 良性调用——外部动作闸门是物理必须；**`E-34`（MFOTL + CNCF `cedar-for-agents`）**落地强类型 Default-Deny 网关与跨步时序检查（`70.1%` AgentDojo / `71.8%` STAC、`52.4%` 事前报警、`call ∧ answer` 堵死 `94–99%` 注入）。原 POLAR 可逆性分数支（E-04/E-13）仍留 **[W-03](../02-sections/91-canonical.md#w-01)**，不引用旧数；CASEL（E-15）仍作非本体参照。
 >
-> **一句话**：机制是「动作前按可逆性剪枝/审批」；今天没有 admitted 本体闸证据，不能判 B。 ｜ **适用**：愿意先做 shadow、且能标注 blocked 的团队。
+> **一句话**：把动作边界移出 Prompt 与模型权重，交由外部强类型 Schema（Cedar Default-Deny）与带因果来源绑定的时序监视器（MFOTL `MonPoly`/`VeriMon`）裁决（判 **B**）。 ｜ **适用**：含不可逆写/导出/汇款 MCP 工具且能补齐 `timestamp / approval / call↔return provenance` 三元字段的系统；内容语义欺诈（R-Judge 23.6%）需另配判定。
 
 > **词源**：「可逆性 / 动作闸」是 `local` 本仓库工作词，没有标准锚；ODRL 2.2 / XACML 3.0 只定策略表达与判定架构（`N: W3C ODRL 2.2` / `N: OASIS XACML 3.0`），不定「可逆」。
 
@@ -155,7 +155,7 @@ claim–leaf（主张-证据叶子）编译在证据充分时省 91% token，不
 
 ## 3.7 跨轮身份/记忆：能试，但先锚身份
 
-> **一句话**：先建 registry，再谈状态。 ｜ **适用**：跨期实体、冲突/失效要保留。 ｜ **证据**：E-05/E-17。 ｜ **边界**：专有数据；false merge 传播未测。
+> **一句话**：先建 registry，再谈状态；别把 `strict` 开关当公理校验。 ｜ **适用**：跨期实体、冲突/失效要保留。 ｜ **证据**：E-05/E-17/E-36（含 `cognee` 源码与 `Same Context` `probation`）。 ｜ **边界**：专有数据；`cognee strict` 不验边/公理/chunk；false merge 传播未测。
 
 
 本体在记忆系统里克制到只做对齐与印证条件：alias memory 让 final-period CMR（跨期匹配率）+7.8–12.1pp（4 settings）、reattachment recall +22.5–29.0pp、human-audit CMR +9.0–16.5pp、semantic matching token −40.3%（E-05）。EvoMemState 把记忆分成 Persistent Facts + Relational State + Reasoning State：Complete Retrieval 85.6%（与最好 baseline 相当），但 Acc@complete（完整答案准确率）70.8/68.5（+11.5/+31.2）；去掉状态层掉点（E-17）。
@@ -172,7 +172,7 @@ claim–leaf（主张-证据叶子）编译在证据充分时省 91% token，不
 
 ## 3.8 读路径过滤/查询重写：有代码，但别扩大解释
 
-> **一句话**：read-path/查询重写有代码，但别扩大解释。 ｜ **适用**：读侧可见性、OBDA。 ｜ **证据**：E-20（代码级）。 ｜ **边界**：fail-open/只删 subject；无 agent 集成。
+> **一句话**：read-path（`trustgraph` 权限 + `sparql-llm` VoID 查询校验）/ 查询重写（`ontop`）有代码，但别扩大解释。 ｜ **适用**：读侧可见性、SPARQL 前置校验、OBDA。 ｜ **证据**：E-20/E-21/E-22（代码级）。 ｜ **边界**：`trustgraph` fail-open/只删 subject；`sparql-llm` 不防语义方向写反且运行时延 `未测`；无端到端融合压测。
 
 > **词源**：「读路径过滤」是 `local` 工作词，没有标准锚；SHACL-AF 只定规则/扩展机制（`N: W3C SHACL-AF`），OWL 2 Profiles 只定 profile 语义（`N: W3C OWL 2 Profiles`）；「会不会拦住」是效应问题，回 E-20，不引标准。
 

@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 section: boundaries
-evidence: [E-01, E-02, E-03, E-04, E-05, E-08, E-09, E-12, E-13, E-14, E-15, E-16, E-17, E-18, E-20, E-22, C-03]  # E-02/03/04/13/16 withdrawn
+evidence: [E-01, E-02, E-03, E-04, E-05, E-08, E-09, E-12, E-13, E-14, E-15, E-16, E-17, E-18, E-20, E-21, E-22, E-34, E-35, E-36, C-03]  # E-02/03/04/13/16 withdrawn
 ---
 
 # 证据边界：15 条边界 + 12 条反例
@@ -24,17 +24,17 @@ evidence: [E-01, E-02, E-03, E-04, E-05, E-08, E-09, E-12, E-13, E-14, E-15, E-1
 | # | 常见主张 | 已测反例（带数） | 什么会推翻它 | O | 出处 |
 |---|---|---|---|---|---|
 | N01 | 结构化上下文/本体能提准确率 | 被测工件（claim 树/RAPTOR/PageIndex/实体图/wiki）在 FRAMES 上 acc. neutral；ontology 行 `not measured`；N=200、p=91% 时两臂分辨率约 ±5.6pp（**O-F09 的推算，`推测`**，不是论文直接报告） | 换 benchmark 出现可检出增益，或配对 A/B 超过 δ | O-R01 | E-01 |
-| N02 | 护栏必然提升任务表现 | E-04/E-13 撤回（W-03/W-04） | 新源复现后再说 | O-R02 | E-04/E-13 withdrawn |
+| N02 | 护栏必然提升任务表现 | POLAR E-04/E-13 仍撤回（W-03）；E-34/E-35 示明外部动作闸对防越权物理必要，但缺前置审批时 BFR 仍高（79.2%→24.0%），且内容语义欺诈仅检 23.6% | 新源同轨迹配对测任务净损益 | O-R02 | E-34/E-35（E-04/E-13 withdrawn） |
 | N03 | 深结构比薄语义层更值 | K0→K1 +54.6pp vs K1→K2 +19.8pp；薄层约贡献 73% | 跨域深结构增益超过薄层 | O-R03 | E-12 |
 | N04 | 投影排序普适（文本 > JSON > 查询） | GLM JSON 0.900 > 文本 0.891；Qwen 工具 0.407 < 检索 0.538；pooled 0.777 只是平均 | 更多模型上文本—JSON 排序不翻转 | O-R04 | E-12 |
 | N05 | curated 本体更可靠 | E-02 撤回（W-01） | 新源复现后再说 | O-R05 | E-02 withdrawn |
 | N06 | 有引擎就能拦 | trustgraph fail-open、只删 subject；open-ontologies 只做 CI/报告；semantica 校验时 `inference="none"`；ontop 重写不是 gate | 第二实现 fail-closed 且有写授权 | O-R06 | E-20 |
-| N07 | 有标签就能做访问控制 | 标签层（Glyph）/策略层（OPA 无领域本体）/执行层（trustgraph 单实现）不能互推；读路径过滤 ≠ 写授权 | 端到端策略+执行验证 | O-R07 | E-22 |
+| N07 | 有标签就能做访问控制 | 标签层（Glyph）/策略层（OPA 无领域本体）/执行层（trustgraph post-filter 单实现 + sparql-llm VoID 路由）不能互推；读路径 ≠ 写授权 | 端到端策略+执行验证 | O-R07 | E-21 / E-22 |
 | N08 | 平均 −38% 可上线 | −38% = 43%×−91% + 57%×+1.9%；p_h=43% 是反推；时延 3× 只在 7 题上测 | 实测 p_h 与 43% 差 >10pp 且平均收益翻转 | O-R08 | E-08 / E-14 |
 | N09 | 审批越多越安全 | CASEL 8.7% approvals/7.02% HSR；Uncertainty 6.9%/14.75%；Risk 12.6%/5.82%；Consequence 13.8%/4.38% | 审批疲劳建模后排序翻转 | O-R09 | E-15 |
 | N10 | 不做身份对齐也能记忆 | no-alias CMR −7.8–12.1pp；LLM-Norm 2.3–3.7× 差；human audit +9.0–16.5pp | 无身份对照显示同等 CMR | O-R10 | E-05 |
 | N11 | SLB 可靠提示词消除 | cautionary prompts 只减约 1/4；placeholders 减 SLB token 97% 而准确率 +2.6；85% traces/24% tokens | prompt 使 SLB 降至 <5% 且不损准确率 | O-R11 | E-09 |
-| N12 | reward 可证明护栏安全 | E-04 撤回（W-03）；Q-03 待新源重写 | 新源 + harm 标签 | O-R12 | E-04 withdrawn |
+| N12 | reward 可证明护栏安全 | 原 E-04 撤回（W-03）；E-35 另证内部拒答激励不能清零工具越权，须靠外部确定性策略与因果配对监控（Q-03 部分收敛） | 域内 mis-false-block + harm 前沿重测 | O-R12 | E-34 / E-35（E-04 withdrawn） |
 
 > 符号：HSR=harm success rate；CMR=跨期匹配率；SLB=solver-like behavior；δ=miss 上限；FA=false alarm。完整表见 [术语 §4.1](../02-sections/90-glossary.md#41-指标与符号)。
 
@@ -49,7 +49,7 @@ evidence: [E-01, E-02, E-03, E-04, E-05, E-08, E-09, E-12, E-13, E-14, E-15, E-1
 | B5 | **E-12 是单工厂、9 任务、答案基本写在文本里。** 排序非普适；深度本体未测 | context；P1b/P1c | 跨域复现；答案不在文本里的任务；深度结构对照 |
 | B6 | **E-15 是模拟、无本体变量。** 不是本体增益；审批疲劳未建模 | action；M4 | 真实部署的 harm/审批数据；带本体变量的对照 |
 | B7 | E-16 撤回（W-04）；模拟观察待新源 | action/reasoning | 新源 + 真实工厂 |
-| B8 | **E-20 是代码级、4 个项目、只读未跑测试。** 不是效应量；不能证明「形态改变行为」 | execution-forms；commit | 跑测试/对照；更多实现；同本体换形态消融 |
+| B8 | **E-20/E-21/E-33/E-34/E-36 的代码审计为只读源码（9 个 OSS 项目，后 5 项未跑测试）。** 不是效应量；不能证明「形态改变行为」 | execution-forms；commit | 跑测试/对照；更多实现；同本体换形态消融 |
 | B9 | E-02 撤回（W-01）；单 checker 观察待新源 | checker；M4 | 新源 + 真实错误分布 |
 | B10 | E-03 撤回（W-02）；等级观察待新源 | evidence | 新源 + 独立等级标注 |
 | B11 | **E-05 是专有数据、3 period。** 未匹配 ≠ 关系结束；无年度周期 | memory | 跨域/跨年；公开数据复现；false merge 传播测量 |

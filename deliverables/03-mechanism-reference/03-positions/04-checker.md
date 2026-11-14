@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 position: checker
-evidence: [E-02, E-20]  # E-02 withdrawn
+evidence: [E-20]  # E-02 withdrawn
 ---
 
 # checker：产出对不对
@@ -72,7 +72,7 @@ evidence: [E-02, E-20]  # E-02 withdrawn
 | 证据 | 等级 | 支持什么 | 不能证明什么 |
 |---|---|---|---|
 | E-02 | **withdrawn** | 三来源 catch/FA；curated FA 归因；空结果基线；judge 净修复 | 部署 precision；false-veto；跨域；语义错 |
-| E-20 | 已核（代码） | 三态接口；覆盖–保证边界；执行≠授权 | 效应量；所有实现；语义正确 |
+| E-20 | 已核（代码） | 三态接口（`oo-shacl`）；覆盖–保证边界；执行≠授权；`rdflib/pySHACL` `Validator.run()` 空靶默认通过（`targeted=0 → conforms=True`）且默认不开 RDFS/OWL 推理 | 效应量；所有实现；语义正确（`NL2SHACL-Bench` 另有 6 类语义失效，不凭 `conforms=True` 判定语义正确） |
 
 > **旧口径停用**：旧 precision/catch/FA 数字随 E-02 撤回，不再作为口径示例，也不再给值。
 

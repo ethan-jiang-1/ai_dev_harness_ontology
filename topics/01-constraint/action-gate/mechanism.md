@@ -43,6 +43,13 @@
 
 **主表口径**：CASEL 的 7.02% HSR / 8.7% approvals 是 `τ̂=∞`（阈值关闭）下的结果；阈值规则在 §VI-E，不能把主表当「开了阈值」的成绩。
 
+## 机制三：确定性编译网关与时序/因果监控（E-34 / E-35，2026-11-14）
+
+1. **为什么必须放模型外（[Refusal Transfer](../../../src/papers/2610.28982-refusal-transfer/digest.md)）**：对话域拒绝条件在 tool-calling 模式下系统坍塌（9.8%–65.7% 失效），且系统提示与表征调控同时误杀 82%–90% 良性工具调用。因此权限与安全边界不能由 Prompt/权重自抑承担。
+2. **静态强类型动作门控（[cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md)）**：用 `SchemaGenerator` 把 MCP 服务描述与注解编成强类型 Cedar Schema，`CedarAgentPolicyBuilder` + `PolicyGenerator` 编译 `permit/forbid` 策略，运行时 `RequestGenerator` 将调用封装进由宿主（非 LLM）构造的身份/环境上下文执行 **Default Deny**；变更前用 SMT `compare-policy-sets` 审校。
+3. **跨步时序与来源因果绑定（[Formal RV Agents](../../../src/papers/2610.09793-formal-rv-agents/digest.md)）**：只靠单步白名单会被组合攻击或间接注入穿透（单步未锁来源旁路率 94–99%）。必须在监控规则编入有序依赖（>50% 提前拦截）并对外部工具参数强绑定 `call ∧ answer` 数据来源因果（旁路率降至 0%）；前提是底座记录完整审批与操作时间戳。
+4. **前置空间裁剪对照（[SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md)）**：在确定性网关之前可选先按依赖/风险结构缩窄候选 MCP 工具暴露面（-38% 总开销，作学习型/结构前置裁剪基线）。
+
 ## 失效模式
 
 - **T1-only ≈ blanket veto。** 结构反向组合的贡献未被隔离。

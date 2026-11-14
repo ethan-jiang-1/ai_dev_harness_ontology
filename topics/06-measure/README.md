@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-13
+updated: 2026-11-14
 ---
 
 # 06 测量派：它到底有没有用
 
-> **2026-11-13 撤源对账**：本派 MIOE（E-10）、Diagnose（E-06）、POLAR / Ontology Catch 已移出；**下列 `mechanism/findings.md` 与 `failure-attribution/findings.md` 索引已同步降为 `推测`/历史参考**。仍 admitted：SLB（E-07/E-09）、Agents Are Systems（E-18）、CAI（E-14）、CASEL（E-15）、E-20。
+> **2026-11-14 补证对账**：本派先前因 MIOE（E-10）、Diagnose（E-06）、POLAR / Ontology Catch 移出留下空白；**现已由 `AgentDebugX`（EMNLP 2026 System Demos + MIT 开源代码，admitted）补上 `failure-attribution` 实证底座（`E-33`）**。`mechanism/findings.md` 与原 Diagnose/Multi-agent 历史框架条目的旧文字仍保持 `推测`/历史参考；仍 admitted：SLB（E-07/E-09）、Agents Are Systems（E-18）、CAI（E-14）、CASEL（E-15）、E-20、AgentDebugX（E-33）。
 
 ## 核心主张
 
@@ -29,7 +29,7 @@ updated: 2026-11-13
 
 五个子主题各有独立目录：`mechanism/`、`failure-attribution/`、`trace/`、`metrics/`、`feasibility/`。本页只做地图；详细度量在各子主题。
 
-**薄页（<2 篇独立来源）**：mechanism（1 篇）、failure-attribution（1 篇）、trace（1 篇）、metrics（1 篇）、feasibility（0 篇，横切综合）。尺子类薄页可以引用，但要标“单来源”。
+**薄页（<2 篇独立来源）**：mechanism（1 篇）、trace（1 篇）、metrics（1 篇）、feasibility（0 篇，横切综合）。`failure-attribution` 已补入 EMNLP 2026 Demos 论文与 MIT 开源代码双锚（仍缺更多跨任务基准对照，引用时注明边界）。尺子类薄页引用标“单来源”。
 
 ## 双重身份
 

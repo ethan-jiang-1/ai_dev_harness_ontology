@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-07
+updated: 2026-11-14
 ---
 
 # 02 判定派 · 局部结论
@@ -19,3 +19,6 @@ updated: 2026-11-07
 | 02-L8 | grounding level 是模型自评的弱信号，不是形式保证；entailed 94.9%/supported 82.1% 是切片，未校准 | withdrawn | E-03 / OA-RAG | 2026-11-11 源移出；待重写。作者自述无形式保证 |
 | 02-L9 | 检索是主瓶颈：gold evidence 完全检索率 MCQ 61.7% vs OQ 23.6% | withdrawn | E-03 / OA-RAG | 2026-11-11 源移出；待重写。先修检索，再修推理 |
 | 02-L10 | 输出校验要六类（schema/基数/来源/新鲜度/跨字段/合理性）+ 三态；把 undetermined 当 pass 会污染分母；只有前两类成本低 | 推测（综合） | checker F7/F8；[output-validation](./checker/output-validation.md) | cross-field/合理性误报未测；Great Expectations 映射待核 |
+| 02-L11 | 绝对打分下，LLM 裁判存在广泛「能力依赖性宽松」（对更强/相近弱答案的假阳性放水随能力上升显著增加，$r \ge 0.83$）；即使 5 模型无权投票仍残留 20.7–44.9% 假阳性放水。可结构化验证的边界不可被 LLM 裁判替代 | 已核（论文实测） | [Can We Trust LLM Judges digest](../../src/papers/2609.12002-trust-llm-judges/digest.md) | Microsoft+MIT 2026-09 `admitted (probation)`；`execution_form: none` |
+| 02-L12 | 残余开放语义必须使用 LLM 裁判时，应分拆报告 `FPR / FNR` 并采用异构面板 + 基于分歧度实时校准的加权投票（追平先知 0.5pp 内）；前提是面板多数成员具备该任务判断力 | 已核（论文实验） | [Can We Trust LLM Judges digest](../../src/papers/2609.12002-trust-llm-judges/digest.md) | 补 calibration 线新实证，不覆盖高风险绝对判据 |
+| 02-L13 | W3C SHACL 参考引擎（`RDFLib/pySHACL`）可确定性接种外部 `ont_graph` 并逐 Shape 执行校验（`Validator.run` / `gather_rules` / `apply_rules`），但原生两态返回会把「`targeted=0`/自造非法 `sh:` 谓词」折叠进 `conforms=True`，生产必须外包元形状校验 + 三态门控 | 已核（代码） | [pySHACL digest](../../src/open-source/rdflib-pyshacl/digest.md)；互证 E-25 / E-27 | `admitted`（foundation，374★，`execution_form: engine`）；本地未跑测试套件，性能未测 |

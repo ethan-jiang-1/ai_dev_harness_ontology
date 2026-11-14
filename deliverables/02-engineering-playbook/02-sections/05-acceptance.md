@@ -1,12 +1,12 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 parent: ../README.md
 ---
 
 # 5. 验收与缺口
 
-> **证据重置**：R4/R5/R6/R12 的原锚已撤回/移出（W 表见 [canonical §1.1](91-canonical.md#w-table)）；这 4 行改按 W 协议重测，不再设旧门槛。当前可验收的是 R1/R2/R3/R7/R8/R10/R11；R9 只有设计。
+> **2026-11-14 证据更新**：R4/R5/R12 的原锚仍撤回/移出（W 表见 [canonical §1.1](91-canonical.md#w-table)），改按 W 协议重测；R6 凭 Cedar Default-Deny + MFOTL（[E-34](../../../topics/conclusions.md)/[E-35](../../../topics/conclusions.md)）恢复为 **B 可试点**（可逆性评分分支仍留 `W-03`）。当前可验收的是 R1/R2/R3/R6/R7/R8/R10/R11；R9 只有设计。
 
 
 > 本章回答：怎么验收、什么时候停、还缺什么。 ｜ 读完你应该能：写出一页 go/no-go memo。
@@ -21,9 +21,9 @@ parent: ../README.md
 | 编译 | token/问、p95 | `p_h`/miss、`c`、`Q` | 词法检索 | `p_h` 的 CI 下界 ≤ `p_min` | E-14 / O-F01（O-T04） | 先 shadow 量 p_h（smoke 100–200，判门 1,600–2,000；[标定](../../../topics/03-knowledge/compilation/mechanism.md#p_h-calibration)）；量不出就不编译 |
 | evidence **gap** | 准确率、引用率 | 检索率、grounding 校准 | 纯文本 RAG | 原 E-03 撤回；不设门槛 | E-03 withdrawn | 先找新源；不设门槛 |
 | checker **gap** | 增量 catch、FA、净修复 | per-1k 成本 | 空结果重试 | 原 E-02 撤回；不设门槛 | E-02 withdrawn | 先找新源；不设门槛 |
-| action **gap** | harm、审批、false-veto、task success | 保留率、φ（可逆性分数）、miss–false-block 前沿 | 不上护栏 | 原 E-04/E-13 撤回；不设门槛 | E-04/E-13 withdrawn；E-15 参照 | 先找新源；不上硬 veto |
-| memory | CMR、merge precision、Acc@complete | 抽取层误差 | 不做 registry | precision <90% | 工程建议 + E-05（O-T08） | 先量 merge precision；<90% 停 |
-| read-path | 泄漏率、误拦 | 延迟 | 不过滤 | fail-open 未修/object 方向未测 | E-20（O-T09） | 标「单实现」；不升第七时刻 |
+| action（B · 外部确定性策略；可逆性支留 W-03） | Cedar Default-Deny、`call ∧ answer`（MFOTL）、false-veto、harm | Cedar `Authorizer` 无默认放行；MFOTL `timestamp/approval` | 不上外部闸 / 只靠微调拒答（E-35 证失效） | 未标 blocked 标签就直接开硬 veto；单用 POLAR 分支未走 W-03 | E-34/E-35；E-04/E-13 withdrawn；E-15 参照 | 先同轨迹 shadow 200–500 + 标 blocked |
+| memory | CMR、merge precision、Acc@complete、结构摘要隔离 | 抽取层误差、`S+C` 摘要外保存 | 不做 registry / S+C 放压缩区内 | precision <90% | E-05/E-17/E-36（O-T08） | 先量 merge precision；<90% 停 |
+| read-path | 泄漏率、误拦、VoID 选路率 | 延迟 | 不过滤 / 仅靠向量检索 | fail-open 未修/object 方向未测；跨路线无排序 | E-20/E-21（O-T09） | 仍条件性 B（双实现）；不升第七时刻 |
 | commit | false-defer、unresolved、审计可追 | 人审工时 | 直接 merge | >20%、>10%、不可追 | 工程建议 / gap（O-T10） | 标 gap；只做设计 |
 | 离线 SHACL | 负例检出、干净误报 | checked/passed/undetermined | 无 CI | 三态折叠/覆盖不明 | E-20（O-T11） | 三态报不出就停 |
 | OBDA | 查询结果一致、时延 | 映射/本体版本 | 手写 SQL | 需要 DL/事务写入 | E-20（O-T12） | 需 DL/事务写入就停 |
@@ -36,9 +36,9 @@ parent: ../README.md
 
 | 缺口 | 现在有什么 | 缺什么 | 对 02 的影响 |
 |---|---|---|---|
-| false-veto | E-04/E-13 撤回（W-03） | 按 W-03：shadow 200–500 + 100 条 blocked 标注 + 同轨迹配对 | R6 现为 gap；不能承诺「误拦 ≤5%」 |
+| false-veto（可逆性子支） | E-34/E-35 已补外部 Cedar/MFOTL 动作闸；POLAR E-04/E-13 仍撤回（W-03） | 通用生产 false-veto 标定 + W-03 shadow 200–500 / 100 blocked | R6 主路径可试点（B）；可逆性子支仍不能承诺「误拦 ≤5%」 |
 | 写路径授权 | 原 Commit Boundary 概念（源已移出）；E-20 无实现 | 一个 mutation class 的实现 + 20–50 false-defer | R9 只能设计 |
-| 第二 read-path | trustgraph 一个；外部扫描有 sparql-guard 候选（未入库） | 第二实现（入库）+ harness 调用点 + 泄漏率/时延 | R8 保持条件性；不升第七时刻 |
+| 第二 read-path | 已补 [sparql-llm](../../../src/open-source/sib-swiss-sparql-llm/digest.md)（VoID 路由，E-21），现共双代码实现 | 同构端点可比基准下的跨路线效果与泄漏率/时延 | R8 升为双实现条件性 B；仍不升第七时刻 |
 | 接地等级校准 | E-03 撤回（W-02） | 按 W-02：每级 100–200 条独立标注 | R4 现为 gap |
 | 跨域效度 | 单工厂/单基准/专有数据 | 更多独立域/基准 | R1–R7 阈值要重标 |
 | 独立复现 | 本份所引 E-01–E-20 无一为 `已证` | 仓库外复现 + EXP 指针 | 所有效应量仍是 `已核`/`推测` |
@@ -62,9 +62,9 @@ parent: ../README.md
 | R3 编译 | `p_h` 的 95% CI 下界 > `p_min`，p95 不超预算 | `p_h`/miss/`c`/`Q`/p95/span 覆盖；shadow 1,600–2,000 | E-14；[标定](../../../topics/03-knowledge/compilation/mechanism.md#p_h-calibration) | 自己的流量 |
 | R4 证据契约 **gap** | **按 W-02 重测；原门槛作废** | 200 题；检索率/引用率；每级 100–200 标注 | E-03 withdrawn | 新源；等级校准；句级 span |
 | R5 checker **gap** | **按 W-01 重测；原门槛作废** | 200 题分层；catch/FA/净修复 | E-02 withdrawn | 新源；自己的故障分布 |
-| R6 动作闸 **gap** | **按 W-03 重测；原门槛作废** | shadow 200–500；100 blocked；同轨迹配对 | E-04/E-13 withdrawn；E-15 仅参照 | 新源；false-veto；同轨迹配对 |
-| R7 记忆 | CMR/Acc@complete ≥ +10pp，merge precision ≥90% | registry on/off；200 units；三层评测 | E-05/E-17 | 自己的域；传播 |
-| R8 读路径 | 泄漏率 0（含 object 方向），误拦可接受 | 第二实现；异常/对象用例；延迟 | E-20 | 第二实现/调用点 |
+| R6 动作闸 **B**（外部 Cedar/MFOTL；可逆性支 W-03） | 显式策略/MFOTL 守规率与拒绝效果；不依赖微调拒答迁移 | 策略规则、因果/时序 trace、shadow 200–500/blocked 标签 | E-34/E-35（E-04/E-13 withdrawn；E-15 参照） | 通用 false-veto 标定；可逆性阈值 |
+| R7 记忆 | CMR/Acc@complete ≥ +10pp，merge precision ≥90%，`S+C` 隔离提升 | registry on/off；摘要外状态对照；200 units | E-05/E-17/E-36 | 自己的域；传播；关系/属性严格校验 |
+| R8 读路径 | 泄漏率 0（含 object 方向），VoID 选路可核，误拦可接受 | 跨路线可比评测；异常/对象用例；延迟 | E-20/E-21 | 跨路线效应排序；object 侧过滤 |
 | R9 落盘授权 | false-defer ≤20%，unresolved ≤10%，审计可追 | 一个 mutation class 实现；20–50 样本 | 概念 | 实现；标签 |
 | R10 离线 SHACL | 负例 100% 检出、干净误报 ≤5%、三态可报 | 负例集；派生 vs 手写；CI | E-20 | 派生 shapes 质量 |
 | R11 OBDA | 查询结果与手写 SQL 一致；有/无本体消融可解释 | 映射/本体/查询集；SQL 日志 | E-20 | agent 集成/规模 |

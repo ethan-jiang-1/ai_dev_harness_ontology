@@ -1,17 +1,18 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ2, RQ4, RQ5]
-evidence: [E-02]  # withdrawn；代码级三态/覆盖见 E-20
+evidence: [E-20, E-25, E-27]
 ---
 
 # 输出后判定：本体当 checker
 
-> **薄页（<2 篇独立来源）**：本页判断只作候选/边界，**不承担稳定判断**；引用时必须带「单来源」限定。
+> **薄页（<2 篇独立来源）**：实证 catch/FA 原锚已撤回；目前现役支撑为 `RDFLib/pySHACL` / `open-ontologies` 代码核验（`02-L13`）与 `2609.12002`（`probation`，`02-L11`），仍缺独立 catch/FA 实证论文；`evidence` 子页亦缺独立新实证。
+> **仍 admitted 核心发现**：确定性引擎语义（`pySHACL` 两态陷阱、`open-ontologies` 三态 exit code、覆盖/保证权衡）与输出校验六类+三态契约（E-20/E-25/E-27）。
 
 > 产出已形成、尚未被使用。这里问「用什么本体、以什么方式检查、代价是什么」，不负责动作前拦截（[action-gate](../../01-constraint/action-gate/README.md)）或推理期约束（[reasoning-gate](../../01-constraint/reasoning-gate/README.md)）。
 >
-> **2026-11-12 对账**：效应量来源 Ontology Catch（E-02）已撤回（[tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37809)）——三源 catch/FA、precision、空结果基线、LLM judge 等数字作**历史示例，不作活证据**，等级降 `推测`。**仍 admitted 的是代码级发现（E-20）：三态 exit code、覆盖/保证权衡**，保持 `已核（代码）`。对应交付物 01 的 gap 行 / W-01。
+> **2026-11-12 历史说明**：原效应量来源 Ontology Catch（E-02）已撤回（[tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37809)）——三源 catch/FA、precision、空结果基线等数字作**历史示例，不作活证据**，等级降 `推测`。
 
 ## 状态
 
@@ -31,7 +32,8 @@ evidence: [E-02]  # withdrawn；代码级三态/覆盖见 E-20
 - **先超过空结果重试基线（历史示例）。** 空结果重试在人工 fault 上 catch 79.2%、FA 0%；真实答案上 catch 2.5%、FA 0.1%。`推测`（源撤回）
 - **LLM judge 检错更多，但修坏多于修好（历史示例）。** 真实答案 catch 40.3%、FA 16.2%；40 修好 / 83 修坏；curated/data-derived 的结构检查对 changes of meaning 是 0%，judge 能抓这类错；但每条答案一次模型调用，成本/稳定性未测，不能默认更好。`推测`（源撤回；部署判断亦 `推测`）
 - **同源检查的 catch 下降是探索性观察。** 同一 artifact 既做 context 又做 checker 时 catch 下降；机制（确认偏差 vs 信息冗余）未定，不能写成「必须不同源」的部署规则。`推测`
-- **checker 要报三态。** 通过 / 违反 / 未检查完；把「没检查完」合并进 pass 会污染 catch/FA 的分母。开源侧已有实现把 undetermined 做成独立 exit code。`已核`（代码；未跑）
+- **checker 要报三态。** 通过 / 违反 / 未检查完；把「没检查完」合并进 pass 会污染 catch/FA 的分母。代码审计表明参考引擎 [pySHACL](../../../src/open-source/rdflib-pyshacl/digest.md) 原生仅返回两态 `conforms`（会把 `targeted=0`/自造非法 `sh:` 谓词折叠成 `True`），工程上必须外包 `shacl-shacl` 元检验 + 三态门控（如 `open-ontologies` 把 undetermined 做成独立 exit code）。`已核`（代码；未跑）
+- **结构边界先用确定性 checker，不以 LLM 裁判代偿（`02-L11`）。** LLM 裁判在绝对打分上存在能力依赖性宽松（$r \ge 0.83$，5 模型无权投票仍留 20.7–44.9% 假阳性放水，[2609.12002](../../../src/papers/2609.12002-trust-llm-judges/digest.md)）；能落进 `pySHACL`/结构校验的问题不应让 LLM 裁判承担。`已核`（论文实验，probation）
 - **覆盖与保证不可兼得。** 同一 SHACL 引擎的两条路径：默认支持 `sh:sparql` 但会 skip；verified 覆盖 Core 但拒绝 `sh:sparql`（22/120）。选型时要说明用哪条、拒了什么。`已核`（代码；未跑）
 
 ## 文件地图

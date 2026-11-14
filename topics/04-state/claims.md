@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-08
+updated: 2026-11-14
 ---
 
 # 04 状态派 · 局部结论
@@ -16,3 +16,5 @@ updated: 2026-11-08
 | 04-L5 | 错误合并的「长期污染」是机制推断：false merge 会把后续同名观察路由到错误 anchor；传播幅度论文未测，也无自动回滚。已测的只是 merge precision 85.6–97.5%（4 settings，200 units/setting 抽样） | 推测（污染）/ 已核（precision 口径） | FIRME §5/§9、Table A2 | precision 是「被接受匹配的正确率」，不是污染幅度；与 CMR 同看 |
 | 04-L6 | 未匹配 ≠ 关系结束：衰减不删除、Fading 可 Reactivated；但 miss 也可能是输入缺失 | 已核 | FIRME | 作者自述 |
 | 04-L7 | 记忆评估分三层：CMR、human audit、抽取保真/round-trip；三层不可互替 | 已核（分层/数字）/ 推测（不可互替） | FIRME | round-trip F1 0.786–0.931（依语料/backend）；幻觉 3.3–7.4%、归一化误差 3.2–22.16%（无 backend 全面占优） |
+| 04-L8 | 开长视野工作记忆压缩（Compaction）且混开语义层时，须把静态本体/连接键锚定在压缩重写区之外；否则压缩几乎不省钱（重摘要耗 2.3–3.5× 输出 token、总账 1.22–1.77×）且诱导重复重查 | 已核（单基准，probation） | [Same Context digest](../../src/papers/2610.20959-same-context-data-agents/digest.md) | 5 基准 1,514 题 S+C 把压缩诱导 `>100` 步死循环由 9pp 降至 6pp、调用膨胀由 4.1× 降至 3.0×、掉接地分从 -6pp 降至 <1pp（待满 6 月转正） |
+| 04-L9 | 主流开源记忆引擎 `topoteretes/cognee` 的 `ONTOLOGY_MODE=strict` 实为「实体词表锚定 + 图节点过滤」，只核对 `class OR individual`，不校边谓词、`rdfs:domain`/`range`、基数与 `disjointWith`，也不阻断原生 chunk 进向量检索 | 已核（源码） | [cognee digest](../../src/open-source/topoteretes-cognee/digest.md) | 代码审计 `RDFLibOntologyResolver.py` / `construct_data_points_and_edges_with_ontology.py`；验证生产记忆引擎本体落地靠 ID 锚定而非逻辑推理，同时警示 `strict` 命名假象（运行时延/大图吞吐未测） |

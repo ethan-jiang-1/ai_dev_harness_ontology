@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 parent: ../README.md
 ---
 
@@ -16,7 +16,7 @@ parent: ../README.md
 
 > 本节只做索引；完整配方（十字段：目标与适用 / 前提 / 接缝与形态 / 数据契约 / 步骤 / 证据 / 成本 / 验收与 stop / 失效模式 / 可抄锚点）在 [`recipes/`](../03-recipes/README.md)。每条 recipe 都与 E-xx 和 mechanism.md 对齐；见 [appendices/traceability](../05-appendices/02-traceability.md)。
 >
-> **2026-11-11 证据重置**：R4/R5/R6/R12 转 gap；当前 A=3 / B=4 / C=1 / gap=4（不含 R0 配方）。
+> **2026-11-14 对账**：R4/R5/R12 保持 gap；R6 由 E-34/E-35（Cedar/MFOTL 外部动作闸门 + Refusal Transfer）补为 **B**（POLAR 可逆性分支仍注记 `W-03`）；当前 **A=3 / B=5 / C=1 / gap=3**（不含 R0 配方）。
 
 | R | 一句话 | 接缝/形态 | 主证据 | 成熟度 | 完整配方 |
 |---|---|---|---|---|---|
@@ -26,9 +26,9 @@ parent: ../README.md
 | **R3** | 只买 claim+span；先算 `p_min` | 供给 / compiled | E-08/E-14 | B | [knowledge](../03-recipes/01-knowledge.md#r3--证据编译只买-claim--逐字-span) |
 | **R4** | 输出带观察与 grounding；等级要校准 | 输出时 / compiled | E-03 withdrawn | **gap** | [judgment](../03-recipes/04-judgment.md#r4--输出证据契约让答案带依据和接地等级) |
 | **R5** | 先超过空结果重试；catch/FA 分开 | 输出后 / compiled | E-02 withdrawn | **gap** | [judgment](../03-recipes/04-judgment.md#r5--输出后-checker先超过空结果重试) |
-| **R6** | 只在不可逆/高代价/弱模型时试；先 shadow | 动作前 / compiled | E-04/E-13 withdrawn；E-15 参照 | **gap** | [constraint](../03-recipes/06-constraint.md#r6--动作前可逆性闸只在不可逆高代价弱模型时试) |
-| **R7** | 先 registry，再状态；CMR 与 precision 同看 | 跨轮 / compiled | E-05/E-17 | B | [state](../03-recipes/07-state.md) |
-| **R8** | 只做可见性，不当授权；已入库单实现/ fail-open 未修 | read-path / engine | E-20 | B（条件性） | [constraint](../03-recipes/06-constraint.md#r8--读路径过滤只做可见性不要当授权) |
+| **R6** | 外部 Cedar Default-Deny + 带 `call ∧ answer` 绑定 MFOTL 动作闸（可逆性支留 W-03） | 动作前 / compiled·engine | E-34/E-35（E-04/E-13 withdrawn） | **B**（可逆性支 gap） | [constraint](../03-recipes/06-constraint.md#r6--动作前外部闸门cedar--mfotl与可逆性子支-w-03) |
+| **R7** | 先 registry，再状态；别把 `strict` 当公理检查；压缩不删契约 | 跨轮 / compiled·engine | E-05/E-17/E-36 | B | [state](../03-recipes/07-state.md) |
+| **R8** | 只做可见性或查询校验，不当写授权；分清权限过滤 vs VoID 校验 | read-path / engine·compiled | E-20/E-21/E-22 | B（条件性） | [constraint](../03-recipes/06-constraint.md#r8--读路径过滤只做可见性不要当授权) |
 | **R9** | 只能设计，不能声称落地 | 落盘前 / 无实现 | E-20 | C | [constraint](../03-recipes/06-constraint.md#r9--落盘前授权现在只能设计不要声称已落地) |
 | **R10** | 离线/CI SHACL；三态不可折叠 | 离线/CI / compiled | E-20 | A | [offline-and-obda](../03-recipes/10-offline-and-obda.md#r10--离线ci-shacl把没检查完做成第三态) |
 | **R11** | 查询时编译；不是闸/判定器 | supply / engine | E-20 | A | [offline-and-obda](../03-recipes/10-offline-and-obda.md#r11--obda-查询重写本体在查询编译时被执行) |
@@ -58,6 +58,11 @@ parent: ../README.md
 | trustgraph `184f622` | `read-path` | `engine` | 策略图 + `user_context` 契约；SHACL-AF target/rule | fail-open、只删 subject、已入库单实现 | `policy_filter.py` |
 | semantica `39cf721` | `checker` | `compiled` | 本体→SHACL 的派生路径；pyshacl `inference="none"` | 把 CLI 校验当 in-loop；派生 shapes 未测 | `OntologyEngine.to_shacl` |
 | ontop `964dbb7` | `supply` | `engine` | TBox 饱和 + 查询重写 → SQL；R2RML 映射 | 把它当闸/判定器；只支持 OWL 2 QL | `QuestQueryProcessor` |
+| `cedar-for-agents` `d3d320e` | `action-gate` | `compiled` | MCP Schema 强类型导出 + Default-Deny 策略集 + SMT 策略差分分析 | 单步授权不管跨步数据流污点注入（需配 MFOTL）；角色映射仍需自建 | `SchemaGenerator` / `PolicyGenerator` |
+| `rdflib-pyshacl` `df57bd4` | `checker` | `engine` | W3C SHACL Core/SPARQL/AF 验证、SHACL-SHACL 元验证、6-tuple 报告 | **空靶（`targeted=0`）默认返回 `conforms=True`**；默认关推理 | `Validator.run` |
+| `sib-swiss/sparql-llm` `16c9f3d` | `read-path` | `compiled` | VoID 分区编译前缀与谓词字典、发端点前拦幻觉并返修 | 不核查询逻辑语义方向；依赖端点维护 VoID 图 | `SparqlVoidShapesLoader` / `validate_output` |
+| `topoteretes/cognee` `4053f6c` | `memory` | `engine` | 节点级实体词表 ID 归一化 + `query_grounding` 概念提示 | **`strict` 模式不验边/domain/range/基数，也不拦原生 chunk 进向量检索** | `RDFLibOntologyResolver` |
+| `AgentDebugX` `2437c73` | `none`（归因旁路） | `context` | `AgentTrajectory` 归一化 + 19 类分类法 + `>40` 步轨迹局部重跑 + 审批隔离 | 事后恢复不能替代在线 `action-gate`；短轨迹/强托管模型勿开多轮 | `DiagnosePipeline` / `RerunWorkflow` |
 | open-ontologies `375fbc4` | `none`（工具面/CI） | `engine` | JSON 三态（通过/违反/未检查完）；`closure_diff` 影响报告；verified/Core 边界 | 把它当写授权；只看 shell 退出码（第三态会被折叠）；本次未跑通 | `shacl.rs` / `shacl_verified.rs` |
 
 > 出处：E-20 与 [execution-forms](../../../topics/execution-forms.md#代码级核对2026-11-09)。四者都是只读代码、未做对照实验；**代码能跑 ≠ 机制有效**。

@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 parent: ../README.md
 ---
 
@@ -10,7 +10,7 @@ parent: ../README.md
 
 ## 索引
 
-> **2026-11-11 证据重置**：A=3（R1/R10/R11）/ B=4（R2/R3/R7/R8）/ C=1（R9）/ gap=4（R4/R5/R6/R12）。
+> **2026-11-14 对账**：**A=3（R1/R10/R11）/ B=5（R2/R3/R6/R7/R8）/ C=1（R9）/ gap=3（R4/R5/R12，另 R6 POLAR 可逆性分支留 W-03）**。
 
 | Recipe | 一句话 | 接缝/形态 | 成熟度 | 主证据 |
 |---|---|---|---|---|
@@ -20,9 +20,9 @@ parent: ../README.md
 | [R3 编译](01-knowledge.md#r3--证据编译只买-claim--逐字-span) | 只买 claim+span，先算 `p_min` | 供给 / compiled | B | E-08/E-14 |
 | [R4 证据契约](04-judgment.md#r4--输出证据契约让答案带依据和接地等级) | 答案带观察与 grounding | 输出时 / compiled | **gap** | E-03 withdrawn |
 | [R5 checker](04-judgment.md#r5--输出后-checker先超过空结果重试) | 先超过空结果重试 | 输出后 / compiled | **gap** | E-02 withdrawn |
-| [R6 动作闸](06-constraint.md#r6--动作前可逆性闸只在不可逆高代价弱模型时试) | 只在不可逆/高代价/弱模型时试 | 动作前 / compiled | **gap** | E-04/E-13 withdrawn；E-15 参照 |
-| [R7 身份/记忆](07-state.md) | 先 registry，再状态 | 跨轮 / compiled | B | E-05/E-17 |
-| [R8 读路径](06-constraint.md#r8--读路径过滤只做可见性不要当授权) | 只做可见性，不当授权 | read-path / engine | B（条件性） | E-20 |
+| [R6 动作闸](06-constraint.md#r6--动作前外部闸门cedar--mfotl与可逆性子支-w-03) | Cedar Default-Deny + 带 `call ∧ answer` 的 MFOTL（可逆性支留 W-03） | 动作前 / compiled·engine | **B**（可逆性支 gap） | E-34/E-35（E-04/E-13 withdrawn；E-15 参照） |
+| [R7 身份/记忆](07-state.md) | 先 registry，再状态；勿把 `strict` 当公理检查；契约锁压缩窗外 | 跨轮 / compiled·engine | B | E-05/E-17/E-36 |
+| [R8 读路径](06-constraint.md#r8--读路径过滤只做可见性不要当授权) | `trustgraph` 权限过滤 / `sparql-llm` VoID 前置校验；不当写授权 | read-path / engine·compiled | B（条件性） | E-20/E-21/E-22 |
 | [R9 落盘授权](06-constraint.md#r9--落盘前授权现在只能设计不要声称已落地) | 只能设计，不能声称落地 | 落盘前 / 无实现 | C | E-20 |
 | [R10 离线/CI SHACL ](10-offline-and-obda.md#r10--离线ci-shacl把没检查完做成第三态) | 把「没检查完」做成第三态 | 离线/CI / compiled | A | E-20 |
 | [R11 OBDA ](10-offline-and-obda.md#r11--obda-查询重写本体在查询编译时被执行) | 查询时编译，不预存语料 | supply / engine | A | E-20 |

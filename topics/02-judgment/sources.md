@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-10
+updated: 2026-11-14
 ---
 
 # 02 判定派 · 证据源
@@ -15,3 +15,5 @@ updated: 2026-11-10
 | [MIOE digest](../../meta/audits/2026-11-11-source-purge.md#src-2610-38326) | preprint | 精读 | 02-L4 | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-38326)（provenance）；主归 06，与 06 共享 |
 | [open-ontologies digest](../../src/open-source/fabio-rovai-open-ontologies/digest.md) | open-source | 已读代码（未跑） | checker F7 | [card](../../src/open-source/fabio-rovai-open-ontologies/card.md)（provenance）；SHACL 默认/verified 两条路径；undetermined=exit 3；C2 阻塞（网络） |
 | [Great Expectations digest](../../src/open-source/fivetran-great-expectations/digest.md) | open-source | 已读代码（一个 core expectation；未跑） | output-validation；02-L10 | [card](../../src/open-source/fivetran-great-expectations/card.md)（provenance）；无本体；`success` 布尔、无三态；只作输出校验 adjunct |
+| [Can We Trust LLM Judges digest](../../src/papers/2609.12002-trust-llm-judges/digest.md) | preprint | 精读 | 02-L11, 02-L12 | [card](../../src/papers/2609.12002-trust-llm-judges/card.md)（provenance）；Microsoft+MIT（probation）；绝对评分能力依赖性宽松（r>=0.83）、分歧度多 judge 校准 |
+| [pySHACL digest](../../src/open-source/rdflib-pyshacl/digest.md) | open-source | 已读代码（未跑测试） | 02-L13, E-20, E-25, E-27 | [card](../../src/open-source/rdflib-pyshacl/card.md)（provenance）；RDFLib W3C SHACL 参考执行器；两态 `conforms` 漏杀 `targeted=0`/伪词表 |

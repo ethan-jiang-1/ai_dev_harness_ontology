@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ3]
 ---
 
@@ -48,6 +48,8 @@ rq: [RQ3]
 | TRiM-KG（NaNA 2026） | 时序记忆 KG | 待核 G1 | 读摘要，核发表日期 |
 | Time is Not a Label（2604.11544） | 连续相位旋转的时序 KG/agent memory | G1 不过（2026-04 首公开） | 不建卡 |
 | AriadneMem（2603.03290） | 终身记忆 | G1 不过（2026-03 首公开） | 不建卡 |
+| Same Context, Different Agents（2610.20959） | 静态语义层与记忆压缩 `S+C` 正交消融 | **已入库（admitted probation）** | 归档为 `04-L8`；满 6 月后核顶会接收再转正 |
+| topoteretes/cognee（4053f6c） | 33k+ stars 开源记忆引擎本体严格模式源码审计 | **已入库（admitted）** | 归档为 `04-L9`；补上生产记忆引擎实证，余大图时延实测为 gap |
 
 ## 入档判据
 

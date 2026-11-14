@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 parent: ../README.md
 ---
 
@@ -12,7 +12,8 @@ parent: ../README.md
 
 1. **薄语义层先起量。** 命名+单位 +54.6pp > 深度结构 +19.8pp（E-12；单工厂；N&D `admitted (probation)`）。
 2. **强检索 harness 会吃掉结构化上下文的准确率增益。** 被测量的摘要树/大纲/wiki/实体图在 FRAMES 上无可检出增益；PageIndex 大纲退化（E-01；ontology not measured）。
-3. **执行 ≠ 健全 ≠ 授权。** 四个开源项目给出四种语义；trustgraph fail-open、只删 subject；open-ontologies 只做影响报告/CI 门（E-20）。
+3. **执行 ≠ 健全 ≠ 授权 ≠ 公理合规。** 开源代码核对揭示不同执行语义：`trustgraph` fail-open 且只删 subject；`open-ontologies` 只做 CI/报告；`pySHACL` 空靶（`targeted=0`）仍返回 `conforms=True`（E-20）；`topoteretes/cognee` 的 `ONTOLOGY_MODE=strict` 只过滤「类 OR 实例」实体词表，不验边谓词与 domain/range 且不拦文本 chunks 进向量库（E-36）。
+4. **对话拒答不等于工具不越权，时序规则不捆绑定源可被单行注入击穿。** 纯聊拒绝的请求在工具模式下仍以 `9.8–65.7%` 发出高危工具调用（System Prompt 仍留 `23–39%`），硬按权重微调会毁掉 `82–90%` 良性调用（E-35）；而 MFOTL 规则若不写 `lookup_call(t) ∧ lookup_result(t, p)` 因果配对，仅 1 行目录注入即可绕过 `94–99%` 已检攻击（E-34）。
 
 ### 4.2 还不能当工作前提
 
@@ -27,7 +28,8 @@ parent: ../README.md
 ### 4.3 反向：在已测且源仍 admitted 的条件下不要做
 
 1. **在强检索 harness 下为「提准确率」买结构化工件。** 被测量的摘要树/大纲/wiki/实体图没有可检出增益；PageIndex 大纲退化（E-01）。要买的是治理/预算/审计，不是准确率。
-2. **把 commit gate 的概念架构当已落地机制。** 没有实现、没有 false-defer 数据；四个开源项目里没有单次写授权（E-20）。
+2. **把 commit gate 的概念架构当已落地机制。** 没有实现、没有 false-defer 数据；开源项目里没有单次写授权（E-20）。
+3. **只写系统提示或靠对话对齐来兜底高危 MCP/工具权限。** E-35 已核证明工具语法上下文会系统性抑制拒绝方向 `r̂`，Prompt 与纯模型权重拦截皆无法替代外部动作闸门；同时别在强推理模型前无差别塞入大段汇总式语义层（会诱使模型停查工具，`68%→31%`，E-36 `probation`）。
 
 **原锚撤回、暂不能当“已测反向”的三条**（保留作待新源清单，不作为 D）：
 - 「curated 本体当权威 checker」——原锚撤回（W-01）；旧 precision/FA 数字停用。

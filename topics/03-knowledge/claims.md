@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-08
+updated: 2026-11-14
 ---
 
 # 03 知识派 · 局部结论
@@ -25,3 +25,5 @@ updated: 2026-11-08
 | 03-L14 | NLKGQ 在 DBLP-QuAD 3.1 上 89.9% Match / 81.3% Exact；2.0 确定性协议 57.6/20.1；wrapper +15.0/+25.3；单 snapshot/单系统，Match 允许 superset | withdrawn | NLKGQ digest | 2026-11-11 源移出；待重写。完整 OWL 进上下文；无 entity linking/闭源模型；3.1 是作者修订 |
 | 03-L15 | KGVoyager 在 4 个小型 benchmark 上平均 F1 64.6 vs 60.9（+3.7pp，不是 4×）；成本 −38.3%、墙钟 −23.8%；只支持 rdf:type 图，class index ~68% endpoint | withdrawn | KGVoyager digest | 2026-11-11 源移出；待重写。4 benchmark 88–108 题、同源；GRASP best-case；preprint/无独立复现 |
 | 03-L16 | 四条查询路线（GGC/NLKGQ/KGVoyager/OBDA）按资产条件选，不按总分排；失败分生成前/后、探索、重写、度量五段 | withdrawn | [querying/compare](./querying/compare.md)；E-21 | 2026-11-11 源移出；待重写。无头对头；OBDA 的问题量/指标/成本未报；P1/P2 空格见订单 |
+| 03-L17 | 静态上下文语义层收益强烈依赖模型默认习性：能帮「提前放弃者」减半放弃率（+4.6pp，费用 `1.14×`），却会诱导强「调查者」用读摘要代替工具核验，使停查回合准确率从 `68%` 暴跌至 `31%`、全账单升至 `1.86×`（即使调用数降 22%） | 已核（论文实测） | [Same Context digest](../../src/papers/2610.20959-same-context-data-agents/digest.md)；**已升 E-36** | 5 基准 1,514 任务 × 7 模型；`admitted (probation)`，不可作「投影总是省钱/安全」推论 |
+| 03-L18 | VoID 编译式读路径门控（`sib-swiss/sparql-llm`：`SparqlVoidShapesLoader` + `validate_sparql_with_void`）可在发向端点前零推理拦截幻觉前缀与非法类/谓词并回传报错修正；但不校验业务滤波逻辑，强依赖端点暴露标准 VoID 分区 | 已核（代码+生产锚点） | [sparql-llm digest](../../src/open-source/sib-swiss-sparql-llm/digest.md)；支撑 E-21 | `expasy.org/chat` 生产 + TEXT2SPARQL 2026 #1（admitted，134★，`execution_form: compiled`）；本地未跑测试 |

@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 scope: evidence-anchors
 ---
 
@@ -79,10 +79,45 @@ scope: evidence-anchors
 
 ## E-20
 
-- **承重数/条件**：engine 至少四种语义；trustgraph fail-open、只删 subject；semantica 派生 SHACL + pyshacl；ontop OWL 2 QL 重写；open-ontologies 0/2/3 且 exit code 折叠；31 条单测。
-- **digest 节**：[execution-forms §代码级核对](../topics/execution-forms.md#代码级核对2026-11-09) · [trustgraph §3–§6](../src/open-source/trustgraph-ai-trustgraph/digest.md)
+- **承重数/条件**：engine 至少四种语义；trustgraph fail-open、只删 subject；semantica 派生 SHACL + pyshacl；ontop OWL 2 QL 重写；open-ontologies 0/2/3 且 exit code 折叠；pySHACL 实现 W3C Core/SHACL-SHACL 执行与 6-tuple 违反报告（目标空 `targeted=0` 仍默认 `conforms=True`）；31 条单测。
+- **digest 节**：[execution-forms §代码级核对](../topics/execution-forms.md#代码级核对2026-11-09) · [trustgraph §3–§6](../src/open-source/trustgraph-ai-trustgraph/digest.md) · [pySHACL §3–§6](../src/open-source/rdflib-pyshacl/digest.md)
 - **不能证明**：效应量；形态改变行为；所有实现。
 - **适用**：01 E7/E8；02 R8/R10/R11；03 execution-forms。
+
+## E-21
+
+- **承重数/条件**：`sparql-llm` 代码核实把端点 VoID 编为前缀与谓词字典前置拦幻觉查询（`expasy.org/chat` 服务底座，延迟 `未测`）；GGC（`probation`）单骨干选择性纠错 `90.23→98.33`，执行多返工仅 `+0.43pp`。
+- **digest 节**：[sparql-llm §3–§6](../src/open-source/sib-swiss-sparql-llm/digest.md) · [GGC §4 结果](../src/papers/2607.28082-ggc/digest.md)
+- **不能证明**：跨路线总分排名；语义方向写反检查；无 VoID 私有图谱可复用。
+- **适用**：03/querying；02 R8；03 read-path。
+
+## E-33
+
+- **承重数/条件**：AgentDebugX `AgentTrajectory` + 19 类失效枚举：Who&When（184 题 `qwen3.5-9b` with ground truth）严格 A+S `21.7%→28.8%`（WIN 在 `>40` 事件，Token `1.6×`）；`qwen3.6-27b` 降为 `+1.6pp`；`gemini-3.5-flash` 单遍最强；GAIA 73 失败单次定向重跑 `13/73`（CRITIC `4/73`、Reflexion `6/73`）。
+- **digest 节**：[AgentDebugX 论文 §4 结果](../src/papers/2607.18754-agentdebugx/digest.md) · [AgentDebugX 代码 §3–§5](../src/open-source/agentdebugx-agentdebugx/digest.md)
+- **不能证明**：无 ground truth 生产归因准确率；全自动无审批修复安全；Error Hub 跨组织复用净增益。
+- **适用**：01/03 失败归因手册；06 failure-attribution。
+
+## E-34
+
+- **承重数/条件**：`MonPoly`/`VeriMon`（8–14 MB RSS，`0.43–0.80M events/s`）捕获 AgentDojo `70.1%` / STAC `71.8%` 攻击（`52.4%` 提前报警）；银行业无审批日志误报 `79.2%` → 参数细化 `24.0%`；1 行来源投毒绕过 `94–99%` → `call ∧ answer` 绑定逃逸归零；R-Judge 语义伪装仅 `23.6%`。`cedar-for-agents` 源码实现 MCP→Cedar Schema + Default-Deny（`cargo test` 离线未跑）。
+- **digest 节**：[Formal RV §4 结果](../src/papers/2610.09793-formal-rv-agents/digest.md) · [cedar-for-agents §3–§6](../src/open-source/cedar-policy-cedar-for-agents/digest.md)
+- **不能证明**：在线多轮博弈适应；覆盖社会工程学内容语义载荷；Cedar 超大规模 Schema SMT 延迟。
+- **适用**：01-constraint action-gate；02 R6/R8；03 action-gate。
+
+## E-35
+
+- **承重数/条件**：4 域 `2,304` 三元组×5 开源模型：纯聊拒绝问题在工具模式下条件分歧 `9.8%–51.9%`（压力 `65.7%`）；`4/5` 模型残差拒绝方向 `r̂` 受抑（`t=4.0–9.7`）；System Prompt 仍留 `23–39%`；线性 steering 停掉有害前先摧毁 `82%–90%` 良性工具调用。
+- **digest 节**：[Refusal Transfer §4 结果](../src/papers/2610.28982-refusal-transfer/digest.md) · [cedar-for-agents §3–§6](../src/open-source/cedar-policy-cedar-for-agents/digest.md)
+- **不能证明**：闭源前沿模型精确分歧百分数；在多种外部网关里某一家策略语言最优。
+- **适用**：01-constraint 存在论证；01/02/03 外部动作门控。
+
+## E-36
+
+- **承重数/条件**：`cognee` `ONTOLOGY_MODE=strict` 源码仅核 `class OR individual`，不核边/domain/range/cardinality，也不拦 chunk 进向量库（`未测`吞吐）；`Same Context`（1,514 题 `probation`）语义层使强调查者停查工具准确率 `68%→31%`（费 `1.86×`）、提前放弃者 `+4.6pp`（费 `1.14×`）；S+C 压缩隔离使 `>100` 步长跑 `9pp→6pp`（调用 `4.1×→3.0×`）。
+- **digest 节**：[cognee §3–§6](../src/open-source/topoteretes-cognee/digest.md) · [Same Context §4 结果](../src/papers/2610.20959-same-context-data-agents/digest.md) · [FIRME §4 结果](../src/papers/2610.40482-firme/digest.md)
+- **不能证明**：全套 `cognee` Neo4j/LanceDB 生产延迟；语义层工具化检索后的全模型交互收益。
+- **适用**：03 projection；04 memory；01 boundaries。
 
 ## 维护
 

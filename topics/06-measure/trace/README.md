@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-08
+updated: 2026-11-14
 rq: [RQ4]
-evidence: [E-07, E-09]
+evidence: [E-07, E-09, E-33]
 ---
 
 # 过程是不是真的有效：solver-like behavior
@@ -52,5 +52,5 @@ evidence: [E-07, E-09]
 ## 关联
 
 - 派：[06 测量](../README.md) · 结论：[E-07 / E-09](../../conclusions.md)
-- 相邻：[metrics](../metrics/README.md) · [failure-attribution](../failure-attribution/README.md)
+- 相邻：[metrics](../metrics/README.md) · [failure-attribution](../failure-attribution/README.md)（`AgentDebugX` `E-33` 进一步把异构执行流落成 `AgentTrajectory`/`AgentEvent` + 19 类分类法并用 `HeuristicAnalyzer` 拦截重复调用/停滞循环，见归因页）
 - 生产：[05 generation](../../05-produce/generation/README.md)

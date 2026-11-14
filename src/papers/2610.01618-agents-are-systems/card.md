@@ -20,9 +20,9 @@ updates:
   - topics/conclusions.md
 published: 2026-10
 admission: admitted (probation)
-gate_checked: 2026-11-11
-impact_evidence: "I2: TUM + Helmholtz + Inria"
-liveness: arXiv 2026-10
+gate_checked: 2026-11-14
+impact_evidence: "I2: TUM + Helmholtz + Inria + CNRS（2026-11-14 OpenAlex cited_by=0；官方仓库 lusxvr/rethinking-agent-evaluation commit 8e5ef09894ba 单人维护/MIT/5 测试，不构成 I5 外部采用，仍处试用期）"
+liveness: arXiv 2026-10（官方仓库 last commit 2026-10-05）
 provenance_type: academic
 ---
 

@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 parent: ../README.md
-basis: E-08/E-14/E-18；06/metrics；06/trace（E-02/E-04 已撤回）
+basis: E-08/E-14/E-18/E-33；06/metrics；06/trace（E-02/E-04 已撤回）
 ---
 
 # 评测设计：先量噪声，再量效应
@@ -121,6 +121,8 @@ decision: go|no-go|not enough data
 5. **把 5 runs 当万能。** 稀疏事件仍需更大样本/更长窗口。
 6. **机制 owner 兼评测 owner。** 口径会漂；至少独立复核。
 
-**出处**：[06/metrics](../../../topics/06-measure/metrics/mechanism.md) · [06/feasibility](../../../topics/06-measure/feasibility/mechanism.md) · [E-18](../../../topics/conclusions.md)
+- **失败归因分诊（E-33 / AgentDebugX）**：对失败 trace 优先跑零成本 `HeuristicAnalyzer` 启发式归因；仅对 `>40` 个 event 的复杂失败轨迹再触发多轮 `DeepDebug`（保留 `_requires_approval` 人工开关）；归因工具已读代码与论文，未在本仓跑评测（[06/failure-attribution](../../../topics/06-measure/failure-attribution/mechanism.md)）。
+
+**出处**：[06/metrics](../../../topics/06-measure/metrics/mechanism.md) · [06/feasibility](../../../topics/06-measure/feasibility/mechanism.md) · [06/failure-attribution](../../../topics/06-measure/failure-attribution/mechanism.md) · [E-18](../../../topics/conclusions.md) · [E-33](../../../topics/conclusions.md)
 
 > 回 [02 目录](../README.md) ｜ 回 [账本](01-ledger.md)

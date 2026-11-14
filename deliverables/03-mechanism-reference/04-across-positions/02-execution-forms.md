@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 section: execution-forms
-evidence: [E-20, E-22]
+evidence: [E-20, E-21, E-22, E-33, E-34, E-36]
 ---
 
 # 形态：机器拿本体做了什么
@@ -12,7 +12,7 @@ evidence: [E-20, E-22]
 >
 > 上游是 [topics/execution-forms.md](../../../topics/execution-forms.md)；代码核对是 E-20/E-22，不是效应量。每行的 `O` 是代码锚地址（[objects.md](../../../topics/objects.md)）：`O-C01`–`O-C15` 是「文件:符号」对象，不是结论编号。
 >
-> **规模**：5 行 × 6 列；4 个项目、31 条单测；OPA 是策略层候选。
+> **规模**：5 行 × 6 列；9 个已入库代码核对开源项目（E-20 原 4 项目 + 31 条单测，加 2026-11-14 增补 5 项目，增补项未在本地跑测试）+ OPA 策略层候选。
 
 ## 1. 五档
 
@@ -52,7 +52,13 @@ evidence: [E-20, E-22]
 | open-ontologies `375fbc4` | `none`（工具面；CI 规则门） | `engine` | 默认 SHACL→SPARQL 交 Oxigraph；`--verified` 走 `oo-shacl`（0/2/3，3=undetermined）；`closure_diff` 报蕴含损失 | 不授权单次写/落盘；`enforce` 是 CI 规则门；外层把 `conforms:null` 映射为 exit 2 | `O-C10`–`O-C13` |
 | OPA `3dc83ae` | `none`（策略层候选） | `engine`（通用策略，不解析本体） | `ast/` Rego AST、`compile/` Rego 编译、`topdown/` 求值；`server/server.go` 返回 decision | 不解析 OWL/SHACL/RDF；不执行阻断；不是本体引擎 | `O-C14`–`O-C15` |
 
-> E-20 的限定：4 个项目、pin commit、只读代码、未跑测试；不是效应量，不能外推为所有实现。OPA 来自 E-22，只作策略层候选。
+| `cedar-for-agents` `d3d320e` | `action` | `compiled` | `SchemaGenerator` + `PolicyGenerator` 将 MCP 工具签名与限流/时窗/禁用环境编译为 Cedar Schema 与 `.cedar` Default-Deny 门 | 不追查跨步工具返回因果污染（须配 `2610.09793` MFOTL）；未连网跑 `cargo test` | `E-34` |
+| `rdflib-pyshacl` `df57bd4` | `checker` | `engine` | `Validator.run()` 执行 W3C SHACL Core/SPARQL/AF 校验并返 6-tuple 违规详情，支持 SHACL-SHACL 元验证 | **空靶默认过（`targeted=0` 返 `conforms=True`）**；默认不开 RDFS/OWL 推理 | `E-20` |
+| `sib-swiss/sparql-llm` `16c9f3d` | `read-path` | `compiled` | `SparqlVoidShapesLoader` 编译 VoID 分区为前缀与谓词字典，`validate_output` 发往端点前拦截幻觉 URI 并回传修正 | 不校验语义方向写反；无 VoID 退化为纯语法校验 | `E-21` |
+| `topoteretes/cognee` `4053f6c` | `memory` | `engine` | `RDFLibOntologyResolver` + `_canonicalize_extracted_graph` 仅核对节点是否命中 `class OR individual` 并丢弃未命中节点 | **`strict` 不核边谓词/`domain`/`range`/基数，也不拦原生 text chunks 写进向量检索** | `E-36` |
+| `AgentDebugX` `2437c73` | `none`（归因旁路） | `context` | `DiagnosePipeline` 归一化轨迹成 `AgentTrajectory` + 19 类枚举，`HeuristicAnalyzer` 初筛后由 `DeepDebug` 局部定位并受 `RerunWorkflow._requires_approval` 门控 | 事后恢复不能替代在线 `action-gate`；未本地跑 pytest | `E-33` |
+
+> E-20/E-21/E-33/E-34/E-36 的代码限定：全部 pin commit 只读源码审计（原 E-20 4 项目含 31 条单测，增补 5 项目均未跑测试）；不是效应量，不能外推为所有实现。OPA 来自 E-22，只作策略层候选。
 >
 > Qlever 是执行层候选，本轮无 `file:symbol` 代码锚（未做代码核对），暂不列；见 [qlever 卡](../../../src/open-source/ad-freiburg-qlever/card.md)。
 
@@ -63,10 +69,10 @@ evidence: [E-20, E-22]
 | context | `context` / `compiled` | E-12/E-14；N&D/CAI | 不执行，只供给 |
 | memory | `compiled` | E-05/E-17；FIRME/EvoMem | 状态结构，不是推理器 |
 | evidence | `compiled` / `context` | E-03（已撤回，只作历史） | 输出契约，不阻断 |
-| checker | `compiled` / `engine` | E-20；E-02 已撤回 | 判定≠策略；三态要显式 |
-| action | `compiled` | E-15 参照；E-04/E-16 已撤回 | 机制多种，收益窄 |
+| checker | `compiled` / `engine` | E-20（含 `pySHACL`）；E-02 已撤回 | 判定≠策略；三态要显式；`targeted=0` 默认过 |
+| action | `compiled` / `engine` | E-34/E-35（`cedar-for-agents`+MFOTL）；E-15 参照；E-04/E-16 已撤回 | 须配 `call ∧ answer` 因果绑定与 `timestamp/approval` |
 | commit | 无实现（设计） | commit-gate 概念 | 不能声称已落地 |
-| read-path | `engine` | trustgraph | best-effort；单实现 |
+| read-path | `engine` / `compiled` | trustgraph（post-filter）；`sparql-llm`（VoID 路由，E-21） | post-filter 仍单实现且 fail-open；跨路线无排序 |
 | supply | `engine` | ontop | 查询重写，不是闸 |
 
 **一个反直觉的结论**：`engine` 内部至少四种语义（E-20）。选型时先问「机器到底做了什么」，再问「它能不能改变走向」。
@@ -88,7 +94,7 @@ evidence: [E-20, E-22]
 
 ## 7. 上游
 
-- [topics/execution-forms.md](../../../topics/execution-forms.md)（五档、36 源初判、代码核对、执行链）
+- [topics/execution-forms.md](../../../topics/execution-forms.md)（五档、32 源初判、代码核对、执行链）
 - [topics/seams.md](../../../topics/seams.md)（六时刻 + 轴外位置）
-- [conclusions](../../../topics/conclusions.md) 的 E-20
+- [conclusions](../../../topics/conclusions.md) 的 E-20 / E-21 / E-33–E-36
 - [02 §3/§5](../../02-engineering-playbook/02-sections/02-map.md#24-选形态五种别把-context-当低配-engine)（选型与开源参考）

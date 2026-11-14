@@ -232,7 +232,7 @@ scope: 交付物证据重置 + ADR 0011 术语基线
 
 ### 2026-11-12 · IA 整改（README 索引 + 序号目录 + 语气）
 
-- 计划：[2026-11-12-deliverable-ia-plan](../../meta/plans/2026-11-12-deliverable-ia-plan.md)；四批 commit：`95ca558`（01）/ `ad14c08`（02）/ `5927a9b`（03）/ `136db9a`（04）。
+- 计划：[2026-11-12-deliverable-ia-plan](../../meta/archive/2026-11/plans/2026-11-12-deliverable-ia-plan.md)；四批 commit：`95ca558`（01）/ `ad14c08`（02）/ `5927a9b`（03）/ `136db9a`（04）。
 - 四份 README 57/56/56/60 行，只含六块；正文第 0 章移到 `02-sections/00-overview.md`，旧锚点保留。
 - 目录/文件按 B 方案编号；链接按旧位置解析、新位置重算；目录表加「路径」列。
 - 语气：去除「你带 3 个人」「先看一个决定/失败」；案例改为第三人称事实框。

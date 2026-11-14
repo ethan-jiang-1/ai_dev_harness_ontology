@@ -43,7 +43,7 @@ parent: ../README.md
 
 > 它不在六位置，是因为只有 1 个实现、fail-open、单侧过滤，不满足「≥2 个独立实现」的扩轴规则（[outside §3.2](../03-positions/07-outside.md#32-read-path检索返回前)）。
 
-> **read-path 不是一种机制。** 至少三个执行点：post-filter（trustgraph，node/subject，fail-open；**唯一已入库实现**）、rewrite（sparql-guard，node+graph，fail-closed，仓库外复跑 76/76；**候选未入库**）、scan（holosdb，predicate+graph，默认 deny；**候选未入库**）。**本文描述以 post-filter 为准**；三个执行点不能互替，「admitted 第二实现」仍为**无**。见 [read-path §3/§7](../../../topics/01-constraint/commit-gate/read-path.md)。
+> **read-path 不是一种机制。** 至少存在四条路径：post-filter（trustgraph，node/subject，fail-open；**已入库**）、VoID schema 路由（`sparql-llm`，按 VoID 元数据选路；**2026-11-14 已作为第二 read-path 代码实现入库**，见 [E-21](../../../topics/conclusions.md)，与 post-filter 属不同子路径且暂无跨路线效应排序）、rewrite（sparql-guard，node+graph，fail-closed；**候选未入库**）、scan（holosdb；**候选未入库**）。**本文描述以 post-filter 为准**：就结果集访问过滤而言，已入库的 post-filter 仍只有 trustgraph 单实现。见 [read-path §3/§7](../../../topics/01-constraint/commit-gate/read-path.md)。
 
 ## 3. 成立到什么程度
 
@@ -54,7 +54,7 @@ parent: ../README.md
 | 只删 subject 侧 | 是 | 这是它的设计，不是缺陷；但意味着 object 方向不管 |
 | object 方向也不泄漏 | **未测** | 没有 object 用例；不能假设 |
 | 异常时 fail-closed | **否** | 异常 fail-open（E-20）；出错时可能放行 |
-| 有第二个独立实现 | **否** | 只有 trustgraph；单实现 |
+| 有第二个独立实现 | **仅跨子路径有** | post-filter 仍只有 trustgraph；`sparql-llm`（E-21）是 VoID schema 路由的第二 read-path 代码实现，跨路线无效应排序 |
 | 能当写授权/落盘授权 | **否** | 读路径 ≠ 写授权（E-22） |
 | 覆盖向量/文档检索 | **未测（推断）** | E-20 的 trustgraph 是图查询结果过滤；03 没有说它覆盖向量/文档检索 |
 
@@ -65,7 +65,7 @@ parent: ../README.md
 1. **异常 fail-open**：解析/执行出错时放行，而不是拒绝。Kirrane 2020 的形式化对照指出 FILTER 式重写在否定/子查询/聚合下不正确；结果过滤与「像不存在」不是同一语义（[卡](../../../meta/audits/2026-11-11-source-purge.md#src-web-kirrane-2020-qbac)）。SHACL-AF 对不支持的 custom target 只写「behavior undefined」+ SHOULD warn，不要求拒绝；fail-open 是实现选择，不是标准要求（[SHACL-AF 卡](../../../src/web/w3c-shacl-af/w3c-shacl-af.card.md)）。
 2. **只删 subject 侧**：object 方向可能泄漏；没有 object 用例。
 3. **不拦写/落盘**：它不改变写路径；不能替代 commit gate。
-4. **单实现**：只有 trustgraph 一个 pin commit；没有第二实现/阻断测试。
+4. **post-filter 仍为单实现**：就结果集过滤机制本身，已入库 pin commit 只有 trustgraph（`sparql-llm` 属 VoID schema 路由，不替代结果过滤的阻断/object 测试）。
 
 > 这四条不是「永远不行」，是「在这四条修好之前，不能把 B 读成 A」。**§4 是「未修」；§5 是「未定义/未测」，两类要分开写。**
 
@@ -84,7 +84,7 @@ parent: ../README.md
 
 ## 6. 怎么用（读者动作）
 
-- **当可见性过滤用**：可以；但要标「best-effort、fail-open、单实现」。
+- **当可见性过滤用**：可以；但要标「best-effort、fail-open、post-filter 单实现（read-path 另有 `sparql-llm` VoID 路由）」。
 - **当授权用**：不行；要么补 commit gate，要么用真正的策略执行点。
 - **量什么**：泄漏率（subject/object 分开）+ 误拦率 + 异常路径行为；三个都量不出，就写 `unknown`，不要写「已防止」。
 - **写进方案时**：把 §4 四条写成「未修清单」，不要写成「已知风险，可接受」。

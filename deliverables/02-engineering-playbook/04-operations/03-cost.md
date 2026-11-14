@@ -109,7 +109,7 @@ NPV_do_nothing = 0
 | R3 | 约 20 人日 + 评测 5 人日 | err_rate 审计 0.5–4 人日 | 增量重抽/对账 |
 | R4 **gap** | 卡片 1–2 人日/本体 + 集成 1–2 人周（工程估算） | 按 W-02 记 per-answer 调用/token | 新源前不设门槛 |
 | R5 **gap** | 200 题标注 + 50 抽检（测量项） | per-flagged 成本按 W-01 记账 | 告警处置 0.5–1 人日/月 |
-| R6 | Layer A 2–5 人日 + Layer B 1–2 人周 | 审批分钟；false-veto 标注 3–5 人日 | 工具/槽位变更 |
+| R6 | 外部 Cedar/MFOTL 策略与时序配对（`cedar-for-agents`+`Formal RV`）1–2 人周；POLAR 可逆性子支 Layer A 2–5 人日 + Layer B 1–2 人周 | 审批分钟；false-veto 标注 3–5 人日 | 策略/工具/槽位变更 |
 | R7 | registry 1–2 人周 + 本体 1–2 人周 | 人审 0.5–1 人日/200 条 | 0.5 人日/月 |
 | R8 | 策略图/形状；未测 | 每批×每节点查询 | 策略版本/缓存 |
 | R9 | policy 2–4 人日 + 状态机 2–3 人周 | false-defer 20–50 样本 | 持续审计 |

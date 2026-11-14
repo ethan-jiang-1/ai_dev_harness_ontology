@@ -157,6 +157,17 @@ Diagnose the Workflow（Before Blaming the LLM…）把 NL→本体接地 ABox D
 
 ## 关联
 
-- [Diagnose digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-35267)
+- [AgentDebugX 论文 digest](../../../src/papers/2607.18754-agentdebugx/digest.md) · [AgentDebugX 代码 digest](../../../src/open-source/agentdebugx-agentdebugx/digest.md)
+- [Diagnose digest（已撤回，历史参考）](../../../meta/audits/2026-11-11-source-purge.md#src-2610-35267)
 - [findings](./findings.md) · [frontier](./frontier.md)
 - [00-harness/verification](../../00-harness/verification.md)
+
+## 基于统一轨迹 Schema 与多轮裁决（AgentDebugX，E-33，2026-11-14）
+
+> 对话/执行失败诊断的现役活证据底座（EMNLP 2026 Demos + `AgentDebugX/AgentDebugX` MIT 开源工程）。
+
+- **管线（Detect → Attribute → Recover）**：
+  1. **归一化 Schema 落盘**：把异构框架日志（LangGraph / CrewAI / ReAct / OTel）转为只追加 `AgentTrajectory` / `AgentEvent` JSONL/SQLite（`src/agentdebug/schema/models.py`），并强制归因标签受控于 **19-mode 失效分类法**（`taxonomy.py`），阻止模型自由吐槽。
+  2. **零成本启发初筛**：先跑确定性规则包 `HeuristicAnalyzer` / `core/rules.py`（重复工具调、状态停滞、步数上限、过早宣布成功）。
+  3. **按轨迹长度分流触发 `DeepDebug`**：仅对 `>40` 事件且启发式未明确捕获的失败长轨迹启用两轮结构审阅（`8.1K→12.8K` tokens，`1.6×`；Who&When 184 题严格 A+S `21.7%→28.8%`）；`≤40` 步短轨迹或使用顶级长上下文模型（`gemini-3.5-flash`）优先单遍。
+  4. **可控局部重跑**：定位到 `(agent_name, step_index, CorrectedAction)` 后交 `RerunWorkflow` 做单次增量重跑（GAIA 73 失败集修回 `13/73`，超越 CRITIC `4/73` / Reflexion `6/73`）；触发外部高风险动作必须经 `assess_rerun_capability` 与 `_requires_approval` / 外部 `01-constraint` 策略门放行，脱敏样本入 `Scrubber` / Error Hub（跨组织复利尚 `待证`）。

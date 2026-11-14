@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 ---
 
 # 05 生产派 · 局部结论
@@ -19,5 +19,8 @@ updated: 2026-11-12
 | 05-L8 | 「专家覆盖窄/维护贵、LLM 语义漂移、数据挖掘把常见当应然」在生成路线的 digest 中没有测量，不能当来源排序依据 | 推测（缺口；原 E-02 已撤回） | generation/F4；generation/frontier G5 | E-02 已撤回；维护成本、漂移未测，来源偏向不作活结论 |
 | 05-L9 | medium 接受率 0–25%，但不是全 mixed：default 0/2、pretrained 1/4、GPT-4o mini 1/5；medium 一律人审 | 已核 | CASTON Table 1 | default 的 2 条全 mixed；另两组各有 1 条被接受；每组 2–5 条 |
 | 05-L10 | 可消费性 = load/validate/answer 三关记录；现有 build_report 只覆盖 load/validate 的一部分；10 个坏样本只有 2 个被稳定抓住 | 推测（读文件/标准） | representation/consumability；04 A.5 | 未跑 S1–S6/S9/S10；ODCS/LinkML 待入库 |
+| 05-L11 | 前沿 LLM 翻译自然语言规则到 SHACL 的表层 RDF/元形状合格率已达 `86.8–100%`，但语义仍普遍出现 6 类静默失效：逆/顺序路径截断、`sh:hasValue` 错为 `sh:class`、`sh:or/sh:not` 扁平化、幻觉非标 `sh:condition`/`sh:if`/`sh:then` 及遗漏数据类型 | 已核（单基准，probation） | [NL2SHACL-Bench digest](../../src/papers/2608.07530-nl2shacl-bench/digest.md) | 234 条 × 4 前沿模型（n=936）在给全精确 `O_i` + 1-shot 理想前提下测得；现实全库检索下预计更低 |
+| 05-L12 | 自动生成的 SHACL 禁止用精确三元组比对（EMR≈0）或单向采样验证（ASER）单独验收：ASER 测不出擅自加严过约束或 `sh:targetClass` 选空假阳性，必须叠加 `Vocab-VR`（非标 `sh:` 白名单）与 `SHACL2FOL` 逻辑包含检查（LER） | 已核（单基准，probation） | [NL2SHACL-Bench digest](../../src/papers/2608.07530-nl2shacl-bench/digest.md)；[pySHACL digest](../../src/open-source/rdflib-pyshacl/digest.md) | 亦揭示生态基线现状：`>120` 个公网公开 SHACL 仓因缺配套本体/残缺被淘汰 |
+| 05-L13 | 复杂工业规范/制度文件入 KG 必须「章节作用域路径 + `case/logic_group` 规则单元」成对构建；在 IndusSpec-QA 上该结构比无本体规则 KG 整体升至 F1 `0.557`（表类 QA `+120.2%`，`0.287→0.632`），仅加目录分层 `+Ontology` 无规则拆解反而略跌（`0.447→0.421`） | 已核（单基准，probation） | [IndusSpec-KG 材料卡](../../src/web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) | 通用 Document-to-Graph RAG 均值仅 `0.283`；注意该结构防 scope mixing，非 W3C OWL/SHACL 算术判定器 |
 
 > **跨页说明**：generation 原 frontmatter `evidence: [E-05]` 是错挂——E-05 属 FIRME/04-state，已改为空。原引 `E-02`（Ontology Catch）已于 2026-11-11 随源撤回，相关条目 `05-L8` 已标 `推测`；`E-05` 仍为 FIRME。

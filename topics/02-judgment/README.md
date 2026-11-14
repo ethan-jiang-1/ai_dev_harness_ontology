@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 ---
 
 # 02 判定派：怎么知道它做错了
 
-> **2026-11-12 撤源对账**：本派 Ontology Catch（E-02）与 OA-RAG（E-03）已移出，checker/evidence/calibration 三页的效应量作历史示例。**`findings.md` 索引里的旧「已核」不作现役等级。** 仍 admitted：E-20 代码级三态/覆盖、E-24 策略语义标准。
+> **2026-11-14 补缺对账**：原 Ontology Catch（E-02）与 OA-RAG（E-03）仍撤回作历史参考；**本轮已新补过门锚点**：代码级确定性参考引擎 [pySHACL](../../src/open-source/rdflib-pyshacl/digest.md)（`admitted`，`02-L13`）与裁判偏差校准实证 [Can We Trust LLM Judges](../../src/papers/2609.12002-trust-llm-judges/digest.md)（`probation`，`02-L11`/`02-L12`），共同支撑 E-20/E-25/E-27 及校准路线。
 
 ## 核心主张
 
@@ -23,7 +23,7 @@ updated: 2026-11-12
 | [evidence](./evidence/README.md) | 输出时：答案带什么证据、接地等级怎么报 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 | [calibration](./calibration/README.md) | 判定器的曲线与代价 | `seed`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 
-**薄页（<2 篇独立来源）**：checker（1 篇，**源已撤回 → 作历史**）、evidence（1 篇，**源已撤回**）、calibration（1 篇，**源已撤回**）。三页均已成文（各有 F 条目），但效应量不作现役判断。
+**薄页（<2 篇独立来源）**：checker（`pySHACL`/`open-ontologies` 代码 + `2609.12002` `probation`，原 E-02 作历史；仍缺独立 catch/FA 实证）、evidence（0 篇现役，原 E-03 已撤回）、calibration（1 篇 `2609.12002` `probation`，原 E-02 作历史）。三页均已成文（各有 F 条目），但原效应量不作现役判断。
 
 ## 本派当前判断
 

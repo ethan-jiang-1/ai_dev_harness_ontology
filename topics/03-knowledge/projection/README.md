@@ -1,25 +1,25 @@
 ---
 status: draft
-updated: 2026-11-08
+updated: 2026-11-14
 rq: [RQ1, RQ5]
-evidence: [E-12]
+evidence: [E-12, E-36]
 ---
 
 # 投影：把本体写成它读得懂的东西
 
-> **薄页（<2 篇独立来源）**：本页判断只作候选/边界，**不承担稳定判断**；引用时必须带「单来源」限定。
+> **边界提示（2 篇 `probation` 学术互证：N&D + Same Context）**：单厂规则手册场景下文本投影高分（N&D），但在跨表/工具查证任务里强模型会把静态语义投影当成偷懒跳过工具核验的借口（Same Context）。
 
-> 本体是给机器推理用的结构，模型吃的是文本。这里问「怎么把结构翻译成文本、值不值得」，不负责编译证据（[compilation](../compilation/README.md)）。
+> 本体是给机器推理用的结构，模型吃的是文本。这里问「怎么把结构翻译成文本、值不值得、何时反作用」，不负责编译证据（[compilation](../compilation/README.md)）。
 
 ## 状态
 
 | 项 | 值 |
 |---|---|
-| 已发现 | 4 条（[findings](./findings.md)） |
+| 已发现 | 4 条 N&D（[findings](./findings.md)）+ `03-L17` 强调查者停查副作用 |
 | 未发现 / 开放 | 5 条（[frontier](./frontier.md)） |
 | 下一步 | 3 个候选（[frontier](./frontier.md)） |
-| 最后扫描 | 2026-11-08 |
-| 覆盖 | 领域知识 → 文本/JSON/工具/检索；不含证据编译与输出判定 |
+| 最后扫描 | 2026-11-14 |
+| 覆盖 | 领域知识 → 文本/JSON/工具/检索；含静态语义层诱导强模型停查边界；不含证据编译与输出判定 |
 
 ## 当前判断
 
@@ -27,6 +27,7 @@ evidence: [E-12]
 - **已测得的最大一层增益是命名+单位（K0→K1 避坑率 +54.6 pp），大于投影文本（K1→K2 +19.8 pp）；塔的物理深度未测，不能与命名+单位排序。** 16 个推导量在塔里、不在投影里，9 个任务也不要求推导量。H2（随容量上升）未支持，p=0.85。`已核`（已测那两层）
 - **运行教训在抽取时并入塔，比留在日志里更会被用。** K4 诊断 trial 中日志检索只 4/80 次被调用；移除已并入的教训 element score −0.20（SE 0.05）。预注册 H3（本事故记录提高诊断分）未支持：K4 0.644 vs K4x 0.645（差 <0.01，4 个诊断任务）；两臂只有「日志里有没有本事故记录」一处差别，投影相同（K4 仍是累积条件、带已并入的教训），所以这组只隔离「日志里的本事故记录」。由此推断「投影=把归纳提前做掉」是 `推测`——digest 的对照只支持「谁决定检索」，没有「agent 不做归纳」的因果检验。`已核`（现象）
 - **投影不承担安全边界。** live run 故意不告知限值，25/61 条到达安全层的命令被拒；agent 自述不能作为控制依据，安全层必须独立于 agent。`已核`。「投影写了规则仍会被忽略」未做 prompt-vs-code 对照，`推测`。
+- **强模型会把总结性静态语义投影当成停查工具的借口（`03-L17` / `E-36`）。** 在 5 基准 1,514 题消融里，静态语义层虽让「提前放弃者」放弃率减半（`+4.6pp`, `1.14×`），但让本身会查表的强「调查者」（Opus/Astra/Sonnet）因自以为读过总结而停查工具（停查回合准确率 **`68% → 31%`**，总账涨 **`1.86×`**，`2610.20959` `已核`）。对需动态取证的任务，投影只放地址/join 键/陷阱提示，不写数据内容总结。
 
 ## 文件地图
 
@@ -35,7 +36,7 @@ evidence: [E-12]
 | 四种形态/写接口/成本伸缩/采购/失效 | [mechanism](./mechanism.md) |
 | 四条判断的证据/数字 | [findings](./findings.md) |
 | 还缺什么、下一步 | [frontier](./frontier.md) |
-| 原始论文 | [N&D digest](../../../src/papers/2610.11768-narrow-and-deep/digest.md) |
+| 原始论文 | [N&D digest](../../../src/papers/2610.11768-narrow-and-deep/digest.md) · [Same Context digest](../../../src/papers/2610.20959-same-context-data-agents/digest.md) |
 
 ## 边界
 
@@ -45,6 +46,6 @@ evidence: [E-12]
 
 ## 关联
 
-- 派：[03 知识](../README.md) · 结论：[E-12](../../conclusions.md)
-- 相邻：[compilation](../compilation/README.md) · [02 evidence](../../02-judgment/evidence/README.md)
+- 派：[03 知识](../README.md) · 结论：[E-12 / E-36](../../conclusions.md)
+- 相邻：[compilation](../compilation/README.md) · [02 evidence](../../02-judgment/evidence/README.md) · [04 memory](../../04-state/memory/README.md)
 - 成本：[06-measure/feasibility](../../06-measure/feasibility/README.md)

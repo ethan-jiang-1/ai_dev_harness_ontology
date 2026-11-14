@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-09
+updated: 2026-11-14
 ---
 
 # 01 约束派 · 局部结论
@@ -28,5 +28,10 @@ updated: 2026-11-09
 | 01-L17 | Glyph 的标签层可工程化，但 NDCG/MAP 是检索指标、生产接受率是作者报告且对 FN 盲；不能当打标准确率或访问控制正确性 | 已核（一手正文；生产部署为作者报告）/ 推测（跨企业） | Glyph digest | 275-leaf 内部本体；无 OOD/漏标率；单企业 |
 | 01-L18 | trustgraph 的读路径 SHACL-AF 过滤是单实现、fail-open、只删 subject；读路径过滤 ≠ 写授权 | 已核（代码） | E-20 / commit-gate F5–F7 | 错误路径细节在 commit-gate；本派不复述 |
 | 01-L19 | 策略层有可判定的冲突/默认/义务语义（XACML/ODRL/Rego/ReBAC 各不相同），但领域标准只给等级/处置、不给 principal/action 映射；映射是工程选择 | 已核（标准摘要）/ 推测（映射） | policy F1–F3；E-22；**已升 E-24** | GB/T 43697/35273、XACML/ODRL 已入材料卡；Atlas/Ranger/OpenFGA 待入库；11 条测试未跑 |
+| 01-L20 | MCP 工具暴露面静态前置裁剪（SafeMCP 安全本体/风险依赖结构）可作为学习型前置动作护栏：在无静态物理隔离的对比设定中，比不剪枝基线提升任务成功率并降低总开销（-38.0%）；属 `execution_form: none`（非形式证明） | 已核（论文实验） | [SafeMCP digest](../../src/papers/2606.01991-safemcp/digest.md) | ACL 2026 Long Main（admitted）；作“前置空间裁剪”对照基线，不替代确定性网关 |
+| 01-L21 | 时序/因果约束监控优于单步动作过滤：把顺序依赖（LTL/有序轨迹）编码进运行时监控器，可在高危组合攻击中提前截停 >50% 路径；**前提是宿主底座真实记录用户审批与操作时间戳** | 已核（论文实测）/ 推测（跨域泛化） | [Formal RV digest](../../src/papers/2610.09793-formal-rv-agents/digest.md)；**已升 E-34** | ACM CCS '26 Workshop（admitted）；`execution_form: engine` |
+| 01-L22 | 约束规则**必须锁定参数来源因果**（如 `call ∧ answer` 同源绑定）：未绑定数据返回来源的规则会被单行间接提示注入绕过 94%–99%；加因果来源约束后旁路率降为 0% | 已核（论文消融） | [Formal RV digest](../../src/papers/2610.09793-formal-rv-agents/digest.md)；**已升 E-34** | 与 trustgraph alias 漏洞（E-23）同源互证 |
+| 01-L23 | 对话域安全拒绝**不能无损迁移到工具调用模式**（Refusal Transfer）：9.8%–65.7% 的拒答条件在开启 tool use 后坍塌失效；提示词加固与表征调控亦失败（代价是毁掉 82%–90% 良性调用）。运行时权限/风险拦截必须放在权重与 Prompt 之外的确定性外置闸门 | 已核（实验/机理） | [Refusal Transfer digest](../../src/papers/2610.28982-refusal-transfer/digest.md)；**已升 E-35** | NeurIPS 2026（admitted）；`execution_form: none`，为「必须外置硬约束」确立机理下限 |
+| 01-L24 | MCP 工具契约与角色/环境/频次边界可离线编译为强类型 Cedar Schema 与 `permit/forbid` Default-Deny 动作网关（附 SMT 策略差分 `compare-policy-sets`）；但单步静态授权无法自防跨步间接注入，须与 01-L22 因果标记配合 | 已核（代码） | [cedar-for-agents digest](../../src/open-source/cedar-policy-cedar-for-agents/digest.md)；**已升 E-34/E-35** | CNCF Cedar 官方实现（admitted，60★，`execution_form: compiled`）；离线未跑 `cargo test`，延迟未测 |
 
 > **历史勘误注（2026-11-09 修；2026-11-11 后注）**：Commit Boundary（2610.37407）与 OntoAct（2610.21983）原入库卡/E-16 已于 2026-11-11 随准入清除撤回（[审计](../../meta/audits/2026-11-11-source-purge.md)）；`conclusions` 的 E-05 属 FIRME，不属于本派。

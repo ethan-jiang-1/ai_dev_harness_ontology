@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-10
+updated: 2026-11-14
 ---
 
 # 06 测量派 · 证据源
@@ -17,3 +17,5 @@ updated: 2026-11-10
 | [Ontology Catch digest](../../meta/audits/2026-11-11-source-purge.md#src-2610-37809) | preprint | 精读 | 06-L4 | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-37809)（provenance）；FP/FN 曲线 |
 | [Agents Are Systems digest](../../src/papers/2610.01618-agents-are-systems/digest.md) | preprint | 精读 | 06-L5 / 06-L11 / 06-L12 | [card](../../src/papers/2610.01618-agents-are-systems/card.md)（provenance）；54% 方差；验证工具 |
 | [OpenLineage digest](../../src/open-source/openlineage-openlineage/digest.md) | open-source | 已读规范（一个 facet；未跑） | metrics/propagation；06-L17 | [card](../../src/open-source/openlineage-openlineage/card.md)（provenance）；`TestRunFacet.status` pass/fail/skip；`skip` ≠ undetermined；旁路审计 |
+| [AgentDebugX 论文 digest](../../src/papers/2607.18754-agentdebugx/digest.md) | conference (EMNLP 2026 Demos) | 精读 | failure-attribution；06-L25 / E-33 | [card](../../src/papers/2607.18754-agentdebugx/card.md)；Who&When 184 题 + GAIA 73 失败定向恢复 `13/73` |
+| [AgentDebugX 代码 digest](../../src/open-source/agentdebugx-agentdebugx/digest.md) | open-source (MIT) | 已读代码（未跑） | failure-attribution / trace；06-L25 / E-33 | [card](../../src/open-source/agentdebugx-agentdebugx/card.md)；`DiagnosePipeline` + 19 类分类法 + `RerunWorkflow` + `Scrubber` |

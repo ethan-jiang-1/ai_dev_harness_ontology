@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-13
+updated: 2026-11-14
 ---
 
 # 01 约束派：怎么不让它做错事
 
-> **2026-11-13 撤源对账**：本派 POLAR（E-04/E-13）、OntoAct（E-16）、Commit Boundary 已移出（[审计](../../meta/audits/2026-11-11-source-purge.md)）。本页与各子主题 `README` / `findings` 的等级已同步降为 `推测`/历史参考；仍 admitted：CASEL（E-15，非本体参照）、trustgraph/semantica/ontop/open-ontologies（E-20 代码级）、Glyph（E-22）。
+> **2026-11-14 补缺对账**：原 POLAR/OntoAct/Commit Boundary 已移出（[审计](../../meta/audits/2026-11-11-source-purge.md)）；**现已由四批过门新锚重新立实**：`2610.28982`（NeurIPS '26，`E-35` 机理下限）、`2610.09793`（ACM CCS '26 Workshop，`E-34` 时序监控与因果源绑定）、`2606.01991`（ACL '26，SafeMCP 前置裁剪）、`cedar-policy/cedar-for-agents`（CNCF 官方编译型动作闸门），与已有 CASEL（E-15）、trustgraph（E-20/E-23）、Glyph（E-22）共同支撑本派。
 
 ## 核心主张
 
@@ -31,7 +31,8 @@ updated: 2026-11-13
 
 ## 本派当前判断
 
-- **动作前**：可逆性可以做成 T1–T5 + 反向搜索的结构判据；但收益随基线能力下降，T1-only ≈ blanket veto，结构贡献未隔离。CASEL 的多模式分配应放在 harm–approval–cost–task success 前沿上看：相对只按 `p̂` 排序，HSR 降但审批与 task success 变差；NoRev 不能当「可逆性路由」的单变量消融。详见 [action-gate](./action-gate/README.md)。
+- **为什么必须靠外部结构，不能靠 Prompt 或模型自抑（`E-35`）**：对话域安全拒绝在 tool 模式下出现 9.8%–65.7% 系统性坍塌；强硬提示词与内部表征干预以毁掉 82%–90% 良性调用为代价失败（`2610.28982`，`已核`）。安全边界必须移出模型，由确定性外部闸门（如 `cedar-for-agents` Default-Deny 编译网关）与结构前置裁剪（SafeMCP 降 -38% 总开销）承担。
+- **动作前（`E-15` / `E-34`）**：单一静态白名单不够，需把时序/因果依赖编进形式运行时监控（>50% 组合攻击截停，前提是宿主记录审批与时间戳），且**必须锁定参数数据来源因果**（无来源绑定会被单行间接注入绕过 94–99%，绑定 `call ∧ answer` 降到 0%；`2610.09793`）。CASEL 的多模式分配应放在 harm–approval–cost–task success 前沿上看（`已核`模拟）。详见 [action-gate](./action-gate/README.md)。
 - **落盘前**：可推理 ≠ 可授权；`UNVERIFIED` 不能当 positive authorization support；需 claim-specific promotion、冲突解决、scope/version 检查，批准不跨 mutation 继承。**写路径**只有概念架构、无实现；**读路径**已有开源实现（trustgraph，见 commit-gate F5）。详见 [commit-gate](./commit-gate/README.md)。
 - **访问控制分三层**：标签/分类有生产级来源（Glyph），策略层无领域来源，执行层只有 trustgraph 单实现；有标签 ≠ 有策略 ≠ 执行正确。详见 [access-control](./access-control/README.md) F1–F3。
 - **策略层有语义、缺领域映射**：XACML/ODRL/Rego/ReBAC 能表达冲突/默认/义务，但「level 4 → 谁能读」不是标准给的，是工程选择；7 条测试可跑，但来源待入库。详见 [policy](./policy/README.md)。

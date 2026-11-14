@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-08
+updated: 2026-11-14
 ---
 
 # 04 状态派 · 证据源
@@ -15,3 +15,5 @@ updated: 2026-11-08
 | [Commit Boundary digest](../../meta/audits/2026-11-11-source-purge.md#src-2610-37407) | preprint | 精读 | identity/F4（写侧授权；未列为 04-Lx） | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-37407)（provenance）；概念架构、无实现；false-defer 未测 |
 | [SLB digest](../../src/papers/2611.02395-solver-like-behavior/digest.md) | preprint | 精读 | determinism（SLB 量/继承/形式语言；E-07/E-09） | [card](../../src/papers/2611.02395-solver-like-behavior/card.md)（provenance）；单次生成、无跨运行重放 |
 | [Before Blaming digest（已移出）](../../meta/audits/2026-11-11-source-purge.md#src-2610-35267) | preprint | 精读 | —（原 E-06 已撤回） | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-35267)（tombstone）；position paper、单案例，仅作历史对照 |
+| [Same Context digest](../../src/papers/2610.20959-same-context-data-agents/digest.md) | preprint (probation) | 精读 | 04-L8 / 03-L17 / E-36 | [card](../../src/papers/2610.20959-same-context-data-agents/card.md)；5 基准 1,514 题 CET 全消融；S+C 压缩豁免防死循环 |
+| [cognee digest](../../src/open-source/topoteretes-cognee/digest.md) | open-source | 已读代码（未跑） | 04-L9 / E-20 / E-36 | [card](../../src/open-source/topoteretes-cognee/card.md)；33k+ stars 记忆引擎；`strict` 仅核类/实例词表，不验公理也不拦向量 chunk |

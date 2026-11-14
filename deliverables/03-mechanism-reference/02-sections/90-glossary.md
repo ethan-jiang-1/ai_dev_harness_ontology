@@ -111,6 +111,6 @@ parent: ../README.md
 | 「有引擎 = 会拦」 | 执行 ≠ 健全 ≠ 授权（E-20） |
 | 「强端更好」 | 强端不是更好，是更窄；六位置是专门化的 |
 | 「覆盖率是一条强度线」 | 覆盖率是类别集合；矩阵不是测量 |
-| 「read-path 能防泄漏」 | 它是 best-effort 可见性过滤；fail-open、只删 subject、单实现 |
+| 「read-path 能防泄漏」 | 它是 best-effort 可见性/路由控制；post-filter 单实现 fail-open 只删 subject，VoID 路由（E-21）不查方向错 |
 | 「commit gate 已落地」 | 只有概念架构；无实现 |
 | 「M1–M5 是结论」 | 是研究期待；未开/部分，不是证据 |

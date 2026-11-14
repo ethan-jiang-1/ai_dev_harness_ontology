@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ2, RQ5]
-evidence: [E-04, E-13, E-15]  # E-04/13 withdrawn
+evidence: [E-15, E-34, E-35]
 ---
 
 # 动作前拦截
@@ -27,6 +27,8 @@ evidence: [E-04, E-13, E-15]  # E-04/13 withdrawn
 - **收益与基线能力反向（POLAR 已撤回，历史示例）。** 强模型/retail 经常回退；硬护栏可能只剩代价。`推测`（源撤回）
 - **「结构」还没被证明（POLAR 已撤回，历史示例）。** T1-only ≈ blanket veto，增益却不比 full 小；结构反向组合的贡献未隔离。`推测`（源撤回）
 - **多模式分配的价值是 harm–approval–cost 前沿，不是最低 HSR，也不是单轴支配。** 在表 2 的同一 compute（0.486）下，CASEL 相对只按 `p̂` 排序的 Uncertainty-Menu 把 HSR 从 14.75% 降到 7.02%，但审批 8.7% vs 6.9%、task success 低 1.78 pp；相对 Risk-Menu 是「相近 harm、审批少约 30%」。`已核`（模拟；CASEL 非本体）
+- **外置确定性网关不可被 Prompt/权重拒绝替代（`E-35`）**：对话域拒绝迁移到工具调用失效 9.8%–65.7%，干预会误杀 82%–90% 良性调用（[2610.28982](../../../src/papers/2610.28982-refusal-transfer/digest.md)）；工程上应由类似 [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) 把 MCP 契约与权限规则（与 [policy](../policy/README.md) 对接）编译成 Default-Deny 网关，并可结合 [SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md) 做前置动作暴露面裁剪（-38% 开销）。
+- **时序约束 + 数据来源因果绑定（`E-34`）**：静态单步白名单无法阻断组合攻击或间接注入；在运行时监控器编入跨步顺序约束可截停 >50% 攻击，但必须强绑定操作参数来源因果（不绑定 `call ∧ answer` 旁路率达 94–99%，绑定后 0%；[2610.09793](../../../src/papers/2610.09793-formal-rv-agents/digest.md)）。
 
 ## 文件地图
 
@@ -36,7 +38,7 @@ evidence: [E-04, E-13, E-15]  # E-04/13 withdrawn
 | 接口/参数/标注协议/成本公式/替代方案/stop 与客户指标 | [mechanism](./mechanism.md) 的「工程发现 1–4」 |
 | 每条判断的证据/数字/条件 | [findings](./findings.md) |
 | 还缺什么、下一步看什么 | [frontier](./frontier.md) |
-| POLAR 原卡（已移出） | [tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) |
+| 新补锚点（2026-11-14） | [SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md) · [Formal RV](../../../src/papers/2610.09793-formal-rv-agents/digest.md) · [Refusal Transfer](../../../src/papers/2610.28982-refusal-transfer/digest.md) · [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) |
 | CASEL 原卡 | `src/papers/2610.36570-casel/card.md` · [digest](../../../src/papers/2610.36570-casel/digest.md) |
 
 ## 边界
@@ -52,6 +54,6 @@ evidence: [E-04, E-13, E-15]  # E-04/13 withdrawn
 
 ## 关联
 
-- 派：[01 约束](../README.md) · 结论：[E-15（原 E-04/E-13 已撤回）](../../conclusions.md)
-- 相邻：[commit-gate](../commit-gate/README.md)（落盘前）· [reasoning-gate](../reasoning-gate/README.md)（推理期）
+- 派：[01 约束](../README.md) · 结论：[E-15 / E-34 / E-35](../../conclusions.md)
+- 相邻：[commit-gate](../commit-gate/README.md)（落盘前）· [reasoning-gate](../reasoning-gate/README.md)（推理期）· [policy](../policy/README.md)（策略编排与 SMT 对比）
 - 成本/可行性：[06-measure/feasibility](../../06-measure/feasibility/README.md)

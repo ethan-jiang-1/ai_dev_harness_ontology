@@ -1,7 +1,7 @@
 ---
-plan_status: active
+plan_status: completed
 type: ia-plan
-updated: 2026-11-12
+updated: 2026-11-14
 scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读体验整改
 ---
 
@@ -13,7 +13,7 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 
 | 诉求 | 现象 | 根因 |
 |---|---|---|
-| **README 应该是索引** | 01 README 同时承担案例、三条判断、A/B/C/D 表、阅读路径、数据表 | 违反仓库自己的契约：「README 只做索引；不把长文塞回 README」（[deliverables/README.md:143](../../deliverables/README.md)） |
+| **README 应该是索引** | 01 README 同时承担案例、三条判断、A/B/C/D 表、阅读路径、数据表 | 违反仓库自己的契约：「README 只做索引；不把长文塞回 README」（[deliverables/README.md:143](../../../../deliverables/README.md)） |
 | **目录没有顺序** | 文件树按字母排：acceptance、boundaries、canonical…；读者不知道先读哪个 | 章号只存在于正文标题（「§4 边界」），没有进入文件名；目录按「类型」而非「阅读顺序」命名 |
 | **阅读体验差** | 故事化第二人称（「你带 3 个人」「先看一个决定」）；内码前置；相对链接在部分查看器里点不开 | 把 explanation/tutorial 的语气混进 reference；链接依赖查看器的 base path，没有纯文本兜底 |
 

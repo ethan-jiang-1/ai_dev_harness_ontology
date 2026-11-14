@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-09
+updated: 2026-11-14
 ---
 
 # 01 约束派 · 证据源
@@ -20,6 +20,10 @@ updated: 2026-11-09
 | [trustgraph digest](../../src/open-source/trustgraph-ai-trustgraph/digest.md) | open-source | 已读代码 | 01-L13 / 01-L18 / commit-gate F5 | [card](../../src/open-source/trustgraph-ai-trustgraph/card.md)（provenance）；读路径 SHACL-AF 策略过滤，31 条单测已跑；写路径 commit gate 未定位 |
 | [Glyph digest](../../src/papers/2609.10430-glyph/digest.md) | preprint | 精读 | 01-L16 / 01-L17 | [card](../../src/papers/2609.10430-glyph/card.md)（provenance）；Apple 单企业；标签层，不产策略/不执行；NDCG/MAP 是检索指标、生产接受率对 FN 盲 |
 | [OPA digest](../../src/open-source/open-policy-agent-opa/digest.md) | open-source | 已读代码 | 01-L16（策略层候选） | [card](../../src/open-source/open-policy-agent-opa/card.md)（provenance）；Rego/decision API/bundle/logs；不解析 OWL/SHACL；不消费 Glyph 标签；未与 trustgraph 集成 |
+| [SafeMCP digest](../../src/papers/2606.01991-safemcp/digest.md) | paper | 精读 | 01-L20 | [card](../../src/papers/2606.01991-safemcp/card.md)（provenance）；ACL 2026 Long Main（admitted）；MCP 动作空间前置裁剪；-38.0% 总开销；learning-based（`execution_form: none`） |
+| [Formal RV Agents digest](../../src/papers/2610.09793-formal-rv-agents/digest.md) | paper | 精读 | 01-L21, 01-L22, E-34 | [card](../../src/papers/2610.09793-formal-rv-agents/card.md)（provenance）；ACM CCS '26 Workshop（admitted）；时序 RV 引擎（>50% 拦截）+ 因果绑定消除 94–99% 间接注入绕过 |
+| [Refusal Transfer digest](../../src/papers/2610.28982-refusal-transfer/digest.md) | paper | 精读 | 01-L23, E-35 | [card](../../src/papers/2610.28982-refusal-transfer/card.md)（provenance）；NeurIPS 2026（admitted）；工具模式下拒答失效 9.8–65.7%，提示/表征调控毁掉 82–90% 良性调用 |
+| [cedar-for-agents digest](../../src/open-source/cedar-policy-cedar-for-agents/digest.md) | open-source | 已读代码 | 01-L24, E-34, E-35 | [card](../../src/open-source/cedar-policy-cedar-for-agents/card.md)（provenance）；CNCF Cedar MCP Schema 编译 + Default-Deny + SMT 策略对比；离线未跑 `cargo test` |
 
 > **本派没有 Commit Boundary 的 E-xx**：`01-L13/L14` 只在派内使用。`conclusions` 的 E-05 是 FIRME；Commit Boundary digest 的 `claims: [E-05]` 与 §8 的 E-05 回链都是错挂，**2026-11-09 已回改**（`claims: []`，§8 改为“不挂 E-xx”）。
 >

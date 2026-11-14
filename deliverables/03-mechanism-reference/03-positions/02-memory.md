@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 position: memory
-evidence: [E-05, E-17]
+evidence: [E-05, E-17, E-36]
 ---
 
 # memory：下一轮记得什么
@@ -64,6 +64,7 @@ evidence: [E-05, E-17]
 |---|---|---|---|
 | E-05 | 已核 | registry/alias 的 CMR 增量；本体做对齐与印证 | 通用域；长期污染；跨运行；registry 净效应（无「完全不做对齐」对照） |
 | E-17 | 已核 | 两层状态；Acc@complete 提升；去掉状态层掉点 | 跨模态；无训练信号；形式保证（reasoning state 不可形式验证） |
+| E-36 | 已核 / 代码（`probation` 含 `Same Context`） | `cognee strict` 只做实体类/个体词表锚定（`RDFLibOntologyResolver`）；长视野压缩时 `S+C` 须放摘要区外（84.4% vs 48.6%，`>100` 步死循环 `9pp→6pp`） | 不校边谓词/`domain`/`range`/基数、不拦原生文本写进向量检索；无差别静态说明书会让强「调查者」过早停查（`68%→31%`） |
 
 > 不要把 «本体克制» 读成 «本体稳定»：FIRME 的本体是给定的小本体，EvoMem 的本体是持续维护的对象；后者层级错误会传进 relational state，幅度未测。
 
@@ -77,6 +78,6 @@ evidence: [E-05, E-17]
 ## 8. 上游指针
 
 - 机制：[memory/mechanism](../../../topics/04-state/memory/mechanism.md) · [identity/mechanism](../../../topics/04-state/identity/mechanism.md)
-- 判断：[04-state/README](../../../topics/04-state/README.md) · [conclusions](../../../topics/conclusions.md) E-05/E-17
+- 判断：[04-state/README](../../../topics/04-state/README.md) · [conclusions](../../../topics/conclusions.md) E-05/E-17/E-36
 - 施工：[02 R7（recipes）](../../02-engineering-playbook/03-recipes/README.md) · [01 能力 7](../../01-capability-status/02-sections/02-map.md#22-一张表)
 - 长版论证：[附录 §3.4.2](../05-appendix-constraint-spectrum.md#342-memory状态不是事实集合)

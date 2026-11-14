@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 ---
 
 # 05 生产派：本体从哪来、怎么修
 
-> **2026-11-12 对账（重要）**：本派多数来源已撤回——OntoDoc、ReX-GG、Peeling、Evontree、SFE-O、E-02(Ontology Catch)（见 [黑名单](../../meta/rules/excluded-sources.md)）。**仍 admitted 的只有 CASTON 与 FIRME。** 下文引用撤回源的「已核」数字/结论一律作历史/机制参考，不作活证据，相关判断降为 `推测`。本派方向（来源影响可信度、精化、表示≠执行）作为研究框架保留，但证据基座已被大幅削薄。
+> **2026-11-14 补证对账**：本派先前因撤源仅有 CASTON 与 FIRME（admitted）；**现已补入 `NL2SHACL-Bench`（ISWC 2026 `probation`）与 `IndusSpec-KG`（EMNLP 2026 `probation`）及 `pySHACL` 可消费验证底座**。但此前引自撤回源（OntoDoc、ReX-GG、Peeling、Evontree、SFE-O、E-02）的旧数字仍只作历史/机制参考、等级为 `推测`；新补两条生成基准当前属 `<6` 个月试用期，待多独立源或转正后再升跨派硬定论。
 
 ## 核心主张
 
@@ -33,7 +33,7 @@ updated: 2026-11-12
 
 ## 本派当前判断
 
-- **生成产出候选，不是完备本体。** 四篇都没有验证生成物能被下游判定器/agent 消费：OntoDoc 只测描述四维，ReX-GG 只测用户感知，Peeling 只测 DAG 结构，Evontree 是训练侧注入。`推测`（四篇源均已撤回；「均未测下游」作历史缺口观察）／`推测`（「完备」无操作定义）。详见 [generation/F1、F3](./generation/findings.md)。
+- **生成产出候选，不是完备本体；规则型 SHACL/KG 生成有两条明确可核边界（[05-L11..13](./claims.md)）。** ① 前沿 LLM 写 SHACL 语法与元形状已达 `86.8–100%`，但语义仍有 6 类静默失效（自造 `sh:condition`/`sh:if`/`sh:then`、遗漏 `sh:or/sh:not`、`sh:hasValue` 错写为 `sh:class`、`sh:targetClass` 选空假阳性），必须过「RDF + SHACL-SHACL + `Vocab-VR` 白名单 + ASER/LER 双校验」而非精确三元组比对（`已核` 单基准 probation，NL2SHACL-Bench）；② 工业规范类长文档入 KG 必须「章节作用域路径 + `case/logic_group` 规则单元」成对生成（table QA `+120.2%`），只加目录层次 `+Ontology` 不拆规则反略降 `0.447→0.421`（`已核` 单基准 probation，IndusSpec-KG）。其余旧生成路线（OntoDoc/ReX-GG/Peeling/Evontree）均已撤回，旧结论保持 `推测`（[generation/F1、F3](./generation/findings.md)）。
 - **精化能自动化到小规模，但下游未闭环、覆盖率未报。** CASTON high 6/6 接受（2 位专家）；medium 接受率 default 0/2、pretrained 1/4、GPT-4o mini 1/5——不是「全 mixed」，只有 default 的 2 条是 mixed。GPT-4o mini 那格同时换了 LLM 与 embedding，不能拆成「更大模型」的效应。recall@30 / recall@10 与「下游错误 → 该修哪条公理」都没报。`已核`（数字）／`推测`（瓶颈解释）。详见 [refinement/F1、F2、F3、F5、F6](./refinement/findings.md)。
 - **来源差异有测量，「偏向标签」没有。** E-02（已撤回）：专家/LLM 生成/数据挖掘三种来源在漏检与误报上各有偏向、无单一向优（历史示例，不作活证据）。但「专家覆盖窄、LLM 语义漂移、数据挖掘把常见当应然」在生成路线的 digest 里都没有测量，是 `推测`，不作依据（[05-L8](./claims.md)、[generation/F4](./generation/findings.md)）。来源标记进判定权重也没有测（[generation/F5](./generation/findings.md)）。
 - **表示的可核结论只有「表达 ≠ 执行」。** SFE-O（已撤回）单域：OWL 2 表达力够，但数值不在 OWL 求解、约束未落成可执行 SHACL、热物性/扩散系数靠外部服务（历史示例，不作活证据）。「按消费位置选档位」「第二档够用」「第三档不划算」都是 `推测`，三档成本差无对照（[representation/README](./representation/README.md)）。

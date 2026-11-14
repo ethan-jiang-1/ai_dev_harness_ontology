@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-09
+updated: 2026-11-14
 ---
 
 # src/open-source：真实开源实现
@@ -45,9 +45,9 @@ src/open-source/
 
 > **准入**：现有 8 个项目的 `last_push` 为 2026-11-04/09，全部过 G1/G2；卡上有 `admission: admitted` 与 `impact_evidence`。新项目 `last_push` < 2026-06-01 不建卡；五门见 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate)。
 
-### 本轮消化（8：4 本体 + 2 工程线 + 1 输出校验 + 1 lineage）
+### 本轮消化（13：7 本体真执行 + 1 记忆锚定 + 2 工程线 + 1 输出校验 + 1 lineage + 1 轨迹归因）
 
-本轮临时门槛：**本体项目 stars ≥ 1,000**（2026-11-09 起，可撤销）；工程线按采用/任务相关性例外。消化顺序与 C/A 闸见 [开源消化计划](../../meta/archive/2026-11/open-source-digestion-plan.md)。8 个均已建卡并写 `digest.md`（见下表与状态行）。
+**筛选口径（2026-11-14 更新）**：**已撤销 `stars ≥ 1,000` 临时门槛**——星数只作参考、不作准入门；入选一律按 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 五门 + 上方「选择标准」（真实代码执行 + 独立采用/生产使用/标准地位）判定。前轮已消化 8 个，本轮（2026-11-14）补入 5 个活跃项目（共 13 个，均 `reading: 已读代码`）。
 
 | 项目 | stars | 本体在代码里做什么 | 接缝 | 为什么选它 / 要小心什么 |
 |---|---:|---|---|---|
@@ -59,8 +59,13 @@ src/open-source/
 | [ad-freiburg/qlever](https://github.com/ad-freiburg/qlever) | 940 | 无本体；RDF/SPARQL 引擎；完整 SPARQL 1.1 | `none`（B.3 执行层 adjunct） | 补 04 B.3 执行层；Text2SPARQL/QRAKEN 使用；940★ 低于临时门槛，按采用/工程价值例外；不做 OWL 推理 |
 | [fivetran/great_expectations](https://github.com/fivetran/great_expectations) | 11,922 | 无本体；Expectation Suite + Validator 做表/列断言（`table.row_count` 等） | `checker`（输出后；不阻断） | 补 04 T5 输出校验；不是 OWL/SHACL；`success` 布尔、无三态；只读一个 core expectation，其余待核 |
 | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage) | 2,755 | 无本体；`RunEvent` + JSON facets 记录 lineage | `none`（旁路审计/观测） | 补 04 C.4 审计字段；`TestRunFacet.status` 是 pass/fail/skip，不等于三态；不是 gate |
+| [sib-swiss/sparql-llm](https://github.com/sib-swiss/sparql-llm) | 134 | `SparqlVoidShapesLoader` 编译端点 VoID 分区为词表/ShEx；`validate_sparql_with_void` 与 `validate_output` 在发向端点前做读路径前缀/类谓词校验与报错回传 | `read-path`（读路径 SPARQL 校验门） | `expasy.org/chat` 真实生产 + TEXT2SPARQL 2026 #1；只检查端点词表可达性，不校验业务规则逻辑，也不管权限 |
+| [RDFLib/pySHACL](https://github.com/RDFLib/pySHACL) | 374 | W3C SHACL Core + SHACL-AF（`gather_rules`/`apply_rules`）+ `JSRule` 参考执行器；`Validator.mix_in_ontology` 接种外部 `ont_graph` 后逐 Shape 校验 | `checker`（确定性输出校验引擎） | `semantica`/`NL2SHACL-Bench` 底层核心；原生只返两态 `conforms`，`targeted=0` 或伪词表会静默返回 `True`，必须配元检验与三态外框 |
+| [AgentDebugX/AgentDebugX](https://github.com/AgentDebugX/AgentDebugX) | 72 | `AgentTrajectory`/`AgentEvent` + 19-mode taxonomy 约束 Detect→Attribute→Recover 归因，支持 `Scrubber` 脱敏与 `RerunWorkflow` 审批重跑 | `none`（事后失败归因与可控重跑底座） | EMNLP 2026 Demos 配套 MIT 实现；填补 `06/failure-attribution` 空白；本地未跑 pytest，耗时与花费标 `未测` |
+| [cedar-policy/cedar-for-agents](https://github.com/cedar-policy/cedar-for-agents) | 60 | `SchemaGenerator`/`RequestGenerator` + `CedarAgentPolicyBuilder`/`PolicyGenerator` 把 MCP 描述编译为强类型 Cedar Schema 与 `permit`/`forbid` 动作网关；配 SMT 策略差分 | `action-gate`（Default-Deny 动作门控 + `policy` SMT 分析） | CNCF Cedar 官方套件；把拦截移出 LLM 权重与 Prompt；单步静态授权无法自防跨步间接注入，且离线未跑通 `cargo test` |
+| [topoteretes/cognee](https://github.com/topoteretes/cognee) | 33,293 | `RDFLibOntologyResolver` + `construct_data_points_and_edges_with_ontology` 把抽取节点规范对齐进本体；`ground_query` 注入概念提示 | `memory`（记忆构图实体锚定） | 原按「纯图检索」误判淘汰，复查代码证实 `strict` 模式真做类/实例名校验；**但不查边关系/`domain`/`range`/互斥公理，且不拦截向量库 chunk** |
 
-**状态（2026-11-10）**：8 个本轮项目已消化（trustgraph、semantica、ontop、open-ontologies + OPA/Qlever 工程线 + Great Expectations 输出校验 + OpenLineage lineage）；矩阵 `absorbed`×3 + `partial`×3（ontop 只进 frontier；GE 只读一个 core expectation；OpenLineage 只读 TestRunFacet）。低于 1,000★ 的 pySHACL 371 / ROBOT 329 / sparql-llm 130 仍不建卡；Qlever 940 作为工程线例外（按采用/任务相关性，不按 star）。
+**状态（2026-11-14）**：13 个项目已消化（覆盖 `01-constraint` 动作门控/策略/读路径、`02-judgment` 参考 SHACL 引擎、`03-knowledge` OBDA 与 VoID 校验、`04-state` 实体词表锚定、`06-measure` 轨迹失败归因与 lineage）；本地 `sparql-llm`/`pySHACL`/`AgentDebugX`/`cedar-for-agents`/`cognee` 均已完成代码通读（`已读代码`），待独立环境补跑单测实测延迟。`1,000★` 门槛已撤销。
 
 ### 对照 / 依赖（不建目录，在 digest 里引用）
 
@@ -100,7 +105,7 @@ src/open-source/
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | 144,347 | 代码库知识图；star 量级异常，先不投入 |
 | [neo4j-labs/llm-graph-builder](https://github.com/neo4j-labs/llm-graph-builder) | 5,301 | schema 引导抽取，但约束停在抽取阶段 |
 | [getzep/graphiti](https://github.com/getzep/graphiti) | 32,652 | schema-typed 时序记忆，不是形式本体；留作 04 记忆接缝对照 |
-| [topoteretes/cognee](https://github.com/topoteretes/cognee) | 33,135 | 同上；memory graph，不是 ontology |
+| [neo4j-labs/graphrag-examples](https://github.com/neo4j-labs/llm-graph-builder) | — | 见上方 `llm-graph-builder`（2026-11-14 说明：`topoteretes/cognee` 已撤销“淘汰”改入本轮消化，见 [digest](./topoteretes-cognee/digest.md)） |
 
 ## 影响力：star 会骗人，采用不会
 

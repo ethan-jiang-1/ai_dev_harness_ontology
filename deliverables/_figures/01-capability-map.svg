@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
   <rect width="960" height="470" fill="#fbfbf9"/>
   <text x="40" y="42" font-size="22" font-weight="600" fill="#111">01 能力地图：先看判定，再看机制</text>
-  <text x="40" y="68" font-size="13" fill="#666">A 可先落地 ｜ B 可试点 ｜ C 只能设计 ｜ D 反向；A=3 / B=4 / C=2 / gap=4；判定是交付层排序，不是新的 E</text>
+  <text x="40" y="68" font-size="13" fill="#666">A 可先落地 ｜ B 可试点 ｜ C 只能设计 ｜ D 反向；A=3 / B=5 / C=2 / gap=3；判定是交付层排序，不是新的 E</text>
 
   <g>
     <rect x="40" y="96" width="880" height="76" rx="10" fill="#eef5ff" stroke="#3b6ea5"/>

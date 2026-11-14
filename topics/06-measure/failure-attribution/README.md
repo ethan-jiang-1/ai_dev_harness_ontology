@@ -1,17 +1,15 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ2]
-evidence: [E-06]  # withdrawn
+evidence: [E-33]
 ---
 
 # 失败出在哪一环：先诊断工作流
 
-> **薄页（<2 篇独立来源）**：本页判断只作候选/边界，**不承担稳定判断**；引用时必须带「单来源」限定。
-
 > 一个任务失败了，最常见的归因是「模型不够强」。这个归因不可证伪，也不可操作。这里问「失败出在角色/变量的哪一环」。
 >
-> **2026-11-12 对账**：本页来源 Diagnose（E-06，position paper）与 Multi-agent（2610.36325）均已撤回（[tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-35267)）。五角色/七变量作**诊断框架参考（`推测`）**，其中数字作历史示例，不作活证据；「失败多归工作流」待实证新源。
+> **2026-11-14 补证对账**：本页此前因 Diagnose（原 E-06，position paper）与 Multi-agent（2610.36325）撤回成为薄页。**现已由 `AgentDebugX`（[EMNLP 2026 Demos 论文](../../../src/papers/2607.18754-agentdebugx/digest.md) + [MIT 开源实现](../../../src/open-source/agentdebugx-agentdebugx/digest.md)，`admitted`）补上实证底座（`E-33` / `06-L25`）**。下文中五角色/七变量部分保留为历史诊断词典参考（`推测`），其旧数字不作活证据。
 
 ## 状态
 
@@ -24,6 +22,13 @@ evidence: [E-06]  # withdrawn
 | 覆盖 | NL→本体接地 DSL 的失败归因；含 D-15 医学鉴别诊断的跨域类比（非迁移证据）；不含机制/过程指标（见同派子页） |
 
 ## 当前判断
+
+### 一、结构化轨迹归因与定向重跑（E-33，已核实证）
+
+- **结构化轨迹 Schema + 局部定位比通用反思高 `2.2×–3.2×`，但只在长轨迹和中等模型划算。** `AgentDebugX` 将异构日志归一化为 `AgentTrajectory`/`AgentEvent` + 19 类失效分类法（`taxonomy.py`），先由确定性 `HeuristicAnalyzer` 零成本扫描，再触发两轮 `DeepDebug`：Who&When（184 题 `qwen3.5-9b`）严格「责任智能体+精确步骤」`21.7%→28.8%`（Agent `47.8%→56.0%`，主要赢在 `>40` 事件长轨迹），Token 开销 `1.6×`（`8.1K→12.8K`）；GAIA 73 条失败轨迹定向重跑修回 `13/73`（整体 `55.8%→63.6%`，vs CRITIC `4/73`、Reflexion `6/73`）。`已核`（EMNLP Demos + MIT 源码，pytest 本地 `未测`）
+- **模型分化上限与人类门控红线。** `qwen3.6-27b` 多轮增益收窄到 `+1.6pp`（`36.4%→38.0%`）；顶级托管长上下文模型（`gemini-3.5-flash`）单遍已最强、多轮不升；恢复重跑高风险动作仍须经 `RerunWorkflow._requires_approval` / 外部策略闸门审批，不能盲目全自动回放。`已核`（论文 + 源码）
+
+### 二、五角色/七变量诊断词汇（历史参考，不作活证据）
 
 > 下列出自 Diagnose / Multi-agent（均已撤回）；原标「已核」一律降为 `推测`（框架/历史参考，不作活证据）。
 
@@ -42,7 +47,7 @@ evidence: [E-06]  # withdrawn
 | 四条判断的证据/边界 | [findings](./findings.md) F1–F4 |
 | 映射失败/候选截断/Top-1·Top-3 与 case-level | [findings](./findings.md) F5–F7；[mechanism](./mechanism.md) 的「数据/接口」「客户指标」 |
 | 还缺什么、下一步 | [frontier](./frontier.md) |
-| 原始论文 | [Diagnose digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-35267) · [Multi-agent digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-36325) |
+| 原始论文 | [AgentDebugX 论文 digest](../../../src/papers/2607.18754-agentdebugx/digest.md) · [AgentDebugX 代码 digest](../../../src/open-source/agentdebugx-agentdebugx/digest.md) · 已撤回历史参考：[Diagnose digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-35267) · [Multi-agent digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-36325) |
 
 > 编号沿用 [digest ledger](../../../meta/archive/2026-11/full-audit/digest-ledger.md)：D-11 = Diagnose，D-15 = Multi-agent。
 
@@ -56,6 +61,6 @@ evidence: [E-06]  # withdrawn
 
 ## 关联
 
-- 派：[06 测量](../README.md) · 结论：[原 E-06（已于 2026-11-11 撤回）](../../conclusions.md)
+- 派：[06 测量](../README.md) · 结论：[E-33](../../conclusions.md)（[原 E-06 已于 2026-11-11 撤回](../../conclusions.md)）
 - 相邻：[metrics](../metrics/README.md) · [trace](../trace/README.md)
 - 判定：[00-harness/verification](../../00-harness/verification.md) · [02 判定](../../02-judgment/README.md)

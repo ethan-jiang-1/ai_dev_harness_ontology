@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ4]
 ---
 
@@ -45,8 +45,9 @@ rq: [RQ4]
 | Ontology Catch（2610.37809） | 判定器的 FP/FN 曲线 | 已移出（[tombstone](../../meta/audits/2026-11-11-source-purge.md#src-2610-37809)：单机构） | 与 02 共享方向 |
 | 部署指标线 | 上手/集成/审计 | 待扫描 | 用检索式 1/2 |
 | Agents Are Systems（2610.01618） | 54% 结果方差来自重复同一配置；信息 > 时间/模型；验证工具 > 提示；18k 轨迹 | 已入档（probation） | 正文补方差分解与 config 定义 |
-| AgentDebugX（EMNLP 2026 demo） | 失败观测/归因/修复闭环 | 待核 G1/G3 | 核发表日期与独立信号，再决定建卡 |
+| AgentDebugX（EMNLP 2026 demo） | 失败观测/归因/修复闭环 | **已入档（admitted，含 MIT 开源代码 + EMNLP 2026 正文）** | 归档 `06-L25` / `E-33`；后续补测 Error Hub 跨项目长期复用净收益 |
 | Intention-behavior consistency failure attribution | 多 agent 失败归因 | 待扫描 | 读摘要 |
+| Look Before You Leap / Falsification-Based Opt | 运行期归因与反事实证伪验证 | **signal（待核 G1/G3）** | 候选观察；待补独立代码/基准信号后再决定是否建卡 |
 | Towards Outcome-Oriented, Task-Agnostic Evaluation（2511.08242） | 任务无关的结果导向评估 | G1 不过（2025-11 首公开） | 不建卡 |
 
 ## 入档判据

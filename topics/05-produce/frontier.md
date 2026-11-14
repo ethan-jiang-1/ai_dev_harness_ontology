@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ2, RQ3]
 ---
 
@@ -48,9 +48,13 @@ rq: [RQ2, RQ3]
 | OntoAct（2610.21983） | 写入准入/覆盖率 stop；只借准入 | 已移出（[tombstone](../../meta/audits/2026-11-11-source-purge.md#src-2610-21983)：单机构） | 准入闸门设计回 lifecycle 自身机制 |
 | 本体测试线 | 必须成立/不成立的事实对 | 待扫描 | 用检索式 2/3 |
 | KROMA（2507.14032，ISWC 2025） | RAG + LLM 本体匹配 | G1 不过（2025-07 首公开） | 不建卡；匹配方向待窗口内新源 |
-| LightOL（IEEE 2026） | 轻量本体学习 | 待核 G1 | 读摘要，核发表日期 |
+| LightOL（IEEE 2026） | 轻量本体学习 | 已复核：G3 未证（缺公开独立信号，转观察） | 不建卡，待公开复现/引用信号 |
 | Systematic Assessment of LLM-Based Ontology Learning（IEEE） | 本体学习评估框架 | 待核 G1 | 读摘要；对应 05 的评估缺口 |
 | Automating OntoClean Verification | 本体验证 | 待扫描 | 与 02 共享 |
+| NL2SHACL-Bench（2608.07530, ISWC 2026） | 自然语言 → 可执行 SHACL 基准与三层/ASER/LER 验收 | **已入库（admitted probation）** | 归档为 `05-L11`/`05-L12`；待满 6 月转正 |
+| IndusSpec-KG（EMNLP 2026 Main） | 工业规范作用域路径 + `case/logic_group` 规则图 | **已入库（admitted probation）** | 归档为 `05-L13`；待满 6 月转正 |
+| EvoOntology / OntoCast | LLM 本体增量生成与多策略演化 | **signal（待核 G2/G3）** | 候选观察，补独立代码/基准引用信号后再建卡 |
+| ERA-SHACL-Benchmark | 铁路域 SHACL 验证基准 | G1/G2 不过 | 不建卡 |
 
 ## 入档判据
 

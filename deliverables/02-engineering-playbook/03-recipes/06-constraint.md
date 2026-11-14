@@ -1,16 +1,16 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 parent: ../README.md
-basis: E-15/E-20；action-gate & commit-gate mechanism（E-04/E-13/E-16 已撤回）
+basis: E-15/E-20/E-21/E-34/E-35；action-gate & commit-gate mechanism（E-04/E-13/E-16 已撤回）
 ---
 
 # R6 · R8 · R9 · 约束：动作前、读路径、落盘前
 
 > 三条都在「改变走向」的强端，但强度与成熟度不同：
 >
-> - **R6 动作前**：原锚撤回（W-03）；机制在，效应量待重测；false-veto 未测，只能 shadow 起步。
-> - **R8 读路径**：有代码级实现，但 fail-open、只删 subject、单实现；只能当可见性，不能当授权。
+> - **R6 动作前**：Cedar Default-Deny 外部强类型策略与带 `call ∧ answer` 因果绑定的 MFOTL 时序门入 **B 可试点**（[E-34](../../../topics/conclusions.md)/[E-35](../../../topics/conclusions.md)）；不依赖微调拒答迁移（E-35）。POLAR 可逆性打分分支原锚仍撤回（`W-03`），只在 shadow 采集。
+> - **R8 读路径**：已有两个代码级实现（[trustgraph](../../../src/open-source/trustgraph-ai-trustgraph/digest.md) 三元组后置过滤；[sparql-llm](../../../src/open-source/sib-swiss-sparql-llm/digest.md) VoID schema 路由，[E-20](../../../topics/conclusions.md)/[E-21](../../../topics/conclusions.md)），跨路线无效应排序；trustgraph 仍 fail-open、只删 subject，只能当可见性，不能当授权。
 > - **R9 落盘前**：只有概念契约，没有实现；只能设计，不能声称落地。
 >
 > **词源**：本页的「约束」只取 RDF 图约束的语义（`N: W3C SHACL`）；策略表达与判定架构分别有 `N: W3C ODRL 2.2` / `N: OASIS XACML 3.0`，但它们**不定义「可逆」也不给执行点**。「动作闸 / 读路径过滤 / 落盘授权 / 可逆性」都是本仓库工作词（`local`）；效应量回 E-xx，不引标准。
@@ -26,9 +26,10 @@ basis: E-15/E-20；action-gate & commit-gate mechanism（E-04/E-13/E-16 已撤�
 
 ---
 
-## R6 · 动作前可逆性闸：只在不可逆、高代价、弱模型时试
+<a id="r6--动作前可逆性闸只在不可逆高代价弱模型时试"></a>
+## R6 · 动作前外部闸门（Cedar / MFOTL，与可逆性子支 W-03）
 
-> **W-03**：原锚 E-04/E-13 撤回；R6 转 gap。机制保留，false-veto/harm 按 [W-03](../02-sections/91-canonical.md#w-table) 重测；CASEL（E-15）只是非本体参照，不能补这一行。
+> **机制已升级（E-34/E-35 → B 可试点）**：对不可逆或含时序前件的工具调用，应采用外部确定性拦截（Cedar Default-Deny + 含 `call ∧ answer` 因果绑定的 MFOTL 时序监控，[E-34](../../../topics/conclusions.md)），而非依赖模型微调拒答迁移（[E-35](../../../topics/conclusions.md)）；本地测试未跑（已核论文/代码）。**POLAR 可逆性打分分支（原 E-04/E-13）仍为 W-03 gap**：其 false-veto/harm 效应量按 [W-03](../02-sections/91-canonical.md#w-table) 重测；CASEL（E-15）只是非本体参照，不能补可逆性分支。
 
 ### 目标
 
@@ -132,7 +133,7 @@ J(m) = γ_m · p̂ĉ + λk(m) + μq(m)
 
 ### 证据
 
-**W-03；R6 没有 admitted 效应量。** 重启按 W-03：shadow 200–500 决策、100 条 blocked 标 harm/授权、同轨迹配对、报 miss–false-block 前沿（不设单点）。CASEL（E-15）是非本体参照，不能补这一格。
+**R6 外部确定性路径（Cedar + MFOTL，B 可试点）**：在工具执行器之外挂接 Cedar Default-Deny（`Authorizer::is_authorized` 显式 `permit` 才放行，且策略字段与实体图严格校验）与带 `call ∧ answer` 因果绑定及真时钟 `timestamp`/`approval` 的 MFOTL 监控（[E-34](../../../topics/conclusions.md)）；不得把源域训练的模型安全拒答直接外推到未见工具/上下文（[E-35](../../../topics/conclusions.md)）。**可逆性子支仍按 W-03 shadow 标定**：若叠加 POLAR 可逆性阈值，须 shadow 200–500 决策、100 条 blocked 标 harm/授权、同轨迹配对、报 miss–false-block 前沿（不设单点）。CASEL（E-15）是非本体参照，不能补这一格。
 
 
 ### 成本
@@ -194,7 +195,7 @@ J(m) = γ_m · p̂ĉ + λk(m) + μq(m)
 
 在检索结果进入上下文前，按用户上下文过滤；把「谁能看哪些节点」变成可执行的策略求值。
 
-> **机制（L1）**：trustgraph 的 `PolicyFilter` 在查询结果后跑 SHACL-AF；`_triple_blocked` 只查 `triple.s`，所以只删 subject 侧；target/rule 异常 → 不命中 → 放行；无策略 → passthrough。**条件**：有策略、有 user_context；**反例**：`?s ex:worksFor ?o` 中 `?o` 被 block、`?s` 可见时仍返回；**决策**：只做可见性，不当授权。
+> **机制（L1 · 双路径，E-20/E-21）**：(1) **查询结果过滤**（trustgraph `PolicyFilter`）：查询结果后跑 SHACL-AF，`_triple_blocked` 只查 `triple.s`，所以只删 subject 侧；target/rule 异常 → 不命中 → 放行；无策略 → passthrough；**反例**：`?s ex:worksFor ?o` 中 `?o` 被 block、`?s` 可见时仍返回；(2) **VoID schema 路由**（`sib-swiss/sparql-llm`）：按 VoID 描述做 endpoint/schema 选路，跨路线暂无效应排序（E-21）。**条件**：有策略与 `user_context`（过滤）或有效 VoID 元数据（路由）；**决策**：只做可见性/路由，不当写授权。
 
 ### 适用 / 不适用
 

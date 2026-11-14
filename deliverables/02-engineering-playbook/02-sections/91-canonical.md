@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 parent: ../README.md
 ---
 
@@ -8,7 +8,7 @@ parent: ../README.md
 
 > **阈值与判定口径只在这里定义；其他页引用数值时不另立口径。** 本页只做对账与索引，不新增判断。
 >
-> **2026-11-11 证据重置**：R4/R5/R6/R12 的原锚已撤回/移出；下表这 4 行只作历史，不再设门槛。R1/R2/R3/R7/R8/R10/R11 的阈值仍有效；R9 只有设计。
+> **2026-11-14 证据更新**：R4/R5/R12 的原锚仍撤回/移出（只作历史）；R6 凭 Cedar Default-Deny + MFOTL（[E-34](../../../topics/conclusions.md)）与拒答迁移失败（[E-35](../../../topics/conclusions.md)）升为 **B 可试点**（可逆性评分分支仍留 W-03 gap）。R1/R2/R3/R6/R7/R8/R10/R11 的试点边界有效；R9 只有设计。
 >
 > 读法：先看 §1 的「现役/历史」两列，再看你那条 recipe 的行。标 `工程建议` 的阈值不是论文结论；标 `gap` 的不进验收。
 
@@ -51,7 +51,7 @@ parent: ../README.md
 | R3 | token/问、p95 | `p_h` 的 95% CI 下界 > `p_min = 2% + c/(0.929Q)` | E-14 / O-F01（O-T04） | 先 shadow 量 `p_h`（smoke 100–200，判门 1,600–2,000；[标定](../../../topics/03-knowledge/compilation/mechanism.md#p_h-calibration)） | 成本模型；`c=10,Q=1000` → 3.08% | 自己的 `c`/`Q`/`p_h` |
 | R4 **gap** | 检索率、引用率、grounding | **按 W-02 重测；原门槛作废** | E-03 withdrawn | 200 题 + 每级 100–200 标注 | 先修检索，再谈等级 | 新源 + 校准 |
 | R5 **gap** | 增量 catch、FA、净修复 | **按 W-01 重测；原门槛作废** | E-02 withdrawn | 200 题分层 + 净修复 | 空结果重试基线要在本域重跑 | 新源 + 故障分布 |
-| R6 **gap** | harm、审批、false-veto、task success | **按 W-03 重测；原门槛作废** | E-04/E-13 withdrawn；E-15 仅参照 | shadow 200–500 + 100 blocked | 先标 blocked，再谈阈值 | 新源 + blocked 标签 + 同轨迹配对 |
+| R6 **B（外部确定性策略/MFOTL）**（可逆性分支 W-03 gap） | Cedar Default-Deny、`call ∧ answer`（MFOTL）、false-veto、harm | Cedar 显式 permit、无默认放行；MFOTL `timestamp/approval` 就绪（已读代码/论文，本地测试未跑） | E-34/E-35（action-gate）；E-04/E-13 withdrawn；E-15 仅参照 | 先标 blocked + 同轨迹 shadow 200–500 | 不靠微调拒答迁移（E-35），先外部策略锁死不可逆动作 | 可逆性打分阈值仍需 W-03 新源重测 |
 | R7 | CMR、merge precision、Acc@complete | ≥+10pp；merge precision ≥90% | 工程建议 + E-05（O-T08） | 先量 merge precision | 预登记线；4 settings 85.6–97.5，部分低于线 | 域/数据源变 |
 | R8 | 泄漏率、误拦 | 泄漏 0（含 object）；误拦可接受；单实现必须标 | E-20（O-T09） | 标「单实现」 | fail-open/只删 subject 是设计边界，不是 bug | 第二实现/异常注入 |
 | R9 | false-defer、unresolved、审计 | ≤20%；≤10%；可追 | 工程建议 / gap（O-T10） | 标 gap；只做设计 | 无实现；阈值是工程建议 | 有实现 + false-defer 标签 |

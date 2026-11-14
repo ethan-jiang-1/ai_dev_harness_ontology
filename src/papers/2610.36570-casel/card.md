@@ -19,10 +19,11 @@ updates:
   - topics/01-constraint/sources.md
   - topics/conclusions.md
 published: 2026-10
+venue: CBASE 2026 (IEEE-published conf, non-top venue)
 admission: admitted (probation)
-gate_checked: 2026-11-11
-impact_evidence: "I2: CMU + Dartmouth"
-liveness: arXiv 2026-10
+gate_checked: 2026-11-14
+impact_evidence: "I2: CMU + Dartmouth；2026-11-14 核实录用 CBASE 2026（IEEE 出版区域会议，非顶会 I1），OpenAlex cited_by=0，保守维持试用期"
+liveness: CBASE 2026 / arXiv 2026-10
 provenance_type: academic
 ---
 

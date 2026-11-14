@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ1, RQ5]
 ---
 
@@ -49,6 +49,10 @@ rq: [RQ1, RQ5]
 | Ontop（开源 OBDA） | 本体 + R2RML 在查询时编译成 SQL；供给型执行器，不是接缝 | 已核（代码+最小运行） | 包成 LLM 工具；做「有/无本体公理」消融 |
 | Structured Contextual Distillation（SCD v3.1） | 确定性、可验证的持久 agent 状态 | 待扫描 | 与 04 共享 |
 | Context Engineering（T3 blog） | 工程侧信号 | 只作 T3 | 不建卡 |
+| Same Context, Different Agents（2610.20959） | 静态语义层在 5 基准 1,514 题对调查者产生停查降准（68%→31%，费 1.86×） | 已入档（probation） | 等 6 个月后复核顶会接收/引用，对比查询型工具投影 |
+| sparql-llm（SIB 开源） | `expasy.org/chat` 生产；VoID 编译词表与错误回传校验 | 已入档（admitted，已读代码） | 独立环境补跑 `test_components.py` 测大型 VoID 开销 |
+| Ontology-guided KGQA（2026） | 本体指导的多跳 KGQA 探索工作 | signal（缺跨模型/独立采用信号） | 不建卡；列作查询引导线索 |
+| 历史上下文预印本（2603.25764） | 早期图上知识供给试验 | G1 不过（2026-03 首公开） | 不建卡 |
 
 ## 入档判据
 

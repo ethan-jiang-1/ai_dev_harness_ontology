@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-09
+updated: 2026-11-14
 ---
 
 # 05 生产派 · 证据源
@@ -21,5 +21,8 @@ updated: 2026-11-09
 | [What Does an Ontology Catch digest](../../meta/audits/2026-11-11-source-purge.md#src-2610-37809) | preprint | 精读 | 05-L1 / 05-L8 | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-37809)（provenance）；三源 catch/FA/precision；主归 02，与 05 共享 |
 | [semantica digest](../../src/open-source/semantica-agi-semantica/digest.md) | open-source | 未读（已跑最小示例） | generation F7 | [card](../../src/open-source/semantica-agi-semantica/card.md)（provenance）；ontology → SHACL → pyshacl 跑通；派生 shapes 质量未测 |
 | [open-ontologies digest](../../src/open-source/fabio-rovai-open-ontologies/digest.md) | open-source | 已读代码（未跑） | lifecycle 判断 4 | [card](../../src/open-source/fabio-rovai-open-ontologies/card.md)（provenance）；SHACL/闭包差分；C2 阻塞（网络）；不改 claims |
+| [NL2SHACL-Bench digest](../../src/papers/2608.07530-nl2shacl-bench/digest.md) | conference (probation) | 精读 | 05-L11 / 05-L12 | [card](../../src/papers/2608.07530-nl2shacl-bench/card.md)；ISWC 2026；240 条 6 域 SHACL 生成与三层校验/ASER/LER 基准 |
+| [IndusSpec-KG 材料卡](../../src/web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) | conference (probation) | 精读 | 05-L13 | EMNLP 2026 Main；3 工业规范 1,548 题；作用域路径 + `case/logic_group` 规则图 |
+| [pySHACL digest](../../src/open-source/rdflib-pyshacl/digest.md) | open-source | 已读代码（未跑） | 05-L12 / 02-L13 / E-20 | [card](../../src/open-source/rdflib-pyshacl/card.md)；W3C SHACL 执行/元验证底座（主归 02，供 05 消费验证） |
 
 > 阅读列按各 `card.md` 的 `reading` 填：CASTON/OntoDoc/FIRME/OntoAct/Ontology Catch 为原文精读，SFE-O/Peeling/Evontree/ReX-GG 为摘要级（`provenance: 原文摘要`）；digest 的 E3 吸收深度不改变这个口径。`05-L1` 是政策判断（来源字段要进判定），`05-L8` 记录「偏向标签」的缺口；FIRME/OntoAct 只支撑 lifecycle 的来源落账与准入，不把它们的推理期机制搬进本派。

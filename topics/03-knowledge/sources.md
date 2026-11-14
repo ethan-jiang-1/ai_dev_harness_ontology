@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-09
+updated: 2026-11-14
 ---
 
 # 03 知识派 · 证据源
@@ -18,3 +18,5 @@ updated: 2026-11-09
 | [NLKGQ digest](../../meta/audits/2026-11-11-source-purge.md#src-2609-14652) | preprint | 精读 | 03-L14 | [card](../../meta/audits/2026-11-11-source-purge.md#src-2609-14652)（provenance）；完整 OWL 进上下文；3.1 上 89.9 Match/81.3 Exact；单 snapshot；Match 允许 superset |
 | [KGVoyager digest](../../meta/audits/2026-11-11-source-purge.md#src-2609-01780) | preprint | 精读 | 03-L15 | [card](../../meta/audits/2026-11-11-source-purge.md#src-2609-01780)（provenance）；4 小 benchmark F1 +3.7pp（不是 4×）；成本 −38.3%；class index ~68% endpoint；rdf:type 限制 |
 | [Qlever digest](../../src/open-source/ad-freiburg-qlever/digest.md) | open-source | 已读代码 | 03 frontier（执行层 adjunct） | [card](../../src/open-source/ad-freiburg-qlever/card.md)（provenance）；SPARQL 1.1 引擎；不做 OWL/SHACL；NLKGQ/QRAKEN 使用；未在本仓跑 |
+| [Same Context digest](../../src/papers/2610.20959-same-context-data-agents/digest.md) | preprint | 精读 | 03-L17, E-36（跨 04-L8） | [card](../../src/papers/2610.20959-same-context-data-agents/card.md)（provenance）；USC+Oracle+UPenn（probation）；语义层对强调查者停查降准 `68%→31%`、费 `1.86×` |
+| [sparql-llm digest](../../src/open-source/sib-swiss-sparql-llm/digest.md) | open-source | 已读代码（未跑） | 03-L18, E-21 | [card](../../src/open-source/sib-swiss-sparql-llm/card.md)（provenance）；`expasy.org/chat` 生产 + TEXT2SPARQL #1；VoID 编译校验 (`read-path`) |

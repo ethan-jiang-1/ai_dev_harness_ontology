@@ -1,12 +1,25 @@
 ---
 status: draft
-updated: 2026-11-13
+updated: 2026-11-14
 ---
 
 # 状态日志（历史）
 
 > 本页是 [meta/state](./state.md) 的历史日志：逐次改动与**当时的**计数。
 > **这里的数字是快照，不是现行计数**；现行状态只看 [state](./state.md)。
+
+## 2026-11-14 内容补强计划执行完毕并归档
+
+- **计划收口与归档**：执行完毕并归档 [2026-11-14-content-gap-closure-plan](../archive/2026-11/plans/2026-11-14-content-gap-closure-plan.md)（`plan_status: completed`，当前 `active` 计划数为 0）。
+- **准入与补源（WP1–WP4）**：
+  - 复核原 4 篇 `probation`（`2607.28082`、`2610.01618`、`2610.11768`、`2610.36570`），均仍仅单信号，保持 `admitted (probation)` 至 2027-05-11 窗口前；
+  - 新入库 7 篇 arXiv 论文（`2606.01991-safemcp`、`2607.18754-agentdebugx`、`2608.07530-nl2shacl-bench`、`2609.12002-trust-llm-judges`、`2610.09793-formal-rv-agents`、`2610.20959-same-context-data-agents`、`2610.28982-refusal-transfer`）、1 张 EMNLP 2026 网页卡（`emnlp-2026-indusspec-kg`，`probation`）与 5 个 pin commit 开源代码审计（`sib-swiss-sparql-llm`、`rdflib-pyshacl`、`agentdebugx-agentdebugx`、`cedar-policy-cedar-for-agents`、`topoteretes-cognee`，其中后 5 个增补开源项均为只读源码审计、本地未跑测试）。
+- **下游回写（WP5）**：升级/新建 `01-constraint`..`06-measure` 局部判断（L 增至 102 条）；[topics/conclusions.md](../../topics/conclusions.md) 复起 `E-21` 并新增 `E-33`–`E-36`（E 增至 36 条：21 已核原文 + 2 已核代码 + 4 推测 + 9 已撤回）；更新 `THESIS.md`、`execution-forms.md`（32 源）、`seams.md` 与 `evidence-anchors.md`；顺流更新 `deliverables/{01,02,03}`（R6 外部 Cedar/MFOTL 动作闸升 `B 可试点`，POLAR 可逆性子支留 `W-03`；01 计数更新为 `A=3/B=5/C=2/非本体=1/gap=3`，02 计数更新为 `A=3/B=5/C=1/gap=3`），`10-production-landscape` 严格按 SCOPE 红线保持企业生产实证纯度。
+
+## 2026-11-14 内容补强计划立项与抓料口径调整
+
+- **计划切换**：将 P0–P4 已完结的 `2026-11-12-deliverable-ia-plan.md` 标为 `completed` 并归档至 [meta/archive/2026-11/plans/](../archive/2026-11/plans/2026-11-12-deliverable-ia-plan.md)（剩余 `02/03` 对齐与 D4 保留在 `state.md` B 轨 #3）；立项归档后的 [2026-11-14-content-gap-closure-plan](../archive/2026-11/plans/2026-11-14-content-gap-closure-plan.md) 为该轮执行计划。
+- **口径调整（不动宪章）**：在严格保留 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 五门的前提下，撤销 [src/open-source/README.md](../../src/open-source/README.md) 的 `stars ≥ 1,000` 临时门槛，并解除 [src/README.md](../../src/README.md) 的 `US / China / Germany / Singapore` 地区限制。
 
 ## 2026-11-13 `meta/` 治理结构对齐（ADR 0016）
 
@@ -440,7 +453,7 @@ updated: 2026-11-13
 
 ## 2026-11-12 交付物 IA 整改（README 索引 + 序号目录 + 语气）
 
-- **计划**：[2026-11-12-deliverable-ia-plan](../plans/2026-11-12-deliverable-ia-plan.md)。
+- **计划**：[2026-11-12-deliverable-ia-plan](../archive/2026-11/plans/2026-11-12-deliverable-ia-plan.md)。
 - **01**（`95ca558`）：README 索引化；`02-sections/00-overview`、`02-map`、`04-boundaries`、`05-acceptance`、`09-decision-record`、`90-glossary`、`91-canonical`、`92-k-ladder`、`93-templates`；`03-capabilities`、`09-data`。
 - **02**（`ad14c08`）：`02-sections`、`03-recipes`、`04-operations`、`05-appendices`；README 56 行。
 - **03**（`5927a9b`）：`02-sections`、`03-positions`、`04-across-positions`、`05-evidence`、`09-appendix`；README 56 行。

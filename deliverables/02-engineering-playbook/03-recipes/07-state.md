@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-09
+updated: 2026-11-14
 parent: ../README.md
-basis: E-05/E-17；identity & memory mechanism
+basis: E-05/E-17/E-36；identity & memory mechanism
 ---
 
 # R7 · 跨轮身份/记忆：先 registry，再状态
@@ -65,10 +65,12 @@ match_log: {surface, layer_hit, score, anchor, alias_written, period}
    - 抽取层：hallucination / normalization error / round-trip F1。
    - 身份层：`CMR = MMR × merge precision`；human-audit reattachment recall。
    - 状态层：Complete Retrieval；Acc@complete。
-5. **写侧只进队列**：merge/split 不自动落盘；`UNVERIFIED` 只进推理，不授权；每次 match 落日志。
+5. **写侧只进队列与摘要外结构隔离（E-36）**：merge/split 不自动落盘；`UNVERIFIED` 只进推理，不授权；每次 match 落日志。结构化摘要加关系（`S+C`）须放在**上下文压缩摘要区之外**，避免每轮压缩洗掉结构锚点（[E-36](../../../topics/conclusions.md)）；若用 `cognee` 等图的 `ONTOLOGY_MODE=strict`，需明确它只把未知**实体类**降级/跳过，不校验属性域值与关系拓扑。
 6. **预写 go/no-go + 回滚**：阈值先冻结；alias 回滚脚本/流程当场跑一次。
 
 ## 证据
+
+- `S+C`（结构化状态放压缩摘要区外）：在数据工程工作流上任务成功率 **84.4%** vs baseline 48.6%（[E-36](../../../topics/conclusions.md)）；`cognee` `ONTOLOGY_MODE=strict` 仅核代码，未跑运行时测试。
 
 - alias memory 让 final-period CMR **+7.8–12.1pp**（4 settings）；human-audit recall **+22.5–29.0pp**；semantic matching token **−40.3%**（E-05）。
 - EvoMemState：Complete Retrieval 85.6%（与最好 baseline 相当），但 Acc@complete **70.8/68.5（+11.5/+31.2）**；去掉 Relational −8.9/−6.4，去掉 Reasoning −8.0/−15.0，去掉 RL −7.9/−16.4（E-17）。

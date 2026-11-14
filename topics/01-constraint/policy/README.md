@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-10
+updated: 2026-11-14
 rq: [RQ2, RQ4]
-evidence: [E-22]
+evidence: [E-22, E-24, E-35]
 ---
 
 # 策略层：标签怎么变成 allow/deny
@@ -30,6 +30,7 @@ evidence: [E-22]
 - **领域标准给等级/处置，不给 principal/action 映射。** GB/T 43697 给分类分级框架与级别，GB/T 35273 给 PII 类别与处理规则；「level 4 → 哪些角色 deny」仍是工程选择。`已核`（GB/T 摘要）/ `推测`（映射）。[F3](./findings.md)
 - **11 条测试里 10 条有唯一期望，T9 暴露优先级空洞。** 04 policy.json 的 `skip` 是 XACML/ODRL 都没有的第 4 种效果；`clearance` 在 input 里但 8 条规则均未消费；steward+table 时 R4 与 R5 谁先没写。`已核`（逐行读 policy.json）。[mechanism](./mechanism.md)
 - **标准给三级，政策给 1–4，是工程映射。** GB/T 43697 只分核心/重要/一般；GB/T 35273 只定义个人信息/敏感个人信息；04 用 1–4 数值 + 2/3 阈值，没有标准条款支撑。`已核`（标准范围/摘要；条款待核）。[mechanism](./mechanism.md)
+- **MCP 策略编译与 SMT 变更对比（2026-11-14 新增）。** [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) 把角色/环境/频次/时窗/consent 规则编译成 Cedar `permit/forbid` 策略并用 `compare-policy-sets` 做版本漂移审计（`已核`代码）；配合 `action-gate` 的来源因果绑定形成「策略编排→编译门控→变更验证」实操链。
 
 ## 文件地图
 

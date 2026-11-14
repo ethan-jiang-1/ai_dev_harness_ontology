@@ -1,17 +1,17 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ4]
-evidence: [E-02, E-03]  # 均 withdrawn
+evidence: [E-27]
 ---
 
 # 校准：判定器的曲线与代价
 
-> **薄页（<2 篇独立来源）**：本页判断只作候选/边界，**不承担稳定判断**；引用时必须带「单来源」限定。
+> **薄页（<2 篇独立来源）**：主来源 `2609.12002` 处 `probation`，原 E-02/E-03 已撤回，下引历史撤回数字仅作对照。
 
 > 判定器给出分数/等级之后。这里问「部署错误率是多少、阈值放哪、catch/FA/代价怎么换」，不重复 [checker](../checker/README.md) 的来源选择与接口。
 >
-> **2026-11-12 对账**：本页两来源 Ontology Catch（E-02）/ OA-RAG（E-03）均已撤回。下列数字作**历史示例，不作活证据**，等级降 `推测`；catch/FA/precision 分口径、per-flagged 成本等**度量规则本身保留**作重启参考（对应 01 gap / W-01/W-02）。
+> **2026-11-14 补缺对账**：原 Ontology Catch（E-02）/ OA-RAG（E-03）仍作历史撤回参考；新入档 [Can We Trust LLM Judges](../../../src/papers/2609.12002-trust-llm-judges/digest.md)（`probation`）补足了绝对评分偏差量化与多模型分歧度校准机制（FPR/FNR 分拆 + 异构加权追平先知 `0.5pp` 内）。
 
 ## 状态
 
@@ -36,6 +36,7 @@ evidence: [E-02, E-03]  # 均 withdrawn
 - **空结果重试是必须先超过的基线。** 人工 fault 上 catch 79.2%、FA 0%；真实答案 2.5%/0.1%。只有「查询仍有结果但答错」的增量才值得付费；增量 catch <5pp 停（digest 工程门，非论文测量）。`推测`（基线）/ `推测`（5pp 门）
 - **接地等级是粗粒度切片，不是校准曲线。** OA-RAG Qwen Test 3：entailed 94.9%、supported 82.1% 正确率；等级是模型自评、未校准；entailed+supported 占比 >90% 时抽样校准、不自动放行（digest 配方）。`推测`（数字）/ `推测`（stop）
 - **成本按 per-flagged 算，FA 放大成本。** curated 65,976 tokens/46.0 s、data-derived 28,076/17 s（每被 flag 的答案，不是每答案）；`per-1k = flag_rate × per-flagged × 1000`。`推测`
+- **绝对打分裁判不能直接当校准分（2026-11-14 新增，`02-L11`/`02-L12`）。** LLM 裁判对高能力错误响应有系统性放水（$r \ge 0.83$，5 模型无权投票仍留 20.7–44.9% 假阳性放水）；可用异构面板 + 基于分歧度实时重校准加权（追平先知 0.5pp 内）压缩盲区，同时按 `FPR/FNR` 分开报曲线。`已核`（[2609.12002](../../../src/papers/2609.12002-trust-llm-judges/digest.md)，`probation`）
 
 ## 文件地图
 

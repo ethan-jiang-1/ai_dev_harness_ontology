@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 ---
 
 # 03 知识派：怎么让它知道得对
 
-> **2026-11-12 撤源对账**：本派 Grid Agents（监管支线）、NLKGQ / KGVoyager（查询路线）已移出。**`findings.md` 索引里的旧「已核」不作现役等级。** 仍 admitted 的主干是 CAI（E-01/E-08/E-14）与 N&D（E-12）。
+> **2026-11-14 对账**：原 Grid Agents（监管支线）、NLKGQ / KGVoyager（查询路线）仍已移出作历史参考；**本轮已新补入两项关键过门锚点**：[Same Context Data Agents](../../src/papers/2610.20959-same-context-data-agents/digest.md)（`probation`，`03-L17` 揭示静态语义层诱导强模型偷懒停查的反向边界 `68%→31%`）与生产级开源项目 [sib-swiss/sparql-llm](../../src/open-source/sib-swiss-sparql-llm/digest.md)（`admitted`，`03-L18` 补强 `querying` + `E-21` VoID 编译校验锚点）。仍 admitted 的核心基座是 CAI（E-01/E-08/E-14）与 N&D（E-12）。
 
 ## 核心主张
 
@@ -28,7 +28,7 @@ updated: 2026-11-12
 | [compilation](./compilation/README.md) | 把证据预编译成 claim–leaf 工件 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 | [querying](./querying/README.md) | 自然语言 → SPARQL 的三条路线 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 
-**薄页（<2 篇独立来源）**：projection（1 篇，单工厂）、compilation（2 篇，同一 CAI 的两种切法）。薄页的结论不能外推为跨域规律。
+**薄页（<2 篇独立来源）**：compilation（2 篇，同一 CAI 的两种切法）。`projection` 现已补入 `Same Context`（`2610.20959`）与 `N&D` 双 `probation` 来源互证（均属单一/有限基准范畴，结论仍不外推为跨域规律）。
 
 ## 本派当前判断
 
@@ -36,9 +36,10 @@ updated: 2026-11-12
 - **已测得的最大一层增益是命名+单位，不是物理深度（未测）。** K0→K1 +54.6 pp，K1→K2 +19.8 pp；16 个推导量在塔里、不在投影里，9 个任务也不要求推导量。H2（增益随容量上升）未支持，p=0.85。详见 [projection/F2](./projection/findings.md)。`已核`（已测两层）
 - **运行教训在抽取时并入塔才常被用；日志里的本事故记录不提升诊断。** 日志检索仅 4/80；H3 未支持（K4 0.644 vs K4x 0.645，差 <0.01）。「投影=把归纳提前做掉」是解释，`推测`。详见 [projection/F3](./projection/findings.md)。`已核`（现象）
 - **编译只解决预算，且是条件性的。** claim–leaf 平均 −38% token，准确率仍 neutral；PageIndex 大纲在 FRAMES 规模为负；盈亏平衡 `p_min=2%+c/(0.929Q)`，先量 miss。详见 [compilation/F1](./compilation/findings/accuracy.md#f1) · [F2](./compilation/findings/economics.md#f2) · [F7](./compilation/findings/economics.md#f7)。`已核`
-- **受监管支线：Grid 对最强 agent baseline 只高 0.5pp，可审计性靠契约。** 99.9% vs Codex/Power-Agent 99.4%；Power-Agent 仅 46/519 调用 PowerMCP 仍到 99.4%；citation/拒答、strict pass、记忆批准与决策点签核是契约，客户指标尚无基线。详见 [compilation/F5](./compilation/findings/regulatory.md#f5) · [F11](./compilation/findings/regulatory.md#f11)。`已核`（数字/契约）/`推测`（工具归因、客户指标）
-- **两条不矛盾，差别不只在答案位置，还在投影什么。** 知识即答案 → 投影领域知识；答案要从语料检索 → 编译证据/检索。`推测`（分析框架）。详见 [C-04](../conclusions.md)。
-- **查询生成有三条路线，但没有头对头。** GGC 选择性纠错（MCQA 答案集匹配 90.23→98.33，全量纠错 92.34）；NLKGQ 完整 OWL 进上下文（DBLP-QuAD 3.1 89.9 Match/81.3 Exact）；KGVoyager 无 ontology 的 agentic navigation（4 小 benchmark F1 +3.7pp，不是 4×）。详见 [querying](./querying/README.md)。`已核`（各自数字）/`推测`（综合）
+- **`[已撤回/历史]` 受监管支线**：原 Grid Agents 已于 2026-11-11 撤回，相关数字与契约作历史架构设计线索，不再作为现役实证。
+- **静态语义投影有强习性反转风险（`03-L17` / `E-36`）**：在 5 基准 1,514 题正交消融中，把本体总结成静态 prompt 语义层可帮提前放弃者减半放弃率（`+4.6pp`, `1.14×` 费），但会让强「调查者」模型自以为读过摘要而跳过工具查原表（停查回合准确率 **`68% → 31%`**，总费涨 **`1.86×`**，`2610.20959` `已核`）。投影索引须只给地址/join 键/歧义警告，不替模型做结论。
+- **两条不矛盾，差别不只在答案位置，还在投影什么。** 知识即答案 → 投影领域知识；答案要从语料检索 → 编译证据/检索；若模型极强且答案需调工具现场查表，静态文本摘要投影反而诱发跳过工具。`已核`/`推测`。详见 [C-04](../conclusions.md) / [E-36](../conclusions.md)。
+- **Text2SPARQL 现役支柱（`E-21`）**：原 NLKGQ/KGVoyager 已撤回不再混排；现役支柱为选择性纠错（GGC：MCQA 答案集匹配 90.23→98.33，全量纠错 92.34）与生产级 **VoID 编译读路径门控**（`sib-swiss/sparql-llm`，`expasy.org/chat` 生产用，零推理先查前缀/类谓词）。详见 [querying](./querying/README.md)。`已核`
 
 ## 三种供给形态
 

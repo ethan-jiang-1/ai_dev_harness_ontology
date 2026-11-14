@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ2, RQ4]
 ---
 
@@ -53,6 +53,14 @@ rq: [RQ2, RQ4]
 | trustgraph（开源） | 读路径 SHACL-AF 策略过滤；写路径 commit gate 仍无 | 已入档 | 验证 fail-open 与对象方向；判断读/写是否两个时刻 |
 | ontology-rag-firewall（cloudbadal007） | OWL/SHACL 防火墙验合同条款、拦 agent 动作；read-path/checker 候选 | signal（G2 单作者、G3 无独立采用；11 star/2 fork） | 不建卡；read-path 第二实现候选，待独立采用再过门 |
 | OPA（开源） | 通用策略引擎；补访问控制策略层；不解析本体/不消费 Glyph 标签 | 已入档（adjunct） | 接 label→policy、冲突/审计测试 |
+| SafeMCP（2606.01991，ACL '26） | MCP 工具暴露面裁剪与安全本体前置引导 | 已入档（admitted） | 与 cedar-for-agents/Formal RV 做硬/软护栏对照 |
+| Formal RV Agents（2610.09793，CCS '26 WS） | 时序 RV 引擎 + `call ∧ answer` 因果绑定（94–99%→0%） | 已入档（admitted） | 回写动作闸门时间戳与污点前提 |
+| Refusal Transfer（2610.28982，NeurIPS '26） | 证明模型权重拒绝在 tool 模式下坍塌；强调用外部机制 | 已入档（admitted） | 作“禁用提示/表征充当护栏”机理下限 |
+| cedar-for-agents（CNCF 开源） | MCP Schema 编译为 Default-Deny Cedar 策略 + SMT 对比 | 已入档（admitted，已读代码） | 联网环境补跑 `cargo test` 与扩展性基准 |
+| PolicyKG（2611.x） | 动态策略知识图谱约束安全边界 | signal（仅单预印本，缺独立采用与可复现评测） | 不建卡；待顶会或独立代码采纳 |
+| Not Self-Decidable（理论边界） | 单靠自然语言/自检不可判定的运行时策略范围 | signal（概念/边界线索，缺开源或实证对照） | 不建卡；可与 Refusal Transfer 互作边界注 |
+| permitio/cedar-agent | HTTP 封装的 Cedar 代理网关 | G1/G2 不过（近 180 天无窗口内活跃维护） | 不建卡（已由官方 `cedar-for-agents` 覆盖） |
+| 历史边界预印本（2605.15184 / 2512.05594） | 早期工具安全策略工作 | G1 不过（首公开早于 2026-06-01） | 不建卡 |
 
 ## 入档判据
 

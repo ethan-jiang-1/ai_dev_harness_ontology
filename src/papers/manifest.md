@@ -1,15 +1,15 @@
 ---
-updated: 2026-11-12
+updated: 2026-11-14
 ---
 
 # 论文清单
 
-**12 篇过门 / 18 篇移出**（2026-11-11 按 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 全量重审）。这是全仓唯一的论文登记处。
+**19 篇过门 / 18 篇移出**（2026-11-11 按 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 全量重审；2026-11-14 补缺新增 7 篇过门 arXiv + 4 篇 probation 复核）。这是全仓唯一的论文登记处（非 arXiv 会议论文 `IndusSpec-KG` 按规则入 [web 台账](../README.md#6-台账)）。
 
-> 旧口径“28 篇（20 基础 + 4 扫描 + 4 补给）”“历史语料不回填”已作废。判定与理由见 [来源清除审计](../../meta/audits/2026-11-11-source-purge.md)。
-> 8 篇 `admitted`、4 篇 `admitted (probation)`；probation 到 **2027-05-11** 补不到第二信号就移出。
+> 旧口径“28 篇”“历史语料不回填”已作废。判定与理由见 [来源清除审计](../../meta/audits/2026-11-11-source-purge.md)。
+> **12 篇 `admitted`、7 篇 `admitted (probation)`**；probation 到 **2027-05-11**（新增 2027-05-14）补不到第二信号就移出。
 
-## 过门（12）
+## 过门（19）
 
 | # | 准入 | arXiv | 短标题 | 页 | 归位 | 文件 | 卡片 | 消化 |
 |---|---|---|---|---|---|---|---|---|
@@ -25,6 +25,13 @@ updated: 2026-11-12
 | 10 | admitted | 2611.03743 | EvoMemState | 30 | 04/memory | [pdf](./2611.03743-evomemstate/2611.03743-evomemstate.pdf) | [✓](./2611.03743-evomemstate/card.md) | [✓](./2611.03743-evomemstate/digest.md) |
 | 11 | admitted | 2606.15384 | CoeusBI | 12 | 06/feasibility | [pdf](./2606.15384-coeusbi/2606.15384-coeusbi.pdf) | [✓](./2606.15384-coeusbi/card.md) | [✓](./2606.15384-coeusbi/digest.md) |
 | 12 | admitted | 2609.27257 | UniDataAgent | 4 | 06/feasibility | [pdf](./2609.27257-unidataagent/2609.27257-unidataagent.pdf) | [✓](./2609.27257-unidataagent/card.md) | [✓](./2609.27257-unidataagent/digest.md) |
+| 13 | admitted | 2606.01991 | SafeMCP | 25 | 01/action-gate | [pdf](./2606.01991-safemcp/2606.01991-safemcp.pdf) | [✓](./2606.01991-safemcp/card.md) | [✓](./2606.01991-safemcp/digest.md) |
+| 14 | admitted | 2607.18754 | AgentDebugX | 10 | 06/failure-attribution | [pdf](./2607.18754-agentdebugx/2607.18754-agentdebugx.pdf) | [✓](./2607.18754-agentdebugx/card.md) | [✓](./2607.18754-agentdebugx/digest.md) |
+| 15 | admitted (probation) | 2608.07530 | NL2SHACL-Bench | 18 | 05/generation | [pdf](./2608.07530-nl2shacl-bench/2608.07530-nl2shacl-bench.pdf) | [✓](./2608.07530-nl2shacl-bench/card.md) | [✓](./2608.07530-nl2shacl-bench/digest.md) |
+| 16 | admitted (probation) | 2609.12002 | Trust LLM Judges | 16 | 02/checker | [pdf](./2609.12002-trust-llm-judges/2609.12002-trust-llm-judges.pdf) | [✓](./2609.12002-trust-llm-judges/card.md) | [✓](./2609.12002-trust-llm-judges/digest.md) |
+| 17 | admitted | 2610.09793 | Formal RV Agents | 14 | 01/action-gate | [pdf](./2610.09793-formal-rv-agents/2610.09793-formal-rv-agents.pdf) | [✓](./2610.09793-formal-rv-agents/card.md) | [✓](./2610.09793-formal-rv-agents/digest.md) |
+| 18 | admitted (probation) | 2610.20959 | Same Context Data Agents | 36 | 03/projection | [pdf](./2610.20959-same-context-data-agents/2610.20959-same-context-data-agents.pdf) | [✓](./2610.20959-same-context-data-agents/card.md) | [✓](./2610.20959-same-context-data-agents/digest.md) |
+| 19 | admitted | 2610.28982 | Refusal Transfer | 18 | 01/action-gate | [pdf](./2610.28982-refusal-transfer/2610.28982-refusal-transfer.pdf) | [✓](./2610.28982-refusal-transfer/card.md) | [✓](./2610.28982-refusal-transfer/digest.md) |
 
 ## 移出（18）
 
@@ -53,8 +60,8 @@ updated: 2026-11-12
 
 | 项 | 状态 |
 |---|---|
-| 12 篇 ID 有效、PDF 可下载 | 已核（2026-11-07 / 2026-11-09 / 2026-11-12） |
-| 12 篇标题与首页一致 | 已核（PDF 首页标题比对） |
-| 12 篇建卡 + digest | 全部；深度见各卡 |
+| 19 篇 ID 有效、PDF 可下载 | 已核（2026-11-07 / 2026-11-09 / 2026-11-12 / 2026-11-14） |
+| 19 篇标题与首页一致 | 已核（PDF 首页标题比对） |
+| 19 篇建卡 + digest | 全部；深度见各卡 |
 | 18 篇移出 | 已核（2026-11-11）；原文在 git 历史 |
-| 准入判定 | 8 admitted + 4 probation；依据见 [审计](../../meta/audits/2026-11-11-source-purge.md) 与各自卡 |
+| 准入判定 | 12 admitted + 7 probation（前 4 篇已于 2026-11-14 OpenAlex/venue 复核）；依据见 [审计](../../meta/audits/2026-11-11-source-purge.md) 与各自卡 |

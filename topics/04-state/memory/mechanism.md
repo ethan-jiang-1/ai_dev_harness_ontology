@@ -160,8 +160,14 @@ FIRME 的本体是最小固定形态：product/topic 两类 + `CONTAINS`/`PARENT
 - **无评分器时 reasoning state 的收益未验证。** GRPO 要答案/评分器；固定 self-reflection 的初步结果甚至可能帮倒忙（50.5→48.9），说明「没有训练信号的 state」不必然优于不做。
 - **两篇的合体没被验证。** FIRME 是金融跨期 ER，EvoMemState 是个人助手基准；「registry + 两层状态」是本页拼的，没有同口径实验（`推测`）。
 
+### 生产记忆引擎边界与压缩隔离（2026-11-14 补证，E-36 / 04-L8 / 04-L9）
+
+- **`topoteretes/cognee` 实码边界（`已核` 源码，时延 `未测`）**：`ONTOLOGY_MODE=strict` 仅调用 `ensure_ontology_usable_in_strict_mode` 检查本体解析非空，并在 `_canonicalize_extracted_graph` 里以 `RDFLibOntologyResolver.find_closest_match` 核对抽取节点是否属于「类 OR 实例」表、丢弃未匹配节点；**完全不校验关系边谓词与 `rdfs:domain`/`range`/cardinality/disjointWith，也不阻止原始文本 chunks 落进向量检索库**。真正入图公理拦截须外接 `pySHACL`（[02 checker](../../02-judgment/checker/README.md)），否则「开 strict」会制造假安全感。
+- **工作记忆压缩隔离（`2610.20959`，单基准 `probation`）**：当长视野智能体启用增量摘要压缩时，静态语义层/连接键必须安置在压缩重写窗口之外（`immutable_ontology_contract_anchors`），否则压缩反复抹除上下文导致重复重查；S+C 隔离把 `>100` 步死循环由 9pp 降至 6pp、调用膨胀由 4.1× 降至 3.0×、掉接地分由 -6pp 降至 <1pp。
+
 ## 关联
 
 - [FIRME digest](../../../src/papers/2610.40482-firme/digest.md)
 - [EvoMemState digest](../../../src/papers/2611.03743-evomemstate/digest.md)
+- [Same Context digest](../../../src/papers/2610.20959-same-context-data-agents/digest.md) · [cognee digest](../../../src/open-source/topoteretes-cognee/digest.md)
 - [findings](./findings.md) · [frontier](./frontier.md)

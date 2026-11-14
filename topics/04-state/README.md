@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-09
+updated: 2026-11-14
 ---
 
 # 04 状态派：怎么让它记得对
@@ -31,6 +31,7 @@ updated: 2026-11-09
 - **身份先于内容，但 alias 不是无条件主增量。** registry 锚定是身份主题唯一的一手评估证据（无「完全不做身份对齐」对照）；alias 复用是在 registry + 语义兜底之上的已测增量——final-period CMR +7.8–12.1 pp、human-audit CMR +9.0–16.5 pp（4 settings；`已核` 增量 / `推测` 主增量）。false merge 会把后续同名观察路由到错误 anchor，但「长期污染」幅度未测、无自动回滚（`推测`）。详见 [identity](./identity/README.md)。
 - **增益在「会用」，不在「检索更多」。** EvoMemState Complete Retrieval 85.6%（MemoryBank 86.4%，相当），但 Acc@complete 只有 70.8%（LoCoMo-Refined，同基准最强 baseline +11.5）/ 68.5%（MemSyco，+31.2）；两个数分属不同基准，不可相减。`已核` 详见 [memory/F4](./memory/findings.md)。
 - **评估分三层，Reasoning State 不是形式保证。** CMR、human audit、抽取保真/round-trip 不能互相替代（`已核` 分层 / `推测` 不可互替）；推理状态是自然语言/结构化规则，不可形式验证（`已核`）。详见 [memory/F3](./memory/findings.md)、[F5](./memory/findings.md)。
+- **生产引擎把 `strict` 当实体词表过滤，而非公理闸门（[04-L9](./claims.md)）。** `topoteretes/cognee` 源码核实：`ONTOLOGY_MODE=strict` 仅对节点核对「类 OR 实例」词表，**不查边谓词、`domain/range`/基数/互斥公理，也不拦截原生 chunks 进向量库**（`已核` 源码，运行时延 `未测`）。若必须开工作记忆压缩，须把静态本体/连接键放在压缩重写窗之外防重复重查死循环（`2610.20959` S+C，`已核` 单基准 probation）。
 
 ## 两种克制的做法
 

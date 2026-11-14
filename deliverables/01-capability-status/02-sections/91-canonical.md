@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 parent: ../README.md
 ---
 
@@ -12,16 +12,16 @@ parent: ../README.md
 
 | 项 | 值 | 说明 |
 |---|---|---|
-| 能力行 | 14 | 10 行有 admitted 源 + 4 行 gap；[map §2.2](02-map.md#22-一张表) / [§2.2b](02-map.md#22b-gap待新源4-行) |
+| 能力行 | 14 | 11 行有 admitted 源 + 3 行 gap（#6 可逆性支仍注 W-03）；[map §2.2](02-map.md#22-一张表) / [§2.2b](02-map.md#22b-gap待新源3-行) |
 | A 可先落地 | 3 | #1 点位语义（K1）、#9 OBDA、#10 离线/CI SHACL |
-| B 可试点 | 4 | #2 投影、#3 编译、#7 记忆、#8 读路径 |
+| B 可试点 | 5 | #2 投影、#3 编译、#6 外部动作闸（Cedar/MFOTL）、#7 记忆、#8 读路径 |
 | C 只能设计 | 2 | #13 落盘、#14 确定性 |
 | 非本体（参照） | 1 | #12 审批/多模式分配 |
-| gap / 待新源 | 4 | #4 证据契约、#5 checker、#6 动作闸、#11 推理期；原锚 withdrawn |
+| gap / 待新源 | 3 | #4 证据契约、#5 checker、#11 推理期；原锚 withdrawn（另 #6 可逆性支留 W-03） |
 | 期待 | 9 | X1–X9（[acceptance §5.2](05-acceptance.md#52-期待与数据需求验收规格)） |
 | 知识条件 | 5 | K0–K4；01 主路径 K0–K2；**论文代号，非标准**；见 [K 页](92-k-ladder.md) |
-| 10 个活跃行的证据等级 | 已核 4 / 代码 4 / 模拟 1 / 设计 1 | 不含 4 个 withdrawn→gap 行 |
-| 跨派结论 basis | 20 | E-01–E-20；仓库共 27 条、9 条 withdrawn；01 主路径只引仍 admitted 的 E |
+| 11 个活跃行的证据等级 | 已核 5 / 代码 4 / 模拟 1 / 设计 1 | 不含 3 个 withdrawn→gap 行 |
+| 跨派结论 basis | 25+ | E-01–E-25、E-27、E-33–E-36；01 主路径只引仍 admitted 的 E |
 | W 编号 | 7 行（W-07 不在本份用） | W-07（SFE-O）见 [02 canonical §1.1](../../02-engineering-playbook/02-sections/91-canonical.md#w-table) |
 | 反向条目 | 2 | [boundaries §4.3](04-boundaries.md#43-反向在已测条件下不要做)；另 3 条原锚撤回，列“待新源”不作 D |
 | 不能当前提 | 6 | [boundaries §4.2](04-boundaries.md#42-还不能当工作前提) |
@@ -42,7 +42,7 @@ parent: ../README.md
 | X2 | 知识投影文本 vs 点位语义 | ≥ +5pp；≤60k 字符 | E-12 | 停在点位语义 |
 | X3 | 编译 | `p_h` 的 95% CI 下界 > `p_min = 2% + c/(0.929Q)`；p95 不超预算 | E-08/E-14 | 不编译；先 shadow 量 `p_h`（smoke 100–200，判门 1,600–2,000；[标定](../../../topics/03-knowledge/compilation/mechanism.md#p_h-calibration)） |
 | X4 | checker | **待新源；原门槛作废** | E-02 withdrawn | 先找新源；不设门槛 |
-| X5 | 动作闸 | **待新源；原门槛作废** | E-04/E-13 withdrawn；E-15 仅参照 | 先找新源；不上硬 veto |
+| X5 | 动作闸 | Cedar Default-Deny + MFOTL 时序与 `call ∧ answer` 因果绑定（落齐 `timestamp/approval`）；可逆性支仍 W-03 | E-34/E-35；E-15 参照 | 缺审批字段 BFR 高或未绑定返值 → 禁直接硬阻 |
 | X6 | 记忆 | CMR 或 Acc@complete ≥+10pp；merge precision ≥90%（**90% 是预登记线，`推测`**） | E-05/E-17 | 不做 registry |
 | X7 | 读路径 | object 方向 0 泄漏 | E-20 | 标单实现；不当授权 |
 | X8 | 写路径 | false-defer ≤20%；审计可追 | 无实现（gap） | 只做设计 |

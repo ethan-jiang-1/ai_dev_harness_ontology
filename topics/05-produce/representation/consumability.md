@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ2, RQ5]
-evidence: [E-12]
+evidence: [E-12, E-20, E-25]
 ---
 
 # 可消费性：三关记录，不是产物属性
@@ -96,7 +96,7 @@ evidence: [E-12]
 
 **不能证明**：
 
-- **能加载 ≠ 可用**：`parsed=true` 只到语法；S4（endpoint 假阳性）、S6（无 target 静默）都可能在「加载成功」后发生。
+- **能加载 ≠ 可用**：`parsed=true` 只到语法；S4（endpoint 假阳性）、S6（无 target 静默）都可能在「加载成功」后发生。[NL2SHACL-Bench](../../../src/papers/2608.07530-nl2shacl-bench/digest.md)（ISWC 2026 `probation`）进一步从生态与 LLM 产物证实了 S6 与词表假阳性：`>120` 个野生公网 SHACL 仓绝大多数因缺配套本体/残缺被淘汰，前沿模型生成的 SHACL 虽语法 86.8–100% 过关，仍普遍存在 `sh:condition`/`sh:if` 假谓词（须 `Vocab-VR` 拦截）及 `sh:targetClass` 选空（须配反例 + 目标命中计数检查 `targeted > 0` 与 `pySHACL` / `SHACL-SHACL` 元校验 [pySHACL digest](../../../src/open-source/rdflib-pyshacl/digest.md)）。
 - **文档质量 ≠ 可消费**：OntoDoc 的 completeness、CASTON 的专家接受率，都没有下游任务。
 - **单域 ≠ 跨域**：SFE-O 一个萃取域；CASTON 单一本体/公理类型；fixture 5 表/13 列。
 - **三关过 ≠ 生产**：没有真数据误报率、延迟、权限、规模、版本回滚。

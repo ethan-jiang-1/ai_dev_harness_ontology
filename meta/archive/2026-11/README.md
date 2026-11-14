@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-13
+updated: 2026-11-14
 ---
 
 # 2026-11 归档
@@ -49,5 +49,7 @@ updated: 2026-11-13
 | [2026-11-12-05-closeout-plan.md](./plans/2026-11-12-05-closeout-plan.md) | 10（原 05）收口计划 | 已执行 |
 | [2026-11-12-05-evidence-pool-plan.md](./plans/2026-11-12-05-evidence-pool-plan.md) | 10（原 05）证据池修复 | 已执行 |
 | [2026-11-12-05-gap-closure-plan.md](./plans/2026-11-12-05-gap-closure-plan.md) | 10（原 05）七条 gap 补齐 | 已执行 |
+| [2026-11-12-deliverable-ia-plan.md](./plans/2026-11-12-deliverable-ia-plan.md) | deliverables 01–04 IA 整改（索引/编号/语气；02/03 遗留转 B 轨 #3） | 已执行 |
+| [2026-11-14-content-gap-closure-plan.md](./plans/2026-11-14-content-gap-closure-plan.md) | 内容补强与高价值素材获取（7 篇新论文 + 1 EMNLP 网页卡 + 5 开源真执行 + probation 复核 + 全链路回写） | 已执行 |
 
 **保留原因**：这些文件记录了“当时为什么这么判”，对追溯有用；但其中的计数、链接与判断可能已被后续修复取代。

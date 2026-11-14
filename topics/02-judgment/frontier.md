@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ4, RQ5]
 ---
 
@@ -46,7 +46,9 @@ rq: [RQ4, RQ5]
 | 串联判定 / cascade 线 | 早期误报放大 | 待扫描 | 用检索式 3 |
 | LOGicalThought（2510.01530） | 逻辑本体接地；四基准 +11.84% | G1 不过（2025-10 首公开） | 不建卡；方向并入 checker 校准线 |
 | CORE-LLM-Bench（Zenodo 2026） | 受控神经符号基准；9,048 QA 实例 | 待核 G1/G3 | 先核发表日期与独立信号 |
-| Can We Trust LLM Judges（2609.12002） | judge 能力相关偏差 + 多 judge 校准 | 待扫描 | 读摘要；先过五门 |
+| Can We Trust LLM Judges（2609.12002） | judge 能力相关偏差 + 多 judge 校准 | 已入档（probation） | 等 6 个月后复核顶会接收/独立引用，决定是否转正 |
+| pySHACL（RDFLib 开源） | W3C SHACL 参考引擎；确认两态 `conforms` 会掩盖 `targeted=0` | 已入档（admitted，已读代码） | 独立环境补跑 `test_sht_validate.py` 测大图推理延迟 |
+| zazuko/rdf-validate-shacl | 纯 JS SHACL 校验器 | G1/G2 不过（近 180 天无窗口内活跃维护） | 不建卡（已由 `pySHACL` 覆盖标准引擎行为） |
 | Automating OntoClean Verification | 本体验证自动化 | 待扫描 | 与 10 共享 |
 
 ## 入档判据

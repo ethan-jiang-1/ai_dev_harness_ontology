@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 section: gaps
-evidence: [E-01, E-04, E-12, E-18, E-20]  # E-04 withdrawn
+evidence: [E-01, E-12, E-18, E-20, E-21, E-34, E-35]  # E-04 withdrawn
 ---
 
 # 缺口：M1–M5 与下一步
@@ -33,9 +33,9 @@ evidence: [E-01, E-04, E-12, E-18, E-20]  # E-04 withdrawn
 | 项 | 状态 | 说明 |
 |---|---|---|
 | 同本体跨位置对照 | 未找到 | 现有来源没有「同一本体、不同位置、同一度量」的对照；E-12 只覆盖形态，E-04（已撤回）只覆盖机制内消融 |
-| false-veto 标注 | 未做 | E-04 撤回（W-03）；blocked 标签待新源 |
-| commit 写路径实现 | 未找到 | 四个开源项目没有单次写授权；commit-gate 概念架构是设计 |
-| 第二个 read-path 实现 | 未找到 | 只有 trustgraph；`read-path` 保持轴外 |
+| false-veto 标注 | 部分缓解/子支未闭 | E-34/E-35 已确立外部 Cedar/MFOTL 门（AgentDojo BFR 44%→24%）；POLAR 可逆性子支 E-04 仍撤回（W-03），通用生产 blocked 标签待补 |
+| commit 写路径实现 | 未找到 | 已入库开源项目仍无单次写授权；commit-gate 概念架构是设计 |
+| 第二个 read-path 实现 | 跨子路径已补（跨路线未比） | 已补 `sib-swiss/sparql-llm`（VoID schema 路由，E-21）；post-filter 仍只有 trustgraph，无同构基准跨路线排序 |
 | 中间产物机制 | 未找到 | C/E/F/G 四类没有 `●`；G 不是唯一；附录 §3.5.2 是开放问题 |
 | 跨运行确定性 | 未做 | 只有设计；E-17 是跨轮，不是跨运行 |
 
