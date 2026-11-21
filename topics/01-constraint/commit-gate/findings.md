@@ -14,6 +14,10 @@
 | F5 | 授权有读路径实现（策略过滤），写路径 commit gate 仍无 | 已核（代码） |
 | F6 | 读路径策略执行是 fail-open：SPARQL 异常/缺字段即放行 | 已核（代码） |
 | F7 | 读路径过滤只删 subject 侧三元组，object 方向可能泄漏 | 已核（代码） |
+| F8 | 读路径有三个执行点（post-filter/rewrite/scan），粒度与默认失败方向不同 | 已核（代码+EXP） |
+| F9 | 系统边界确定性分流（83%/72%）+ 投机暂扣可把 AgentDojo ASR 从 47.0% 压到 2.7% 且保持 85.1% 良性效用（≥2 并发暂扣效用从 90%→62%） | 已核（论文+代码，E-39） |
+| F10 | 凭证隔离适配器+只追加账本可 100% 校验工件哈希重放与合成 DAG，但公开系统原生凭证证明为 0%，且粗粒度免审旁路规则会使 `W-Tran` 条件分歧达 ~42%–63% | 已核（轨迹重建，probation，E-39） |
+| F11 | 存储原子事务（`Oxigraph`）与同进程写收据（`altk-evolve` `PreparedWrites`）不替代外部凭证隔离，仅当边界外置闸前置时才构成完整写防护 | 已核（代码） |
 
 > `F` 只放判断；接口/字段/成本/stop/替代方案的工程口径放在 [mechanism](./mechanism.md) 的「工程发现 1–4」，不新增 `F` 编号。
 
@@ -80,3 +84,23 @@
 - **含义**：E-23 的「单实现」限定只指 SHACL-AF post-filter；不要把它读成「read-path 只有一个实现」。共同缺口是评测协议，不是再找引擎。
 - **来源**：[read-path §3/§7](./read-path.md)；EXP-001。
 - **EXP-002（2026-11-11）**：sparql-guard 10 用例实跑 **7 pass + 1 fail-closed + 1 defined anonymous + 1 alias leak + 1 partial，0 false-block**；trustgraph / holosdb 未跑产品，用代码忠实复刻（`exp002-replicas.mjs`）：trustgraph 5 leak + 1 conditional + 1 partial；holosdb 1 alias leak + 4 undecidable。alias leak 是策略建模边界，不是 rewrite bug。
+
+## F9 · 系统边界确定性分流 + 投机暂扣（KAIROS）
+
+- **判断**：把监护器放到闭源 Agent 的系统边界（FS 挂载 + HTTP 代理），先以不调模型的精确来源策略直接放行多数正常请求，只把无法溯源/不可逆效应投入带回执的投机 `Hold`，能在保住良性效用的同时拦截间接注入。
+- **数字与条件**：AgentDojo（GPT-4.1）ASR `47.0%→2.7%`（Banking/Workspace `0%`）、`Ub 85.1%`、`U 69.5%`、`NRP 82.8`；禁用暂扣直上严苛即时拦截使 `Ub` 跌至 `42.7%`；AgentDyn 上 ASR `37.8%→1.7%`，跨 `1` 个暂扣效应保 `90%` 效用，跨 `≥2` 个降至 `62%`；AutoDojo 自适应攻击 ASR `52.4%→8.8%`；边界自身延迟 `9.62ms/周期` FS、`1.15ms` 代理。
+- **边界**：精确值来源匹配不跟踪经编码/压缩刻意混淆的载荷（威胁模型排除）；外部任务授权文档受注入仍可骗过语言模型 Oracle（AutoDojo `8.8%` 残余）；具体适配器规则按底层 syscall 粒度手写。
+- **来源**：[KAIROS digest](../../../src/papers/2610.18457-kairos/digest.md) §4–§5（`admitted`，`UzL-ITS/Kairos`）。
+
+## F10 · 凭证隔离账本与免审规则的分歧陷阱（Guarded Commits）
+
+- **判断**：把人类审批升级为工作流内只追加决议记录、回收 Agent 环境变量外写凭证、由独立适配器检验四重绑定（DAG 路径覆盖 + 账本前缀 + 策略版本 + 内容寻址 `artifact_hash`），才构成不欺骗的提交谓词。
+- **数字与条件**：`999/999` 合成 DAG 计划校验准确率 `1.000`；`271,035` 条公开轨迹中凡有工件者哈希重放匹配 `1.000`（`252,386/252,386`），但**原生加密凭证 proof 占比 `0%`**；仅缓存+规则免审在 `W-PR` 仅 `0.1%` 总分歧，在公开翻译发布 `W-Tran` 却达 **`10.6%`**（条件分歧 **`~42%–63%`**）。
+- **边界**：纯历史轨迹重建 + 合成验证器（`probation`），未测活体工作流真实延迟与人类审核疲劳；适配器验的是「批准路径与工件一致」，不保证审阅人或治理政策自身无错。
+- **来源**：[Guarded Commits digest](../../../src/papers/2610.00037-guarded-commits/digest.md) §4–§5。
+
+## F11 · 存储事务与同进程写收据不足以单独成闸
+
+- **判断**：`Oxigraph` `Store::start_transaction()/commit()` 保证存储三元组原子落盘，`read_only` 开关物理拒写 HTTP Update；`altk-evolve` `PreparedWrites` 凭 SHA-256 收据加锁内禁调 LLM 防常规误绕过——但源码实核前者无策略/语义裁决、后者防不住同进程恶意越权调用私有 `_authorize`。
+- **等级**：已核（代码；测试/延迟未测）。
+- **来源**：[oxigraph digest](../../../src/open-source/oxigraph-oxigraph/digest.md) §3–§6 · [altk-evolve digest](../../../src/open-source/agenttoolkit-altk-evolve/digest.md) §3–§6。

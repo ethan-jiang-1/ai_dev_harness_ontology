@@ -15,6 +15,8 @@
 | F6 | 覆盖闸先于效果：未知 IRI >20% 停；检索率 <50% 先修检索 | 工程门 `推测` |
 | F7 | 成本：1–2 人日/本体、1–2 人周 reasoner 集成；grounding 校准工期论文未给 | `推测` |
 | F8 | 预算口径：8,192 全方法统一；262k 仅 i-MedRAGdoc(Qwen)；32k 未测 | 推测（源已移出，口径参考） |
+| F9 | 运行期变量 `bind` + `compute/infer` 异构 DAG 把 8B 模型拉到 73.68 分 / GR 87.61%；单刷 GR 可至 95.01% 而任务跌至 37.78，必须 `Accuracy ∧ GR` 双门限 | 已核（论文实验，E-37） |
+| F10 | EM 正解轨迹仍含 19.6–55.1% 过程无据错误；0.5B 三图抽词 + 六态确定性规则表（`min s_f ≥ 0.60`）离线 `F_6` 胜 GPT-4.1-mini 15–35pp、方差 ≤±0.6，但在刚性 ReAct 槽硬注模板会降分 | 已核（论文实验，probation，E-37） |
 
 ## F1 · 显式接地整体最优
 
@@ -77,3 +79,17 @@
 - **含义**：跨预算比 token/call 只能说明长上下文方案更贵；同预算只能比准确率。把 96.7k/22 calls 写成 8k 对照，是把两个口径拼在一起。
 - **边界**：digest 提「8k/32k/262k 下结论不同」，但 32k 无实测数字——属外推（`推测`），不能当论文结论；8k 也只是 Llama 上限、不是任务最优预算（`推测`）。
 - **来源**：§6.1（context 设置）、§6.2（token/call 对比）；Appendix A Cost；Table 1；digest §5 第 3 条、§6.1 第 8 条。
+
+## F9 · 运行期强绑定 DAG 与双门限（VeriGraph）
+
+- **判断**：不再靠模型输出自评接地等级，而是要求运行时环境校验 `bind` 引用的内存变量/快照 ID 确已存在，并用 `compute/bind/infer` 构造可达性证据 DAG。
+- **数字与条件**：4 项数据分析基准（TableBench / DABench / DSBench / DAB-Step）聚合：`VeriGraph-8B` Overall **`73.68`**、GR **`87.61%`**（对比 GPT-5.4 `72.01 / 78.52`、Claude-4.5-Opus `73.22 / 73.57`、Qwen3-8B `62.35 / 59.52`）；DAB-Step 因序列化图报告吃 LLM 文风 Judge 惩罚（Format/Content `3.31/3.56` vs Direct `4.82/4.85`）。消融 `w/o Traj SFT` 得 GR `95.01` 但 Overall 崩至 `37.78`（TableBench `6.22`）；`outcome-only RL` GR 回跌至 `76.46` / Overall `65.35`。
+- **边界**：仅在表格与文档数据分析微调骨干（4B/8B/14B）验证，不微调的黑盒闭源 API 退回 `Prompt-Veri`；推导 edge 验边器自身仍有小概率误放。
+- **来源**：[VeriGraph digest](../../../src/papers/2606.16603-verigraph/digest.md) §3–§5（`admitted`）。
+
+## F10 · 外置三图抽词与六态比对揭示正解幻觉（GraphRail）
+
+- **判断**：将搜索推理过程拆解为「问题需求 `G_Q`、时序证据 `G_{D<t}`、推理断言 `G_{T_t}`」，仅让 `0.5B/4B` 小模型抽 `(h,r,o)` 三元组，由确定性代码按 `min(s_h,s_r,s_o) ≥ 0.60` 裁决 `Conflict / Unsupported / Grounded / Unused / Open / Missing`。
+- **数字与条件**：Search-R1 仅看 EM 正确子集，过程无据错误率达 **Hotpot `19.6%` / 2Wiki `55.1%` / MuSiQue `43.7%`**；离线 9 组对比下 `0.5B` 召回 `85.4%–97.2%`、`F_6` 超越 `GPT-4.1-mini` **15–35pp**，温度 1.0 下 5-seed 标准差仅 `0.4–0.8`（vs Self-RAG `±7.9`）；解码约 `1,503` token / `1.18–1.28s`。在线直接把固定模板拼回 ReAct `Observation` 导致 Hotpot `42.0→39.0`、2Wiki `42.8→39.8`。
+- **边界**：`probation` 预印本；仅验证公开英文维基多跳 QA，且语义向量对精细数字/代码标识符敏感度未测。
+- **来源**：[GraphRail digest](../../../src/papers/2611.06662-graphrail/digest.md) §4–§5。

@@ -28,6 +28,7 @@ evidence: [E-21]
 - **VoID 编译式读路径校验（2026-11-14 新增，`03-L18`）。** 生产端点 [sparql-llm](../../../src/open-source/sib-swiss-sparql-llm/digest.md) 不在运行期跑重型推理，而是把端点 VoID 分区编译成类/谓词字典与 ShEx，在发送查询前由 `validate_sparql_with_void` 自动补全前缀、拦下幻觉 URI/非法谓词方向并把可读错因回传自修；`已核`（代码+`expasy.org/chat` 生产，运行时延迟 `未测`）。
 - **`[已撤回/历史]` NLKGQ / KGVoyager**：原源已撤回，F2/F3 效应量仅保留历史比对注记，不参与现役结论或排序。
 - **按资产条件选，不按总分排。** 现役路线（GGC 选择纠错 / VoID 编译门控 / OBDA SQL 重写）各自资产前提不同，无法跨盘对比。[compare](./compare.md)
+- **底层图存储无锁快照与 Qlever 的角色区分（2026-11-14 源码审计）。** [oxigraph/oxigraph](../../../src/open-source/oxigraph-oxigraph/digest.md)（`2,043★` Rust RDF 1.1/1.2，也是 `open-ontologies` 底层存储）通过 `Store::snapshot()` 保证多跳 SPARQL 检索在同一快照下零并发脏读干扰，并支持 `read_only` 物理端口隔离与 ACID 更新事务——但它和 `Qlever` 一样本身不执行 OWL/SHACL 语义裁决（须由上游 `sparql-llm` / SHACL 引擎补齐）。`已核（代码）`
 
 ## 文件地图
 

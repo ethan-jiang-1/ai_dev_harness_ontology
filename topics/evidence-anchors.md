@@ -119,6 +119,41 @@ scope: evidence-anchors
 - **不能证明**：全套 `cognee` Neo4j/LanceDB 生产延迟；语义层工具化检索后的全模型交互收益。
 - **适用**：03 projection；04 memory；01 boundaries。
 
+## E-37
+
+- **承重数/条件**：`VeriGraph-8B`（`admitted`）4 个数据表格分析基准 Overall `73.68 / GR 87.61%` vs GPT-5.4 `72.01 / 78.52`、Claude-4.5-Opus `73.22 / 73.57`、Qwen3-8B `62.35 / 59.52`、Qwen3-32B `70.98 / 71.95`；消融 `w/o Traj SFT` 整体 `37.78`（TableBench `6.22`）但 `GR 95.01%`；`outcome-only RL` `65.35 / GR 76.46`；DAB-Step Format/Content `3.31/3.56`，训练耗时 ~`1.3×` outcome-only。`GraphRail`（`probation`）中 Search-R1 EM 正确子集仍含 `19.6%`（Hotpot）/ `55.1%`（2Wiki）/ `43.7%`（MuSiQue）无据或冲突错误；`0.5B` 分类器 + 6 状态表召回 `85.4%–97.2%`、`F_6` 超越 `GPT-4.1-mini` `15–35pp`（5-seed SD `±0.4–0.8`，均开销 `1,503` tok / `1.18–1.28s`），但接入在线 ReAct 重生成致准确度降 `3.0pp`（`42.0→39.0` / `42.8→39.8`）。
+- **digest 节**：[VeriGraph §4–§5](../src/papers/2606.16603-verigraph/digest.md) · [GraphRail §4–§5](../src/papers/2611.06662-graphrail/digest.md)
+- **不能证明**：开放域代码/多模态任务上运行期证据图零退化；在线即时阻断自动提升端到端问答得分。
+- **适用**：02 evidence；06 trace；交付物 `#4`/`R4`（从 gap 升为 `B 可试点`）。
+
+## E-38
+
+- **承重数/条件**：双开源 SHACL 引擎对照：`rdflib-pyshacl`（`df57bd4`，`admitted`）与 `TopQuadrant/shacl`（`6687b48`，`admitted`，Jena ARQ）在 `focusNodes.isEmpty()` 时均跳过约束；`TopQuadrant/shacl` 在 `produceFailuresMode` 生成 `DASH.FailureResult` 不进 `updateConforms()` 扫描（`ValidationEngine.java:430-445, 546-560`），存在失败仍返 `sh:conforms=true`（test 均未跑）。语义校验层面：`HRKG-HD`（ACL 2026 Findings，`probation`）LHD 均长 `644` tok / `LDS 29.39` / 长依赖密度 `0.60`，句级 `72.4 F1 / 74.3 ACC`、篇章 `66.1 / 68.0`、高长依赖桶 `77.5 / 79.4`（vs GCA `67.2 / 69.4`），去 RGAT 跌至 `48.2`，单样本 `1+5` 深模型采样算力高；叠加 `Trust LLM Judges (2609.12002)`（`probation`）表面扰动非线性失稳。
+- **digest 节**：[pySHACL §3–§5](../src/open-source/rdflib-pyshacl/digest.md) · [TopQuadrant/shacl §3–§6](../src/open-source/topquadrant-shacl/digest.md) · [HRKG-HD 卡](../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) · [Trust LLM Judges §4](../src/papers/2609.12002-trust-llm-judges/digest.md)
+- **不能证明**：低延迟在线全量语义判定可无脑替代人工；静态读码等同通过全部测试套件。
+- **适用**：02 checker；交付物 `#5`/`R5`（从 gap 升为 `B 可试点`）。
+
+## E-39
+
+- **承重数/条件**：`KAIROS`（`admitted`，开源 `UzL-ITS/Kairos`）OS/HTTP 边界延迟提交使 AgentDojo GPT-4.1 `ASR` `47.0%→2.7%`（Banking/Workspace `0%`，`Ub 85.1%` / `U 69.5%` / `NRP 82.8` vs Progent `69.2`、CaMeL `37.9`）；禁用 hold 使 `Ub` 跌至 `42.7%`；AgentDyn GPT-4o `37.8%→1.7%`（**`1` hold `90%` → `>=2` holds `62%`**）；AutoDojo `52.4%→8.8%`；`83%` 良性/`72%` 攻击走确定性快路径（FS `9.62ms`/轮、HTTP `1.15ms`/req，token 开销 `+17.7%` 良性/`+33.6%` 攻击），明确不防编码混淆外传。`Guarded Commits`（`probation`）在 `999/999` 治理 DAG 与 `252,386/252,386` 含构件轨迹复算一致（`W-Tran` 门禁总体分歧 `10.6%`、条件 `42%–63%`，原生凭证明细 `0%`）。开源 `oxigraph`（`78734be`）提供单 writer ACID 事务、`altk-evolve`（`2c28547`，`probation`）提供 `PreparedWrites` SHA-256 摘要与 `reconcile_decisions` 和解。
+- **digest 节**：[KAIROS §4–§5](../src/papers/2610.18457-kairos/digest.md) · [Guarded Commits §4–§5](../src/papers/2610.00037-guarded-commits/digest.md) · [Oxigraph §3–§6](../src/open-source/oxigraph-oxigraph/digest.md) · [altk-evolve §3–§6](../src/open-source/agenttoolkit-altk-evolve/digest.md)
+- **不能证明**：抵抗任意加密/语义变形后的外传载荷；真实企业生产多并发写延迟分布。
+- **适用**：01 commit-gate；04 memory 落盘一致性；交付物 `#13`/`R9`（从 `C` 升为 `B 可试点`）。
+
+## E-40
+
+- **承重数/条件**：`StepSafe`（`admitted`，开源 `StepSafe-4B/8B`）5 安全基准：`4B` `Acc 76.5 / mF1 76.5 / ASR 27.6 / Util 80.0 / J 53.0`，`8B` `77.2 / 77.2 / 21.7 / 74.8 / 54.4`（vs `StepGuard-4B 46.2`、`Qwen3-8B 35.9`、`Claude Sonnet 5 64.0`、`GPT-5.6 Sol 66.6`）；在 `1,260` 条不安全轨迹中精准在危害步 `h` 介入率 `29.3%`（vs SafePred `22.1%`），**`10.9%` 危害轨迹完全漏检**；评估基于离线前缀截断（`thinking ≤2048`）。与 E-34（MFOTL `52.4%` 提前报警、R-Judge `23.6%`）及 E-35（`9.8–65.7%` 越权）互补。
+- **digest 节**：[StepSafe §4–§5](../src/papers/2610.20960-stepsafe/digest.md) · [Formal RV §4](../src/papers/2610.09793-formal-rv-agents/digest.md) · [Refusal Transfer §4](../src/papers/2610.28982-refusal-transfer/digest.md)
+- **不能证明**：神经步级预警可替代外部强类型动作闸门；在线串联 Cedar/MFOTL 的联合端到端延迟。
+- **适用**：01 action-gate；交付物 `#8`/`R6` 协同补强。
+
+## E-41
+
+- **承重数/条件**：`oxigraph`（`78734be`，`admitted`）`Store::snapshot()` (`store.rs:349-361`) 提供无锁一致性读快照 + `start_transaction()→commit()` (`406-410, 1318`) 单 writer 序列化；`SLB`（E-07/E-09，`admitted`）`85%` traces 含推理复述、`163/1,791` 程序继承轨迹答案（错答 `0/19` 救回）；`altk-evolve`（`probation`）`reconcile_decisions` 拦 `entity_type` 改写/伪造来源及 `legal_hold` 覆写；`Controlled Variation Space`（`probation`）给 `s_i^- → B_i → G_i → s_i^+` Deterministic Envelope 与 `R_i^(r)` 概念模型（`0` 实验 runs）。
+- **digest 节**：[Oxigraph §3–§6](../src/open-source/oxigraph-oxigraph/digest.md) · [SLB §4](../src/papers/2611.02395-solver-like-behavior/digest.md) · [altk-evolve §3–§6](../src/open-source/agenttoolkit-altk-evolve/digest.md) · [Controlled Variation Space §4–§5](../src/papers/2610.06255-controlled-variation-space/digest.md)
+- **不能证明**：跨 `N` 次端到端重放的模型输出一致率或确定性闸门线上吞吐开销曲线（保持 `C 只能设计`）。
+- **适用**：04 determinism；交付物 `#14`。
+
 ## 维护
 
 1. 新增一条承重 E：先有 digest 节，再加本页；没有节就写 `gap`。

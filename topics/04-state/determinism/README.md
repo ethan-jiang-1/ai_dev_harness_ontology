@@ -1,24 +1,24 @@
 ---
-status: seed
-updated: 2026-11-08
+status: draft
+updated: 2026-11-14
 rq: [RQ3]
-evidence: [E-07, E-09, E-17] # 原 E-06 已于 2026-11-11 撤回
+evidence: [E-07, E-09, E-17, E-41] # 原 E-06 已于 2026-11-11 撤回
 ---
 
-# 时刻 6 · 跨运行
+# 时刻 6 · 跨运行：受控变体包络、快照隔离与过程等效性
 
-> **薄页（<2 篇独立来源）**：本页判断只作候选/边界，**不承担稳定判断**；引用时必须带「单来源」限定。
+> **2026-11-14 升级（`E-41`）**：此前本页仅凭 `SLB`（单次轨迹）和设计提案撑住边界，现已补入三路真实机制锚：**① [`Controlled Variation Space`](../../../src/papers/2610.06255-controlled-variation-space/digest.md)**（`probation` 概念包络模型：工作态与权威态隔离 + `π_i` 流程等效验收 + 防改测 `c7`）；**② [`oxigraph`](../../../src/open-source/oxigraph-oxigraph/digest.md)**（`admitted` 代码核实：`Store::snapshot()` 消除并发读取漂移）；**③ [`altk-evolve`](../../../src/open-source/agenttoolkit-altk-evolve/digest.md)**（`probation` 代码核实：`reconcile_decisions` 来源对账 + `PreparedWrites` 写前 SHA-256 收据）。目前仍缺**跨运行同任务重复试验的端到端实证通过率曲线**，故本能力在交付物仍定级 `C`（组件与边界就位、实证待补）。
 
 ## 状态
 
 | 项 | 值 |
 |---|---|
-| 已发现 | 3 条（本页） |
-| digest 吸收 | 4 条（SLB 零关联 / 形式语言方差 / EvoMem stop 门 / SLB TCO/决策线；见 [mechanism](./mechanism.md)） |
-| 未发现 / 开放 | 3 条（见下） |
+| 已发现 | **3 条原有判断 + 3 条物理组件/包络边界（`E-41`）** |
+| digest 吸收 | SLB 零关联 / 形式语言方差 / EvoMem stop 门 + `Controlled Variation Space` + `Oxigraph Snapshot` + `altk-evolve` 收据（见 [mechanism](./mechanism.md)） |
+| 未发现 / 开放 | 3 条（缺跨运行实证一致性曲线，见下） |
 | 下一步 | 3 条开放问题（见下） |
-| 最后扫描 | 2026-11-08 |
-| 覆盖 | 跨运行一致性/漂移；薄页，未拆 findings/frontier；digest 工程发现已吸收到 mechanism |
+| 最后扫描 | **2026-11-14** |
+| 覆盖 | 跨运行一致性/过程等效性/存储快照与写对账；不含单次落盘授权细节（[commit-gate](../../01-constraint/commit-gate/README.md)） |
 
 
 ## 位置
@@ -31,7 +31,13 @@ evidence: [E-07, E-09, E-17] # 原 E-06 已于 2026-11-11 撤回
 
 > **如何保证同一输入，每次运行都收敛到等价产物？**
 
-本仓库把它归为 harness 问题（`推测`）：它需要运行后的**一致性与交叉验证**，而验证属于控制回路。
+**2026-11-14 核心转向（[Controlled Variation Space](../../../src/papers/2610.06255-controlled-variation-space/digest.md)）**：受 GPU 数值归约与动态批处理影响，即使冻结 `temp=0`，要求 LLM 两次吐出逐字/逐代码结构相同的产物也是伪命题；正确工程问题是将非确定推理关进**变体空间 `B_i`（工作态）**，在前固定不变的**流程投影 `π_i` 与只读退出门 `G_i`（含反篡改条件 `c_7`）**验收后，才晋升为权威流程状态 `s_i^+` 并存盘结构化审计工件 `R_i`。
+
+本仓库把它拆为四段实体控制（`E-41`）：
+1. **读一致性（`oxigraph` `admitted`）**：同一工作流用 `Store::snapshot()` 锁定存储视角，消除多步检索期间并发写造成的隐性非确定漂移。
+2. **包络隔离与流程等效验收（`Controlled Variation Space` `probation`）**：允许 `B_i` 内产生多条代码/命名路径，但退出校验与依存白名单目录强制对 Agent 只读。
+3. **写前对账与锁内禁调 LLM（`altk-evolve` `probation`）**：通过 `reconcile_decisions` 拦截幻觉/伪造 ID 与 `PreparedWrites` SHA-256 提交（注意同进程 `PluginManager.reset()` 钩子覆盖陷阱与单进程限制）。
+4. **过程与结果独立验证（`SLB` `E-07/E-09` `admitted`）**：防止“程序抄推理草稿错误答案（9.1% 继承率）”带来的假稳定性。
 
 ## 本体的两种用法（方向相反）
 

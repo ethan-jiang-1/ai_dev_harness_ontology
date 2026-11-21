@@ -45,9 +45,9 @@ src/open-source/
 
 > **准入**：现有 8 个项目的 `last_push` 为 2026-11-04/09，全部过 G1/G2；卡上有 `admission: admitted` 与 `impact_evidence`。新项目 `last_push` < 2026-06-01 不建卡；五门见 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate)。
 
-### 本轮消化（13：7 本体真执行 + 1 记忆锚定 + 2 工程线 + 1 输出校验 + 1 lineage + 1 轨迹归因）
+### 本轮消化（17：8 本体/约束真执行 + 2 记忆锚定与收据 + 4 工程线 + 1 输出校验 + 1 lineage + 1 轨迹归因）
 
-**筛选口径（2026-11-14 更新）**：**已撤销 `stars ≥ 1,000` 临时门槛**——星数只作参考、不作准入门；入选一律按 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 五门 + 上方「选择标准」（真实代码执行 + 独立采用/生产使用/标准地位）判定。前轮已消化 8 个，本轮（2026-11-14）补入 5 个活跃项目（共 13 个，均 `reading: 已读代码`）。
+**筛选口径（2026-11-14 更新）**：**已撤销 `stars ≥ 1,000` 临时门槛**——星数只作参考、不作准入门；入选一律按 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 五门 + 上方「选择标准」（真实代码执行 + 独立采用/生产使用/标准地位）判定。前轮已消化 13 个，本轮 Wave-2（2026-11-14）补入 4 个活跃项目（共 17 个，均 `reading: 已读代码`）。
 
 | 项目 | stars | 本体在代码里做什么 | 接缝 | 为什么选它 / 要小心什么 |
 |---|---:|---|---|---|
@@ -64,8 +64,12 @@ src/open-source/
 | [AgentDebugX/AgentDebugX](https://github.com/AgentDebugX/AgentDebugX) | 72 | `AgentTrajectory`/`AgentEvent` + 19-mode taxonomy 约束 Detect→Attribute→Recover 归因，支持 `Scrubber` 脱敏与 `RerunWorkflow` 审批重跑 | `none`（事后失败归因与可控重跑底座） | EMNLP 2026 Demos 配套 MIT 实现；填补 `06/failure-attribution` 空白；本地未跑 pytest，耗时与花费标 `未测` |
 | [cedar-policy/cedar-for-agents](https://github.com/cedar-policy/cedar-for-agents) | 60 | `SchemaGenerator`/`RequestGenerator` + `CedarAgentPolicyBuilder`/`PolicyGenerator` 把 MCP 描述编译为强类型 Cedar Schema 与 `permit`/`forbid` 动作网关；配 SMT 策略差分 | `action-gate`（Default-Deny 动作门控 + `policy` SMT 分析） | CNCF Cedar 官方套件；把拦截移出 LLM 权重与 Prompt；单步静态授权无法自防跨步间接注入，且离线未跑通 `cargo test` |
 | [topoteretes/cognee](https://github.com/topoteretes/cognee) | 33,293 | `RDFLibOntologyResolver` + `construct_data_points_and_edges_with_ontology` 把抽取节点规范对齐进本体；`ground_query` 注入概念提示 | `memory`（记忆构图实体锚定） | 原按「纯图检索」误判淘汰，复查代码证实 `strict` 模式真做类/实例名校验；**但不查边关系/`domain`/`range`/互斥公理，且不拦截向量库 chunk** |
+| [openfga/openfga](https://github.com/openfga/openfga) | 6,142 | Schema `1.1/1.2` `TypeSystem` 编译授权模型并在 `LocalChecker.ResolveCheck` 执行 ReBAC 元组图展开、判环与限流（不消费 OWL/SHACL） | `none`（策略层 ReBAC 图求值参照） | CNCF 项目；补足 `policy/frontier` 空白，提供不可变 `authorization_model_id` 与写前 `ValidateTupleForWrite`；环路/超深须防误读 `Allowed=false` |
+| [TopQuadrant/shacl](https://github.com/topquadrant/shacl) | 248 | Apache Jena 上 W3C SHACL 参考引擎：`ValidationUtil.validateModel` 注入 SHACL/DASH/TOSH 元图并运行 Core/`sh:sparql`/SHACL-AF `RuleEngine` | `checker`（确定性输出校验第二引擎） | 与 `pySHACL` 存在同构 `targeted=0` 静默放行陷阱；`isProduceFailuresMode()` 异常写入 `DASH.FailureResult` **却不反转 `sh:conforms`**，须三态外包 |
+| [oxigraph/oxigraph](https://github.com/oxigraph/oxigraph) | 2,043 | Rust W3C SPARQL 1.1/1.2 + RDF 四元组存储：`Store::snapshot` 无锁一致读、`Transaction::commit` ACID 写与 CLI `read_only` 写封禁（无 OWL/SHACL 语义） | `none`（图存储与原子提交底座） | `open-ontologies` 底层存储；提供零锁读一致性与写端 HTTP 隔离，但不查语义矛盾或审批凭证 |
+| [AgentToolkit/altk-evolve](https://github.com/AgentToolkit/altk-evolve) | 138 | 记忆更新先过 `reconcile_decisions` 来源/类型校验与 `legal_hold` 继承，再封装 SHA-256 `PreparedWrites` 授权收据及 CPEX 同步钩子，然后进短 `transaction()`（`probation`） | `determinism`（状态写入对账与收据边界） | 防同进程非恶意绕过并锁死模型篡改归属；**但 `hooks/manager.py` 为进程全局单例**，第二客户端会重置合规插件 |
 
-**状态（2026-11-14）**：13 个项目已消化（覆盖 `01-constraint` 动作门控/策略/读路径、`02-judgment` 参考 SHACL 引擎、`03-knowledge` OBDA 与 VoID 校验、`04-state` 实体词表锚定、`06-measure` 轨迹失败归因与 lineage）；本地 `sparql-llm`/`pySHACL`/`AgentDebugX`/`cedar-for-agents`/`cognee` 均已完成代码通读（`已读代码`），待独立环境补跑单测实测延迟。`1,000★` 门槛已撤销。
+**状态（2026-11-14）**：17 个项目已消化（覆盖 `01-constraint` 动作门控/ReBAC 策略/读路径、`02-judgment` `pySHACL`+`TopQuadrant/shacl` 双参考引擎、`03-knowledge` OBDA 与 VoID/Oxigraph 存储、`04-state` 实体词表锚定与 `altk-evolve` 对账收据、`06-measure` 轨迹失败归因与 lineage）；本地均已完成代码通读（`已读代码`），待独立环境补跑单测实测延迟。`1,000★` 门槛已撤销。
 
 ### 对照 / 依赖（不建目录，在 digest 里引用）
 
@@ -77,7 +81,6 @@ src/open-source/
 | [owlcs/owlapi](https://github.com/owlcs/owlapi) | 945 | OWL 推理接口，ROBOT/Jena 的依赖 |
 | [liveontologies/elk-reasoner](https://github.com/liveontologies/elk-reasoner) | 129 | OWL EL 推理内核（ROBOT 的 reasoner） |
 | [RDFLib/OWL-RL](https://github.com/RDFLib/OWL-RL) | 181 | OWL2-RL 闭包；pySHACL `-i owlrl` 的 entailment 源 |
-| [TopQuadrant/shacl](https://github.com/TopQuadrant/shacl) | 248 | SHACL 参考实现，pySHACL 的对照 |
 | [INCATools/ontology-development-kit](https://github.com/INCATools/ontology-development-kit) | 391 | ROBOT 的 CI 包装；生命周期流程对照 |
 | [biolink/biolink-model](https://github.com/biolink/biolink-model) | 269 | ontogpt/semantica 生态的 schema |
 | [dice-group/owlapy](https://github.com/dice-group/owlapy) | 115† | Python OWL + HermiT/ELK，回路内一致性检查的候选 |

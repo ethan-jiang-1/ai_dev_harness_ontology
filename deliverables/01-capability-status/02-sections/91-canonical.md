@@ -12,16 +12,16 @@ parent: ../README.md
 
 | 项 | 值 | 说明 |
 |---|---|---|
-| 能力行 | 14 | 11 行有 admitted 源 + 3 行 gap（#6 可逆性支仍注 W-03）；[map §2.2](02-map.md#22-一张表) / [§2.2b](02-map.md#22b-gap待新源3-行) |
+| 能力行 | 14 | 13 行有 admitted 源或设计锚 + 1 行 gap（#11 推理期；#6 可逆性支仍注 W-03）；[map §2.2](02-map.md#22-一张表) / [§2.2b](02-map.md#22b-gap待新源1-行) |
 | A 可先落地 | 3 | #1 点位语义（K1）、#9 OBDA、#10 离线/CI SHACL |
-| B 可试点 | 5 | #2 投影、#3 编译、#6 外部动作闸（Cedar/MFOTL）、#7 记忆、#8 读路径 |
-| C 只能设计 | 2 | #13 落盘、#14 确定性 |
+| B 可试点 | 8 | #2 投影、#3 编译、#4 证据契约（`VeriGraph`）、#5 checker（双 SHACL+旁路语义）、#6 外部动作闸（Cedar/MFOTL+`StepSafe`）、#7 记忆、#8 读路径、#13 进程外延迟提交闸（`KAIROS`） |
+| C 只能设计 | 1 | #14 确定性（E-41 组件就位，缺多轮重放实验） |
 | 非本体（参照） | 1 | #12 审批/多模式分配 |
-| gap / 待新源 | 3 | #4 证据契约、#5 checker、#11 推理期；原锚 withdrawn（另 #6 可逆性支留 W-03） |
+| gap / 待新源 | 1 | #11 推理期条件验证（原锚 E-16 withdrawn；另 #6 可逆性支留 W-03） |
 | 期待 | 9 | X1–X9（[acceptance §5.2](05-acceptance.md#52-期待与数据需求验收规格)） |
 | 知识条件 | 5 | K0–K4；01 主路径 K0–K2；**论文代号，非标准**；见 [K 页](92-k-ladder.md) |
-| 11 个活跃行的证据等级 | 已核 5 / 代码 4 / 模拟 1 / 设计 1 | 不含 3 个 withdrawn→gap 行 |
-| 跨派结论 basis | 25+ | E-01–E-25、E-27、E-33–E-36；01 主路径只引仍 admitted 的 E |
+| 13 个非 gap 行的证据等级 | 已核 8 / 代码 4 / 模拟 1 | 不含 1 个 withdrawn→gap 行（#14 含 `oxigraph`/`SLB` 已核组件 + 端到端推测） |
+| 跨派结论 basis | 30+ | E-01–E-25、E-27、E-33–E-41；01 主路径只引仍 admitted 的 E |
 | W 编号 | 7 行（W-07 不在本份用） | W-07（SFE-O）见 [02 canonical §1.1](../../02-engineering-playbook/02-sections/91-canonical.md#w-table) |
 | 反向条目 | 2 | [boundaries §4.3](04-boundaries.md#43-反向在已测条件下不要做)；另 3 条原锚撤回，列“待新源”不作 D |
 | 不能当前提 | 6 | [boundaries §4.2](04-boundaries.md#42-还不能当工作前提) |
@@ -30,7 +30,7 @@ parent: ../README.md
 | 数据表 | 8 | [01 §数据表](../09-data/) |
 | 决策记录 | 6 + 1 对照 | [decision-record](09-decision-record.md) |
 
-> **A/B/C 的计数只数有 admitted 源的 10 行；#12 是非本体参照，不进分母；#4/#5/#6/#11 是 withdrawn→gap，不进 A/B/C。** 与 README §0 的 C 桶（2 项）一致。
+> **A/B/C 的计数只数有 admitted 源或设计锚的 12 行；#12 是非本体参照，不进分母；#11 是 withdrawn→gap（#6 可逆性子支另注 W-03），不进 A/B/C。** 与 README §0 的 C 桶（1 项）一致。
 
 ## 2. 阈值（X1–X9）
 
@@ -41,12 +41,12 @@ parent: ../README.md
 | X1 | 点位语义 vs 原始点位 | ≥ +10pp | E-12；本域工程门 | 停在点位语义，不做投影 |
 | X2 | 知识投影文本 vs 点位语义 | ≥ +5pp；≤60k 字符 | E-12 | 停在点位语义 |
 | X3 | 编译 | `p_h` 的 95% CI 下界 > `p_min = 2% + c/(0.929Q)`；p95 不超预算 | E-08/E-14 | 不编译；先 shadow 量 `p_h`（smoke 100–200，判门 1,600–2,000；[标定](../../../topics/03-knowledge/compilation/mechanism.md#p_h-calibration)） |
-| X4 | checker | **待新源；原门槛作废** | E-02 withdrawn | 先找新源；不设门槛 |
-| X5 | 动作闸 | Cedar Default-Deny + MFOTL 时序与 `call ∧ answer` 因果绑定（落齐 `timestamp/approval`）；可逆性支仍 W-03 | E-34/E-35；E-15 参照 | 缺审批字段 BFR 高或未绑定返值 → 禁直接硬阻 |
+| X4 | checker | 结构：双 SHACL + `targeted > 0` + `DASH.FailureResult` 双检（假阴 0）；长依赖语义离线旁路审计 | E-38（`pySHACL`+`TopQuadrant`+`HRKG-HD`） | 单模型语义漂移或低延要求严 → 停在结构+旁路抽检 |
+| X5 | 动作闸 | Cedar Default-Deny + MFOTL 时序与 `call ∧ answer` 因果绑定 + `StepSafe` 前缀预警（可逆性支仍 W-03） | E-34/E-35/E-40；E-15 参照 | 缺审批字段/未绑返值禁硬阻；`StepSafe` 仍漏 `10.9%` 禁替硬闸 |
 | X6 | 记忆 | CMR 或 Acc@complete ≥+10pp；merge precision ≥90%（**90% 是预登记线，`推测`**） | E-05/E-17 | 不做 registry |
 | X7 | 读路径 | object 方向 0 泄漏 | E-20 | 标单实现；不当授权 |
-| X8 | 写路径 | false-defer ≤20%；审计可追 | 无实现（gap） | 只做设计 |
-| X9 | 确定性 | 可度量（投影覆盖率/归因规则） | 设计提案（gap） | 标 unknown；不承诺 |
+| X8 | 写路径 | 进程外 OS/proxy 边界（`KAIROS`）+ SHA-256 收据 + 和解校验；并发 hold `<2` 队列告警 | E-39 | 并发 hold`≥2` 实用率降 `62%` 或属编码外传风险场景 → 只读影子 |
+| X9 | 确定性 | 组件可锁定（`Store::snapshot()`+和解+Envelope），缺跨 `N` 次重放通过率曲线 | E-41 | 标 C；先测多轮基线再承诺 |
 
 ### 2.1 补充：#10 离线/CI SHACL（不在 X1–X9 里）
 
@@ -94,12 +94,12 @@ parent: ../README.md
 <a id="w-01"></a>
 | 编号 | 原依据 | 今天状态 | 不能再用 | 重启前先量（最小自测） | 详见 |
 |---|---|---|---|---|---|
-| **W-01** | E-02 Ontology Catch（checker） | withdrawn | catch/FA、空结果重试基线、precision、净修复 | **200 题**（类型/声明/语义各 ≥50，余下按故障分布补足）；catch/FA/净修复分开；per-flagged（token 或人时）。工程建议：catch ≥+5pp、FA ≤15%；净修复 ≤0 就停。 | [map §2.2b](02-map.md#22b-gap待新源4-行) |
-| **W-02** | E-03 OA-RAG（grounding/证据契约） | withdrawn | 检索率、引用率、等级校准、调用/token | **400–800 条答案**（每级 100–200 条独立标注）；检索率 ≥50%、引用率 ≥85%（工程建议）。没有独立标注就只做提示、不上自动路由。 | [capabilities §3.4](../03-capabilities/README.md#judgment) |
+| **W-01** | E-02 Ontology Catch（checker） | **已于 2026-11-14 Wave-2 由 E-38 补正进 B（原 E-02 仍停用）** | catch/FA、空结果重试基线、precision、净修复 | 见 E-38（双 SHACL 防空靶/`DASH.FailureResult` + 旁路语义抽检）；若需域内净修复率仍按 **200 题分层**补测 | [capabilities §3.5](../03-capabilities/README.md#checker) |
+| **W-02** | E-03 OA-RAG（grounding/证据契约） | **已于 2026-11-14 Wave-2 由 E-37 补正进 B（原 E-03 仍停用）** | 检索率、引用率、等级校准、调用/token | 见 E-37（`VeriGraph` DAG+轨迹监督 / `GraphRail` 旁路）；非表格开放域仍先测跨领域span检索率 | [capabilities §3.4](../03-capabilities/README.md#judgment) |
 | **W-03** | E-04 POLAR（动作前可逆性闸） | withdrawn | 改善格数、T1-only、false-veto、τ 效应 | **shadow 200–500 决策**；100 条 blocked 人工标 harm/授权；同轨迹配对；报 miss–false-block 前沿（**不设单点**）。误拦率量不出、或合法意图主导场景，就不上硬 veto。 | [capabilities §3.6](../03-capabilities/README.md#constraint) |
 | **W-04** | E-13 能力梯度 | withdrawn | 收益随能力下降的六点拟合、斜率 | **先 1 档 × 1 域 × 5 runs 看方向**；要写「能力阈值」再扩到 3 档 × 2 域。CI 跨零 → 只写「未检出」。 | [boundaries §4.4](04-boundaries.md#44-证据边界) |
-| **W-05** | E-16 OntoAct（推理期条件验证） | withdrawn | 三值条件的效应、无效干预率 | **≥100 条**带前提条件的决策；先测三值覆盖率（⊤/⊥/?）；? 比例 >30% 先补状态/观测，不谈效应。 | [map §2.2b](02-map.md#22b-gap待新源4-行) |
-| **W-06** | Commit Boundary（commit gate 概念架构） | 源移出（设计保留） | promotion 七条、三段式契约的「已核」 | **1 个 mutation class**；20–50 条 false-defer 样本；审计字段（谁/何时/依据）齐。没有回滚/重入路径就只做只读影子。 | [capabilities §3.9](../03-capabilities/README.md#open-gaps) |
+| **W-05** | E-16 OntoAct（推理期条件验证） | withdrawn | 三值条件的效应、无效干预率 | **≥100 条**带前提条件的决策；先测三值覆盖率（⊤/⊥/?）；? 比例 >30% 先补状态/观测，不谈效应。 | [map §2.2b](02-map.md#22b-gap待新源1-行) |
+| **W-06** | Commit Boundary（commit gate 概念架构） | **已于 2026-11-14 Wave-2 由 E-39 补正进 B（原概念文档仍移出）** | promotion 七条、三段式契约的「已核」 | 进程外 OS/proxy（`KAIROS`）+ `oxigraph`/`altk-evolve` 收据和解，盯住并发 hold`<2` 与编码盲区 | [capabilities §3.9](../03-capabilities/README.md#open-gaps) |
 | **W-08** | 换词检查（2026-11-09，26 源） | 统计源已重置 | 分子/分母、比例 | **抽 20 条当前 claim**，逐条问「换成任意结构化上下文是否仍成立」；报比例 + 判定人 + κ。 | [boundaries §4.4](04-boundaries.md#44-证据边界) |
 
 > W 表是**补偿方案**：每一条撤回都配一个「怎么用你自己的数据重新得到答案」。没有这一列，撤回就只剩免责。

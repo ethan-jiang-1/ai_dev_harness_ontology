@@ -8,7 +8,7 @@ parent: ../README.md
 
 > 本章回答：能力矩阵怎么读、X1–X9 verdict 从哪来。 ｜ 读完你应该能：给一项能力判 A/B/C/D，并说出它的证据边界。
 >
-> **2026-11-14 对账（基于 2026-11-11 证据重置）**：E-02/E-03/E-16（与可逆性子支 E-04/E-13）原锚撤回；依赖它们的 3 行（#4/#5/#11）留在 [§2.2b gap/待新源](#22b-gap待新源3-行)。**#6 动作前外部闸门由 `E-34/E-35`（MFOTL + `cedar-for-agents` + Refusal Transfer）补正入表为 `B`（其 POLAR 可逆性分支仍注记 W-03）**。**当前计数：A=3 / B=5 / C=2 / 非本体=1 / gap=3。** 撤回清单见 [审计](../../../meta/audits/2026-11-11-source-purge.md)。
+> **2026-11-14 Wave-2 对账**：#4 输出证据契约由 **E-37（`VeriGraph` + `GraphRail`）**补齐为 **`B`**；#5 输出后 checker 由 **E-38（双 SHACL 引擎 `pySHACL`+`TopQuadrant/shacl` + `HRKG-HD`）**补齐为 **`B`**；#13 落盘前授权由 **E-39（`KAIROS` OS/HTTP 边界延迟提交 + `Guarded Commits` + `oxigraph` + `altk-evolve`）**由 `C` 升为 **`B`**；#6 动作闸获 **E-40（`StepSafe`）**补时机坐标（仍保持 `B`，POLAR 可逆性支留 `W-03`）；#14 跨运行确定性获 **E-41** 组件定锚（仍 **`C`**）。仅 **#11 推理期条件验证**留在 [§2.2b gap/待新源](#22b-gap待新源1-行)。**当前计数：A=3 / B=8 / C=1 / 非本体=1 / gap=1。** 撤回清单见 [审计](../../../meta/audits/2026-11-11-source-purge.md)。
 
 <img src="../../_figures/01-capability-map.svg" alt="本章地图" width="100%">
 
@@ -42,8 +42,12 @@ parent: ../README.md
 |---|---|---|
 | #1 点位语义 | A | 有已测操作 + 边界（单工厂/本地复测）能写成验收 + 可回退 |
 | #9 OBDA | A | 有实现 + 边界（只支持 OWL 2 QL）能写成验收 |
+| #4 证据契约 | **B** | E-37：`VeriGraph` 4 表格基准 `73.68 / GR 87.61%` + `GraphRail` 旁路可试，跨领域未测且在线阻断反降 `3pp` |
+| #5 checker | **B** | E-38：双 SHACL 引擎防空靶/`DASH.FailureResult` 可落地，长依赖语义仅可离线旁路且单一 Judge 漂移 |
 | #8 读路径 | B | 有代码级证据，但 fail-open / object 未测 → 边界写不成验收 |
-| #6 动作闸（Cedar/MFOTL 外部闸门） | **B** | E-34/E-35 给代码原型与回放防线，但缺在线适应与审批前提重标；POLAR 可逆性分支仍 `W-03` |
+| #6 动作闸（Cedar/MFOTL 外部闸门） | **B** | E-34/E-35/E-40：强类型硬闸补 `StepSafe` 仍漏检 `10.9%` 的边界；POLAR 可逆性支仍 `W-03` |
+| #13 落盘授权 | **B** | E-39：`KAIROS` OS/HTTP 边界降 ASR `47.0%→2.7%`；并发 `>=2` holds 实用率降 `90%→62%` 且缺混淆载荷覆盖 |
+| #14 确定性 | **C** | E-41：`oxigraph` 快照、`altk-evolve` 和解、`SLB` 基线与概念包络就位，缺多轮重放实验 |
 | #11 推理期 | **gap** | 原锚 E-16 已撤回；没有 admitted 源 → 不进 C |
 | #12 审批/分配 | 非本体 | CASEL（审批/分配模拟）是 harness 的分配策略，不是本体被执行 |
 | 多智能体共享本体 | undetermined | 只有方向，没有机制/设计/一手证据（§5.1「空白」） |
@@ -57,25 +61,27 @@ parent: ../README.md
 > **K0–K4 是论文条件代号，不是行业标准。** 本表第 1–2 行用「点位语义 / 知识投影文本」；K 只在括号里回查。谁定义的、K3/K4 是什么、为什么只到 K2，见 [K 页](92-k-ladder.md)。
 
 <a id="22-一张表"></a>
-### 2.2 一张表（只列有 admitted 源的 11 行）
+### 2.2 一张表（只列有 admitted 源或设计锚的 13 行）
 
 | # | 能力 | 接在哪 | 机器做什么 | 一手证据 | 证据等级 | 判定 | 主要距离 |
 |---|---|---|---|---|---|---|---|
 | 1 | 点位语义：tag 名/单位/质量码 | 供给 | context | E-12：+54.6pp | **已核** | **A** | 单工厂；先做这个 |
 | 2 | 知识投影文本 | 供给 | context | E-12：+19.8pp；0.777；E-36（强模型惰性边界） | **已核** | **B** | 单工厂/9 任务；强模型慎全量灌注 |
 | 3 | 证据编译（claim–leaf） | 供给 | compiled | E-08/E-14：平均 −38%，条件性 | **已核** | **B** | 先量 `p_h`；时延约 3× |
-| 6 | 动作前外部闸门（Cedar / MFOTL） | 动作前 | compiled/engine | E-34/E-35：`70.1–71.8%` 拦截、`0%` 绑源逃逸、`cedar-for-agents` | **已核**（论文+代码） | **B** | 依赖 `timestamp/approval/call↔return`；语义欺诈仅 `23.6%`；POLAR 可逆性仍 `W-03` |
+| 4 | 输出证据契约（运行期证据图） | 输出时 | compiled | E-37：`VeriGraph` `73.68 / GR 87.61%`、`GraphRail` 6 状态旁路核对 | **已核** | **B** | 限表格分析/多跳 QA 旁路；禁用 `GraphRail` 在线硬拦（`-3pp`）；防 `w/o Traj` 伪高 GR |
+| 5 | 输出后 checker（结构+旁路语义） | 输出后 | engine | E-38：双 SHACL（`pySHACL`+`TopQuadrant`）+ `HRKG-HD` 句级 `72.4 F1` | **已核**（代码+论文） | **B** | 双引擎同现空靶跳过且后者 `DASH.FailureResult` 不进 `conforms`；长依赖语义仅离线旁路 |
+| 6 | 动作前外部闸门（Cedar / MFOTL + 步级预警） | 动作前 | compiled/engine/none | E-34/E-35/E-40：`70.1–71.8%` 拦截、`0%` 绑源逃逸、`StepSafe` 补语义时机 | **已核**（论文+代码） | **B** | 依赖 `timestamp/approval/call↔return`；`StepSafe` 仍漏 `10.9%`；POLAR 可逆性仍 `W-03` |
 | 7 | 跨轮身份/记忆 | 跨轮 | compiled/engine | E-05/E-17/E-36：CMR 提升；`cognee strict` 只查词表 | **已核**（论文+代码） | **B** | `cognee strict` 不验公理/不拦 chunk；压缩须锁契约窗外 |
 | 8 | 读路径过滤 / 校验 | 检索返回前 | engine/compiled | E-20/E-21/E-22：`trustgraph` 权限 + `sparql-llm` VoID 校验 | **已核（代码）** | **B** | 两者职责分工（隐私 vs 查询语法），均缺在线运行压测 |
 | 9 | 查询重写/OBDA | 供给 | engine | E-20：ontop 代码级 | **已核（代码）** | **A** | 只支持 OWL 2 QL；不是闸 |
-| 10 | 离线/CI 的 SHACL 校验 | 离线/CI | engine/compiled | E-20：semantica/open-ontologies/`pySHACL` | **已核（代码）** | **A** | 不在回路内；`pySHACL` 空靶默过 `conforms=True` |
+| 10 | 离线/CI 的 SHACL 校验 | 离线/CI | engine/compiled | E-20/E-38：semantica/open-ontologies/`pySHACL`/`TopQuadrant` | **已核（代码）** | **A** | 不在回路内；防空靶默过与 `DASH.FailureResult` 不进 `conforms` |
 | 12 | 审批/多模式分配 | 动作前 | 非本体 | E-15：模拟 | **已核（模拟）** | **非本体** | 无本体变量；`γ_m` 是假设；只作参照，不进 A/B/C |
-| 13 | 落盘前授权 | 落盘前 | 无实现 | E-20：否定性证据（代码） | **已核（代码）**（只撑「开源项目无单次写授权」） | **C** | 无实现；false-defer 未测 |
-| 14 | 跨运行确定性 | 跨运行 | 无实现 | 设计提案（未升 E；从未有 E） | **—（无等级）** | **C** | 无实现、无度量；按 §2.1 第 4 步走 C，不进 gap |
+| 13 | 落盘前授权 | 落盘前 | compiled/engine | E-39：`KAIROS` OS/proxy（ASR `47.0%→2.7%`）+ `Guarded Commits` + `oxigraph`/`altk-evolve` | **已核**（论文+代码） | **B** | `>=2` 并发 hold 实用率 `90%→62%`；不覆混淆载荷；`altk-evolve` `_authorize` 同进程可绕 |
+| 14 | 跨运行确定性 | 跨运行 | engine/compiled | E-41：`oxigraph` 快照、`altk-evolve` 和解、`SLB` 基线、`Controlled Variation Space` | **已核**（组件）/ `推测`（端到端） | **C** | 缺跨 `N` 次重放通过率与吞吐实测曲线 |
 
-> **计数**：A=3（#1/#9/#10）、B=5（#2/#3/#6/#7/#8）、C=2（#13/#14）、非本体=1（#12）。**#4/#5/#11 不在本表**，见 §2.2b。
+> **计数**：A=3（#1/#9/#10）、B=8（#2/#3/#4/#5/#6/#7/#8/#13）、C=1（#14）、非本体=1（#12）。**只有 #11 不在本表**，见 §2.2b。
 >
-> **`gap` 不在「证据等级」这一列**：本列只放证据等级（已核 / 已核（代码）…）；「没有实现/没有度量」不是等级，写 `—`。`gap` 是**判定**（见 §2.2b），不是等级——否则会被读成「gap = C」。**#14 是「从未有 E 的设计提案」**，按第 4 步走 C；`gap` 只给「曾有 E、被撤回」的 3 行（#6 的可逆性子支留 `W-03`）。
+> **`gap` 不在「证据等级」这一列**：本列只放证据等级（已核 / 已核（代码）…）；「缺多轮重放实验」在 #14 以组件已核+`推测`端到端记 **`C`**。`gap` 只给「曾有 E、被撤回且无替代源」的 **#11**（#6 的可逆性子支另留 `W-03`）。
 >
 > **「供给 / 检索返回前 / 跨轮 / 离线 / 落盘前」不是第七格**：它们是六个回路位置之外的接缝（轴外）；与六格的对照见 [03 §2.2.1](../../03-mechanism-reference/02-sections/02-map.md#221-位置--时刻--派--部件--形态)。
 >
@@ -85,17 +91,16 @@ parent: ../README.md
 
 <a id="22b-gap待新源4-行"></a>
 <a id="22b-gap待新源3-行"></a>
-### 2.2b gap / 待新源（3 行，另注 W-03）
+<a id="22b-gap待新源1-行"></a>
+### 2.2b gap / 待新源（1 行，另注 W-03）
 
-> 这 3 行保留编号与旧锚，**只用于回查，不作为结论**。原 E 已 withdrawn；没有 admitted 源之前，不判 A/B/C/D，也不说「可试点」（#6 动作闸已由 Cedar/MFOTL 接替转入 B，其原 POLAR 可逆性分支仍注 `W-03`）。
+> 本表保留撤回锚回查。**#4（W-02）与 #5（W-01）已于 2026-11-14 Wave-2 分别由 E-37 与 E-38 补齐转入 `B` 试点**；仅 **#11** 仍无替代源（#6 动作闸已由 Cedar/MFOTL + StepSafe 接替转入 B，其原 POLAR 可逆性分支仍注 `W-03`）。
 
 | # | 能力 | 原锚 | 状态 | 重启前先量（`W`） | 缺什么 / 下一步 |
 |---|---|---|---|---|---|
-| 4 | 输出证据契约（grounding） | E-03（OA-RAG） | **withdrawn** | **W-02**：200 题；检索率 ≥50%、引用率 ≥85%（工程建议）；每级 100–200 条独立标注；没有独立标注 → 只做提示 | 新源；等级校准；句级 span |
-| 5 | 输出后 checker | E-02（Ontology Catch） | **withdrawn** | **W-01**：200 题分层（类型/声明/语义各 ≥50）；catch/FA/净修复分开；per-flagged（token 或人时）；**停线：catch <+5pp、FA >15%、净修复 ≤0** | 新源；自己的故障分布；false-veto 标签 |
 | 11 | 推理期条件验证 | E-16（OntoAct） | **withdrawn** | **W-05**：≥100 条带前提的决策；先测三值覆盖率；**? >30% 先补状态** | 新源；? 比例 >30% 先补状态 |
 
-> **为什么不是 C**：C 的前提是「有机制或设计」；这 4 行的机制描述还在 `topics/` 里，但唯一一手锚已撤回。把它们放 gap，是为了不把「没有 admitted 证据」伪装成「只能设计」。
+> **为什么 #11 不是 C**：C 的前提是「有 admitted 组件或设计锚」（如 #14 的 E-41）；#11 原唯一一手锚已撤回且暂缺替代源，故保留 gap 不进 C。
 >
 > **旧数字怎么处理**：正文不再复述 E-02/E-03/E-04/E-13/E-16 的效应量；要追溯为什么删，见 [来源清除审计](../../../meta/audits/2026-11-11-source-purge.md)。
 
@@ -128,12 +133,12 @@ parent: ../README.md
 | X1 点位语义 | `supported（限定）` | E-12；单工厂 +54.6pp | 跨域未知 |
 | X2 知识投影文本 | `supported（限定）` | E-12；单工厂 +19.8pp | 跨域/多设备/顺序迁移未知 |
 | X3 编译 | `conditional` | E-08/E-14；[e3 数据表](../09-data/e3-compilation.md) | 公式成立；自己的 `p_h`/`c`/`Q` 未量 |
-| X4 checker | **`unknown` / 待新源** | E-02 已撤回（W-01）；[e4 数据表](../09-data/e4-checker.md) 只作历史 | 按 W-01 的 200 题协议重测；没有新源前不设门槛 |
-| X5 动作闸 | `supported（限定，外部强类型/时序闸门）` | E-34/E-35；`cedar-for-agents` + MFOTL（[e5 数据表](../09-data/e5-false-veto.md) 仅留历史） | 需 `timestamp/approval/call↔return`；语义欺诈仅 `23.6%`；可逆性支留 W-03 |
+| X4 checker | **`supported（限定，结构/离线；开放域语义待旁路）`** | E-38（`pySHACL`+`TopQuadrant/shacl` + `HRKG-HD` + `2609.12002`） | 双引擎防 `focusNodes` 空与 `DASH.FailureResult`；单 LLM Judge 不可托底 |
+| X5 动作闸 | `supported（限定，外部强类型/时序闸门）` | E-34/E-35/E-40；`cedar-for-agents` + MFOTL + `StepSafe`（[e5 数据表](../09-data/e5-false-veto.md) 仅留历史） | 需 `timestamp/approval/call↔return`；`StepSafe` 仍漏 `10.9%`；可逆性支留 W-03 |
 | X6 记忆 | `supported（限定）` | E-05/E-17/E-36；[e6 数据表](../09-data/e6-memory.md) | `cognee strict` 不验公理；压缩须锁契约窗外；非全设过 90% |
 | X7 读路径 | `supported（限定）`（权限+VoID）/ **`unknown`**（object 泄漏） | E-20/E-21/E-22；[e7/e8 代码](../09-data/e7-e8-code.md) | 权限(`trustgraph`)与查询(`sparql-llm`)已两实现，未合并压测 |
-| X8 写路径 | **`unknown`/无实现** | E-20；[e7/e8 代码](../09-data/e7-e8-code.md) | 四个开源项目都无单次写授权 |
-| X9 确定性 | **`unknown`** | 设计提案；[P1/P2 扫描](../09-data/p1-p2-source-scan.md)（Suite v0 是 harness 级候选，未落盘） | 无本体锚点实现、无度量 |
+| X8 写路径 | **`supported（限定，进程外 OS/proxy 边界）`** | E-39：`KAIROS` + `Guarded Commits` + `oxigraph` + `altk-evolve` | `>=2` 并发 hold 实用率降 `90%→62%`；不覆混淆外传；同进程 `_authorize` 可绕 |
+| X9 确定性 | **`unknown`（组件就位，多轮曲线缺）** | E-41：`oxigraph` 快照、`altk-evolve` 和解、`SLB` 基线、`Controlled Variation Space` | 缺跨 `N` 次重放对比实验数据 |
 
 **读法**：`supported（限定）` 只表示「在已测域里有证据」，不表示跨域有效；`unknown` 不是「无效」，是「还没有一手证据」。9 条里没有一条 `supported`（无限定）。
 >

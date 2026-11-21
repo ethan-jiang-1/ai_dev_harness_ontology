@@ -21,9 +21,9 @@ updated: 2026-11-14
 |---|---|---|---|---|
 | [memory](./memory/README.md) | 事实集合 vs 状态；两层状态 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 | [identity](./identity/README.md) | 跨源、跨期的同一性 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
-| [determinism](./determinism/README.md) | 跨运行的一致性锚点 | `seed`，薄页（未拆 F/G） | 3 / 3（未编号） | README（薄页） |
+| [determinism](./determinism/README.md) | 跨运行的一致性锚点 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 
-**薄页（<2 篇独立来源）**：identity（0 篇主归位；FIRME 经 `also_supports` 供给）、determinism（0 篇，设计提案）。薄页只作候选/边界，不承担稳定判断。
+**薄页（<2 篇独立来源）**：identity（0 篇主归位；FIRME 经 `also_supports` 供给）。`determinism` 已于 2026-11-14 退出薄页（oxigraph `admitted` + altk-evolve / Controlled Variation Space 双 `probation` + SLB）。薄页只作候选/边界，不承担稳定判断。
 
 ## 本派当前判断
 

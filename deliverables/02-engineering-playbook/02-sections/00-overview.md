@@ -19,20 +19,20 @@ parent: ../README.md
 
 **先定错 → 过 R0 → 选一个位置 → 选形态 → 定尺子 → 做完一份产物包。** R1–R12 是这条线上的分支，不是并列目录。
 
-今天能直接走的是 R1（点位语义）、R2（投影）、R3（编译）、R6（动作前 Cedar/MFOTL 外部闸门，含可读码与因果绑定；POLAR 可逆性分支仍 `W-03`）、R7（记忆）、R8（读路径：`trustgraph` 权限 + `sparql-llm` VoID 校验）、R10/R11（离线/OBDA）；R9（落盘授权）只有设计。**R4/R5/R12 与 R6 可逆性子支的原锚已撤回，先标 gap，不要拿旧配方上线**（W 表见 [91-canonical §1.1](./91-canonical.md#w-table)）。
+今天能直接走的是 R1（点位语义）、R2（投影）、R3（编译）、R4（`VeriGraph` 证据 DAG+`GraphRail` 旁路，E-37）、R5（双 SHACL 防假阴+`HRKG-HD` 离线旁路，E-38）、R6（动作前 Cedar/MFOTL 外部闸门+`StepSafe` 前缀预警，E-34/E-35/E-40；POLAR 可逆性支仍 `W-03`）、R7（记忆：`oxigraph`/`cognee`）、R8（读路径：`trustgraph` 权限 + `sparql-llm` VoID 校验）、R9（进程外 `KAIROS` OS/proxy 边界写闸+`altk-evolve` 收据，E-39）、R10/R11（离线/OBDA）。**仅 R12 与 R6 可逆性子支的原锚保持 gap，先勿拿旧 Grid/POLAR 数字上线**（W 表见 [91-canonical §1.1](./91-canonical.md#w-table)）。
 
 <a id="sec-0-3"></a>
 ## 0.3 三条判断
 
 1. **点位语义是最大单层增益。** 原始点位→点位语义 +54.6pp；知识投影文本只再加 +19.8pp（E-12；单工厂、9 任务、答案基本写在文本里）。先做点位语义，不要先建塔。
 2. **R0 是准入，不是效果证明。** 名字/单位、声明、覆盖、执行落点四项检查不过，后面的配方都是沙上；过了也只证明「值得进下一轮」。
-3. **外部动作闸可按 Cedar/MFOTL 试跑，判定线与写授权仍不能承诺。** 靠系统提示或模型权重防不住工具越权（`9.8–65.7%` 失效，E-35），R6 可走强类型 Cedar Default-Deny + 带 `call ∧ answer` 来源绑定的 MFOTL（E-34）；R4/R5 与 POLAR 可逆性子支保持 `W-01..03` gap，R9（落盘授权）仍只有设计、没有实现（E-20）。
+3. **判定线、动作闸与进程外写闸皆已有受控试点边界，但均禁越界自动放行/直连拦截。** R4 禁止拿 `GraphRail` 直连阻塞在线 ReAct（`-3.0pp`）且防伪高 GR（E-37）；R5 双 SHACL 引擎同现 `focusNodes.isEmpty()` 跳过，且 `TopQuadrant` `DASH.FailureResult` 不进 `conforms`（E-38）；R6 必须外接 Cedar/MFOTL、`StepSafe` 仍漏 `10.9%` 禁替硬闸（E-34/E-35/E-40）；R9 必须在进程外设并发 hold`<2` 上限并防混淆外传（E-39）。R12 保持 `W-05` gap。
 
 ## 0.4 一页结论
 
 **这份交付物只回答「怎么做」，不回答「做了有没有用」。**
 
-> **计数：A=3（R1/R10/R11）/ B=5（R2/R3/R6/R7/R8）/ C=1（R9）/ gap=3（R4/R5/R12，不含 R0；R6 可逆性支留 W-03）。**
+> **计数：A=3（R1/R10/R11）/ B=8（R2/R3/R4/R5/R6/R7/R8/R9）/ C=0 / gap=1（R12，不含 R0；R6 可逆性支留 W-03）。**
 
 1. **先做准入体检（R0）**：四项检查不过，后面的配方都是沙上。
 2. **只选一条主配方**：按错误类型选 R1–R12；先 shadow，不要同时上三个。

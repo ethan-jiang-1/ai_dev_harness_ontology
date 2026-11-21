@@ -2,15 +2,14 @@
 status: draft
 updated: 2026-11-14
 rq: [RQ2, RQ4, RQ5]
-evidence: [E-20, E-25, E-27]
+evidence: [E-20, E-25, E-27, E-38]
 ---
 
-# 输出后判定：本体当 checker
+# 输出后判定：结构规范双引擎 vs 长依赖超关系语义检验
 
-> **薄页（<2 篇独立来源）**：实证 catch/FA 原锚已撤回；目前现役支撑为 `RDFLib/pySHACL` / `open-ontologies` 代码核验（`02-L13`）与 `2609.12002`（`probation`，`02-L11`），仍缺独立 catch/FA 实证论文；`evidence` 子页亦缺独立新实证。
-> **仍 admitted 核心发现**：确定性引擎语义（`pySHACL` 两态陷阱、`open-ontologies` 三态 exit code、覆盖/保证权衡）与输出校验六类+三态契约（E-20/E-25/E-27）。
+> **2026-11-14 升级（`E-38`）**：此前因原 E-02（Ontology Catch）撤回，本页实证长期仅余 `pySHACL` / `open-ontologies` 与 `2609.12002`。第二波新增两路现役支撑：**① `TopQuadrant/shacl`（Java/Jena 参考引擎，`admitted`）**——与 `pySHACL` 证实**跨语言 SHACL 引擎的同构空靶与 `DASH.FailureResult` 静默陷阱**；**② `HRKG-HD`（ACL 2026 Findings，`probation`）**——以超关系事实图谱 + 前向 RGAT + 反向验证补足开放长文本跨段限定矛盾检验。原 Ontology Catch 的 F1–F6 仍标 `推测` 仅留历史口径参照。
 
-> 产出已形成、尚未被使用。这里问「用什么本体、以什么方式检查、代价是什么」，不负责动作前拦截（[action-gate](../../01-constraint/action-gate/README.md)）或推理期约束（[reasoning-gate](../../01-constraint/reasoning-gate/README.md)）。
+> 产出已形成、尚未被使用。这里问「用什么校验层、分别抓得住什么错、以及各自不可踩的静默失效陷阱是什么」，不负责动作前拦截（[action-gate](../../01-constraint/action-gate/README.md)）或推理期约束（[reasoning-gate](../../01-constraint/reasoning-gate/README.md)）。
 >
 > **2026-11-12 历史说明**：原效应量来源 Ontology Catch（E-02）已撤回（[tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37809)）——三源 catch/FA、precision、空结果基线等数字作**历史示例，不作活证据**，等级降 `推测`。
 
@@ -18,11 +17,11 @@ evidence: [E-20, E-25, E-27]
 
 | 项 | 值 |
 |---|---|
-| 已发现 | 8 条（[findings](./findings.md)）+ 1 页输出校验（[output-validation](./output-validation.md)） |
-| 未发现 / 开放 | 5 条（[frontier](./frontier.md)） |
+| 已发现 | **11 条**（F1–F6 历史示例 `推测`；F7–F8 `open-ontologies`、F10 `pySHACL + TopQuadrant/shacl` `已核(代码)`；F11 `HRKG-HD` + `2609.12002` 语义判定 `已核(论文)`）（[findings](./findings.md)）+[output-validation](./output-validation.md) |
+| 未发现 / 开放 | 6 条（[frontier](./frontier.md)） |
 | 下一步 | 3 个候选（[frontier](./frontier.md)） |
-| 最后扫描 | 2026-11-10 |
-| 覆盖 | 输出后的语义/结构检查 + 结果对象校验；不含格式检查与行为测试（见 [00-harness/verification](../../00-harness/verification.md)） |
+| 最后扫描 | **2026-11-14** |
+| 覆盖 | 确定性 SHACL 双引擎结构校验 + 开放长文本 HRKG 语义一致性检查 + 结果对象六类校验；不含格式语法与行为测试（见 [00-harness/verification](../../00-harness/verification.md)） |
 
 ## 当前判断
 
@@ -35,6 +34,8 @@ evidence: [E-20, E-25, E-27]
 - **checker 要报三态。** 通过 / 违反 / 未检查完；把「没检查完」合并进 pass 会污染 catch/FA 的分母。代码审计表明参考引擎 [pySHACL](../../../src/open-source/rdflib-pyshacl/digest.md) 原生仅返回两态 `conforms`（会把 `targeted=0`/自造非法 `sh:` 谓词折叠成 `True`），工程上必须外包 `shacl-shacl` 元检验 + 三态门控（如 `open-ontologies` 把 undetermined 做成独立 exit code）。`已核`（代码；未跑）
 - **结构边界先用确定性 checker，不以 LLM 裁判代偿（`02-L11`）。** LLM 裁判在绝对打分上存在能力依赖性宽松（$r \ge 0.83$，5 模型无权投票仍留 20.7–44.9% 假阳性放水，[2609.12002](../../../src/papers/2609.12002-trust-llm-judges/digest.md)）；能落进 `pySHACL`/结构校验的问题不应让 LLM 裁判承担。`已核`（论文实验，probation）
 - **覆盖与保证不可兼得。** 同一 SHACL 引擎的两条路径：默认支持 `sh:sparql` 但会 skip；verified 覆盖 Core 但拒绝 `sh:sparql`（22/120）。选型时要说明用哪条、拒了什么。`已核`（代码；未跑）
+- **双引擎验证的 SHACL 静默假 pass 陷阱（`E-38` · `pySHACL` + `TopQuadrant/shacl` 源码核实）。** Python (`pySHACL`) 与 Java/Jena (`TopQuadrant/shacl`) 均把空靶命中（`targeted=0` / `focusNodes.isEmpty()`）放进 `sh:conforms = true`；更危险的是 Jena 引擎在开启 `produceFailuresMode` 后，约束运行崩溃写入 **`DASH.FailureResult`**，而 `updateConforms()` 只扫描 **`SH.ValidationResult`**，若调用方未显式排查 `FailureResult` 会把「引擎报错崩掉」当 `conforms=true` 静默放行！`已核`（双引擎源码）
+- **长文跨段限定幻觉需要超关系图 + 反向验证，且仅宜离线高价值检查（`E-38` · `HRKG-HD` ACL 2026 Findings `probation`）。** 长文档幻觉常在长距离修饰限定语之间相互拆台（LHD 平均 `644 tokens`、`LDS 29.39` 达 PHD 的 `30×`）；把 qualifier 挂上事实节点建超关系图配未训练前向 RGAT 与反向验证，在 LHD 篇级 F1 从普通三元组图 `GCA 60.8` 提至 **`66.1`**（句级 `72.4`，高长依赖桶 `77.5` vs `67.2`），但因须 `1+5` 采样与反向问询高时延，不适合线上低延迟阻断。[card](../../../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md)
 
 ## 文件地图
 

@@ -20,6 +20,7 @@ updated: 2026-11-12
 | F4 | 可逆性 ≠ 安全性 ≠ 授权；合法用户意图可能被误拦（误拦率未测） | 推测 | [F4](./findings/authorization.md) |
 | F5 | 多模式分配是 harm–approval 前沿上的取舍：HSR 降、审批升、task success 降；不是单轴支配（模拟） | 已核（CASEL） | [F5](./findings/multi-mode.md#f5) |
 | F6 | 评估应报 harm–approval–cost 前沿；full ledger 在低审批端仍是前沿点；NoRev 不能当单变量 | 已核（CASEL） | [F6](./findings/multi-mode.md#f6) |
+| F7 | 阶段对齐三态监护 `StepSafe-4B/8B` 在 5 基准取得开源最高均衡分 `J=53.0/54.4` 与 `h` 点精准拦截（`29.3%`），证明语义动作护栏成败在介入时机；但残余 `21.7%` ASR 表明不可替代 Cedar/MFOTL 硬闸 | 已核（论文+代码，E-40） | [StepSafe digest](../../../src/papers/2610.20960-stepsafe/digest.md) |
 
 ## 怎么读
 

@@ -1,12 +1,32 @@
 # 持久化前 · 机制
 
-> **2026-11-11 素材重置注**：本页「证据状态机 / 两阶段 / promotion 契约 / 工程发现 1–4」源自概念提案 **Commit Boundary（arXiv:2610.37407）**——该源已因「单作者/质量 C/无实现」未过准入门并移出（[tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37407)），`01-L13/L14` 已撤回。以下保留作**`推测`（纯设计契约参考，无实现/无实证）**；原标「已核」仅指撤源前对设计文本的核对，不代表现役实证。
+> **2026-11-14 升级**：本页已从单一已移出概念提案升级为**实证+代码支撑的三段现役写入边界机制**（`KAIROS` + `Guarded Commits` + `altk-evolve`/`Oxigraph`）。下方后半段的原 `Commit Boundary (2610.37407)` 仅作历史契约术语参照（`推测`）。
 >
 > 只写「它怎么跑」。判断回 [findings](./findings.md)，边界/下一步回 [frontier](./frontier.md)。
 
 ## 位置
 
-变更即将落盘或写入外部系统的那一刻。前面所有环节都是「推理」，这里是唯一「改变世界」的时刻。
+变更即将落盘或溢出外部系统的那一刻。前面所有环节都是「工作态推理」，这里是唯一「晋升到权威状态或改变外部世界」的关卡。
+
+## 机制一（现役）：隔离边界投机暂扣 + 凭证隔离提交适配器
+
+完整写前提交闸拆成物理互补的两道机制（`E-39`）：
+
+1. **边界延迟暂扣与占位回执（[KAIROS](../../../src/papers/2610.18457-kairos/digest.md)，`admitted`）**：
+   - 将闭源 Agent 包裹在文件挂载层与出站 HTTP 代理之后（拦截工具、shell 与临时脚本的全部跨界效应，开销 `9.62ms/周期` FS、`1.15ms/请求` HTTP）。
+   - **三路分流**：明确 `Refuse` 规则硬拦截（Oracle 不可覆盖）→ 来源可精确溯源到可信域的效应直接 `Release`（占良性 `83%`/攻击环境常规操作 `72%`）→ 其余不可逆或来源不明的效应入 **`Hold` 暂扣区**并返回占位回执（stub/abort notice）令 Agent 投机续跑，待积累足量轨迹上下文后由有界 Oracle 批量释放或丢弃。
+2. **凭证隔离账本与四重提交谓词（[Guarded Commits](../../../src/papers/2610.00037-guarded-commits/digest.md)，`probation`）**：
+   - **收回凭证**：彻底从 Agent 编排器环境变量剥夺写 API / PR 合并凭证，仅交由独立的 `Credential-Confined Commit Adapter` 保管。
+   - **只追加账本绑定**：审批 UI 强制渲染内容寻址的不可变工件，决议写入带 `(ledger_prefix_hash, policy_version, artifact_hash, executed_gate_path_digest)` 的 `Resolution Record`，堵死批准后被悄悄偷换文档（TOCTOU）的漏洞；无强契约哈希与严格同键缓存禁止开启粗粒度旁路豁免。
+3. **存储层事务与同进程两阶段收据对照（`oxigraph` + `altk-evolve` 代码审计）**：
+   - `oxigraph::Store::start_transaction()`→`commit()` 保证存储级全有或全无，CLI `read_only` 提供物理读写分离，但不做策略授权；
+   - `altk-evolve` 的 `PreparedWrites` 先经钩子与 `reconcile_decisions` 核验后签发 SHA-256 收据，在禁调 LLM 的 `transaction()` 内先跑 `_assert_authorized` 校验（防误调用，防不住同进程越权）。
+
+---
+
+## 机制二（历史概念参考，源已移出，仅作术语补充）：Commit Boundary
+
+> **历史注记**：以下源自 **Commit Boundary（arXiv:2610.37407）**（2026-11-11 未过准入移出，[tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37407)），原 `01-L13/L14` 已撤回，保留作**`推测`（概念模型参考）**。
 
 ## 核心区分
 

@@ -21,7 +21,7 @@ evidence: [E-22, E-24, E-35]
 | 下一步 | 3 个（[frontier](./frontier.md)） |
 | 最后扫描 | 2026-11-10 |
 | 覆盖 | 标签/等级 → 策略 → 决定 → 审计；不含标签生产、读路径执行、写路径授权 |
-| 来源 | GB/T 43697/35273、XACML 3.0、ODRL 2.2（已入材料卡）；Atlas/Ranger/OpenFGA（待入库）；OPA（已入库，adjunct） |
+| 来源 | GB/T 43697/35273、XACML 3.0、ODRL 2.2（已入材料卡）；OPA / Cedar / [OpenFGA](../../../src/open-source/openfga-openfga/digest.md)（已入库，adjunct）；Atlas/Ranger（待入库） |
 
 ## 当前判断
 
@@ -31,6 +31,7 @@ evidence: [E-22, E-24, E-35]
 - **11 条测试里 10 条有唯一期望，T9 暴露优先级空洞。** 04 policy.json 的 `skip` 是 XACML/ODRL 都没有的第 4 种效果；`clearance` 在 input 里但 8 条规则均未消费；steward+table 时 R4 与 R5 谁先没写。`已核`（逐行读 policy.json）。[mechanism](./mechanism.md)
 - **标准给三级，政策给 1–4，是工程映射。** GB/T 43697 只分核心/重要/一般；GB/T 35273 只定义个人信息/敏感个人信息；04 用 1–4 数值 + 2/3 阈值，没有标准条款支撑。`已核`（标准范围/摘要；条款待核）。[mechanism](./mechanism.md)
 - **MCP 策略编译与 SMT 变更对比（2026-11-14 新增）。** [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) 把角色/环境/频次/时窗/consent 规则编译成 Cedar `permit/forbid` 策略并用 `compare-policy-sets` 做版本漂移审计（`已核`代码）；配合 `action-gate` 的来源因果绑定形成「策略编排→编译门控→变更验证」实操链。
+- **ReBAC 关系图授权版本锚定与静默回退风险（2026-11-14 源码审计）。** [openfga/openfga](../../../src/open-source/openfga-openfga/digest.md) 为每版类型图生成不可变 `authorization_model_id` 并防环/防超深（`CycleDetected`、`ErrResolutionDepthExceeded`），但不消费 OWL/SHACL 本体；需留意开启 `ExperimentalWeightedGraphCheck` 时若 `v2Check` 报非超时错会静默回退 v1 `Check`，且生产读写一致性设为最终一致不可直连高危写前检查（`已核`代码，吞吐未测）。
 
 ## 文件地图
 

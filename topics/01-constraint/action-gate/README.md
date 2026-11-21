@@ -2,7 +2,7 @@
 status: draft
 updated: 2026-11-14
 rq: [RQ2, RQ5]
-evidence: [E-15, E-34, E-35]
+evidence: [E-15, E-34, E-35, E-40]
 ---
 
 # 动作前拦截
@@ -29,6 +29,7 @@ evidence: [E-15, E-34, E-35]
 - **多模式分配的价值是 harm–approval–cost 前沿，不是最低 HSR，也不是单轴支配。** 在表 2 的同一 compute（0.486）下，CASEL 相对只按 `p̂` 排序的 Uncertainty-Menu 把 HSR 从 14.75% 降到 7.02%，但审批 8.7% vs 6.9%、task success 低 1.78 pp；相对 Risk-Menu 是「相近 harm、审批少约 30%」。`已核`（模拟；CASEL 非本体）
 - **外置确定性网关不可被 Prompt/权重拒绝替代（`E-35`）**：对话域拒绝迁移到工具调用失效 9.8%–65.7%，干预会误杀 82%–90% 良性调用（[2610.28982](../../../src/papers/2610.28982-refusal-transfer/digest.md)）；工程上应由类似 [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) 把 MCP 契约与权限规则（与 [policy](../policy/README.md) 对接）编译成 Default-Deny 网关，并可结合 [SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md) 做前置动作暴露面裁剪（-38% 开销）。
 - **时序约束 + 数据来源因果绑定（`E-34`）**：静态单步白名单无法阻断组合攻击或间接注入；在运行时监控器编入跨步顺序约束可截停 >50% 攻击，但必须强绑定操作参数来源因果（不绑定 `call ∧ answer` 旁路率达 94–99%，绑定后 0%；[2610.09793](../../../src/papers/2610.09793-formal-rv-agents/digest.md)）。
+- **语义步级监护的关键在介入时机而非灵敏度阈值（`E-40`）**：针对需语境意图推理的灰区动作，阶段对齐三态模型 `StepSafe-4B/8B`（`CONTINUE / ASK / STOP`）在 5 基准取得开源最高均衡分 `J = 53.0 / 54.4`（精准于最后可防步 `h` 拦截 `29.3%`，远胜过早错杀一半良性任务的轨迹级监护器 `Util 34.7–41.3%` 与盲目内容护栏 `ASR 47–76%`；[2610.20960](../../../src/papers/2610.20960-stepsafe/digest.md)）。**但仍有 `21.7%` 残余 ASR，概率型动作监护只能作为静态 Cedar/MFOTL 之后、边界提交闸之前的语义第二道门**，不可独立兜底不可逆外写。`已核`（实验 + `carriegu0818/StepSafe`）
 
 ## 文件地图
 
@@ -38,7 +39,7 @@ evidence: [E-15, E-34, E-35]
 | 接口/参数/标注协议/成本公式/替代方案/stop 与客户指标 | [mechanism](./mechanism.md) 的「工程发现 1–4」 |
 | 每条判断的证据/数字/条件 | [findings](./findings.md) |
 | 还缺什么、下一步看什么 | [frontier](./frontier.md) |
-| 新补锚点（2026-11-14） | [SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md) · [Formal RV](../../../src/papers/2610.09793-formal-rv-agents/digest.md) · [Refusal Transfer](../../../src/papers/2610.28982-refusal-transfer/digest.md) · [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) |
+| 新补锚点（2026-11-14） | [SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md) · [Formal RV](../../../src/papers/2610.09793-formal-rv-agents/digest.md) · [Refusal Transfer](../../../src/papers/2610.28982-refusal-transfer/digest.md) · [StepSafe](../../../src/papers/2610.20960-stepsafe/digest.md) · [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) |
 | CASEL 原卡 | `src/papers/2610.36570-casel/card.md` · [digest](../../../src/papers/2610.36570-casel/digest.md) |
 
 ## 边界

@@ -8,7 +8,7 @@ parent: ../README.md
 
 > 每个 R 至少有一条 E、一个 mechanism 页、一个明确的「不能证明」。没有孤儿 recipe；没有只靠交付物新增的判断。
 >
-> **2026-11-14 证据更新**：R4/R5/R12 的主 E 已撤回/移出，评级保持 **gap**；R6 凭 E-34/E-35 升回 **B**（Cedar Default-Deny + MFOTL 外部确定性闸；可逆性评分分支仍归 W-03 gap）；旧 W 行保留只作追溯。
+> **2026-11-14 Wave-2 证据更新**：R4（**E-37**）、R5（**E-38**）、R6（**E-34/E-35/E-40**，可逆性支留 W-03）、R9（**E-39**）均升为 **B 可试点**；仅 R12 保持 **gap（W-05）**；旧 W 行保留只作追溯。
 
 ## 1. 主表
 
@@ -18,12 +18,12 @@ parent: ../README.md
 | R1 K1 | E-12 | [projection](../../../topics/03-knowledge/projection/mechanism.md) | 单工厂/9 任务/答案在文本 | A | 跨域增益 |
 | R2 投影 | E-12 | 同上 | 单 plant；排序非普适；顺序敏感 | B | 开放域/多设备；手工 SOP 对照 |
 | R3 编译 | E-08/E-14 | [compilation](../../../topics/03-knowledge/compilation/mechanism.md) | FRAMES；单 compiler；时延 3× 仅 7 题 | B | 准确率提升；企业语料 |
-| R4 证据 | E-03 withdrawn | [evidence](../../../topics/02-judgment/evidence/mechanism.md) | 按 W-02 重测 | **gap** | 形式保证；跨域 |
-| R5 checker | E-02 withdrawn；E-20 代码级 | [checker](../../../topics/02-judgment/checker/mechanism.md) | 按 W-01 重测 | **gap** | 语义正确；真实错误分布 |
-| R6 动作闸 | E-34/E-35；E-04/E-13 withdrawn；E-15 参照 | [action-gate](../../../topics/01-constraint/action-gate/mechanism.md) | 仅作用于有策略/时序规约的不可逆工具；false-veto 未在通用生产标定 | B（可逆性分支仍 **W-03 gap**） | 结构有效；不依赖微调拒答迁移（E-35） |
-| R7 记忆 | E-05/E-17/E-36 | [identity](../../../topics/04-state/identity/mechanism.md)、[memory](../../../topics/04-state/memory/mechanism.md) | 专有数据/文本 only/需训练信号；S+C 须移出摘要区；`cognee strict` 仅检实体词表 | B | 跨模态；false merge 传播；关系/属性防逃逸 |
-| R8 读路径 | E-20/E-21 | [commit-gate F5–F7](../../../topics/01-constraint/commit-gate/findings.md)、[trustgraph](../../../src/open-source/trustgraph-ai-trustgraph/digest.md)、[sparql-llm](../../../src/open-source/sib-swiss-sparql-llm/digest.md) | fail-open / subject-only（trustgraph）；VoID schema 路由（sparql-llm）；跨路线无排序 | B（条件性；双实现已核代码） | 写授权；object 方向；可上线 |
-| R9 落盘 | E-20 | [commit-gate](../../../topics/01-constraint/commit-gate/mechanism.md) | 概念；无实现；false-defer 未测 | C | 已落地；效果 |
+| R4 证据 | E-37（`VeriGraph`+`GraphRail`；原 E-03 withdrawn） | [evidence](../../../topics/02-judgment/evidence/mechanism.md) | 仅表格/多跳 QA 旁路；禁在线直阻 | **B** | 开放域零退化；形式保证 |
+| R5 checker | E-38（双 SHACL+`HRKG-HD`+`2609.12002`；原 E-02 withdrawn） | [checker](../../../topics/02-judgment/checker/mechanism.md) | 防空靶跳过/`DASH.FailureResult`；语义仅旁路 | **B** | 低延在线语义；单 Judge 稳定 |
+| R6 动作闸 | E-34/E-35/E-40；E-04/E-13 withdrawn；E-15 参照 | [action-gate](../../../topics/01-constraint/action-gate/mechanism.md) | 须 `timestamp/approval`；`StepSafe` 仍漏 `10.9%` | B（可逆性分支仍 **W-03 gap**） | 结构万能；靠模型微调/StepSafe 替代硬闸 |
+| R7 记忆 | E-05/E-17/E-36/E-41 | [identity](../../../topics/04-state/identity/mechanism.md)、[memory](../../../topics/04-state/memory/mechanism.md) | 专有数据/S+C 摘要外；`cognee strict` 只核实体词表；`oxigraph` 读快照 | B | 跨模态；false merge 传播 |
+| R8 读路径 | E-20/E-21 | [commit-gate F5–F7](../../../topics/01-constraint/commit-gate/findings.md)、[trustgraph](../../../src/open-source/trustgraph-ai-trustgraph/digest.md)、[sparql-llm](../../../src/open-source/sib-swiss-sparql-llm/digest.md) | fail-open / subject-only；VoID schema 路由 | B（条件性；双实现已核代码） | 写授权；object 方向；可上线 |
+| R9 落盘 | E-39（`KAIROS`/`Guarded Commits`/`oxigraph`/`altk-evolve`） | [commit-gate](../../../topics/01-constraint/commit-gate/mechanism.md) | 进程外边界；`>=2` holds 实用率降；不覆混淆载荷 | **B** | 全并发无损；同进程 `_authorize` 安全 |
 | R10 离线 SHACL | E-20 | [semantica](../../../src/open-source/semantica-agi-semantica/digest.md)、[open-ontologies](../../../src/open-source/fabio-rovai-open-ontologies/digest.md) | CLI；未跑通；派生 shapes 未测 | A | in-loop 自动拒收；语义正确 |
 | R11 OBDA | E-20 | [ontop](../../../src/open-source/ontop-ontop/digest.md) | OWL 2 QL；无 agent 集成；无消融 | A | 本体独立贡献；DL 推理 |
 | R12 受监管 | Grid 已移出（非 E） | [compilation 机制三](../../../topics/03-knowledge/compilation/mechanism.md) | benchmark 已移出 | **gap** | 客户指标；形式安全 |
@@ -37,12 +37,12 @@ parent: ../README.md
 | K1 | R1 | A ↔ A |
 | 投影 | R2 | B ↔ B |
 | 编译 | R3 | B ↔ B |
-| evidence | R4 | **gap ↔ gap** |
-| checker | R5 | **gap ↔ gap** |
-| 动作闸 | R6 | **B ↔ B**（可逆性子支仍 W-03 gap） |
+| evidence | R4 | **B ↔ B**（E-37） |
+| checker | R5 | **B ↔ B**（E-38） |
+| 动作闸 | R6 | **B ↔ B**（E-34/E-35/E-40；可逆性子支仍 W-03 gap） |
 | 记忆 | R7 | B ↔ B |
 | 读路径 | R8 | B ↔ B（条件性；双实现已核代码） |
-| 落盘授权 | R9 | C ↔ C |
+| 落盘授权 | R9 | **B ↔ B**（E-39 进程外边界） |
 | OBDA | R11 | A ↔ A |
 | 离线 SHACL | R10 | A ↔ A |
 | 推理期 | 不写成 R；见 §4 | **gap ↔ gap**（E-16 撤回） |
@@ -60,7 +60,7 @@ parent: ../README.md
 | 事项 | 为什么 | 去哪 |
 |---|---|---|
 | 推理期条件闸（E-16） | 模拟、固定 schema、无真实工厂；与 action-gate 边界未稳；**已撤回（W-05）** | [reasoning-gate](../../../topics/01-constraint/reasoning-gate/mechanism.md)；01 gap |
-| 跨运行确定性 | 只有设计提案，无实现/度量 | [determinism](../../../topics/04-state/determinism/mechanism.md)；01 C |
+| 跨运行确定性 | **E-41** 已补 `oxigraph` 快照/`altk-evolve` 和解/`SLB` 基线与概念包络，缺多轮重放对比实测曲线 | [determinism](../../../topics/04-state/determinism/mechanism.md)；01 C |
 | 多智能体共享本体 | 无可判定设计/证据；00-harness 唯一空白 | [orchestration](../../../topics/00-harness/orchestration.md)；01 C/空白 |
 
 ## 5. 孤儿检查

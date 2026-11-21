@@ -31,9 +31,9 @@ rq: [RQ1, RQ2, RQ5]
 
 `engine` 是统称：代码核对发现它至少覆盖 OWL 2 QL 查询重写（ontop）、SHACL-AF 策略求值（trustgraph）、SHACL 校验（semantica）、SHACL→SPARQL/verified Core（open-ontologies）四种语义。计数时不要把四种合成一个「强执行」。
 
-## 32 个来源的判定（2026-11-14 对账：19 论文 + 13 开源）
+## 42 个来源的判定（2026-11-14 Wave-2 对账：25 论文 + 17 开源）
 
-计数：`engine` 7（2 论文 + 5 开源） / `compiled` 7（4 论文 + 3 开源） / `context` 4（3 论文 + 1 开源） / `label` 1 / `none` 13（9 论文 + 4 开源）。与 [meta/state](../meta/status/state.md) 一致。注：非 arXiv 会议卡 [IndusSpec-KG](../src/web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) 属 `src/web/` 类别，未单列在本 32 篇 `execution_form` 字段内；18 篇移出论文的形态判定随源撤回，见 [清除审计](../meta/audits/2026-11-11-source-purge.md)，不再列。
+计数：`engine` 9（2 论文 + 7 开源） / `compiled` 13（8 论文 + 5 开源） / `context` 4（3 论文 + 1 开源） / `label` 1 / `none` 15（11 论文 + 4 开源）。与 [meta/state](../meta/status/state.md) 一致。注：非 arXiv 会议卡 [IndusSpec-KG](../src/web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) 与 [HRKG-HD](../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) 属 `src/web/` 类别，未单列在本 42 篇 `execution_form` 字段内；18 篇移出论文的形态判定随源撤回，见 [清除审计](../meta/audits/2026-11-11-source-purge.md)，不再列。
 
 | 来源 | 形态 | 依据（digest） | 备注 |
 |---|---|---|---|
@@ -44,9 +44,17 @@ rq: [RQ1, RQ2, RQ5]
 | topoteretes/cognee | `engine` | `RDFLibOntologyResolver` + `construct_data_points_and_edges_with_ontology` | `memory` 写入实体词表过滤（`strict` 不验边/公理） |
 | Formal RV (2610.09793) | `engine` | `MonPoly`/`VeriMon` 执行 MFOTL 时序监视规格 | `action-gate`；需 `call ∧ answer` 绑定与时间戳 |
 | NL2SHACL-Bench (2608.07530) | `engine` | `SHACL-SHACL` + `RDFGraphGen` + `SHACL2FOL` 验生成 SHACL | `05-produce`（`probation`）；验收生成物可执行性 |
+| TopQuadrant/shacl | `engine` | Jena ARQ `ValidationUtil.validateModel` / `ValidationEngine` | `checker` 第二开源引擎；`focusNodes` 空默认跳过且 `DASH.FailureResult` 不进 `conforms` |
+| oxigraph/oxigraph | `engine` | Rust RDF 1.1/1.2 + SPARQL 引擎，含 `Store::snapshot()` 与 ACID 事务 | `03/querying` & `04/determinism`；无 OWL/SHACL 推理 |
 | CoeusBI (2606.15384) | `compiled` | 语义映射编译进 NL2SQL 检索约束 | 生产 BI 供给（内部报告） |
 | UniDataAgent (2609.27257) | `compiled` | 语义层编译为 SQL/指标执行计划 | 生产数据代理 |
 | cedar-for-agents | `compiled` | `SchemaGenerator` + `PolicyGenerator` 编译为 Cedar Schema 与策略 | `action-gate`；Default-Deny 拦截 MCP 调用 |
+| openfga/openfga | `compiled` | `TypeSystem` 编译图模型驱动 ReBAC `Check`/`Expand` | `01/policy` 通用关系授权基准（`v2Check` 错降 `v1`），不消费本体 |
+| AgentToolkit/altk-evolve | `compiled` | `reconcile_decisions` + `PreparedWrites` SHA-256 收据 + 事务边界 | `01/commit-gate` & `04/determinism`（`probation`）；同进程 `_authorize` 可绕过 |
+| VeriGraph (2606.16603) | `compiled` | 运行期 Typed Provenance DAG（`bind/compute/infer`）+ 轨迹 SFT | `02/evidence` 4 表格基准 `73.68 / GR 87.61%` |
+| GraphRail (2611.06662) | `compiled` | 0.5B 三元组分解 + 6 状态确定性核对表 | `02/evidence`（`probation`）；在线阻断反降 `3.0pp` |
+| KAIROS (2610.18457) | `compiled` | OS/HTTP 边界精确值来源策略 + 延迟提交 hold 队列 | `01/commit-gate` AgentDojo `47.0%→2.7%`；`>=2` holds 实用率降 |
+| Guarded Commits (2610.00037) | `compiled` | 治理有向无环图校验与账本状态谓词重构 | `01/commit-gate`（`probation`）；无原生凭证开销 |
 | sib-swiss/sparql-llm | `compiled` | `SparqlVoidShapesLoader` 编译 VoID 分区为静态字典 | `read-path`；发往端点前拦截幻觉 PREFIX/词表 |
 | FIRME | `compiled` | product–topic 本体 + registry/规则融合 | 记忆对齐 |
 | EvoMemState | `compiled` | 本体引导 relational state + 策略 | 记忆状态 |
@@ -59,6 +67,8 @@ rq: [RQ1, RQ2, RQ5]
 | SafeMCP (2606.01991) | `none` | 无本体执行变量，测跨工具链恶意行为边界 | 安全威胁边界基准 |
 | Trust LLM Judges (2609.12002) | `none` | 测 LLM 裁判在扰动下的非线性脆弱 | `02-judgment`（`probation`）边界证据 |
 | Refusal Transfer (2610.28982) | `none` | 测文本拒答向工具模式迁移的系统失败 | `01-constraint` 存在论证标尺 |
+| StepSafe (2610.20960) | `none` | RL 训练的 `4B/8B` 神经前缀风险分类器（无外部形式规则求值） | `01/action-gate` 时机补位；`10.9%` 危害轨迹全程漏检 |
+| Controlled Variation Space (2610.06255) | `none` | Deterministic Envelope `s_i^- → B_i → G_i → s_i^+` 概念分解 | `04/determinism`（`probation`）；纯理论 `0` 实验 |
 | CAI | `none` | Table 1 ontology 是 `not measured` | 边界证据 |
 | CASEL | `none` | 无本体变量；审批/风险分配 | harness 证据 |
 | SLB | `none` | 「本体」是标注体系，不是域本体 | harness 证据 |
@@ -101,6 +111,15 @@ rq: [RQ1, RQ2, RQ5]
 | `sib-swiss/sparql-llm` `16c9f3d` | `read-path` | `compiled` | `SparqlVoidShapesLoader` 编译 VoID 分区为前缀与谓词字典，`validate_output` 发往端点前拦截幻觉 URI 并回传修正 | 不校验语义方向写反（如 `<` vs `>`）；无 VoID 退化为纯语法校验 |
 | `topoteretes/cognee` `4053f6c` | `memory` | `engine` | `RDFLibOntologyResolver` + `_canonicalize_extracted_graph` 仅核对节点是否命中 `class OR individual` 并丢弃未命中节点 | **`strict` 不核边谓词/`domain`/`range`/基数，也不拦原生 text chunks 写进向量检索** |
 | `AgentDebugX` `2437c73` | `none`（归因旁路） | `context` | `DiagnosePipeline` 归一化轨迹成 `AgentTrajectory` + 19 类枚举，`HeuristicAnalyzer` 初筛后由 `DeepDebug` 局部定位并受 `RerunWorkflow._requires_approval` 门控重跑 | 事后恢复不能替代在线 `action-gate`；未本地跑 pytest |
+
+### 2026-11-14 Wave-2 再增 4 开源源码核对
+
+| 项目（commit） | 位置 | 形态 | 代码实际做什么 | 不做什么 |
+|---|---|---|---|---|
+| `openfga/openfga` `8e4909c` | `policy` | `compiled` | `TypeSystem` 验证 Schema `1.1/1.2` 并驱动 `LocalChecker.ResolveCheck` 做带环与深度限制的图求值 | 不消费 OWL/SHACL 本体；`v2Check` 遇特定错误静默降级 `v1Check`（`check.go:78-84`）；未跑 `go test` |
+| `TopQuadrant/shacl` `6687b48` | `checker` | `engine` | Apache Jena ARQ 上运行 `ValidationEngine` 对 RDF 数据图做 W3C SHACL-Core/SPARQL/DASH 求值 | **`focusNodes.isEmpty()` 跳过约束，且 `DASH.FailureResult` 不进 `updateConforms()`，致有失败仍返 `sh:conforms=true`**；未跑 `mvn test` |
+| `oxigraph/oxigraph` `78734be` | `supply` / `determinism` | `engine` | Rust RDF/SPARQL 存储引擎，`Store::snapshot()` 提供无锁并发一致性读，单 writer `start_transaction()→commit()` 序列化 ACID 写 | 不做 OWL/RDFS/SHACL 逻辑推理与策略求值；未跑 `cargo test` |
+| `AgentToolkit/altk-evolve` `2c28547` | `commit-gate` / `determinism` | `compiled`（`probation`） | `reconcile_decisions` 拦截变更 `entity_type`/伪造来源与 `legal_hold`；`PreparedWrites` 计算 SHA-256 摘要并在无 LLM 事务窗提交 | `_authorize` 与 `PluginManager.reset()` 依赖同进程约定（同进程 Python 代码可绕过）；未跑 `pytest` |
 
 ## 执行链：求值、决策、执行、授权、审计
 

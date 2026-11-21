@@ -26,7 +26,7 @@ evidence: [E-05, E-17, E-36]
 - **身份先于内容（净效应未单独识别，见 [identity/F1](../identity/findings.md)）。** alias memory 让 final-period CMR +7.8–12.1 pp（4 settings）`已核`（增量条件见 [identity/F2](../identity/findings.md)）；false merge 会把后续同名观察路由到错误 anchor，但「长期污染」是机制推断、论文未测量 `推测`。
 - **增益在「会用」，不在「检索更多」。** EvoMemState Complete Retrieval 85.6%（MemoryBank 86.4，相当），但 Acc@complete 只有 70.8%（LoCoMo-Refined，较最强 baseline +11.5）/ 68.5%（MemSyco，+31.2）；两个数分属不同基准，只能各自与同基准 baseline 比。`已核`
 - **评估分三层，抽取保真不能省。** CMR、human audit（reattachment recall / merge precision）、extraction faithfulness（round-trip F1 0.786–0.931，依语料/backend）分开报；抽取幻觉 3.3–7.4%、归一化误差 3.2–22.16%，没有 backend 全面占优。任何一层都不能替代另一层。`已核`（数字）/ 跨层外推 `推测`
-- **开源记忆引擎 `strict` 本体只是实体词表锚定，且长视野压缩不得抹掉静态语义层。** `topoteretes/cognee` 源码实核：`ONTOLOGY_MODE=strict` 仅验证实体节点能否匹配 `class OR individual`，不验关系名/domain/range/cardinality/disjointWith，也不拦原生 chunks 进向量库（`已核` 源码，吞吐 `未测`）；另 `2610.20959`（probation）示开历史压缩须将语义连接键置入压缩重写区外，才能把 `>100` 步死循环由 9pp 降至 6pp（调用膨胀 4.1×→3.0×）。`已核`（单基准 probation / 源码）
+- **开源记忆引擎 `strict` 本体只是实体词表锚定，且长视野压缩不得抹掉静态语义层。** `topoteretes/cognee` 源码实核：`ONTOLOGY_MODE=strict` 仅验证实体节点能否匹配 `class OR individual`，不验关系名/domain/range/cardinality/disjointWith，也不拦原生 chunks 进向量库（`已核` 源码，吞吐 `未测`）；另 `2610.20959`（probation）示开历史压缩须将语义连接键置入压缩重写区外，才能把 `>100` 步死循环由 9pp 降至 6pp（调用膨胀 4.1×→3.0×）；对照 `AgentToolkit/altk-evolve`（`probation` 源码）示**不依赖本体亦可通过 `reconcile_decisions`（校验来源 ID/类型不可变/继承 `legal_hold`）与 SHA-256 `PreparedWrites` 做严格记忆写入状态治理**（但须留意进程全局插件重置风险）。`已核`（源码 + 单基准 probation）
 
 ## 文件地图
 

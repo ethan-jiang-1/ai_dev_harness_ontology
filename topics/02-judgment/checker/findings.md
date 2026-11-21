@@ -16,6 +16,8 @@
 | F7 | checker 的答案应分三态：通过 / 违反 / 未检查完；把「没检查完」合并进 pass 会污染 catch/FA | 已核（代码；未跑） |
 | F8 | SHACL 求值器的「覆盖」与「保证」不可兼得：默认支持 `sh:sparql` 但会 skip；verified 覆盖 Core 但拒绝 `sh:sparql`（22/120） | 已核（代码；未跑） |
 | F9 | 用 D1 的 +5pp/FA≤15% 阈值：data-derived 在 UniProt 真实答案上过线；curated 高 catch 但 FA 超线；masked LLM 增量不足 | 推测（分析演示；原 D1 随 E-02 撤回） |
+| F10 | 双官方 SHACL 参考引擎（Python `pySHACL` + Java `TopQuadrant/shacl`）同构陷坑：空靶 `targeted=0` 均报 `conforms=True`，且 Jena 引擎失败模式产 `DASH.FailureResult` 而 `updateConforms()` 仅检 `SH.ValidationResult`，不二查会把崩溃当通过 | 已核（双引擎源码，E-38） |
+| F11 | 开放长文本跨句限定矛盾需超关系事实图 + 未训练 RGAT + 反向验证（`HRKG-HD` 在 LHD 篇级 F1 66.1 / 高长依赖 77.5 胜 GCA 60.8/67.2），但 `1+5` 采样高延迟限定其只做离线审计；绝对判分 LLM 裁判有能力依存宽松（$r \ge 0.83$） | 已核（论文实验，probation，E-38） |
 
 ## F1 · 三源权衡
 
@@ -89,3 +91,15 @@
 - **边界**：单图（UniProt）；语义错 0%（changes of meaning 结构检查抓不到）；部署故障分布未知；阈值是工程选择，不是论文的显著性判断。
 - **含义**：E4 的 verdict 应写成「data-derived 在 UniProt 真实答案上过线；curated 高 catch 但 FA 超线；masked LLM 增量不足」；不能写成「checker 有效」或「curated 更好」。
 - **来源**：原 E-02（已撤回，历史对照）；[e4 数据表](../../../deliverables/01-capability-status/09-data/e4-checker.md)。
+
+## F10 · 双 SHACL 引擎的同构假 pass 与 `DASH.FailureResult` 静默失真
+
+- **判断**：`RDFLib/pySHACL`（Python）与 `TopQuadrant/shacl`（Java/Jena）虽语言与内核不同，但均对**零目标节点命中（空靶）**默认输出 `conforms=True`；且在 `TopQuadrant/shacl` 开启 `produceFailuresMode` 时，约束计算崩溃产生 **`DASH.FailureResult`**，`ValidationEngine.updateConforms()`（`ValidationEngine.java:430-445`）仅认 `SH.ValidationResult` 为违例，故调用方只读 `sh:conforms` 会把引擎运行错误误当合规放行。
+- **等级**：已核（源码核对 `ValidationUtil.java` / `ValidationEngine.java` 与 `pySHACL` `Validator.run`；测试性能未跑）。
+- **来源**：[TopQuadrant/shacl digest](../../../src/open-source/topquadrant-shacl/digest.md) §3–§6 · [pySHACL digest](../../../src/open-source/rdflib-pyshacl/digest.md) §3–§6。
+
+## F11 · 超关系长依赖语义检查与 LLM 裁判宽松偏差
+
+- **判断**：在开放长文本输出检查上，普通简单三元组一致性（GCA）丢失限定修饰语义，而将 qualifier 挂上事实节点的超关系图 `HRKG-HD` 配前向未训练 RGAT + 反向验证，在长依赖 LHD（`LDS=29.39`）把篇级 F1 拉到 `66.1`（句级 `72.4`，高长依赖桶 `77.5` vs `67.2`；消融去 `RGAT` 跌 `48.2`、去 qualifier 跌 `56.8`）。另一方面，`2609.12002` 表明 LLM 绝对裁判存在随被测者能力上涨的假阳性宽松（$r \ge 0.83$），须用异构分歧度加权或降格回图结构检查。
+- **条件与边界**：均为 `probation`；`HRKG-HD` 需 `1+5` 采样 + 全文抽图，计算/内存开销大，不适配实时在线低延迟阻断，代码亦待独立复核。
+- **来源**：[HRKG-HD card](../../../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) · [Trust LLM Judges digest](../../../src/papers/2609.12002-trust-llm-judges/digest.md)。

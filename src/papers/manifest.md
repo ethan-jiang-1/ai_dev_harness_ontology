@@ -4,12 +4,12 @@ updated: 2026-11-14
 
 # 论文清单
 
-**19 篇过门 / 18 篇移出**（2026-11-11 按 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 全量重审；2026-11-14 补缺新增 7 篇过门 arXiv + 4 篇 probation 复核）。这是全仓唯一的论文登记处（非 arXiv 会议论文 `IndusSpec-KG` 按规则入 [web 台账](../README.md#6-台账)）。
+**25 篇过门 / 18 篇移出**（2026-11-11 按 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 全量重审；2026-11-14 第一波补缺新增 7 篇 + 第二波补强新增 6 篇过门 arXiv + 4 篇 probation 复核）。这是全仓唯一的论文登记处（非 arXiv 会议论文 `IndusSpec-KG` 与 `HRKG-HD` 按规则入 [web 台账](../README.md#6-台账)）。
 
 > 旧口径“28 篇”“历史语料不回填”已作废。判定与理由见 [来源清除审计](../../meta/audits/2026-11-11-source-purge.md)。
-> **12 篇 `admitted`、7 篇 `admitted (probation)`**；probation 到 **2027-05-11**（新增 2027-05-14）补不到第二信号就移出。
+> **15 篇 `admitted`、10 篇 `admitted (probation)`**；probation 到 **2027-05-11**（新增 2027-05-14）补不到第二信号就移出。
 
-## 过门（19）
+## 过门（25）
 
 | # | 准入 | arXiv | 短标题 | 页 | 归位 | 文件 | 卡片 | 消化 |
 |---|---|---|---|---|---|---|---|---|
@@ -32,6 +32,12 @@ updated: 2026-11-14
 | 17 | admitted | 2610.09793 | Formal RV Agents | 14 | 01/action-gate | [pdf](./2610.09793-formal-rv-agents/2610.09793-formal-rv-agents.pdf) | [✓](./2610.09793-formal-rv-agents/card.md) | [✓](./2610.09793-formal-rv-agents/digest.md) |
 | 18 | admitted (probation) | 2610.20959 | Same Context Data Agents | 36 | 03/projection | [pdf](./2610.20959-same-context-data-agents/2610.20959-same-context-data-agents.pdf) | [✓](./2610.20959-same-context-data-agents/card.md) | [✓](./2610.20959-same-context-data-agents/digest.md) |
 | 19 | admitted | 2610.28982 | Refusal Transfer | 18 | 01/action-gate | [pdf](./2610.28982-refusal-transfer/2610.28982-refusal-transfer.pdf) | [✓](./2610.28982-refusal-transfer/card.md) | [✓](./2610.28982-refusal-transfer/digest.md) |
+| 20 | admitted | 2606.16603 | VeriGraph | 10 | 02/evidence | [pdf](./2606.16603-verigraph/2606.16603-verigraph.pdf) | [✓](./2606.16603-verigraph/card.md) | [✓](./2606.16603-verigraph/digest.md) |
+| 21 | admitted (probation) | 2611.06662 | GraphRail | 8 | 02/evidence | [pdf](./2611.06662-graphrail/2611.06662-graphrail.pdf) | [✓](./2611.06662-graphrail/card.md) | [✓](./2611.06662-graphrail/digest.md) |
+| 22 | admitted | 2610.18457 | KAIROS | 15 | 01/commit-gate | [pdf](./2610.18457-kairos/2610.18457-kairos.pdf) | [✓](./2610.18457-kairos/card.md) | [✓](./2610.18457-kairos/digest.md) |
+| 23 | admitted (probation) | 2610.00037 | Guarded Commits | 10 | 01/commit-gate | [pdf](./2610.00037-guarded-commits/2610.00037-guarded-commits.pdf) | [✓](./2610.00037-guarded-commits/card.md) | [✓](./2610.00037-guarded-commits/digest.md) |
+| 24 | admitted (probation) | 2610.06255 | Controlled Variation Space | 14 | 04/determinism | [pdf](./2610.06255-controlled-variation-space/2610.06255-controlled-variation-space.pdf) | [✓](./2610.06255-controlled-variation-space/card.md) | [✓](./2610.06255-controlled-variation-space/digest.md) |
+| 25 | admitted | 2610.20960 | StepSafe | 30 | 01/action-gate | [pdf](./2610.20960-stepsafe/2610.20960-stepsafe.pdf) | [✓](./2610.20960-stepsafe/card.md) | [✓](./2610.20960-stepsafe/digest.md) |
 
 ## 移出（18）
 
@@ -60,8 +66,8 @@ updated: 2026-11-14
 
 | 项 | 状态 |
 |---|---|
-| 19 篇 ID 有效、PDF 可下载 | 已核（2026-11-07 / 2026-11-09 / 2026-11-12 / 2026-11-14） |
-| 19 篇标题与首页一致 | 已核（PDF 首页标题比对） |
-| 19 篇建卡 + digest | 全部；深度见各卡 |
+| 25 篇 ID 有效、PDF 可下载 | 已核（2026-11-07 / 2026-11-09 / 2026-11-12 / 2026-11-14） |
+| 25 篇标题与首页一致 | 已核（PDF 首页标题比对） |
+| 25 篇建卡 + digest | 全部；深度见各卡 |
 | 18 篇移出 | 已核（2026-11-11）；原文在 git 历史 |
-| 准入判定 | 12 admitted + 7 probation（前 4 篇已于 2026-11-14 OpenAlex/venue 复核）；依据见 [审计](../../meta/audits/2026-11-11-source-purge.md) 与各自卡 |
+| 准入判定 | 15 admitted + 10 probation（前 4 篇已于 2026-11-14 OpenAlex/venue 复核）；依据见 [审计](../../meta/audits/2026-11-11-source-purge.md) 与各自卡 |

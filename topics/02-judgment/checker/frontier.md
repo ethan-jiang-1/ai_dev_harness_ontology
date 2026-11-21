@@ -25,10 +25,13 @@
 |---|---|---|---|
 | 2026-11-08 | Ontology Catch 深读 | F1–F6 成形；G1–G5 明确 | 先做 G1/G3 |
 | 2026-11-09 | semantica（派生 shapes） | 新增 G6：编译 vs 手写 | 同一数据对照 |
+| 2026-11-14 | TopQuadrant/shacl + HRKG-HD 第二波补强 | 证实 Jena/Python SHACL 双引擎同构假 pass + `DASH.FailureResult`（F10）与长依赖超关系语义检验（F11） | F10/F11 入档；转追生产混合流真假阳性实测 |
 
 ## 候选队列
 
 | 候选 | 为什么重要 | 状态 | 下一步 |
 |---|---|---|---|
+| **TopQuadrant/shacl（6687b48b）** | Jena 参考 SHACL 引擎源码审计 | **已入库（admitted，已读代码，F10）** | 联机补跑 `mvn test` 与大图耗时 |
+| **HRKG-HD（ACL 2026 Findings）** | 超关系长依赖幻觉检出 + RGAT + RV | **已入档（probation，F11）** | 核查开源仓发布实况与抽图延迟 |
 | 语义 judge 线 | 补结构检查抓不到的错 | 待扫描 | N2 |
 | 真实 agent trace 标注 | 部署曲线 | 待扫描 | N1 |

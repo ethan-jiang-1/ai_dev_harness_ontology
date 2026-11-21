@@ -19,7 +19,7 @@ basis: topics/domains；E-05/E-12/E-17 仍 admitted；E-03/E-04 已撤回
 | 工业设备 | 知识窄而深，参数来源必须可追 | R0/R1/R2/R5 | N&D：K1 +54.6pp、K2 +19.8pp；单 plant | tag/单位/别名；投影字符上限；primary trap |
 | 电网规划 | 法规/标准硬约束，数字必须由 solver 算 | R12/R3/R10 | Grid 移出（W-05）：只留「证据+solver+人签核」架构 | citation/拒答阈值；solver 版本；人签核 SLA |
 | 金融投研 | 实体跨期身份漂移，来源/时效必须保留 | R7/R9 | FIRME：CMR +7.8–12.1pp、merge precision 85.6–97.5% | 匹配阈值 0.8；五态；alias 回滚；周期口径 |
-| 医学诊断 | 缺证据要追问，推理可审计 | R4/R5（均 gap）；R6（外部 Cedar/MFOTL 可试点，POLAR 子支仍 W-03） | OA-RAG 移出（W-02）；外部动作闸补入 E-34/E-35 | 检索率门槛；grounding 校准；追问上限 |
+| 医学诊断 | 缺证据要追问，推理可审计 | R4/R5（均 B 旁路/结构试点）；R6（外部 Cedar/MFOTL+`StepSafe` 可试点，POLAR 子支仍 W-03） | 补入 E-37/E-38（`VeriGraph` 仅表格/`GraphRail` 禁直阻，双 SHACL+`HRKG-HD` 旁路）与 E-34/E-35/E-40 | 旁路审计阈值；`1+5` 语义采样上限；追问上限 |
 | 生物医学/农业 KG | 资源描述缺失，术语与自然语言不匹配 | R0/R1/R5 | OntoDoc 已移出（W 表外缺口，原数值停用）；CASTON 仅高置信修复（待下游） | 术语表；描述补全；不要自动生成后直接执行 |
 
 ## 2. 工业设备

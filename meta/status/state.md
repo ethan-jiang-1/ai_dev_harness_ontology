@@ -14,18 +14,18 @@ updated: 2026-11-14
 |---|---|
 | 宪章 | [CHARTER](../../CHARTER.md)：研究档案，不做实施；交付物是文档 |
 | 阶段 | 内部研究档案；不做对外客户交付，因此不设客户资产/签核前置 |
-| 论文 | 19 个目录（12 `admitted` + 7 `admitted (probation)`）；18 篇已按 [准入审计](../audits/2026-11-11-source-purge.md) 移出 |
-| 开源 | 13 个项目（trustgraph / semantica / ontop / open-ontologies + OPA / Qlever + Great Expectations + OpenLineage + sparql-llm / pySHACL / AgentDebugX / cedar-for-agents / cognee），已 pin commit、已消化 |
-| 材料卡 | 18 张（1 张 HN + 10 张在役标准卡 + 5 张生产证据卡〔10 落地现状用〕 + 1 张 Google OKF + 1 张 EMNLP 2026 `IndusSpec-KG` 卡） |
+| 论文 | 25 个目录（17 `admitted` + 8 `admitted (probation)`）；18 篇已按 [准入审计](../audits/2026-11-11-source-purge.md) 移出 |
+| 开源 | 17 个项目（trustgraph / semantica / ontop / open-ontologies + OPA / Qlever + Great Expectations + OpenLineage + sparql-llm / pySHACL / AgentDebugX / cedar-for-agents / cognee + OpenFGA / TopQuadrant-shacl / oxigraph / altk-evolve），已 pin commit、已消化 |
+| 材料卡 | 19 张（1 张 HN + 10 张在役标准卡 + 5 张生产证据卡〔10 落地现状用〕 + 1 张 Google OKF + 1 张 EMNLP 2026 `IndusSpec-KG` 卡 + 1 张 ACL 2026 Findings `HRKG-HD` 卡） |
 | 主题 | 6 派 + 23 个子主题 + 00-harness 七部件 + 6 时刻 + 1 条形态轴 |
-| 结论 | 36 条 E：21 已核原文 + 2 已核代码 + 4 推测 + **9 已撤回**（E-25 由已核降推测）；3 条 Q；4 条 C |
+| 结论 | 41 条 E：26 已核原文 + 2 已核代码 + 4 推测 + **9 已撤回**（E-25 由已核降推测）；3 条 Q；4 条 C |
 | 局部判断 | 102 条 L（01:24 / 02:13 / 03:18 / 04:9 / 05:13 / 06:25）；其中 **31 条 withdrawn**（源移出） |
 | 硬对象 | 94 注册（**20 已随源撤回**；现存 74：H3 33 / H2 41）；明细见 [objects](../../topics/objects.md) 变更记录 |
-| 证据配比（19 篇 + 13 开源） | 8 execution-test / 13 mechanism-only / 9 harness-evidence / 2 boundary-ruler |
-| 执行形态（32 源：19 论文 + 13 开源） | engine 7 / compiled 7 / context 4 / label 1 / none 13 |
+| 证据配比（25 篇 + 17 开源） | 12 execution-test / 16 mechanism-only / 10 harness-evidence / 4 boundary-ruler |
+| 执行形态（42 源：25 论文 + 17 开源） | engine 9 / compiled 13 / context 4 / label 1 / none 15 |
 | 交付物 | 4 个子目录 + 共用入口 [START](../../deliverables/START.md)：01-capability-status（A=3 / B=5 / C=2 / 非本体=1 / gap=3）/ 02-engineering-playbook（A=3 / B=5 / C=1 / gap=3）/ 03-mechanism-reference（一组：判断/做法/机制，谈你的项目）+ **10-production-landscape**（另一组：实证，谈世界）；02 为 README 门厅 + 13 条 recipe（R0–R12）+ 账本/评测/成本/上线/领域 + 附录；03 为四层结构（入口 + 6 位置卡 + 谱外页 + 3 横切页 + 证据台账/边界/缺口）；10 为落地现状·实证（5 条 admitted/probation 生产证据 + 1 张 OKF admitted 格式卡 + 3 家农商行客户自述 signal〔江西 <50 万上限、江南 3 人×12 月〕 + 小红书 DIBP（B） + NHS FDP（signal） + 五类价锚点；五平台外部采用与失败率已判“窗口内不存在”；质量自评 88.8/100；仍缺同一买方建设+维护配对与项目级 postmortem）。**原 04 合成走查已退役（ADR 0015）**；另有 `_workpapers/` 工作底稿（非交付），推进计划已收归 [meta/plans/](../plans/README.md)；原 7 章书稿计划已废弃，没有独立 handbook |
 | 模型 | 不本地安装；Yovole 两个：`DeepSeek-V4-Flash` / `qwen3.8-27b`；直连超时；harness override 可调用，但 subagent 会调用工具，**不用于实验**，只做第二意见；见 [models](./models.md) |
-| 最后自检 | 2026-11-14，`python3 meta/tools/check_repo.py`：0 errors / 0 warnings（587 个 md；E=36，Q=3，C=4，L=102；19 论文 / 13 开源 / 18 材料卡） |
+| 最后自检 | 2026-11-14，`python3 meta/tools/check_repo.py`：0 errors / 0 warnings（632 个 md；E=41，Q=3，C=4，L=113；25 论文 / 17 开源 / 19 材料卡） |
 
 <a id="当前目标下一步做什么"></a>
 ## 当前目标（下一步做什么）

@@ -24,6 +24,11 @@ updated: 2026-11-14
 | [Formal RV Agents digest](../../src/papers/2610.09793-formal-rv-agents/digest.md) | paper | 精读 | 01-L21, 01-L22, E-34 | [card](../../src/papers/2610.09793-formal-rv-agents/card.md)（provenance）；ACM CCS '26 Workshop（admitted）；时序 RV 引擎（>50% 拦截）+ 因果绑定消除 94–99% 间接注入绕过 |
 | [Refusal Transfer digest](../../src/papers/2610.28982-refusal-transfer/digest.md) | paper | 精读 | 01-L23, E-35 | [card](../../src/papers/2610.28982-refusal-transfer/card.md)（provenance）；NeurIPS 2026（admitted）；工具模式下拒答失效 9.8–65.7%，提示/表征调控毁掉 82–90% 良性调用 |
 | [cedar-for-agents digest](../../src/open-source/cedar-policy-cedar-for-agents/digest.md) | open-source | 已读代码 | 01-L24, E-34, E-35 | [card](../../src/open-source/cedar-policy-cedar-for-agents/card.md)（provenance）；CNCF Cedar MCP Schema 编译 + Default-Deny + SMT 策略对比；离线未跑 `cargo test` |
+| [KAIROS digest](../../src/papers/2610.18457-kairos/digest.md) | preprint | 精读 | 01-L25, E-39 | [card](../../src/papers/2610.18457-kairos/card.md)（provenance）；`admitted`（Lübeck+UCL+MBZUAI + `UzL-ITS/Kairos`）；隔离边界确定性分流（83%/72%）+ 投机暂扣（AgentDojo ASR 47.0%→2.7%，多暂扣 ≥2 效用跌 90%→62%） |
+| [Guarded Commits digest](../../src/papers/2610.00037-guarded-commits/digest.md) | preprint (probation) | 精读 | 01-L26, E-39 | [card](../../src/papers/2610.00037-guarded-commits/card.md)（provenance）；MPI-SWS+MIT+Purdue；只追加决议账本 + 凭证隔离适配器；271k 轨迹重放一致、原生凭证 proof 0%、W-Tran 旁路分歧 10.6% |
+| [StepSafe digest](../../src/papers/2610.20960-stepsafe/digest.md) | preprint | 精读 | 01-L27, E-40 | [card](../../src/papers/2610.20960-stepsafe/card.md)（provenance）；`admitted`（Yale+NetApp + `carriegu0818/StepSafe`）；ASPO 三态（CONTINUE/ASK/STOP）4B/8B J=53.0/54.4、精准卡 `h` 29.3%、仍留 21.7% ASR |
+| [openfga digest](../../src/open-source/openfga-openfga/digest.md) | open-source | 已读代码 | 01-L28, policy F2 | [card](../../src/open-source/openfga-openfga/card.md)（provenance）；`admitted` CNCF ReBAC（6,142★）；TypeSystem 1.1/1.2 + `ResolveCheck` + `v2Check` 静默回退；不消费 OWL/SHACL；未跑 `go test` |
+| [oxigraph digest](../../src/open-source/oxigraph-oxigraph/digest.md) | open-source | 已读代码 | 03/01/04 参照 | [card](../../src/open-source/oxigraph-oxigraph/card.md)（provenance）；`admitted`（2,043★）；`Store::snapshot()` + ACID `start_transaction()/commit()` + HTTP `read_only`；无细粒度写前语义授权 |
 
 > **本派没有 Commit Boundary 的 E-xx**：`01-L13/L14` 只在派内使用。`conclusions` 的 E-05 是 FIRME；Commit Boundary digest 的 `claims: [E-05]` 与 §8 的 E-05 回链都是错挂，**2026-11-09 已回改**（`claims: []`，§8 改为“不挂 E-xx”）。
 >
@@ -41,6 +46,6 @@ updated: 2026-11-14
 | [OASIS XACML 3.0](../../src/web/oasis-xacml-3.0/oasis-xacml-3.0.card.md) | 标准（OASIS） | policy F2；合并算法/obligation | 已入库（材料卡） | obligation 能否挂 Deny；版本匹配 |
 | Apache Atlas | OSS（US） | policy F1；标签传播 | 待入库 | 分类版本；是否含 enforcement |
 | Apache Ranger | OSS（US） | policy F1/F2；tag policy/audit | 待入库 | deny/priority 默认；审计字段 |
-| OpenFGA | OSS（US） | policy F2；ReBAC/version | 待入库 | 默认拒绝；blocklist；obligation |
+| [OpenFGA](../../src/open-source/openfga-openfga/digest.md) | OSS（CNCF） | policy F2 / 01-L28；ReBAC/version | 已入库（已读代码） | 延迟/QPS 与自定义映射工具（`go test` 未测） |
 
 > 链接与摘要见 [policy/frontier](./policy/frontier.md)；入库后补 `card.md` / `digest.md`，再回写本表。

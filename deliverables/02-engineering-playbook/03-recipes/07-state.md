@@ -2,7 +2,7 @@
 status: draft
 updated: 2026-11-14
 parent: ../README.md
-basis: E-05/E-17/E-36；identity & memory mechanism
+basis: E-05/E-17/E-36/E-41；identity & memory mechanism
 ---
 
 # R7 · 跨轮身份/记忆：先 registry，再状态
@@ -117,7 +117,7 @@ match_log: {surface, layer_hit, score, anchor, alias_written, period}
 
 ## 写侧边界
 
-- merge/split 授权归 [R9](06-constraint.md#r9--落盘前授权现在只能设计不要声称已落地)。
+- merge/split 落盘授权与收据和解归 [R9](06-constraint.md#r9--落盘前授权b-可试点进程外-osproxy-边界延迟提交--收据和解e-39)；读快照隔离优先用 `oxigraph::Store::snapshot()`（E-41）。
 - `UNVERIFIED` 可进 Planner，但不构成授权证据。
 - 同源检索不算独立确认；「没检测到冲突」不是 positive support。
 - 两阶段：Phase 1 授权 proposed；Phase 2 验证 realized；同 snapshot。

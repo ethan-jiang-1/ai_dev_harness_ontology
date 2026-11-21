@@ -28,7 +28,7 @@
 | [ODRL 2.2](../../../src/web/w3c-odrl-2.2/w3c-odrl-2.2.card.md) | permission/prohibition/duty/conflict | 已入库（卡） | N2 条款 |
 | Apache Atlas | 标签/分类库 | 待入库 | N3 |
 | Apache Ranger | tag policy + audit | 待入库 | N3 |
-| OpenFGA | ReBAC/decision/audit | 待入库 | N3 |
+| [OpenFGA](../../../src/open-source/openfga-openfga/digest.md) | ReBAC 关系图求值/不可变模型版本（6,142★） | **已入库（admitted，已读代码）** | 测大规模图展开延迟并补充领域 mapping |
 | OPA | 通用策略引擎（adjunct） | 已入库 | 不重复 |
 
 ## 入档判据

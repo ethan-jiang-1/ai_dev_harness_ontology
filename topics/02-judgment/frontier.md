@@ -50,6 +50,11 @@ rq: [RQ4, RQ5]
 | pySHACL（RDFLib 开源） | W3C SHACL 参考引擎；确认两态 `conforms` 会掩盖 `targeted=0` | 已入档（admitted，已读代码） | 独立环境补跑 `test_sht_validate.py` 测大图推理延迟 |
 | zazuko/rdf-validate-shacl | 纯 JS SHACL 校验器 | G1/G2 不过（近 180 天无窗口内活跃维护） | 不建卡（已由 `pySHACL` 覆盖标准引擎行为） |
 | Automating OntoClean Verification | 本体验证自动化 | 待扫描 | 与 10 共享 |
+| **VeriGraph（2606.16603）** | 异构证据 DAG + 运行时变量 `bind` 强约束 | **已入档（admitted，E-37）** | 跨出表格域到工程审批链 |
+| **GraphRail（2611.06662）** | `0.5B–4B` 三图抽词 + 六态确定性规则表 | **已入档（probation，协同 E-37）** | 补满 6 月信号并观察在线 ReAct 接口改造 |
+| **TopQuadrant/shacl（6687b48b）** | Jena SHACL 参考引擎源码审计（空靶 + `DASH.FailureResult`） | **已入库（admitted，已读代码，E-38）** | 协同 `pySHACL` 立双引擎确定性检查门槛 |
+| **HRKG-HD（ACL 2026 Findings）** | 超关系知识图谱 + RGAT 长文语义一致检验 | **已入档（probation，协同 E-38）** | 核查录用后公开代码库并评估离线计算预算 |
+| LUCID / ResearchQA / EG-VAR（2606.19351 / 2607.11074 / 2607.12650） | 早期初筛信号 | **G2/G3 不建卡（signal）** | 独立机构与实证边界未过五门，仅留检索对照记录 |
 
 ## 入档判据
 

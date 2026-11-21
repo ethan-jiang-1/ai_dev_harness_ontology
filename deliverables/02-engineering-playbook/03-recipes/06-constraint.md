@@ -2,16 +2,16 @@
 status: draft
 updated: 2026-11-14
 parent: ../README.md
-basis: E-15/E-20/E-21/E-34/E-35；action-gate & commit-gate mechanism（E-04/E-13/E-16 已撤回）
+basis: E-15/E-20/E-21/E-34/E-35/E-39/E-40；action-gate & commit-gate mechanism（E-04/E-13/E-16 已撤回）
 ---
 
 # R6 · R8 · R9 · 约束：动作前、读路径、落盘前
 
 > 三条都在「改变走向」的强端，但强度与成熟度不同：
 >
-> - **R6 动作前**：Cedar Default-Deny 外部强类型策略与带 `call ∧ answer` 因果绑定的 MFOTL 时序门入 **B 可试点**（[E-34](../../../topics/conclusions.md)/[E-35](../../../topics/conclusions.md)）；不依赖微调拒答迁移（E-35）。POLAR 可逆性打分分支原锚仍撤回（`W-03`），只在 shadow 采集。
+> - **R6 动作前**：Cedar Default-Deny 外部强类型策略与带 `call ∧ answer` 因果绑定的 MFOTL 时序门（配 `StepSafe` 前缀语义预警，不可替硬闸）为 **B 可试点**（[E-34](../../../topics/conclusions.md)/[E-35](../../../topics/conclusions.md)/[E-40](../../../topics/conclusions.md)）；POLAR 可逆性打分分支原锚仍撤回（`W-03`），只在 shadow 采集。
 > - **R8 读路径**：已有两个代码级实现（[trustgraph](../../../src/open-source/trustgraph-ai-trustgraph/digest.md) 三元组后置过滤；[sparql-llm](../../../src/open-source/sib-swiss-sparql-llm/digest.md) VoID schema 路由，[E-20](../../../topics/conclusions.md)/[E-21](../../../topics/conclusions.md)），跨路线无效应排序；trustgraph 仍 fail-open、只删 subject，只能当可见性，不能当授权。
-> - **R9 落盘前**：只有概念契约，没有实现；只能设计，不能声称落地。
+> - **R9 落盘前**：由 **E-39**（`KAIROS` OS/HTTP 边界延迟提交 + `Guarded Commits` + `oxigraph` + `altk-evolve`）补齐为 **B 可试点**（受控进程外边界；并发 hold`≥2` 实用率降 `62%` 且不覆编码混淆外传）。
 >
 > **词源**：本页的「约束」只取 RDF 图约束的语义（`N: W3C SHACL`）；策略表达与判定架构分别有 `N: W3C ODRL 2.2` / `N: OASIS XACML 3.0`，但它们**不定义「可逆」也不给执行点**。「动作闸 / 读路径过滤 / 落盘授权 / 可逆性」都是本仓库工作词（`local`）；效应量回 E-xx，不引标准。
 
@@ -133,7 +133,7 @@ J(m) = γ_m · p̂ĉ + λk(m) + μq(m)
 
 ### 证据
 
-**R6 外部确定性路径（Cedar + MFOTL，B 可试点）**：在工具执行器之外挂接 Cedar Default-Deny（`Authorizer::is_authorized` 显式 `permit` 才放行，且策略字段与实体图严格校验）与带 `call ∧ answer` 因果绑定及真时钟 `timestamp`/`approval` 的 MFOTL 监控（[E-34](../../../topics/conclusions.md)）；不得把源域训练的模型安全拒答直接外推到未见工具/上下文（[E-35](../../../topics/conclusions.md)）。**可逆性子支仍按 W-03 shadow 标定**：若叠加 POLAR 可逆性阈值，须 shadow 200–500 决策、100 条 blocked 标 harm/授权、同轨迹配对、报 miss–false-block 前沿（不设单点）。CASEL（E-15）是非本体参照，不能补这一格。
+**R6 外部确定性路径（Cedar + MFOTL + `StepSafe` 预警，B 可试点）**：在工具执行器之外挂接 Cedar Default-Deny（`Authorizer::is_authorized` 显式 `permit` 才放行，且策略字段与实体图严格校验）与带 `call ∧ answer` 因果绑定及真时钟 `timestamp`/`approval` 的 MFOTL 监控（[E-34](../../../topics/conclusions.md)）；神经步级护卫 `StepSafe-4B/8B`（[E-40](../../../topics/conclusions.md)）可作高危参数前的人工升级/语义复核预警，**但其精准在危害步介入仅 `29.3%` 且仍漏检 `10.9%` 危害轨迹，严禁取代 Cedar/MFOTL 硬闸**；更不得把对话安全拒答直接外推到工具模式（[E-35](../../../topics/conclusions.md)）。**可逆性子支仍按 W-03 shadow 标定**：若叠加 POLAR 可逆性阈值，须 shadow 200–500 决策、100 条 blocked 标 harm/授权、同轨迹配对、报 miss–false-block 前沿（不设单点）。CASEL（E-15）是非本体参照，不能补这一格。
 
 
 ### 成本
@@ -280,14 +280,14 @@ output: filtered triples/nodes + block reason (if logged)
 
 ---
 
-## R9 · 落盘前授权：现在只能设计，不要声称已落地
+<a id="r9--落盘前授权现在只能设计不要声称已落地"></a>
+## R9 · 落盘前授权：**B 可试点**（进程外 OS/proxy 边界延迟提交 + 收据和解，E-39）
 
 ### 目标
 
-把「可推理的证据」与「有权推动持久化的证据」分开；在 mutation 落盘前，按证据齐/冲突清/版本有效三条放行。
+把「可推理的证据」与「有权推动持久化的证据」分开；在 Agent 进程外 OS 文件系统/HTTP 代理或无 LLM 事务窗内，以精确值来源拦截未授权变更并强绑摘要收据与和解校验。
 
-
-> **为什么是 C 不是 B**：三条契约是设计；四个开源项目没有单次写授权（E-20），也没有 false-defer 标签；只能设计，不能 shadow。
+> **为什么是 B（进程外受控边界）不是 C/A**：**E-39**（2026-11-14 Wave-2）已提供开源边界参考实现 `KAIROS`（AgentDojo GPT-4.1 `ASR 47.0%→2.7%`、`Ub 85.1%`、AgentDyn `37.8%→1.7%`、AutoDojo `52.4%→8.8%`）与 `oxigraph`/`altk-evolve` 原语；**不判 A**：`>=2` 并发挂起令任务实用率从 `90%→62%`，精确追踪不覆编码混淆外传，且 `altk-evolve` `_authorize` 同进程可绕过。
 ### 适用 / 不适用
 
 | 适用 | 不适用 |
@@ -307,7 +307,7 @@ output: filtered triples/nodes + block reason (if logged)
 
 ### 接缝 / 形态
 
-落盘前 / 无实现（设计）。本体在落盘前以 **authorization predicates / claim-specific promotion / scope-version** 出现；约束强，但覆盖率取决于 domain policy。
+落盘前 / `compiled·engine`（`KAIROS` 策略规则 + 队列 / `oxigraph` 单 writer ACID 事务 / `altk-evolve` `PreparedWrites` SHA-256 收据与和解）。本体/治理谓词在落盘前以 **provenance binding / entity_type & source reconciliation / scope-version** 出现；**必须落在 Agent 进程外边界或无 LLM 事务窗内**。
 
 ### 最小数据契约
 
@@ -333,38 +333,34 @@ verdict: {status: PASS|BREACH|UNKNOWN_EVIDENCE,
 
 ### 做法
 
-1. **先做一个 mutation class**（如 person merge），不要覆盖所有写路径。
-2. **三条全过才 commit**：证据齐 + 冲突清 + 版本有效；不满足时 defer，不丢弃证据。
-3. **两阶段**：Phase 1 授权 proposed；Phase 2 验证 realized；同 snapshot 检查 scope/version。
-4. **批准不继承**：`P_auth(q_m, ω)` 只对声明的命题/角色/观察域/policy version 有效；下一个 mutation 重新 promotion。
-5. **先测 false-defer**：20–50 条样本；没有这个数，不知道 gate 的代价。
+1. **进程外物理隔离边界（E-39 `KAIROS` 模式）**：写闸部署在 Agent 进程外 OS 文件系统拦截层或 HTTP 代理（FS 约 `9.62ms`/轮、HTTP 约 `1.15ms`/req），严禁把 `altk-evolve` 式的 Python 私有 `_authorize` 当成独立安全边界。
+2. **明确定额防多并发挂起（`<2` hold 告警）**：精确来源匹配的不可逆动作入暂挂确认队列；控制单个任务流活跃并发 hold`<2`（`>=2` 实测实用率由 `90%→62%`），优先走确定性快路径（`83%` 良性/`72%` 攻击免调 LLM）。
+3. **两阶段摘要收据与无 LLM 事务提交（`oxigraph` + `altk-evolve`）**：Phase 1 计算 `PreparedWrites` SHA-256 `_digest()` 并由 `reconcile_decisions` 拦截非法 `entity_type` 改写、伪造来源 ID 或 `legal_hold` 覆写；Phase 2 在无 LLM/hook 调用的 `oxigraph::start_transaction()→commit()` 窗口落盘。
+4. **先做一个 mutation class + 防同源混淆**：批准仅对申报命题/policy/snapshot 有效；对编码/混淆载荷高风险写操作降回人工签核。
 
 ### 证据
 
-- 只有概念架构；四个开源项目里没有单次写授权（E-20；commit-gate F4/F5）。
-- 原 Commit Boundary（源已移出）自述无实现、无实证；其保证依赖若干假设（域策略充分、promotion 可靠、强制执行等），只作历史。
-- 读路径有实现（trustgraph），但那是 R8，不是 commit gate；不能外推成「授权不可执行」。
-- false-defer 未测；domain policy 编写成本未测。
+- **E-39（Wave-2 补正）**：`KAIROS`（`admitted`，开源 `UzL-ITS/Kairos`）OS/HTTP 边界延迟提交使 AgentDojo GPT-4.1 `ASR` 从 `47.0%→2.7%`（Banking/Workspace `0%`、`Ub 85.1%` / `U 69.5%`）、AgentDyn 从 `37.8%→1.7%`、AutoDojo 从 `52.4%→8.8%`；禁用 hold 使 `Ub` 跌至 `42.7%`，**`≥2` 并发挂起令实用率 `90%→62%`**；明确不覆盖编码混淆外传。
+- **结构账本与组件互证**：`Guarded Commits`（`probation`）验证 `999/999` DAG 与 `252,386/252,386` 含构件轨迹复算一致（但平台 `W-Tran` 仍存 `10.6%` 总体/`42%–63%` 条件分歧，原生凭证明细 `0%`）；`oxigraph`（`admitted`）与 `altk-evolve`（`probation`）提供事务与收据原语（本地 test 未跑）。
+- 读路径（`trustgraph`）与 CI 门（`open-ontologies`）仍不等于写授权（E-20）。
 
 ### 成本
 
 | 项 | 量级 | 等级 |
 |---|---|---|
-| domain policy / claim 表 | 2–4 专家人日 | 推测 |
-| 状态机 / 审计存储 | 2–3 人周 | 推测 |
-| false-defer 标注 | 20–50 样本；人日未测 | 推测 |
-| 持续审计/版本管理 | 未给数字 | 未知 |
+| 进程外 OS/proxy 边界与确定性规则接入 | 1–2 人周（参考 `KAIROS` 运行时约 `1–10ms` 开销，token `+17.7%` 良性/`+33.6%` 攻击） | 已核（论文开销）/ 推测（工时） |
+| 摘要和解与 ACID 事务封装（`oxigraph`/`altk-evolve`） | 1–2 人周 | 推测 |
+| 混淆外传抽检与人工 hold 审批 | 未给生产人工均值 | 未知 |
 
 ### 验收 / 停
 
 | 指标 | 通过线（工程建议） | 停 |
 |---|---|---|
-| false-defer | ≤20% | >20% → 放宽 claim/补证据 |
-| unresolved conflict | ≤10% | >10% → 先解决冲突 |
-| 审计可追 | `promoted_by/at`、scope/version 可查 | 不可追 → 不做 |
-| 事务/回滚 | 有 | 没有 → 不做 |
-| policy 评审 | 已评审/版本可追 | 未评审 → 不做 |
-| 错误授权 | 0（单 class 试点） | >0 → 停，先修 policy/证据 |
+| 边界隔离 | Agent 进程外 OS/proxy + 无 LLM 事务窗 | 同进程仅靠私有约定 `_authorize` → 停，降为只读审计 |
+| 并发 hold 率 | 活跃 hold `<2` 占主流 | 并发 hold `≥2` 致实用率骤降 → 收紧或转同步审批 |
+| 摘要与和解 | `PreparedWrites` SHA-256 核验 + `entity_type`/来源 0 非法改写 | 缺失摘要或跳过 `legal_hold` → 停 |
+| 混淆载荷暴露面 | 高风险外部传输无编码混淆免检通道 | 属多态编码外传高危面 → 仅人工审批 |
+| 审计可追与回滚 | `promoted_by/at` + ACID 事务可回滚 | 不可追或部分提交 → 不上生产 |
 
 ### 失效模式
 
@@ -392,10 +388,10 @@ verdict: {status: PASS|BREACH|UNKNOWN_EVIDENCE,
 
 ### 可抄锚点
 
-- [commit-gate 机制](../../../topics/01-constraint/commit-gate/mechanism.md) 的「三段式放行」「promotion 契约」「工程发现 1–4」。
-- Commit Boundary 的 `q_m`/promotion/verdict 语义；不要抄「已实现」。
+- [action-gate 机制](../../../topics/01-constraint/action-gate/mechanism.md) · [commit-gate 机制](../../../topics/01-constraint/commit-gate/mechanism.md)。
+- `UzL-ITS/Kairos` OS/HTTP 边界延迟提交；`oxigraph` `start_transaction()→commit()`；`altk-evolve` `PreparedWrites`/`reconcile_decisions`。
 - [identity 机制](../../../topics/04-state/identity/mechanism.md) 的 merge/split 写侧契约。
 
-**出处**：[action-gate 机制](../../../topics/01-constraint/action-gate/mechanism.md) · [commit-gate 机制](../../../topics/01-constraint/commit-gate/mechanism.md) · [E-15/E-20（原 E-04 已撤回）](../../../topics/conclusions.md)
+**出处**：[action-gate 机制](../../../topics/01-constraint/action-gate/mechanism.md) · [commit-gate 机制](../../../topics/01-constraint/commit-gate/mechanism.md) · [E-15/E-20/E-34/E-35/E-39/E-40](../../../topics/conclusions.md)
 
 > 回 [recipes 索引](README.md) ｜ 回 [02 目录](../README.md)

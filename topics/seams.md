@@ -25,11 +25,11 @@ rq: [RQ2, RQ3]
 | # | 时刻 | 文档 | 本体角色 | 违反的后果 | 对应派 / 部件 |
 |---|---|---|---|---|---|
 | 1 | 动作执行**前** | [action-gate](./01-constraint/action-gate/README.md) | 可逆性分级、参数合法性 | 不可逆动作被执行 | 01 / tools |
-| 2 | 输出**时** | [evidence](./02-judgment/evidence/README.md) | 强制附带依据与接地等级 | 无根据的结论流出 | 02 / observability |
-| 3 | 输出**后** | [checker](./02-judgment/checker/README.md) | 判定器：查错与纠错 | 不合格产出被放行 | 02 / verification |
-| 4 | 持久化**前** | [commit-gate](./01-constraint/commit-gate/README.md) | 授权判据：证据是否足够 | 错误变更落盘 | 01 / governance |
+| 2 | 输出**时** | [evidence](./02-judgment/evidence/README.md) | 强制附带依据与 Typed DAG / 三元组可追溯锚点 | 无根据的结论流出 | 02 / observability |
+| 3 | 输出**后** | [checker](./02-judgment/checker/README.md) | 判定器：双 SHACL 引擎防空靶/错码 + 长依赖语义旁路校验 | 不合格产出被放行 | 02 / verification |
+| 4 | 持久化**前** | [commit-gate](./01-constraint/commit-gate/README.md) | OS/HTTP 边界延迟提交、摘要收据与 `entity_type`/来源和解 | 错误变更落盘 | 01 / governance |
 | 5 | 跨**轮** | [memory](./04-state/memory/README.md) | 状态结构：约束、失效、冲突 | 后续判断被污染 | 04 / memory |
-| 6 | 跨**运行** | [determinism](./04-state/determinism/README.md) | 一致性锚点 | 同一输入得出不同结论 | 04 / memory |
+| 6 | 跨**运行** | [determinism](./04-state/determinism/README.md) | `Store::snapshot()` 读隔离 + 和解与 Deterministic Envelope | 同一输入得出不同结论 | 04 / memory |
 
 ## 轴外位置（可记录，但不是六时刻）
 
@@ -44,7 +44,7 @@ rq: [RQ2, RQ3]
 
 `none` 只表示「不是上述任何位置」，**必须在 digest 里写清是“回路外”还是“尚未判定”**；不能再把两者混成一个值。
 
-**代码级核对（2026-11-09 / 2026-11-14 增补）**：`trustgraph` 的 `read-path` 在异常时放行且只查 subject，`sib-swiss/sparql-llm` 补充了 `read-path` 发端点前的 VoID 前缀/词表拦截回传；`cedar-policy/cedar-for-agents` 落地了 `action-gate` 的 MCP→Cedar 强类型 Default-Deny 编译闸；`rdflib/pySHACL` 提供 `checker` 元/形状执行但空靶默过；`topoteretes/cognee` 展示 `memory` 的 `strict` 模式实为实体词表过滤而非公理检查；`open-ontologies` 做 CI 影响门，`semantica` 做 CLI 校验，`ontop` 做供给重写。详见 [execution-forms](./execution-forms.md#代码级核对2026-11-09)。
+**代码级核对（2026-11-09 / 2026-11-14 Wave-2 增补）**：`trustgraph` 的 `read-path` 在异常时放行且只查 subject，`sib-swiss/sparql-llm` 补充了 `read-path` 发端点前的 VoID 前缀/词表拦截回传；`cedar-policy/cedar-for-agents` 落地了 `action-gate` 的 MCP→Cedar 强类型 Default-Deny 编译闸；`rdflib/pySHACL` 与 `TopQuadrant/shacl`（Jena ARQ）双开源引擎互证 `checker` 空靶默过且后者 `DASH.FailureResult` 不进 `sh:conforms`；`KAIROS` 与 `AgentToolkit/altk-evolve` 落地 `commit-gate` 的 OS/HTTP 边界延迟 hold 与 SHA-256 摘要事务提交，`oxigraph` 以 `Store::snapshot()` 供给 + ACID 写支撑 `determinism`；`openfga/openfga` 提供通用 ReBAC 编译图校验基准；`topoteretes/cognee` 展示 `memory` 的 `strict` 模式实为实体词表过滤而非公理检查；`open-ontologies` 做 CI 影响门，`semantica` 做 CLI 校验，`ontop` 做供给重写。详见 [execution-forms](./execution-forms.md#代码级核对2026-11-09)。
 
 **扩轴规则**：轴外位置要升为第七/第八时刻，需要同时满足（1）≥2 个独立实现/论文；（2）有外部判据；（3）能阻断；（4）能指到回路的一个时刻。当前 `read-path` 虽已出现第 2 个实现（`sparql-llm`），但分别面向权限拦截与查询校验、均未在本仓实测端到端泄漏/恢复率，暂留轴外观察。
 

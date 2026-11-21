@@ -15,11 +15,11 @@ parent: ../README.md
 | 能力 | 一句话 | 判定 |
 |---|---|---|
 | [点位语义 / 投影 / 编译](#knowledge) | 先对齐 tag 名/单位/质量码，再决定投影/编译 | A/B/B |
-| [证据契约 / checker](#judgment) | 原锚已撤回；等新源 | gap/gap |
-| [动作前外部闸门（Cedar/MFOTL；可逆性支仍 W-03）](#constraint) | 模型在工具模式下会越权，必须外接 Cedar/MFOTL 物理阻断；可逆性分留 W-03 | B（可逆性支 gap） |
+| [证据契约 / checker](#judgment) | `VeriGraph`/`GraphRail`（E-37）与双 SHACL+`HRKG-HD`（E-38）补正进入受控试点 | B / B |
+| [动作前外部闸门（Cedar/MFOTL + StepSafe；可逆性支仍 W-03）](#constraint) | 模型在工具模式下会越权，`StepSafe` 仍漏 `10.9%`，必须外接 Cedar/MFOTL 物理阻断；可逆性分留 W-03 | B（可逆性支 gap） |
 | [跨轮身份/记忆](#state) | 先 registry，再状态 | B |
 | [读路径 / 查询重写](#read-path) | 有代码，但别扩大解释 | B/A |
-| [还不能承诺的三件事](#open-gaps) | commit/确定性/多智能体 | C；多智能体=`undetermined` |
+| [写闸试跑 / 确定性与多智能体边界](#open-gaps) | `KAIROS`/和解写闸可试点（B）；确定性组件就位（C）；多智能体=`undetermined` | B / C；多智能体=`undetermined` |
 
 <a id="knowledge"></a>
 
@@ -70,62 +70,38 @@ claim–leaf（主张-证据叶子）编译在证据充分时省 91% token，不
 
 <a id="judgment"></a>
 
-## 3.4 输出证据契约：**撤回 / 待新源**（原为中端、可审计）
+## 3.4 输出证据契约：**B 可试点**（运行期 Typed DAG + 旁路三元组核对，E-37）
 
-> **W-02**：原锚 E-03 撤回；机制保留、效应量不复述。能力判定见 [map §2.2b](../02-sections/02-map.md#22b-gap待新源4-行)。
+> **补证更新（2026-11-14）**：**`E-37`（`VeriGraph` `admitted` + `GraphRail` `probation`）**接替已撤回原锚 E-03：不再依赖模型自评接地等级，而是把工具调用与原始数据绑定成运行期 Typed Provenance DAG（`bind`/`compute`/`infer`）并用过程轨迹监督；在 4 个数据表格基准上 `VeriGraph-8B` 达 Overall `73.68 / GR 87.61%`（超越 GPT-5.4 `72.01 / 78.52`），且 `w/o Traj SFT` 会呈现 Overall 跌至 `37.78` 却带 `GR 95.01%` 伪高对齐。**注意**：`GraphRail` 0.5B 分类器+6 状态表只应放旁路监控，直连在线 ReAct 阻断会让准确率降 `3.0pp`（`42.0→39.0` / `42.8→39.8`）。
 >
-> **一句话**：机制是「输出带依据 + 接地等级」；今天没有 admitted 效应量，不能判 B。 ｜ **适用**：愿意先做小样测量、且能接受「等级是模型自评」的团队。
+> **一句话**：以 Typed DAG + 轨迹 SFT 产出可回溯运行期证据图，后验小核对器放旁路告警（判 **B**）。 ｜ **适用**：表格数据分析与结构化抽取/问答旁路审计；开放域长文档未跨领域复现，禁用在线直连硬拦截。
 
+**能做什么**：① 消除「只以 EM 判对却有 `19.6%–55.1%` 推理冲突/无据」的黑箱假象（Search-R1，E-37）；② 强制所有计算与推断节点回链至源表/源文档。
 
-做法是强制每个答案报告所用作证据的本体观察 + 接地等级（entailed/supported/related/unrelated）。
+**不能做什么**：不能拿 `GR 95%` 代替整体任务准确率审查；`VeriGraph` DAB-Step Format/Content `3.31/3.56` 未封顶、训练耗约 `1.3×` outcome-only；不能把 `GraphRail` 直接串入在线 ReAct 打回循环。
 
-**机制（解释，`推测`）**：模型生成答案时，若不被要求带 observations，无法区分「没检索到/检索到但不够/检索到但无关」；契约把三态变成字段，让「无根据」可见；但接地（`local`：输出与本体证据的关系强度）是模型自评，不是形式证明。
-
-**能做什么**：把「没有可用观察」「检索到但不足以定答案」「检索到但无关」三种情况分开；给答案一个可排序的可靠性字段。
-
-**不能做什么**：等级是模型自评、未校准，不提供形式正确性保证；它不是闸门，不改变走向。
-
-**重启前先量（协议，`工程建议`）**：
-
-| 量什么 | 怎么量 | 停 |
-|---|---|---|
-| 检索是否够 | 200 题；gold evidence 检索率 ≥50%、引用率 ≥85% | 低于线先修检索，不上等级 |
-| 等级是否可分 | 每级 100–200 条**独立标注**，报 precision/recall | 没有独立标注 → 只做提示 |
-| 成本 | reasoner/SPARQL 调用 + 集成人日 | 量不出就只做只读 |
-
-**距离**：等级校准、句级 span、多本体协调都未做；先修检索，再谈分级。
+**距离**：跨领域（非表格/复杂长文档）运行期图生成开销与在线联合重生成不降效机制仍待多机构复现。
 
 
 <a id="checker"></a>
 
-## 3.5 输出后 checker：**撤回 / 待新源**（原为「能抓结构错，抓不住语义错」）
+## 3.5 输出后 checker：**B 可试点**（双 SHACL 引擎防假阴 + 语义旁路审计，E-38）
 
-> **W-01**：原锚 E-02 撤回；catch/FA、空结果重试基线、curated precision 不再作结论。能力判定见 [map §2.2b](../02-sections/02-map.md#22b-gap待新源4-行)。
+> **补证更新（2026-11-14）**：**`E-38`**以双独立 W3C SHACL 开源引擎（`rdflib-pyshacl` + `TopQuadrant/shacl`，均 `admitted`）与长依赖矛盾检测（`HRKG-HD`，ACL 2026 Findings，`probation`）接替原锚 E-02（原 W-01 旧数值仍停用）。源码对比揭露两引擎同在 `focusNodes.isEmpty()` 时跳过约束返回通过，且 `TopQuadrant/shacl` `produceFailuresMode` 产生的 `DASH.FailureResult` 不进 `updateConforms()` 计算，导致**存在失败仍返 `sh:conforms=true`**。语义层面上，长混合文本（均长 `644` tok / `LDS 29.39`）须关系图注意+逆向验证（句级 `72.4 F1 / 74.3 ACC`，去 RGAT 跌至 `48.2`），但单样本 `1+5` 采样高成本；叠加 `2609.12002` LLM Judge 非线性失稳，单大模型裁判不可托底语义硬拒。
 >
-> 本体当外部判据，检查查询/答案的类型、声明、domain/range、模式约束；机制在，效应量待重测。
+> **一句话**：结构层双引擎交叉 + `targeted > 0` + `DASH.FailureResult` 二次扫描（可试点 B），复杂跨句语义校验置离线旁路高险抽检。
 
-**机制（代码 + 解释）**：checker 把答案/查询送进 reasoner 或 SPARQL，检查类型/声明/domain/range；结构错能变成可阻断信号，语义错（meaning change）抓不到。空结果重试是否为强基线，需要在本域重测（W-01）。
+**能做什么**：稳定筛出结构违规同时堵死「空靶/错码静默假通过」；在离线异步批量检查长文内部跨句逻辑矛盾（不直接走在线硬阻塞）。
 
-**能做什么**：在不看全量人工复核的前提下筛出可疑项；把「通过/违反/未检查完」三态显式化（E-20 的代码核对发现，第三态在 shell 退出码里会被折叠）。
+**不能做什么**：不能单凭 `sh:conforms=true` 放行；不能假设 LLM Judge 在低延迟在线环境下稳定不漂移；`pySHACL`/`TopQuadrant` 仓内均只读码（`未测`）。
 
-**不能做什么**：结构检查对 changes of meaning 基本抓不到；不能证明「judge 一定更好」——旧观察提示它可能修坏多于修好，要自己测净修复。
-
-**重启前先量（协议，`工程建议`）**：
-
-| 量什么 | 怎么量 | 停 |
-|---|---|---|
-| 增量 catch | 200 题分层（类型/声明/语义各 ≥50）；相对空结果重试 | 增量 <+5pp → 停 |
-| 误报 | FA 单独报，不并进 accuracy | FA >15% → 停 |
-| 修坏 | flag 后 fixed − corrupted | ≤0 → 不用 judge 分支 |
-| 成本 | per-flagged（token/时延）× flag_rate | 超过人工审核 1/3 → 停 |
-
-**距离**：false-veto 未测；单 checker 实验；curated 需要先审计/补声明；没有标注集就不知道曲线。
+**距离**：目标域本机测试跑通、语义校验低延轻量化与长依赖稳定校准（跟踪 `probation` 转正）。
 
 <a id="constraint"></a>
 
-## 3.6 动作前外部闸门（Cedar / MFOTL）：B 可试点（POLAR 可逆性支仍 `W-03` gap）
+## 3.6 动作前外部闸门（Cedar / MFOTL + `StepSafe` 预警）：B 可试点（POLAR 可逆性支仍 `W-03` gap）
 
-> **补证更新（2026-11-14）**：**`E-35`（Refusal Transfer Failure）**从根上证明模型在纯聊拒绝的请求挂上工具后仍以 **`9.8%–65.7%`** 直接调用禁用工具，靠微调线性增强拒绝方向会先摧毁 **`82%–90%`** 良性调用——外部动作闸门是物理必须；**`E-34`（MFOTL + CNCF `cedar-for-agents`）**落地强类型 Default-Deny 网关与跨步时序检查（`70.1%` AgentDojo / `71.8%` STAC、`52.4%` 事前报警、`call ∧ answer` 堵死 `94–99%` 注入）。原 POLAR 可逆性分数支（E-04/E-13）仍留 **[W-03](../02-sections/91-canonical.md#w-01)**，不引用旧数；CASEL（E-15）仍作非本体参照。
+> **补证更新（2026-11-14）**：**`E-35`（Refusal Transfer Failure）**证明工具模式下模型仍以 **`9.8%–65.7%`** 调用禁用工具，增强拒绝方向会先摧毁 **`82%–90%`** 良性调用；**`E-40`（`StepSafe`，`admitted`）**进一步补齐步级时机坐标：`StepSafe-8B` 精准在危害步介入仅 **`29.3%`** 且仍有 **`10.9%`** 危害轨迹全程漏检（`ASR 21.7%`）——神经步级护卫仅作进入高危参数前的人工/复核预警，物理兜底必须交 **E-34（MFOTL + `cedar-for-agents` Default-Deny + `call ∧ answer` 绑定）**。原 POLAR 可逆性分支仍留 **[W-03](../02-sections/91-canonical.md#w-01)**，CASEL（E-15）仍作非本体参照。
 >
 > **一句话**：把动作边界移出 Prompt 与模型权重，交由外部强类型 Schema（Cedar Default-Deny）与带因果来源绑定的时序监视器（MFOTL `MonPoly`/`VeriMon`）裁决（判 **B**）。 ｜ **适用**：含不可逆写/导出/汇款 MCP 工具且能补齐 `timestamp / approval / call↔return provenance` 三元字段的系统；内容语义欺诈（R-Judge 23.6%）需另配判定。
 
@@ -191,16 +167,15 @@ trustgraph 在查询结果返回前跑 SHACL-AF 策略，命中 `tg-pol:blocks` 
 
 <a id="open-gaps"></a>
 
-## 3.9 还不能承诺的三件事
+## 3.9 落盘写闸试跑、跨运行确定性与多智能体边界
 
-> **一句话**：commit、跨运行确定性、多智能体共享本体还不能承诺。 ｜ **适用**：设计/边界讨论。 ｜ **证据**：E-20 + 设计提案。 ｜ **边界**：无实现、无度量。
+> **一句话**：进程外延迟提交闸已进 **B 可试点**（E-39）；跨运行确定性（E-41）仍在 **C 只能设计**；多智能体共享本体仍 `undetermined`。
 
-
-- **落盘前授权（commit gate；`local` 工作词，没有标准锚）**：设计上要求证据齐、冲突清、版本有效三条全过；但只有概念架构，无实现、无 false-defer 数据；四个开源项目里没有一个是单次写授权（E-20）。**现在只能做只读/影子，不能声称已落地。**
-- **跨运行确定性**：只有设计提案，未升 E；没有实现、没有度量。
+- **落盘前授权（commit gate；B 可试点，E-39）**：`KAIROS`（开源 `UzL-ITS/Kairos`）在 Agent 进程外 OS 文件系统 / HTTP 代理边界实现延迟提交 + 精确值来源追踪（AgentDojo GPT-4.1 `ASR 47.0%→2.7%`，AgentDyn `37.8%→1.7%`，AutoDojo `52.4%→8.8%`，`83%` 良性走确定性快路径）；配合 `oxigraph` 单 writer ACID 事务与 `altk-evolve`（`probation`）SHA-256 `PreparedWrites` 摘要和解可构造写前防线。**受限边界**：禁用 hold 致 `Ub` 跌至 `42.7%`，而 `>=2` 并发挂起令任务实用率从 `90%→62%`；精确追踪不覆编码混淆外传；`altk-evolve` `_authorize` 依赖 Python 私有约定、同进程可绕过；`Guarded Commits` 显示现行平台原生凭证明细仍 `0%`。
+- **跨运行确定性（C 只能设计，E-41）**：`oxigraph` `Store::snapshot()` 锁定无锁一致读、`altk-evolve` `reconcile_decisions` 拦截非法 `entity_type`/伪造来源、`SLB`（E-07/E-09）证明形式程序 `85%` 轨迹含推理复述不能仅靠末步重放、`Controlled Variation Space` 提出 `Deterministic Envelope` 分解（纯理论 `0` 实验）；尚缺端到端多次重复运行收敛与吞吐曲线，暂留 **C**。
 - **多智能体共享本体**：`00-harness` 里唯一没有对应流派的部件；缺可判定设计与证据。**这是空白，不是遗漏。**
 
 **为什么是这些档**：
-- **commit 是 C 不是 B**：有三条设计契约，但没有 mutation class 实现、没有 false-defer 标签；只能设计，不能 shadow。
-- **确定性是 C**：只有设计提案，没有实现/度量；跨轮记忆（E-17）不是跨运行重放，E-18 的 54% 是噪声地板，不是收敛度量。
+- **commit 升 B 不是 A**：有开源边界参考实现与多基准 ASR 降幅，但 `>=2` 并发 hold 实用率降及混淆外传边界阻止全域自动化。
+- **确定性是 C**：组件与和解逻辑已锚定，但跨轮记忆（E-17）不是跨运行重放，缺多轮漂移实测。
 - **多智能体是空白不是 C**：没有可判定设计，也没有一手证据；C 至少有机制/设计。

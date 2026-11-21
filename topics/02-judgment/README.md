@@ -23,7 +23,7 @@ updated: 2026-11-14
 | [evidence](./evidence/README.md) | 输出时：答案带什么证据、接地等级怎么报 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 | [calibration](./calibration/README.md) | 判定器的曲线与代价 | `seed`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 
-**薄页（<2 篇独立来源）**：checker（`pySHACL`/`open-ontologies` 代码 + `2609.12002` `probation`，原 E-02 作历史；仍缺独立 catch/FA 实证）、evidence（0 篇现役，原 E-03 已撤回）、calibration（1 篇 `2609.12002` `probation`，原 E-02 作历史）。三页均已成文（各有 F 条目），但原效应量不作现役判断。
+**薄页（<2 篇独立来源）**：calibration（1 篇 `2609.12002` `probation`，原 E-02 作历史）。`checker`（`pySHACL` + TopQuadrant/shacl 双引擎源码 + HRKG-HD `probation`）与 `evidence`（VeriGraph `admitted` + GraphRail `probation`）已于 2026-11-14 退出薄页。薄页只作候选/边界，不承担稳定判断；退薄页页仍受各源 `probation` 限定。
 
 ## 本派当前判断
 

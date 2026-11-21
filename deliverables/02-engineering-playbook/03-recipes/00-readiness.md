@@ -83,12 +83,12 @@ basis: 工程建议（推测）；E-12/E-20 仍 admitted；E-02/E-03/SFE-O 已�
 
 | 你有的 | 能做的 | 不要做 |
 |---|---|---|
-| OWL 2 DL + reasoner/SPARQL endpoint | R4（证据契约）、R6（条件闸，若需要） | 不要假设 `engine` 就会拦；E-20 四种语义不同 |
+| OWL 2 DL + reasoner/SPARQL endpoint | R4（Typed DAG 证据契约）、R5（双 SHACL 引擎）、R6（条件闸） | 不要假设 `engine` 就会拦；`pySHACL` & `TopQuadrant/shacl` 空靶跳过且 `DASH.FailureResult` 不进 `conforms` |
 | OWL 2 QL + 稳定关系库 + R2RML 映射 | R11（OBDA 查询重写） | 不要拿它做 DL 推理/事务写入/授权 |
 | SHACL shapes / 可派生 shapes | R5（输出后 checker）、R10（离线/CI） | 不要把 CLI 校验当 in-loop 自动拒收 |
 | 只有 taxonomy / ERD / 字段字典 | R1（K1）+ R5 data-derived（低 FA） | 不要承诺 R2 投影或 R9 落盘授权 |
 | 只有 Excel / 术语表 | R1；先补 unit/source | 不要建整座塔；不要做 checker |
-| 已有 commit/审计/事务系统，但没有本体 | R9 只能设计；先补 domain policy | 不要把审批流当 commit gate |
+| 已有 commit/审计/事务系统，但没有本体 | R9 可先用 `KAIROS` 进程外 OS/proxy 边界与摘要收据试跑（并发 hold`<2`），勿仅依赖同进程 `_authorize` | 不要把普通审批流或单一 `conforms=true` 当授权 |
 
 ## 4. 最小数据契约
 

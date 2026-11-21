@@ -1,8 +1,17 @@
 # 跨运行确定性 · 机制
 
-> 只写「它怎么跑」。判断回 [README](./README.md)（薄页，未拆 findings/frontier）；实施含义与客户价值见文末。
+> 只写「它怎么跑」。判断回 [README](./README.md)；实施含义与客户价值见文末。
 >
-> 证据：E-07 / E-09 / E-17（原 E-06 类比已于 2026-11-11 撤回）；数字只在各 digest 的条件下成立。EvoMemState digest 没有报告跨运行重放，SLB 是单次生成、没有测跨运行方差——本页把两者的机制借到「跨运行」时只借结构与门槛；把它们的结论外推到跨运行的部分另标 `推测`。
+> 证据：`E-07` / `E-09` / `E-17` / **`E-41`（2026-11-14 新增：Controlled Variation Space `probation` 概念包络 + `Oxigraph` 快照 + `altk-evolve` 写前对账，原 E-06 类比已于 2026-11-11 撤回）**；数字只在各 digest 的条件下成立，实证层面仍缺多运行跨种子端到端对比数据。
+
+## 现役概念包络与读写物理分层（`E-41`，2026-11-14）
+
+1. **Deterministic Envelope (`s_i^- → B_i → G_i → s_i^+`)（[2610.06255](../../../src/papers/2610.06255-controlled-variation-space/digest.md)）**：
+   - 将受动态 batching 干扰的模型生成限制在**工作态变体空间 `B_i`**；启动前锁死输入基线 `s_i^-`（commit + 需求版本 + 策略）、流程投影 `π_i` 及对 `B_i` 内部严格只读的退出标准 `C_i`；
+   - 必须单列如 `c_7` 的「验收资产未被改写检查」，并将不可逆外部副作用推迟至过闸后（接 `Kairos`/`Guarded Commits`）；落盘审计工件 `R_i^(r) = (s_i^-, τ_{Bi}^(r), g_i^(r), s_i^+)` 支撑解释「为何准入」。
+2. **底图无锁快照（[oxigraph](../../../src/open-source/oxigraph-oxigraph/digest.md)）与写前来源对账（[altk-evolve](../../../src/open-source/agenttoolkit-altk-evolve/digest.md)）**：
+   - 读路径绑定同一 `Store::snapshot()`，消除后台更新造成的「同一任务前后两问读到不同图谱」噪声；
+   - 写路径经 `reconcile_decisions`（阻断修改 `entity_type` 或伪造来源 ID、继承 `legal_hold`）与 `PreparedWrites` SHA-256 收据，且原子 `transaction()` 窗口内严禁再调模型或钩子（须防同进程 `PluginManager.reset()` 全局状态擦除漏洞）。
 
 ## 问题
 

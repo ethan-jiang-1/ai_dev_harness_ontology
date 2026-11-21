@@ -16,7 +16,7 @@ parent: ../README.md
 
 > 本节只做索引；完整配方（十字段：目标与适用 / 前提 / 接缝与形态 / 数据契约 / 步骤 / 证据 / 成本 / 验收与 stop / 失效模式 / 可抄锚点）在 [`recipes/`](../03-recipes/README.md)。每条 recipe 都与 E-xx 和 mechanism.md 对齐；见 [appendices/traceability](../05-appendices/02-traceability.md)。
 >
-> **2026-11-14 对账**：R4/R5/R12 保持 gap；R6 由 E-34/E-35（Cedar/MFOTL 外部动作闸门 + Refusal Transfer）补为 **B**（POLAR 可逆性分支仍注记 `W-03`）；当前 **A=3 / B=5 / C=1 / gap=3**（不含 R0 配方）。
+> **2026-11-14 Wave-2 对账**：**R12** 保持 gap；R4（**E-37**）、R5（**E-38**）、R6（**E-34/E-35/E-40**；可逆性支仍 `W-03`）、R9（**E-39**）均具受控试点证据为 **B**；当前 **A=3 / B=8 / C=0 / gap=1**（不含 R0 配方）。
 
 | R | 一句话 | 接缝/形态 | 主证据 | 成熟度 | 完整配方 |
 |---|---|---|---|---|---|
@@ -63,6 +63,10 @@ parent: ../README.md
 | `sib-swiss/sparql-llm` `16c9f3d` | `read-path` | `compiled` | VoID 分区编译前缀与谓词字典、发端点前拦幻觉并返修 | 不核查询逻辑语义方向；依赖端点维护 VoID 图 | `SparqlVoidShapesLoader` / `validate_output` |
 | `topoteretes/cognee` `4053f6c` | `memory` | `engine` | 节点级实体词表 ID 归一化 + `query_grounding` 概念提示 | **`strict` 模式不验边/domain/range/基数，也不拦原生 chunk 进向量检索** | `RDFLibOntologyResolver` |
 | `AgentDebugX` `2437c73` | `none`（归因旁路） | `context` | `AgentTrajectory` 归一化 + 19 类分类法 + `>40` 步轨迹局部重跑 + 审批隔离 | 事后恢复不能替代在线 `action-gate`；短轨迹/强托管模型勿开多轮 | `DiagnosePipeline` / `RerunWorkflow` |
+| `TopQuadrant/shacl` `6687b48` | `checker` | `engine` | Apache Jena ARQ 上完整跑 W3C SHACL Core/SPARQL/DASH 校验引擎 | **`focusNodes.isEmpty()` 跳过且 `DASH.FailureResult` 不进 `conforms`** | `ValidationEngine` / `ValidationUtil` |
+| `oxigraph/oxigraph` `78734be` | `supply` / `determinism` | `engine` | `Store::snapshot()` 无锁一致读 + 单 writer `start_transaction()→commit()` | 不做 OWL/SHACL 逻辑推理；未跑 `cargo test` | `Store::snapshot` / `start_transaction` |
+| `openfga/openfga` `8e4909c` | `policy` | `compiled` | `TypeSystem` 编译期 ReBAC 图验证（带环与深度限制） | 不消费 OWL/SHACL 本体；`v2Check` 错降 `v1Check` | `LocalChecker.ResolveCheck` |
+| `altk-evolve` `2c28547`（`probation`） | `commit-gate` / `determinism` | `compiled` | `PreparedWrites` SHA-256 摘要 + `reconcile_decisions` 拦截改型/伪源 | **`_authorize` 同进程 Python 可绕过**；未跑 `pytest` | `reconcile_decisions` / `PreparedWrites` |
 | open-ontologies `375fbc4` | `none`（工具面/CI） | `engine` | JSON 三态（通过/违反/未检查完）；`closure_diff` 影响报告；verified/Core 边界 | 把它当写授权；只看 shell 退出码（第三态会被折叠）；本次未跑通 | `shacl.rs` / `shacl_verified.rs` |
 
 > 出处：E-20 与 [execution-forms](../../../topics/execution-forms.md#代码级核对2026-11-09)。四者都是只读代码、未做对照实验；**代码能跑 ≠ 机制有效**。
@@ -107,17 +111,17 @@ output
   └──▶ checker ──◀ 本体→SHACL/规则（02）
           │ pass / flag / unknown
           ▼
-      commit gate ──◀ 授权判据（01；设计，无实现）
+      commit gate ──◀ 进程外 OS/proxy 延迟提交 + SHA-256 收据与和解（01；KAIROS/altk-evolve）
           │
           ▼
-      memory ──◀ registry + relational state（04）
+      memory ──◀ registry + relational state（04；Store::snapshot 读隔离）
 ```
 
 **读法**：
 
 - 不是每个位置都要上；按 §1 的错误性质选 1–2 个。
 - 每个箭头都要有数据契约；没有契约的「接缝」只是概念。逐箭头字段见 [appendices/interfaces](../05-appendices/01-interfaces.md)。
-- `commit gate` 标注为「设计、无实现」：它没有实现（E-20）。
+- `commit gate` 必须放在 Agent 进程外 OS/proxy 或无 LLM 事务窗内并设并发 hold`<2` 上限（E-39）。
 - 离线/CI（R10）与 OBDA（R11）不在主回路；不要画进「实时链路」。
 
 

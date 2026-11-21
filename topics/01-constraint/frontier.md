@@ -48,7 +48,10 @@ rq: [RQ2, RQ4]
 | POLAR 引用链 | 看有没有 follow-up 报告误剪率 | 待扫描 | 雪球一层；只收过门者 |
 | CASEL（2610.36570，CBASE 2026） | 后果 + 可逆性 + 歧义的运行时分配；模拟 12 万动作，有害轨迹 14.75%→7.02%；CASEL-NoRev 是 verify-only，15.53% 不能单归因给可逆性路由 | 已入档（probation） | 补 γ_m 实测；主表 τ̂=∞ |
 | What Can Be Enforced?（2607.22868） | 可执行安全策略的理论边界；false-block/miss 前沿 | 已移出（[tombstone](../../meta/audits/2026-11-11-source-purge.md#src-2607-22868)：单作者无采用） | 理论边界方向待合格新源 |
-| Safety monitors for agentic systems（2610.20960） | 运行时监控/安全监视器 | 待扫描 | 读摘要；先过五门再建卡 |
+| Safety monitors for agentic systems（2610.20960, StepSafe） | 阶段对齐三态安全监护器（CONTINUE/ASK/STOP）+ 开源 4B/8B | **已入档（admitted，E-40）** | 与 Cedar/MFOTL 组「静态在前 + 时机语义在后」 |
+| KAIROS（2610.18457） | 系统边界延迟提交闸：确定性快速直放 + 投机暂扣 + Oracle | **已入档（admitted，E-39）** | 与 `Guarded Commits` 组完整写前边界 |
+| Guarded Commits（2610.00037） | 内容寻址审批账本 + 凭证隔离提交适配器（271k 轨迹重放） | **已入档（probation，协同 E-39）** | 补活体运行时测试或公开参考实现以转正 |
+| openfga/openfga（开源） | CNCF ReBAC 图策略引擎源码审计 | **已入库（admitted，已读代码）** | 补测大规模图 QPS 与领域映射 |
 | OpenPort Protocol（2602.20196） | 工具访问的安全治理规范 | G1 不过（2026-02 首公开） | 除非窗口内新版本，不建卡 |
 | trustgraph（开源） | 读路径 SHACL-AF 策略过滤；写路径 commit gate 仍无 | 已入档 | 验证 fail-open 与对象方向；判断读/写是否两个时刻 |
 | ontology-rag-firewall（cloudbadal007） | OWL/SHACL 防火墙验合同条款、拦 agent 动作；read-path/checker 候选 | signal（G2 单作者、G3 无独立采用；11 star/2 fork） | 不建卡；read-path 第二实现候选，待独立采用再过门 |

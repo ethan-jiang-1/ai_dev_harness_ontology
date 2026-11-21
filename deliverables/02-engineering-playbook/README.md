@@ -10,7 +10,7 @@ basis: 有效主力 E-01, E-05, E-07–E-09, E-12, E-14, E-15, E-17–E-25, E-33
 
 > **读者**：工程负责人 / 架构师 ｜ **回答**：拿本体做某件事，具体怎么做 ｜ **不回答**：值不值得做（去 01）、为什么是这些位置（去 03）。
 >
-> **状态**：`draft` ｜ **计数**：A=3（R1/R10/R11）/ B=5（R2/R3/R6/R7/R8）/ C=1（R9）/ gap=3（R4/R5/R12，不含 R0；R6 可逆性子支仍留 W-03） ｜ **证据重置与补证**：W 表见 [91-canonical](02-sections/91-canonical.md#w-table)；2026-11-14 补入 E-21/E-33–E-36。
+> **状态**：`draft` ｜ **计数**：A=3（R1/R10/R11）/ B=8（R2/R3/R4/R5/R6/R7/R8/R9）/ C=0 / gap=1（R12，不含 R0；R6 可逆性子支仍留 W-03） ｜ **证据重置与补证**：W 表见 [91-canonical](02-sections/91-canonical.md#w-table)；2026-11-14 Wave-2 补入 E-21/E-33–E-41，闭环 R4/R5 与 R9（进程外边界）。
 >
 > **本页只做索引**。正文从 [00-overview](02-sections/00-overview.md) 开始；配方从 [03-recipes](03-recipes/README.md) 选。**改/建前必读 [SCOPE.md](./SCOPE.md)**（初心/定性/边界/红线/发挥空间）。
 
@@ -18,7 +18,7 @@ basis: 有效主力 E-01, E-05, E-07–E-09, E-12, E-14, E-15, E-17–E-25, E-33
 
 1. **先定错、再选配方**：错可逆吗、会扩散吗、判定事实拿得到吗；先过 R0 准入，再选一条。详见 [overview §0.2](02-sections/00-overview.md#02-主线)。
 2. **点位语义是最大单层增益**：+54.6pp；投影只再 +19.8pp（E-12；单工厂/9 任务）。先做点位语义，不要先建塔；强模型勿乱塞汇总式语义层（E-36）。详见 [overview §0.3](02-sections/00-overview.md#sec-0-3)。
-3. **动作闸已有外部 Cedar/MFOTL 路径，checker/写授权仍欠账**：R6 外部强类型与因果绑定时序门入 B（E-34/E-35；POLAR 可逆性分支仍 `W-03`）；R4/R5/R12 转 gap；R9 只有设计。详见 [overview §0.4](02-sections/00-overview.md#04-一页结论)。
+3. **动作闸、证据图、结构 checker 与进程外写闸均入 B 试点边界**：R4（`VeriGraph` Typed DAG+`GraphRail` 旁路，E-37）、R5（双 SHACL 引擎防空靶/`DASH.FailureResult`+旁路 `HRKG-HD`，E-38）、R6（外部 Cedar/MFOTL+`StepSafe` 时机预警，E-34/E-35/E-40；可逆性子支留 `W-03`）、R9（`KAIROS` OS/HTTP 边界+`oxigraph`+`altk-evolve` 收据，E-39）；仅 R12 保持 gap。详见 [overview §0.4](02-sections/00-overview.md#04-一页结论)。
 
 > 如果只做一件事：R0 准入 + 账本 + 名字/单位（K1）；见 [overview §0.5](02-sections/00-overview.md#sec-0-5)。
 

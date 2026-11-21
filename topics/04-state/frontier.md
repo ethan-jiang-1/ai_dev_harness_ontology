@@ -50,6 +50,9 @@ rq: [RQ3]
 | AriadneMem（2603.03290） | 终身记忆 | G1 不过（2026-03 首公开） | 不建卡 |
 | Same Context, Different Agents（2610.20959） | 静态语义层与记忆压缩 `S+C` 正交消融 | **已入库（admitted probation）** | 归档为 `04-L8`；满 6 月后核顶会接收再转正 |
 | topoteretes/cognee（4053f6c） | 33k+ stars 开源记忆引擎本体严格模式源码审计 | **已入库（admitted）** | 归档为 `04-L9`；补上生产记忆引擎实证，余大图时延实测为 gap |
+| **Controlled Variation Space（2610.06255）** | 受控非确定性与 Deterministic Envelope（`s_i^-→B_i→G_i→s_i^+`）概念框架 | **已入档（probation，E-41）** | 缺实跑多运行基准实验，待后续实证论文补全 |
+| **AgentToolkit/altk-evolve（2c28547）** | 演进记忆状态防篡改对账、`PreparedWrites` SHA-256 收据与全局钩子风险 | **已入库（probation，已读代码，E-41）** | 补第二独立采用；关联 IBM 单企论文 `2609.08832`（G2 单企业信号，不单建论文目录） |
+| **oxigraph/oxigraph（78734be）** | 无锁 `Store::snapshot()` 读隔离与 ACID 图更新事务 | **已入库（admitted，已读代码，E-41）** | 与上游包络/账本适配器测端到端组合开销 |
 
 ## 入档判据
 

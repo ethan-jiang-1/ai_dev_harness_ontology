@@ -27,7 +27,7 @@ updated: 2026-11-14
 | [policy](./policy/README.md) | 策略层：标签/等级 → allow/deny；冲突/默认/审计 | `seed`，已拆 F/G；来源待入库 | **不在此抄数** → dashboard | dashboard |
 | [reasoning-gate](./reasoning-gate/README.md) | 推理期：条件成不成立、知识源怎么取 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 
-**薄页（<2 篇独立来源）**：commit-gate（1 篇概念架构 + trustgraph 读路径支持）、policy（标准/实现待入库，3 条判断里 2 条待核）。薄页只作候选/边界，不承担稳定判断。
+**薄页（<2 篇独立来源）**：policy（标准/实现待入库，3 条判断里 2 条待核）。`commit-gate` 已于 2026-11-14 退出薄页（KAIROS `admitted` + Guarded Commits `probation` + altk-evolve/oxigraph 源码三路）。薄页只作候选/边界，不承担稳定判断。
 
 ## 本派当前判断
 

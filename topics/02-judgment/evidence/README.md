@@ -1,37 +1,31 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-14
 rq: [RQ2, RQ4]
-evidence: [E-03]  # withdrawn
+evidence: [E-37]
 ---
 
-# 输出时证据契约
+# 输出时证据契约：从模型自评标签升级为运行期结构证据
 
-> **薄页（<2 篇独立来源）**：本页判断只作候选/边界，**不承担稳定判断**；引用时必须带「单来源」限定。
+> **2026-11-14 升级**：此前唯一来源 OA-RAG（E-03）撤回导致本页成为空白缺口（原 W-02）。第二波现已补入两路互证一手新源：**① [`VeriGraph`](../../../src/papers/2606.16603-verigraph/digest.md)**（`admitted`，`2606.16603`，运行期变量强制绑定 `compute/bind/infer` 异构 DAG）；**② [`GraphRail`](../../../src/papers/2611.06662-graphrail/digest.md)**（`probation`，`2611.06662`，小模型抽三元组 + 确定性六态裁决表）。原 OA-RAG 的 F1–F8 已留在下方与 `findings.md` 标 `推测（历史示例）`。
 
-> 模型生成结论时。判定尚未发生，但输出格式已被约束：每个结论必须附带依据，以及依据与本体的关系强度。这里不负责输出后的 checker（[checker](../checker/README.md)）。
->
-> **2026-11-12 对账**：本页唯一来源 OA-RAG（E-03）已撤回（[tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-36335)）。下列「当前判断」的数字/结论作**历史/机制参考，不作活证据**，等级降为 `推测`；机制框架保留作重启参考（对应交付物 01 的 gap 行 / W-02）。
+> 输出或推理步正在形成时：这里问「如何保证结论里的断言真正来自已存在观察/执行状态，而不是由模型在回答里顺嘴自评一个 `grounded` 标签」。输出后的语义与模式校验归 [checker](../checker/README.md)。
 
 ## 状态
 
 | 项 | 值 |
 |---|---|
-| 已发现 | 8 条（F1–F3 论文结论，F4–F7 复刻配方，F8 预算口径）（[findings](./findings.md)） |
+| 已发现 | **2 项现役实证判断（F9 `VeriGraph` / F10 `GraphRail`）** + F1–F8 原 OA-RAG 机制参考（`推测`）（[findings](./findings.md)） |
 | 未发现 / 开放 | 5 条（[frontier](./frontier.md)） |
 | 下一步 | 2 个候选（[frontier](./frontier.md)） |
-| 最后扫描 | 2026-11-08 |
-| 覆盖 | 输出时的证据/接地等级；不含输出后的 checker 与推理期约束 |
+| 最后扫描 | **2026-11-14** |
+| 覆盖 | 运行期变量绑定 DAG、外置三图确定性六态比对与接地双门限评测；不含输出后全局规范校验（[checker](../checker/README.md)） |
 
 ## 当前判断
 
-> 下列均出自 OA-RAG（已撤回），作历史/机制参考，不作活证据。
-
-- **显式接地等级平均最优，但有例外（历史示例）。** 强制报告本体观察 + entailed/supported/related/unrelated，在三个本体、六个医学 QA 任务上平均优于文本 RAG；Test 2 MCQ Llama 52.2 vs RAGont(text) 53.4、Test 2 OQ Qwen 23.2 vs ReActont 32.9。`推测`（源撤回）
-- **等级是模型自评，不是保证（机制参考）。** OA-RAG 自己写明「不提供形式正确性保证」；等级与正确率同向，但未校准。`推测`（源撤回）
-- **检索是主瓶颈（历史示例）。** gold evidence 完全检索 MCQ 61.7% vs OQ 23.6%；检索到后 MCQ 95.1–98.4% 被引用。`推测`（源撤回）
-- **可复刻的是接口 + 预算 + 覆盖门，不是一张卡（机制参考）。** 三查询原语（DESCRIBE/ASK/SELECT）、concept card 固定字段、name linking/BM25 fallback 见于论文正文；论文给的预算上限是 10 tool actions + 5,000 generated tokens（Answer Step 2 另 512，附录 A）。未知 IRI >20% 停、1–2 人日/本体与 1–2 人周 reasoner 集成是 digest 的工程配方与估算，论文未测（`推测`；接口/预算源撤回）。详见 [findings F4–F8](./findings.md)。
-- **V1 受益者/痛点（`推测`）。** 受益者是医学/生物本体问答产品；痛点是答案无依据/不可审计、术语歧义、检索失败与推理失败分不开。详见 [mechanism · 客户价值](./mechanism.md)。
+- **运行期证据必须是强校验结构 DAG，而不是模型自打分的接地标签（`E-37` · VeriGraph `admitted`）。** 运行时通过 `compute`（执行计算）、`bind`（环境检查所引变量/快照真实存在，无则结构拒收）与 `infer`（前置前提→派生节点）构建异构 DAG：4 项数据基准上 `VeriGraph-8B` 取得 Overall **`73.68`**、证据可恢复率 GR **`87.61%`**（超越 GPT-5.4 `72.01 / 78.52` 与 Claude-4.5-Opus `73.22 / 73.57`）。**关键反直观**：消融 `w/o Traj SFT` 会刷出 **`95.01% GR`** 却把总分砸到 **`37.78`（TableBench `6.22`）**——绝不可单用 GR 作验收，必须 `Task Score ∧ GR` 双门限合评；而仅加 `outcome-only RL` 会诱导模型绕过证据图猜答案（GR 跌回 `76.46%`）。[F9](./findings.md)
+- **「终局答对」常掩盖过半的过程无据错误；应把小模型当「抽词器」而非「裁判」（`E-37` · GraphRail `probation`）。** 在最终 EM 已经答对的 Search-R1 轨迹里，仍藏着 **`19.6%`（Hotpot）/ `55.1%`（2Wiki）/ `43.7%`（MuSiQue）** 未接地幻觉或实体冲突。GraphRail 用 `0.5B` 小模型分别抽取问题 `G_Q`、时序证据 `G_{D<t}` 与推理步 `G_{T_t}` 三元组，再过最小字段阈值 `min s_f ≥ 0.60` 与六态真值表，离线 `F_6` 胜过 `GPT-4.1-mini` **15–35pp**、5-seed 方差仅 **`±0.4`–`±0.6`**。但直接将修正模板硬塞进约束刚性的 ReAct 槽反导致 Hotpot `42.0→39.0` 退步，审计信号与规划接口仍须解耦。[F10](./findings.md)
+- **`[历史示例，原源 OA-RAG 已移出]`**：Concept card 三原语接口与“检索率是前提瓶颈”作机制参考保留 `推测`，不再引用原精确数值。[F1–F8](./findings.md)
 
 ## 文件地图
 

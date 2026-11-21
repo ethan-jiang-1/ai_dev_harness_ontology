@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-14
 parent: ../README.md
-basis: E-20；evidence & checker mechanism（E-02/E-03 已撤回）
+basis: E-20/E-37/E-38；evidence & checker mechanism（原 E-02/E-03 已撤回，现由 Wave-2 锚接替）
 ---
 
 # R4–R5 · 判定：输出时带依据，输出后查结构
@@ -23,9 +23,10 @@ basis: E-20；evidence & checker mechanism（E-02/E-03 已撤回）
 
 ---
 
-## R4 · 输出证据契约：让答案带依据和接地等级
+<a id="r4--输出证据契约让答案带依据和接地等级"></a>
+## R4 · 输出证据契约：**B 可试点**（运行期 Typed DAG + 旁路三元组核对，E-37）
 
-> **W-02**：原锚 E-03 撤回；R4 转 gap。机制保留，效应量按 [W-02](../02-sections/91-canonical.md#w-table) 重测；不再逐句解释撤回。
+> **Wave-2 补正（2026-11-14）**：**`E-37`（`VeriGraph` `admitted` + `GraphRail` `probation`）**接替原已撤回锚 E-03，将 R4 推入 **B 可试点**（限表格分析/多跳 QA 旁路；禁拿 `GraphRail` 直连阻塞在线 ReAct，`-3.0pp`）。原 W-02 协议退作跨领域扩展自测基线。
 
 ### 目标
 
@@ -91,7 +92,7 @@ output: {answer, observations[], grounding: entailed|supported|related|unrelated
 
 ### 证据
 
-**W-02；R4 没有 admitted 效应量。** 重启按 W-02 协议（200 题、检索率/引用率、每级 100–200 独立标注）；没有独立标注前不设门槛、不做自动路由。
+- **E-37（Wave-2 补正，取代原 E-03）**：`VeriGraph-8B`（`admitted`）以 Typed Provenance DAG（`bind`/`compute`/`infer`）+ 轨迹 SFT 在 4 个数据表格基准达 Overall `73.68 / GR 87.61%`（高于 GPT-5.4 `72.01 / 78.52`），且 `w/o Traj SFT` 会现 Overall 跌至 `37.78` 却伴随 `GR 95.01%` 伪高对齐、`outcome-only RL` 仅 `65.35 / GR 76.46`；`GraphRail`（`probation`）0.5B 三元组分解+6 状态表召回 `85.4%–97.2%`、比 `GPT-4.1-mini` 高 `15–35pp`，但接入在线 ReAct 重生成降 `3.0pp`（`42.0→39.0` / `42.8→39.8`），故仅置旁路告警。非表格开放域按 W-02 补跨领域标注。
 
 ### 成本
 
@@ -145,9 +146,10 @@ output: {answer, observations[], grounding: entailed|supported|related|unrelated
 
 ---
 
-## R5 · 输出后 checker：先超过空结果重试
+<a id="r5--输出后-checker先超过空结果重试"></a>
+## R5 · 输出后 checker：**B 可试点**（双 SHACL 引擎防假阴 + 语义旁路审计，E-38）
 
-> **W-01**：原锚 E-02 撤回；R5 转 gap。机制保留，catch/FA 按 [W-01](../02-sections/91-canonical.md#w-table) 重测。
+> **Wave-2 补正（2026-11-14）**：**`E-38`**以双独立 W3C SHACL 开源引擎（`rdflib-pyshacl` + `TopQuadrant/shacl`）与长依赖矛盾检测（`HRKG-HD`，ACL 2026 Findings，`probation`）接替原锚 E-02，将 R5 推入 **B 可试点**（结构+离线旁路）。**硬警告**：两引擎在 `focusNodes.isEmpty()` 时同跳过约束返回通过，且 `TopQuadrant/shacl` 的 `DASH.FailureResult` 不进 `updateConforms()` 扫描（仍返 `sh:conforms=true`）；同时 `2609.12002`（`probation`）证单一 LLM Judge 在扰动下非线性失稳。原 W-01 退作本域净修复重测基线。
 
 ### 目标
 
@@ -189,22 +191,21 @@ output: {verdict: pass|flag|unknown,
 
 ### 做法
 
-1. **先建本域基线**：空结果重试要自己重跑（W-01）；curated/data-derived 的 catch/FA 也在本域重测，不沿用旧值。
-2. **只有能抓「有结果但答错」的增量，才建 checker**；增量门槛要由新源/本域回放重定，不沿用旧 +5pp。
-3. **来源选择**：curated / data-derived / masked LLM 的偏向是机制假设（`推测`）；没有新源前不做默认推荐，也不盲目组合。
-4. **200 题回放**：报 catch / FA / precision / per-1k cost；人工抽 50 条；**这些是测量项，不是旧结论**。
-5. **三态显式化**：pass/flag/unknown；unknown 不阻断（E-20 的接口层面仍成立）。
-6. **feedback 默认 generic**：specific 可能修好也可能修坏；没有新源前先 generic（工程默认，不是安全结论）。
+1. **结构层双引擎交叉 + `targeted > 0` 门禁（E-38）**：同时校验 `pySHACL` 与 `TopQuadrant/shacl`，强制要求 `focusNodes` 非空（`targeted > 0`）并显式扫描 `DASH.FailureResult` 节点，严禁单凭 `sh:conforms=true` 放行；每条 shape 配负控制用例。
+2. **语义层异步旁路审计（`HRKG-HD`）**：长混合文本（均长 `644` tok / `LDS 29.39`）跨句/结构冲突交由关系图注意 + 逆向验证做离线或高险旁路抽检（句级 `72.4 F1 / 74.3 ACC`，单样本 `1+5` 采样高代价，禁直串低延主链）。
+3. **本域净修复标定**：新引入任一 LLM Judge 分支时按 W-01 跑 200 题分层测净修复（fixed − corrupted），不默认单一模型裁判稳定。
+4. **三态显式化**：`pass` / `flag` / `unknown`；`unknown` 不折进 `pass`（E-20）。
+5. **feedback 默认 generic**：先只报违规位置，不自动改写（防误改正例）。
 
 ### LLM judge 分支（不是免费升级）
 
-- 输入：问题 + 查询 + 结果 + 答案；每条答案一次模型调用。
-- **旧观察方向（W-01）**：judge 能抓结构检查抓不到的语义错，但「修坏」可能多于「修好」；用净修复协议自己测。
-- 规则：先测 **净修复（fixed − corrupted）**、每条答案模型调用成本、稳定性；不能只看 catch，也不能默认 judge 更好。
+- 输入：问题 + 查询 + 结果 + 答案；每条答案一次或多次模型调用（`HRKG-HD` 需 `1+5` 深模型采样）。
+- **边界实证（E-38）**：`Trust LLM Judges (2609.12002)` 证实表面扰动会导致非线性失稳，`HRKG-HD` 去 RGAT 从 `72.4` 跌至 `48.2`；因此不可拿无图/无逆向验证的单一大模型裁判托底语义验收。
+- 规则：先测 **净修复（fixed − corrupted）**、算力成本与扰动稳定性。
 
 ### 证据
 
-**W-01；R5 没有 admitted 效应量。** 重启按 W-01：200 题分层、catch/FA/净修复分开、per-flagged 成本；空结果重试基线在本域重建。
+- **E-38（Wave-2 补正，取代原 E-02）**：`rdflib-pyshacl`（`df57bd4`）与 `TopQuadrant/shacl`（`6687b48`，Jena ARQ）互证空靶静默跳过与 `DASH.FailureResult` 遗漏；`HRKG-HD`（ACL 2026 Findings，`probation`）高长依赖桶 `77.5 F1 / 79.4 ACC` vs GCA `67.2 / 69.4`（去 RGAT 跌 `48.2`），单样本 `1+5` 深模型开销高；叠加 `2609.12002` 非线性失稳边界。开源本地测试均 `未测`（已读代码）。
 
 
 ### 成本
@@ -239,8 +240,8 @@ per-1k cost = flag_rate × per-flagged cost × 1000
 
 ### 可抄锚点
 
-- [checker 机制](../../../topics/02-judgment/checker/mechanism.md) 的「三种来源」「判定回路」「成本」「stop」。
-- Ontology Catch 已移出：口径可读，数值按 W-01 重测；不要抄「curated 权威」。
-- [open-ontologies 的三态 ](10-offline-and-obda.md#r10--离线ci-shacl把没检查完做成第三态)；第三态是接口设计，不是效果证据。
+- [checker 机制](../../../topics/02-judgment/checker/mechanism.md) 的「双 SHACL 空靶/`DASH.FailureResult`」「长依赖逆向验证」。
+- [VeriGraph](../../../src/papers/2606.16603-verigraph/digest.md) · [GraphRail](../../../src/papers/2611.06662-graphrail/digest.md) · [pySHACL](../../../src/open-source/rdflib-pyshacl/digest.md) · [TopQuadrant/shacl](../../../src/open-source/topquadrant-shacl/digest.md)。
+- [open-ontologies 的三态 ](10-offline-and-obda.md#r10--离线ci-shacl把没检查完做成第三态)；第三态是接口设计，需配 `targeted > 0`。
 
-**出处**：[evidence 机制](../../../topics/02-judgment/evidence/mechanism.md) · [checker 机制](../../../topics/02-judgment/checker/mechanism.md) · [E-02/E-03（均已撤回，历史配方参考）](../../../topics/conclusions.md)
+**出处**：[evidence 机制](../../../topics/02-judgment/evidence/mechanism.md) · [checker 机制](../../../topics/02-judgment/checker/mechanism.md) · [E-37/E-38（取代已撤回 E-02/E-03）](../../../topics/conclusions.md)

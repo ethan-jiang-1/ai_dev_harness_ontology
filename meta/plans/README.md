@@ -27,6 +27,6 @@ updated: 2026-11-14
 
 | 计划 | 状态 | 范围 | 说明 |
 |---|---|---|---|
-| *（无现行计划）* | — | — | 已完成计划见 [2026-11 归档](../archive/2026-11/README.md#2026-11-已归档计划) |
+| [Wave-2 高影响补强计划](./2026-11-14-wave2-evidence-commit-determinism-plan.md) | `active` | evidence / checker / commit-gate / policy / determinism + 4 开源 | 弥补剩余 A 轨空洞并顺流回写 `topics` 与 `01/02/03` |
 
 > 2026-11-09 至 2026-11-14 已完成的 24 份历史计划（含已收口的 IA 整改与内容补强计划）已归档至 [archive/2026-11/plans/](../archive/2026-11/README.md#2026-11-已归档计划)。

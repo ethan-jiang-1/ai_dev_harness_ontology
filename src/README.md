@@ -216,7 +216,8 @@ open-source/{org}-{repo}/
 
 | 材料 | 卡 / 消化 | 阅读 / 来源 | 已喂到 |
 |---|---|---|---|
-| 19 篇过门论文（12 admitted + 7 probation） | 各目录 `card.md` / `digest.md` | 精读/L2/L1 见各卡；新旧 probation 分批到 2027-05-11/14 | E-01..E-36；01/02/03/04/05/06 派页 |
+| 25 篇过门论文（15 admitted + 10 probation） | 各目录 `card.md` / `digest.md` | 精读/L2/L1 见各卡；新旧 probation 分批到 2027-05-11/14 | 01/02/03/04/05/06 派页与 E 表 |
+| ACL 2026 Findings HRKG-HD（2026-07） | [card](./web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) | 精读 / ACL Findings 正文 PDF | 02/checker 与 02/evidence；probation |
 | EMNLP 2026 IndusSpec-KG（2026-10-24） | [card](./web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) | 精读 / EMNLP 正文 PDF | 05/generation（05-L13）与 03；probation |
 | UniDataAgent（中国联通，2026-09-23） | [card](./papers/2609.27257-unidataagent/card.md) / [digest](./papers/2609.27257-unidataagent/digest.md) | 已消化 / 原文正文 | 10 中国；E-28/E-30/E-31 |
 | CoeusBI（百度，VLDB 2026，2026-06-13） | [card](./papers/2606.15384-coeusbi/card.md) / [digest](./papers/2606.15384-coeusbi/digest.md) | 已消化 / 原文正文 | 10 中国；E-28/E-30/E-31 |
@@ -238,17 +239,17 @@ open-source/{org}-{repo}/
 | W3C SHACL-AF | [card](./web/w3c-shacl-af/w3c-shacl-af.card.md) | 摘要级 / 原文正文 | read-path fail-open 的标准边界；02 R8、03 claim 走查 |
 | ISO/IEC 21838（顶层本体） | [card](./web/iso-iec-21838/iso-iec-21838.card.md) | 摘要级 / 原文摘要 | 05/representation；TLO 与领域本体边界 |
 | OMG Commons 1.3 | [card](./web/omg-commons/omg-commons.card.md) | 摘要级 / 原文摘要 | 05/representation；可复用模块与最小承诺 |
-| 开源项目 | 状态与进度见 [open-source/README](./open-source/README.md) | 13 个已消化（7 本体执行 + 1 记忆锚定 + OPA/Qlever + GE + OpenLineage + AgentDebugX） | `topics/01-constraint`、`02-judgment`、`03-knowledge`、`04-state`、`05-produce`、`06-measure` |
+| 开源项目 | 状态与进度见 [open-source/README](./open-source/README.md) | 17 个已消化（含 OpenFGA/TopQuadrant SHACL/Oxigraph/altk-evolve） | `topics/01-constraint`、`02-judgment`、`03-knowledge`、`04-state`、`05-produce`、`06-measure` |
 
 > 论文按篇记；开源按项目记在 `open-source/README`；标准按卡记。**一处明细，一处总账（总计数见 [state.md](../meta/status/state.md)）。**
-> 2026-11-11 起首轮清源留 10 篇，2026-11-12 增至 12 篇，2026-11-14 补缺新增 7 篇 arXiv 论文后现行 **19 篇**（另 EMNLP 2026 非 arXiv 论文 1 篇入 `web/`），被删的 18 篇只在 [审计](../meta/audits/2026-11-11-source-purge.md) 留 tombstone。
+> 2026-11-11 起首轮清源留 10 篇，2026-11-12 增至 12 篇，2026-11-14 两波补强共增至 **25 篇**（另 EMNLP/ACL 2026 非 arXiv 论文 2 篇入 `web/`），被删的 18 篇只在 [审计](../meta/audits/2026-11-11-source-purge.md) 留 tombstone。
 
 ## 7. 已知缺口
 
 - **持续维护被删源的长尾引用。** 18 篇论文 + 3 个旧网页已移出，主题页与交付物主干已按 2026-11-11 清除审计降级或标记撤回，新增/修改引用前仍须核对 `tombstone` 与 [黑名单](../meta/rules/excluded-sources.md)。
-- 在库过门论文中仍有 7 篇 arXiv + 1 篇 EMNLP 处于 `probation`（GGC/Agents/N&D/CASEL + NL2SHACL-Bench/Trust-Judges/Same-Context/IndusSpec-KG）；试用期满未获第二独立信号则移出。
-- 9 条 E 已撤回（E-02/03/04/06/10/11/13/16/26），E-19 降为 `推测`；`E-33..E-36` 与 `E-21` 已随 2026-11-14 补缺建锚。
+- 在库过门论文中仍有 10 篇 arXiv + 2 篇 EMNLP/ACL 处于 `probation`（GGC/Agents/N&D/CASEL + NL2SHACL-Bench/Trust-Judges/Same-Context/GraphRail/Guarded Commits/Controlled Variation Space + IndusSpec-KG/HRKG-HD）；试用期满未获第二独立信号则移出。
+- 9 条 E 曾撤回（E-02/03/04/06/10/11/13/16/26），E-19 降为 `推测`；`E-33..E-41` 已先后于 2026-11-14 两波补强建锚。
 - 部署层 TCO / 人月核算与生产级独立失败复盘仍缺公开账本。
 - `quality` 是粗分，不是同行评审结论；引用时仍看证据等级。
-- 开源侧：13 个已消化（已覆盖 04 `cognee` 记忆锚定与 06 `AgentDebugX` 归因；本地均 `已读代码`，单测运行时延 `未测`）。
+- 开源侧：17 个已消化（新增 `openfga/openfga`、`TopQuadrant/shacl`、`oxigraph/oxigraph`、`AgentToolkit/altk-evolve`；本地均 `已读代码`，单测运行时延 `未测`）。
 - 硬对象 94 里 20 个已随删论文标「已撤回」（2026-11-12 对账，含 O-T05/T06/T07/P02/P03 五个停线/协议）；换锚待过门新源，见 [objects 变更记录](../topics/objects.md)。

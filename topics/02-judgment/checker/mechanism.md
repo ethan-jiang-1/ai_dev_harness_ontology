@@ -1,8 +1,20 @@
 # 输出后判定 · 机制
 
+> **2026-11-14 对账**：本页现役物理校验层由 **双 SHACL 引擎源码校验（`pySHACL` + `TopQuadrant/shacl`）** 与 **语义检验层（`HRKG-HD` 超关系长依赖图 + `2609.12002` 分歧校准裁判）** 共同承接（`E-38`）。下节 `三种来源 / 判定回路` 为原 Ontology Catch（已移出）的机制参照框架（`推测`）。
 > 只写「它怎么跑」。判断回 [findings](./findings.md)，边界/下一步回 [frontier](./frontier.md)。
 
-## 问题
+## 现役双层机制（`E-38`）
+
+1. **确定性结构规范校验（SHACL 双引擎：`pySHACL` / `TopQuadrant/shacl` / `open-ontologies`）**：
+   - 将输出或待查子图构为 RDF `dataGraph/dataModel`，装入外部 `shapesGraph` 与系统三元组（如 `TopQuadrant` 自动并入 SHACL/DASH/TOSH）。
+   - **共性陷阱防护**：外围网关不得仅看 `sh:conforms == true`——必须先显式查验 **`targeted > 0`（防空靶跳过）** 与 `validateShapes=true`（防自造非法 `sh:` 谓词）；在 `TopQuadrant/shacl` 开启 `produceFailuresMode` 时还必须额外扫描 **`DASH.FailureResult` 条数是否为 0**（否则内部执行崩溃会被 `updateConforms()` 静默当作 `conforms=true`）。
+2. **开放长文本语义一致校验（`HRKG-HD` `probation` + `2609.12002` 多 Judge 校准）**：
+   - 面对自由生成长文本中的跨段修饰限定矛盾，用 LLM 从原文与 `n=5` 随机采样抽取带 `(a_i, v_i)` 限定符的超关系事实，构为事实锚点图（HRKG）后由**未训练前向 RGAT** 传播关系语境，对齐特征过低或未对齐事实再经反向验证 `M_i` 裁定（仅用于高价值离线质检，不宜置入低延迟在线主路径）。
+   - 若须直接启用通用 LLM 当裁判，禁忌裸用单个旗舰模型绝对打分（存在能力相关宽松，$r \ge 0.83$），应采用分歧度实时校准的异构多面板投票并分报 `FPR/FNR`。
+
+---
+
+## 问题（原 Ontology Catch 机制参照框架，`推测`）
 
 输出已形成、尚未被使用；需要判断「它是否忠于本体/数据」。格式检查只能看语法，测试只能看行为；本体提供外部结构判据，能查类型/声明/模式约束——但 checker 自己也会错，且结构检查对 changes of meaning 基本抓不到（curated/data-derived/masked LLM 为 0%）。
 
