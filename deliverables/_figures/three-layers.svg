@@ -57,7 +57,7 @@
   <text x="56" y="368" font-size="16" font-weight="700" fill="#115e59">视角 B｜10 落地现状 · 实证层（10-production-landscape，与 01–03 分架，不排成第 4 步）</text>
   <text x="56" y="394" font-size="13" fill="#134e4a">回答：真实业界谁在生产里跑本体/语义层、做到多薄、成本花在哪、哪些厂商宣传没有外部实证（纯实证，不混研究论文与开源库）</text>
   <text x="56" y="418" font-size="12" fill="#0f766e">• 证据基座：8 条 A 类 admitted/probation 生产实证（中泰×2 / Snowflake / Sigma / Netflix / Apple Glyph / 百度 CoeusBI / 联通 UniDataAgent）+ 五类价目 + 两条客户投入</text>
-  <text x="56" y="438" font-size="12" fill="#0f766e">• 目录：01-chapters（01-overview → 11-sources 连续 11 章单线性问题链）+ 8 张专用实证图</text>
+  <text x="56" y="438" font-size="12" fill="#0f766e">• 目录：01-chapters（01-overview → 11-sources 连续 11 章单线性问题链）+ 11 张专用实证图</text>
 
   <!-- Footer bar: reading order & contiguous numbering -->
   <rect x="36" y="472" width="1088" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>

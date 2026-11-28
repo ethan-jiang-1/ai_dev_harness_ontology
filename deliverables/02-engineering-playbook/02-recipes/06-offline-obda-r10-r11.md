@@ -11,6 +11,10 @@ basis: E-20/E-38；execution-forms 代码核对
 
 ## 0. 先看两个最容易搞混的现场（15 秒分清界限）
 
+<img src="../_figures/offline-ci-and-obda-flow.svg" alt="R10 离线/CI 三态 SHACL 门禁与 R11 OBDA 只读 SQL 重写并行架构及非阻断边界" width="100%">
+
+<sub>图注：上路为 R10 离线/CI 四门校验链与显式三态输出（防 shell 退出码吞没 UNDETERMINED 与 NL2SHACL 非标词表）；下路为 R11 Ontop OWL 2 QL 只读 SQL 查询重写流；底部明确两者均不承担在线动作拦截或持久化写授权。</sub>
+
 ```text
 [示意 · 为什么离线质检和查询重写都不能当成在线安全闸？]
 现场 A（CI 假绿灯）：构建流水线跑完 SHACL 校验返回 exit 0，大家以为数据全合规 →

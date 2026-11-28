@@ -11,7 +11,9 @@ basis: 06/feasibility、06/metrics、06/trace；E-08/E-14/E-18/E-39
 
 ## 1. 两本账物理分立，严禁合一
 
-<img src="../../03-mechanism-reference/_figures/measurement-two-ledgers.svg" alt="两本账物理分立与 54% 随机噪声地板" width="100%">
+<img src="../_figures/dual-ledger-and-eval-protocol.svg" alt="查询账本与决策账本物理分立、54% 重复噪声地板与五次重复评测流水线" width="100%">
+
+<sub>图注：左栏对比物理分立的查询账本（分母=问答/检索次）与决策账本（分母=动作/提交次）；右栏展示 ≥5 次重复记账与 54% 随机噪声地板（E-18，过 hurdle 子集）、配对净收益核算与成本分母锁死规矩。</sub>
 
 | 账本 | 每一行对应什么 | 用来算什么 | 典型责任方 |
 |---|---|---|---|

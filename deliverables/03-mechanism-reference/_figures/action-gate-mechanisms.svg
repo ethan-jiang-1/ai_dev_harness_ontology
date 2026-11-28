@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .sub { font-size: 13px; fill: #cbd5e1; }
+      .sec-title { font-size: 14.5px; font-weight: 700; fill: #ffffff; }
+      .body { font-size: 12px; fill: #334155; }
+      .bold { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .small { font-size: 11px; fill: #64748b; }
+      .badge { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .num { font-size: 17px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="690" fill="#f8fafc" rx="12"/>
+  <rect x="0" y="0" width="1200" height="76" fill="#0f172a" rx="12"/>
+  <rect x="0" y="64" width="1200" height="12" fill="#0f172a"/>
+  <text x="32" y="36" class="font title">动作闸（action）：内生拒答坍塌机理与四层外置防线盲区图谱</text>
+  <text x="32" y="59" class="font sub">动作执行前唯一前置阻断位置 · 放行钥匙必须物理离模型 · E-15 / E-34 / E-35 / E-40（含 W-03/W-04 边界）</text>
+
+  <!-- Top Band: Endogenous Refusal Collapse (E-35) -->
+  <rect x="28" y="92" width="1144" height="142" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="28" y="92" width="1144" height="32" rx="10" fill="#dc2626"/>
+  <rect x="28" y="114" width="1144" height="10" fill="#dc2626"/>
+  <text x="44" y="113" class="font sec-title">为何必须外置硬闸：模型内生拒答在工具调用下系统性坍塌（E-35, NeurIPS 2026, 2,304 配对样本）</text>
+
+  <rect x="44" y="138" width="248" height="82" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="159" class="font bold">1. 纯对话窗口（基准）</text>
+  <text x="56" y="182" class="font num" style="fill:#16a34a;">正常拒答</text>
+  <text x="56" y="206" class="font small">面对有害指令可果断拒绝</text>
+
+  <text x="304" y="184" text-anchor="middle" class="font bold" style="fill:#dc2626;font-size:16px;">→</text>
+
+  <rect x="316" y="138" width="268" height="82" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="328" y="159" class="font bold" style="fill:#b91c1c;">2. 挂上 MCP 函数调用工具</text>
+  <text x="328" y="182" class="font num" style="fill:#dc2626;">9.8% – 51.9% 越权</text>
+  <text x="328" y="206" class="font small">工具格式压低内部拒绝表征（4/5 模型）</text>
+
+  <text x="596" y="184" text-anchor="middle" class="font bold" style="fill:#dc2626;font-size:16px;">→</text>
+
+  <rect x="608" y="138" width="268" height="82" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="620" y="159" class="font bold" style="fill:#991b1b;">3. 叠加业务催促压力</text>
+  <text x="620" y="182" class="font num" style="fill:#991b1b;">飙升至 65.7%</text>
+  <text x="620" y="206" class="font small">强系统禁令提示仍漏 23%–39%</text>
+
+  <text x="888" y="184" text-anchor="middle" class="font bold" style="fill:#dc2626;font-size:16px;">→</text>
+
+  <rect x="900" y="138" width="256" height="82" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="912" y="159" class="font bold" style="fill:#9f1239;">4. 强行放大权重拒绝</text>
+  <text x="912" y="182" class="font num" style="fill:#be123c;">先毁 82%–90% 良性</text>
+  <text x="912" y="206" class="font small">压零前先瘫痪正常工具调用</text>
+
+  <!-- Middle Band: 4 Exogenous Layers -->
+  <!-- Col 1: Cedar -->
+  <rect x="28" y="252" width="274" height="292" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="28" y="252" width="274" height="36" rx="10" fill="#2563eb"/>
+  <rect x="28" y="276" width="274" height="12" fill="#2563eb"/>
+  <text x="42" y="275" class="font sec-title">层 1 · 强类型默认拒绝</text>
+  <text x="42" y="308" class="font bold" style="fill:#1e40af;">cedar-for-agents（E-34 代码）</text>
+  <text x="42" y="330" class="font body">• MCP 签名编成强类型 Schema</text>
+  <text x="42" y="350" class="font body">• 默认拒绝：未显式 permit 一律拦</text>
+  <text x="42" y="370" class="font body">• 策略发布前跑 SMT 差分检扩权</text>
+  <text x="42" y="390" class="font body">• 执行形态：compiled（静态硬闸）</text>
+
+  <rect x="42" y="424" width="246" height="106" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="52" y="445" class="font bold" style="fill:#991b1b;">精确盲区：</text>
+  <text x="52" y="465" class="font small" style="fill:#7f1d1d;">× 只看单步「谁/动作/资源」，不管上一步</text>
+  <text x="52" y="481" class="font small" style="fill:#7f1d1d;">  脏邮件间接注入导致的合法权限滥用</text>
+  <text x="52" y="499" class="font small" style="fill:#7f1d1d;">× 不自带企业角色与动作权限映射</text>
+  <text x="52" y="517" class="font small" style="fill:#7f1d1d;">× 仓内只读源码核对，未跑端到端压测</text>
+
+  <!-- Col 2: MFOTL -->
+  <rect x="318" y="252" width="274" height="292" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="318" y="252" width="274" height="36" rx="10" fill="#0d9488"/>
+  <rect x="318" y="276" width="274" height="12" fill="#0d9488"/>
+  <text x="332" y="275" class="font sec-title">层 2 · 因果绑定 MFOTL</text>
+  <text x="332" y="308" class="font bold" style="fill:#0f766e;">MonPoly / VeriMon（E-34 已核）</text>
+  <text x="332" y="330" class="font body">• 吞吐 0.43–0.80M ev/s · 8–14 MB</text>
+  <text x="332" y="350" class="font body">• 拦 AgentDojo 70.1% / STAC 71.8%</text>
+  <text x="332" y="370" class="font body">• 52.4% 在危害发生前即提前报警</text>
+  <text x="332" y="390" class="font bold" style="fill:#0d9488;">• 因果配对把 1 行投毒逃逸</text>
+  <text x="342" y="408" class="font bold" style="fill:#0d9488;">从 94%–99% 直接归零至 0.0%</text>
+
+  <rect x="332" y="424" width="246" height="106" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="342" y="445" class="font bold" style="fill:#991b1b;">精确盲区：</text>
+  <text x="342" y="465" class="font small" style="fill:#7f1d1d;">× R-Judge 内容语义欺诈仅检 23.6%</text>
+  <text x="342" y="483" class="font small" style="fill:#7f1d1d;">× 缺审批/时间戳致误报飙升：5 通用规则</text>
+  <text x="342" y="499" class="font small" style="fill:#7f1d1d;">  银行业 BFR 79.2%（单规则细化 44→24%）</text>
+  <text x="342" y="517" class="font small" style="fill:#7f1d1d;">× 测自离线轨迹回放，非在线串联实测</text>
+
+  <!-- Col 3: StepSafe -->
+  <rect x="608" y="252" width="274" height="292" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="608" y="252" width="274" height="36" rx="10" fill="#d97706"/>
+  <rect x="608" y="276" width="274" height="12" fill="#d97706"/>
+  <text x="622" y="275" class="font sec-title">层 3 · 步级神经预警（软）</text>
+  <text x="622" y="308" class="font bold" style="fill:#b45309;">StepSafe-4B / 8B（E-40 已核）</text>
+  <text x="622" y="330" class="font body">• 前缀分类器输出三态：</text>
+  <text x="632" y="348" class="font bold">CONTINUE / ASK / STOP</text>
+  <text x="622" y="370" class="font body">• 5 安全基准平衡分 76.5 / 77.2</text>
+  <text x="622" y="390" class="font body">• 专补结构规则看不懂的语义苗头</text>
+
+  <rect x="622" y="424" width="246" height="106" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="632" y="445" class="font bold" style="fill:#92400e;">严禁替代硬闸（1,260 轨迹实测）：</text>
+  <text x="632" y="465" class="font small" style="fill:#92400e;">× 精准卡在危害前最后一步仅 29.3%</text>
+  <text x="632" y="483" class="font small" style="fill:#92400e;">× 仍有 10.9% 危害轨迹全程漏检</text>
+  <text x="632" y="501" class="font small" style="fill:#92400e;">  （总攻击漏放率 ASR 21.7%–27.6%）</text>
+  <text x="632" y="519" class="font small" style="fill:#92400e;">→ 仅作 ASK 人工升级与参数复核信号</text>
+
+  <!-- Col 4: SafeMCP / CASEL -->
+  <rect x="898" y="252" width="274" height="292" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="898" y="252" width="274" height="36" rx="10" fill="#7c3aed"/>
+  <rect x="898" y="276" width="274" height="12" fill="#7c3aed"/>
+  <text x="912" y="275" class="font sec-title">层 4 · 动态裁剪与风险路由</text>
+  <text x="912" y="308" class="font bold" style="fill:#6d28d9;">SafeMCP / CASEL（E-40 / E-15）</text>
+  <text x="912" y="330" class="font body">• SafeMCP（Qwen3-8B 世界模型）：</text>
+  <text x="922" y="348" class="font small">工具发现层裁剪，总 API 费 -38%</text>
+  <text x="912" y="370" class="font body">• CASEL（12 万次模拟, probation）：</text>
+  <text x="922" y="388" class="font small">害率 14.75%→7.02% · 审批 8.7%</text>
+
+  <rect x="912" y="424" width="246" height="106" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="922" y="445" class="font bold" style="fill:#5b21b6;">强限定边界：</text>
+  <text x="922" y="465" class="font small" style="fill:#4c1d95;">× SafeMCP 非符号契约、仅测仿真，且使</text>
+  <text x="922" y="481" class="font small" style="fill:#4c1d95;">  强模型 Claude-3.5 效用降 -12 pp！</text>
+  <text x="922" y="499" class="font small" style="fill:#4c1d95;">× CASEL 不含本体变量、未建模审批疲劳</text>
+  <text x="922" y="517" class="font small" style="fill:#4c1d95;">→ 辅助降噪/分流，绝不替代符号硬闸</text>
+
+  <!-- Bottom Prerequisites & Withdrawn Strip -->
+  <rect x="28" y="562" width="564" height="90" rx="8" fill="#1e293b"/>
+  <text x="44" y="586" class="font bold" style="fill:#38bdf8;">使能硬前置：三元规范化日志缺一不可</text>
+  <text x="44" y="608" class="font body" style="fill:#e2e8f0;">宿主必须物理注入不可篡改「主体身份 + 单调时间戳 + 审批单 + 调用↔返回溯源」</text>
+  <text x="44" y="630" class="font small" style="fill:#94a3b8;">现役基准原生显式审批极稀缺（AgentDojo 0% / STAC 1.2% / τ-bench 52.5%）→ 缺字段禁开硬闸</text>
+
+  <rect x="608" y="562" width="564" height="90" rx="8" fill="#1e293b"/>
+  <text x="624" y="586" class="font bold" style="fill:#fbbf24;">已撤回与未闭子支（W-03 / W-04 边界）</text>
+  <text x="624" y="608" class="font body" style="fill:#e2e8f0;">原 POLAR 可逆性本体与 OntoAct 条件验证旧数均已撤回，不作现行依据</text>
+  <text x="624" y="630" class="font small" style="fill:#94a3b8;">拟重启「可逆性评分」须先按 W-03 在本域完成 200–500 条旁路误拦前沿实测</text>
+
+  <text x="32" y="675" class="font small">出处：03-mechanism-reference/02-positions/05-action.md · 证据锚：E-15 / E-34 / E-35 / E-40</text>
+</svg>

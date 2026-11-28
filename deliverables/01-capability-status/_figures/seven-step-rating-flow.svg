@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520" role="img" aria-labelledby="title desc">
+  <title id="title">七步定档判定流水线：为什么 A 不是「效果最好」而是「边界可验收且可回退」</title>
+  <desc id="desc">上半部展示从单条能力进入七步定档的判定树：先查是否落入反向清单D、再查是否属本体或语义机制、再查是否有过门实证或源码实现、最后查边界能否写成可执行验收且可回退（能则判A，不能则判B）；下半部以两组经典对照演示：OBDA查询重写为何判A而读路径过滤判B（当授权用判越界），以及落盘提交闸为何判B而非A。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="520" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">七步定档判定流水线：A 不是「效果最好」，而是「边界可验收且可回退」</text>
+    <text x="36" y="64" font-size="13" fill="#475569">每条能力都必须按同一套可复现口径逐关定档（证据 → 条件 → 门槛 → 判定 → 缺什么 → 停在哪），严禁跳过口径凭印象改档。</text>
+  </g>
+
+  <!-- TOP FLOW: 4 Sequential Decision Gates (y=88..286) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="1108" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+    <!-- Gate 1 -->
+    <rect x="54" y="108" width="212" height="82" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="160" y="132" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">关 1｜落入反向清单或越界？</text>
+    <text x="160" y="153" font-size="10.2" fill="#7f1d1d" text-anchor="middle">强检索买提准 · 提示兜底写工具</text>
+    <text x="160" y="170" font-size="10.2" fill="#7f1d1d" text-anchor="middle">拿读路径当写授权 · 旁路直连重写</text>
+    <line x1="160" y1="190" x2="160" y2="218" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="78" y="224" width="164" height="46" rx="8" fill="#450a0a"/>
+    <text x="160" y="244" font-size="12" font-weight="700" fill="#fecaca" text-anchor="middle">是 → 判 D / 越界</text>
+    <text x="160" y="261" font-size="9.5" fill="#fca5a5" text-anchor="middle">直接否定，不进 A/B/C</text>
+
+    <!-- Arrow 1->2 -->
+    <line x1="266" y1="149" x2="302" y2="149" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="284" y="140" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">否</text>
+
+    <!-- Gate 2 -->
+    <rect x="308" y="108" width="212" height="82" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="414" y="132" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle">关 2｜属于本体/语义机制？</text>
+    <text x="414" y="153" font-size="10.2" fill="#475569" text-anchor="middle">被测变量是否真的包含本体、</text>
+    <text x="414" y="170" font-size="10.2" fill="#475569" text-anchor="middle">语义字典、SHACL 或策略图？</text>
+    <line x1="414" y1="190" x2="414" y2="218" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="332" y="224" width="164" height="46" rx="8" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="414" y="244" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">否 → 非本体参照</text>
+    <text x="414" y="261" font-size="9.5" fill="#475569" text-anchor="middle">例：#12 CASEL 审批路由</text>
+
+    <!-- Arrow 2->3 -->
+    <line x1="520" y1="149" x2="556" y2="149" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="538" y="140" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+
+    <!-- Gate 3 -->
+    <rect x="562" y="108" width="218" height="82" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="671" y="132" font-size="12.5" font-weight="700" fill="#312e81" text-anchor="middle">关 3｜有过门实证或源码？</text>
+    <text x="671" y="153" font-size="10.2" fill="#4338ca" text-anchor="middle">是否有 admitted 论文实测或</text>
+    <text x="671" y="170" font-size="10.2" fill="#4338ca" text-anchor="middle">pin commit 活跃开源代码支撑？</text>
+    <line x1="671" y1="190" x2="671" y2="218" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="576" y="224" width="190" height="46" rx="8" fill="#e0e7ff" stroke="#4f46e5"/>
+    <text x="671" y="244" font-size="11.5" font-weight="700" fill="#312e81" text-anchor="middle">否 → 判 C / gap / 未定</text>
+    <text x="671" y="261" font-size="9.5" fill="#4338ca" text-anchor="middle">例：#14 确定性(C) · #11(gap)</text>
+
+    <!-- Arrow 3->4 -->
+    <line x1="780" y1="149" x2="816" y2="149" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="798" y="140" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">是</text>
+
+    <!-- Gate 4 -> A vs B -->
+    <rect x="822" y="108" width="302" height="82" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="973" y="131" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">关 4｜边界可写成验收且可回退？</text>
+    <text x="973" y="152" font-size="10.2" fill="#064e3b" text-anchor="middle">失效边界可提前判定、能写进验收门、</text>
+    <text x="973" y="169" font-size="10.2" fill="#064e3b" text-anchor="middle">且出事可无损退回原基线？</text>
+
+    <line x1="896" y1="190" x2="896" y2="218" stroke="#059669" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="822" y="224" width="144" height="46" rx="8" fill="#059669"/>
+    <text x="894" y="244" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">能 → 判 A（3 项）</text>
+    <text x="894" y="261" font-size="9.5" fill="#d1fae5" text-anchor="middle">#1 点位 · #9 OBDA · #10 CI</text>
+
+    <line x1="1048" y1="190" x2="1048" y2="218" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr)"/>
+    <rect x="978" y="224" width="146" height="46" rx="8" fill="#d97706"/>
+    <text x="1051" y="244" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">不能 → 判 B（8 项）</text>
+    <text x="1051" y="261" font-size="9.5" fill="#fef3c7" text-anchor="middle">带硬盲区 · 必先开旁路</text>
+  </g>
+
+  <!-- BOTTOM COMPARISON: Two Classic Contrasts (y=306..466) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <!-- Left Contrast: OBDA (A) vs Read-path (B / Out-of-bounds) -->
+    <rect x="36" y="308" width="540" height="156" rx="11" fill="#ffffff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="54" y="334" font-size="13.5" font-weight="700" fill="#065f46">经典对照一：同为代码级实现，为何 OBDA 判 A 而读路径过滤判 B？</text>
+    <rect x="54" y="348" width="244" height="100" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="66" y="369" font-size="11.5" font-weight="700" fill="#065f46">OBDA 查询重写（ontop）→ A</text>
+    <text x="66" y="389" font-size="10.2" fill="#334155">• 边界是「可判范围」：是否在 OWL 2 QL</text>
+    <text x="66" y="407" font-size="10.2" fill="#334155">• 可回退：重写不通可退回手写 SQL</text>
+    <text x="66" y="425" font-size="10.2" font-weight="700" fill="#047857">• 验收条可直接写死且能执行</text>
+
+    <rect x="312" y="348" width="246" height="100" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="324" y="369" font-size="11.5" font-weight="700" fill="#92400e">读路径过滤（trustgraph）→ B</text>
+    <text x="324" y="389" font-size="10.2" fill="#334155">• 边界是「未修盲区」：只删主语、fail-open</text>
+    <text x="324" y="407" font-size="10.2" fill="#334155">• 宾语方向泄漏未修、缺独立第二实现</text>
+    <text x="324" y="425" font-size="10.2" font-weight="700" fill="#b91c1c">• 若当成写授权用 → 直接判「越界」</text>
+
+    <!-- Right Contrast: Commit Gate (B) & Post-checker (B) -->
+    <rect x="604" y="308" width="540" height="156" rx="11" fill="#ffffff" stroke="#d97706" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="622" y="334" font-size="13.5" font-weight="700" fill="#92400e">经典对照二：效果很强，为何落盘闸与输出校验仍压在 B 而非 A？</text>
+    <rect x="622" y="348" width="246" height="100" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="634" y="369" font-size="11.5" font-weight="700" fill="#991b1b">进程外落盘闸（R9）→ B 受控</text>
+    <text x="634" y="389" font-size="10.2" fill="#334155">• KAIROS 把 ASR 47%→2.7% 虽亮眼</text>
+    <text x="634" y="407" font-size="10.2" fill="#334155">• 但并发 hold≥2 跌至 62% + 盲于混淆</text>
+    <text x="634" y="425" font-size="10.2" font-weight="700" fill="#b91c1c">• 缺生产持久化统计 → 不可全域放行</text>
+
+    <rect x="882" y="348" width="244" height="100" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="894" y="369" font-size="11.5" font-weight="700" fill="#92400e">输出后校验（R5）→ B 旁路</text>
+    <text x="894" y="389" font-size="10.2" fill="#334155">• 双 SHACL 均含空靶默过与异常漏报</text>
+    <text x="894" y="407" font-size="10.2" fill="#334155">• 语义裁判存能力依赖放水(r=0.83–0.98)</text>
+    <text x="894" y="425" font-size="10.2" font-weight="700" fill="#b45309">• 仅结构 CI 单独升 A，在线语义留 B</text>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="476" width="1108" height="32" rx="7" fill="#0f172a"/>
+    <text x="58" y="497" font-size="11.8" font-weight="700" fill="#f8fafc">动态升级机制：补齐本域实测或跨企业复现后可按同一七步流程升档；走到 undetermined 写清缺口样本，就是最诚实的评审结果。</text>
+  </g>
+</svg>

@@ -31,7 +31,7 @@ basis: E-28/E-29/E-30/E-31/E-32；8 条 admitted/probation 生产证据（含 Ap
 | 章节 | 回答什么 | 路径 |
 |---|---|---|
 | [01-overview](./01-chapters/01-overview.md) | 4 条判断、证据天花板与一页地图 | `deliverables/10-production-landscape/01-chapters/01-overview.md` |
-| [02-guide](./01-chapters/02-guide.md) | 10 分钟 / 1 小时 / 深读路径与 8 张图总目 | `deliverables/10-production-landscape/01-chapters/02-guide.md` |
+| [02-guide](./01-chapters/02-guide.md) | 10 分钟 / 1 小时 / 深读路径与 11 张图总目 | `deliverables/10-production-landscape/01-chapters/02-guide.md` |
 | [03-map](./01-chapters/03-map.md) | 底座→本体→应用分层、重→轻谱系与中美对照 | `deliverables/10-production-landscape/01-chapters/03-map.md` |
 | [04-us](./01-chapters/04-us.md) | 美国现状：Palantir / Snowflake / Sigma / Netflix / Apple Glyph 等 | `deliverables/10-production-landscape/01-chapters/04-us.md` |
 | [05-china](./01-chapters/05-china.md) | 中国现状：五家大厂平台、中泰证券、农商行与垂直系统 | `deliverables/10-production-landscape/01-chapters/05-china.md` |
@@ -54,5 +54,5 @@ basis: E-28/E-29/E-30/E-31/E-32；8 条 admitted/probation 生产证据（含 Ap
 ## 维护
 
 - 正文只从 admitted/probation 证据抽取；C/signal 线索不撑结论。
-- 8 张图在 [`_figures/`](./_figures/)，索引在 [02-guide §2.5](./01-chapters/02-guide.md#25-本份的图快速解读用)；改正文数字时必须同步改图。
+- 11 张图在 [`_figures/`](./_figures/)，索引在 [02-guide §2.5](./01-chapters/02-guide.md#25-本份的图快速解读用)；改正文数字时必须同步改图。
 - 新证据先回 `topics/06-measure/feasibility/mechanism.md` 与 `src/web/` 卡，再改本份；上游结论编号详见 [conclusions](../../topics/conclusions.md)（可选）。

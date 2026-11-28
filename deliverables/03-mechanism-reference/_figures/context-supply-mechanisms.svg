@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 13px; fill: #475569; }
+      .sec-title { font-size: 15px; font-weight: 700; }
+      .body { font-size: 12.5px; fill: #334155; }
+      .bold { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .small { font-size: 11.5px; fill: #64748b; }
+      .badge { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .num { font-size: 18px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="660" fill="#f8fafc" rx="12"/>
+  <rect x="0" y="0" width="1200" height="76" fill="#0f172a" rx="12"/>
+  <rect x="0" y="64" width="1200" height="12" fill="#0f172a"/>
+  <text x="32" y="36" class="font title" style="fill:#ffffff;">上下文供给（context）：三种无拦截形态与模型分化机制边界</text>
+  <text x="32" y="59" class="font sub" style="fill:#cbd5e1;">此位置无「违反即拦截」代码路径，只改变模型本轮看到什么 · E-01 / E-08 / E-12 / E-14 / E-36</text>
+
+  <!-- Card 1: Thin semantic + projection -->
+  <rect x="28" y="96" width="368" height="264" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="28" y="96" width="368" height="38" rx="10" fill="#2563eb"/>
+  <rect x="28" y="122" width="368" height="12" fill="#2563eb"/>
+  <text x="44" y="120" class="font sec-title" style="fill:#ffffff;">形态 1 · 薄点位语义 + 固定分节投影</text>
+  <rect x="302" y="105" width="82" height="20" rx="10" fill="#1d4ed8"/>
+  <text x="343" y="119" text-anchor="middle" class="font badge">E-12 试运行</text>
+
+  <rect x="44" y="148" width="160" height="58" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="56" y="169" class="font small" style="fill:#1e40af;">K0→K1 薄语义（名+单位）</text>
+  <text x="56" y="195" class="font num" style="fill:#2563eb;">+54.6 pp</text>
+
+  <rect x="218" y="148" width="162" height="58" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="230" y="169" class="font small" style="fill:#1e40af;">K1→K2 领域文本投影</text>
+  <text x="230" y="195" class="font num" style="fill:#2563eb;">+19.8 pp</text>
+
+  <text x="44" y="232" class="font bold">• 顺序敏感（element score 非准确率）：</text>
+  <text x="56" y="252" class="font body">打乱 45k 字符固定分节后，0.777 → 0.685</text>
+  <text x="44" y="278" class="font bold">• 格式排序非普适：</text>
+  <text x="56" y="298" class="font body">GLM-5.2 JSON 0.900 反超文本 0.891</text>
+  <text x="44" y="324" class="font bold">• 证据边界：</text>
+  <text x="56" y="344" class="font small">单工厂 9 任务（probation）；薄层已占 ~73% 增益</text>
+
+  <!-- Card 2: Navigation Compilation -->
+  <rect x="416" y="96" width="368" height="264" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="416" y="96" width="368" height="38" rx="10" fill="#0d9488"/>
+  <rect x="416" y="122" width="368" height="12" fill="#0d9488"/>
+  <text x="432" y="120" class="font sec-title" style="fill:#ffffff;">形态 2 · 导航编译（声明 + 逐字偏移）</text>
+  <rect x="688" y="105" width="84" height="20" rx="10" fill="#0f766e"/>
+  <text x="730" y="119" text-anchor="middle" class="font badge">E-01/08/14</text>
+
+  <rect x="432" y="148" width="160" height="58" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="444" y="169" class="font small" style="fill:#115e59;">证据充分时 token 节省</text>
+  <text x="444" y="195" class="font num" style="fill:#0d9488;">-91%</text>
+
+  <rect x="606" y="148" width="162" height="58" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="618" y="169" class="font small" style="fill:#92400e;">证据不足时反增开销</text>
+  <text x="618" y="195" class="font num" style="fill:#d97706;">+1.9%</text>
+
+  <text x="432" y="232" class="font bold">• 盈亏命中线公式（均值 -38% 不可盲信）：</text>
+  <text x="444" y="252" class="font body">p_min = 2% + c / (0.929 × Q)，须命中下界过线</text>
+  <text x="432" y="278" class="font bold">• 强检索吞噬静态工件增益（E-01）：</text>
+  <text x="444" y="298" class="font body">FRAMES 上摘要树/大纲/实体图均无准确率增益</text>
+  <text x="432" y="324" class="font bold">• B2 严禁误读：</text>
+  <text x="444" y="344" class="font small">E-01 原文对 ontology 标为 not measured，≠ 本体无效</text>
+
+  <!-- Card 3: Scoped Rule Graph -->
+  <rect x="804" y="96" width="368" height="264" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="804" y="96" width="368" height="38" rx="10" fill="#7c3aed"/>
+  <rect x="804" y="122" width="368" height="12" fill="#7c3aed"/>
+  <text x="820" y="120" class="font sec-title" style="fill:#ffffff;">形态 3 · 作用域 × 规则单元成对入图</text>
+  <rect x="1078" y="105" width="82" height="20" rx="10" fill="#6d28d9"/>
+  <text x="1119" y="119" text-anchor="middle" class="font badge">E-36 试运行</text>
+
+  <rect x="820" y="148" width="160" height="58" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="832" y="169" class="font small" style="fill:#5b21b6;">工业规范表格问答增益</text>
+  <text x="832" y="195" class="font num" style="fill:#7c3aed;">+120.2%</text>
+
+  <rect x="994" y="148" width="162" height="58" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="1006" y="169" class="font small" style="fill:#991b1b;">只加目录树不拆规则</text>
+  <text x="1006" y="195" class="font num" style="fill:#dc2626;">0.447→0.421</text>
+
+  <text x="820" y="232" class="font bold">• 3 部规范 1,548 题对比（IndusSpec-KG）：</text>
+  <text x="832" y="252" class="font body">成对规则图 F1 0.557 vs 无本体 0.461 / Doc2Graph 0.283</text>
+  <text x="820" y="278" class="font bold">• 成对缺一不可：</text>
+  <text x="832" y="298" class="font body">必须同时抽取「章节作用域路径 + 条件逻辑块」</text>
+  <text x="820" y="324" class="font bold">• 证据边界：</text>
+  <text x="832" y="344" class="font small">自定义规则图不等同 OWL/SHACL 确定性算术判定</text>
+
+  <!-- Bottom Left: Model Divergence Backfire -->
+  <rect x="28" y="380" width="600" height="236" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <rect x="28" y="380" width="600" height="36" rx="10" fill="#dc2626"/>
+  <rect x="28" y="404" width="600" height="12" fill="#dc2626"/>
+  <text x="44" y="403" class="font sec-title" style="fill:#ffffff;">关键分化机理：同一份静态说明书为何把强模型弄懒？（E-36, 1,514 题, probation）</text>
+
+  <!-- Mini bar comparison -->
+  <text x="46" y="446" class="font bold" style="fill:#15803d;">易提前放弃型弱模型（补知识有效）</text>
+  <rect x="46" y="456" width="240" height="24" rx="5" fill="#dcfce7" stroke="#86efac"/>
+  <rect x="46" y="456" width="168" height="24" rx="5" fill="#16a34a"/>
+  <text x="298" y="473" class="font bold" style="fill:#15803d;">净增益 +4.6 pp · 开销 1.14×</text>
+
+  <text x="46" y="508" class="font bold" style="fill:#b91c1c;">强推理/调查型模型（看了长静态说明反停查工具！）</text>
+  <rect x="46" y="518" width="240" height="24" rx="5" fill="#e2e8f0"/>
+  <rect x="46" y="518" width="204" height="24" rx="5" fill="#64748b"/>
+  <text x="56" y="535" class="font badge">正常查表基准：68%</text>
+
+  <rect x="46" y="548" width="240" height="24" rx="5" fill="#fee2e2" stroke="#fca5a5"/>
+  <rect x="46" y="548" width="93" height="24" rx="5" fill="#dc2626"/>
+  <text x="56" y="564" class="font badge">停查：31%</text>
+  <text x="298" y="565" class="font bold" style="fill:#b91c1c;">暴跌 -37 pp · 总费用飙至 1.86×</text>
+
+  <text x="46" y="598" class="font small" style="fill:#7f1d1d;">工程启示：强推理模型优先给「按需查表工具 + 薄字段语义」，绝不硬塞整本静态说明书</text>
+
+  <!-- Bottom Right: Four Hard Boundaries -->
+  <rect x="648" y="380" width="524" height="236" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <rect x="648" y="380" width="524" height="36" rx="10" fill="#334155"/>
+  <rect x="648" y="404" width="524" height="12" fill="#334155"/>
+  <text x="664" y="403" class="font sec-title" style="fill:#ffffff;">context 位置的四条硬边界（它绝对拦不住什么）</text>
+
+  <rect x="664" y="430" width="492" height="38" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="676" y="454" class="font body"><tspan class="bold" style="fill:#b91c1c;">× 不承担拒绝与阻断：</tspan>提示词禁令在工具施压下仍漏 23%–39% → 须移交 action</text>
+
+  <rect x="664" y="476" width="492" height="38" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="676" y="500" class="font body"><tspan class="bold" style="fill:#92400e;">× 不管跨轮记忆保活：</tspan>多轮摘要压缩会洗掉规则 → 须移交 memory 压缩豁免槽</text>
+
+  <rect x="664" y="522" width="492" height="38" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="676" y="546" class="font body"><tspan class="bold" style="fill:#334155;">× 不产可核查证据链：</tspan>不约束输出溯源结构 → 须衔接 evidence / checker</text>
+
+  <rect x="664" y="568" width="492" height="38" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="676" y="592" class="font body"><tspan class="bold" style="fill:#334155;">× 投影与源本体失步：</tspan>口径更新未重算投影文本，模型会忠实执行过时规则</text>
+
+  <!-- Footer -->
+  <text x="32" y="644" class="font small">出处：03-mechanism-reference/02-positions/01-context.md · 证据锚：E-01 / E-08 / E-12 / E-14 / E-36（含 probation 标注）</text>
+</svg>

@@ -8,7 +8,7 @@ parent: ../README.md
 
 > 本页给决策者与工程负责人规划最短阅读路径；读完即可对任意能力准确定档并说出它离落地还差什么。
 
-<img src="../../_figures/01-capability-map.svg" alt="十四项能力成熟度总图" width="100%">
+<img src="../_figures/01-capability-map.svg" alt="十四项能力成熟度总图" width="100%">
 
 ## 最短路径（10 分钟）
 

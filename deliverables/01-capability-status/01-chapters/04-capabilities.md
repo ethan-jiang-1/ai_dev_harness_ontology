@@ -81,7 +81,7 @@ parent: ../README.md
 <a id="open-gaps"></a>
 ## 4.9 落盘写闸（B）、跨运行确定性（C）与多智能体（未定）
 
-<img src="../../03-mechanism-reference/_figures/commit-hold-cliff.svg" alt="落盘提交闸两头悬崖对照图：即时硬拒腰斩效用，并发挂起大于等于2同样塌方" width="100%">
+<img src="../_figures/compilation-breakeven-and-commit.svg" alt="证据编译盈亏线与进程外落盘闸门决策边界图" width="100%">
 
 - **一句话类比**：进程外延迟提交闸就像「快递先压在驿站签收台，别直接冲进仓库改账」——如果一刀切把所有包裹全拒收，业务会直接瘫痪一半；但如果同时压了 2 个以上待批包裹，后面的流水线同样会被活活卡死！
 - **三条现状定性**：

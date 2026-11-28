@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .sub { font-size: 13px; fill: #cbd5e1; }
+      .sec-title { font-size: 14.5px; font-weight: 700; fill: #ffffff; }
+      .body { font-size: 12.2px; fill: #334155; }
+      .bold { font-size: 12.2px; font-weight: 700; fill: #0f172a; }
+      .small { font-size: 11px; fill: #64748b; }
+      .badge { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" fill="#f8fafc" rx="12"/>
+  <rect x="0" y="0" width="1200" height="76" fill="#0f172a" rx="12"/>
+  <rect x="0" y="64" width="1200" height="12" fill="#0f172a"/>
+  <text x="32" y="36" class="font title">Claim 四步解剖示范：读路径过滤能防止敏感数据泄漏吗？</text>
+  <text x="32" y="59" class="font sub">用 03 坐标系把一条笼统工程宣称拆成「三句可判句 → 定位轴外 → 源码核界 → 结论收口」 · E-20 / E-21 / E-22 / E-23</text>
+
+  <!-- Step 1: Claim Dissection -->
+  <rect x="28" y="96" width="268" height="392" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="28" y="96" width="268" height="38" rx="10" fill="#2563eb"/>
+  <rect x="28" y="122" width="268" height="12" fill="#2563eb"/>
+  <text x="42" y="120" class="font sec-title">第 1 步 · 拆成三句可判句</text>
+
+  <rect x="42" y="148" width="240" height="84" rx="7" fill="#dcfce7" stroke="#86efac"/>
+  <rect x="52" y="157" width="60" height="18" rx="9" fill="#16a34a"/>
+  <text x="82" y="170" text-anchor="middle" class="font badge">句 1 成立</text>
+  <text x="52" y="194" class="font body">正常路径 + 有 policy 时，删除</text>
+  <text x="52" y="212" class="font body">被命中 subject 侧三元组（E-20）</text>
+
+  <rect x="42" y="244" width="240" height="98" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+  <rect x="52" y="253" width="84" height="18" rx="9" fill="#d97706"/>
+  <text x="94" y="266" text-anchor="middle" class="font badge">句 2 窄条件成立</text>
+  <text x="52" y="290" class="font body">「敏感数据不出现在结果里」</text>
+  <text x="52" y="308" class="font body">仅限正常路径 subject 侧；</text>
+  <text x="52" y="326" class="font bold" style="fill:#92400e;">宾语侧 / 异常路径即失效</text>
+
+  <rect x="42" y="354" width="240" height="84" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+  <rect x="52" y="363" width="70" height="18" rx="9" fill="#dc2626"/>
+  <text x="87" y="376" text-anchor="middle" class="font badge">句 3 不成立</text>
+  <text x="52" y="400" class="font body">「因此能当访问控制 / 授权」</text>
+  <text x="52" y="418" class="font bold" style="fill:#991b1b;">读路径 ≠ 写授权（E-22 / N07）</text>
+
+  <text x="42" y="466" class="font small">原则：句 1 成立绝不自动推导出句 2/3</text>
+
+  <!-- Arrow 1->2 -->
+  <text x="307" y="295" text-anchor="middle" class="font bold" style="fill:#475569;font-size:18px;">→</text>
+
+  <!-- Step 2: Position Location -->
+  <rect x="318" y="96" width="268" height="392" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="318" y="96" width="268" height="38" rx="10" fill="#7c3aed"/>
+  <rect x="318" y="122" width="268" height="12" fill="#7c3aed"/>
+  <text x="332" y="120" class="font sec-title">第 2 步 · 精准定坐标（轴外）</text>
+
+  <rect x="332" y="148" width="240" height="58" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="344" y="170" class="font bold" style="fill:#5b21b6;">落点：read-path（检索返回前）</text>
+  <text x="344" y="191" class="font small">归谱外：post-filter 仅单实现，不满足扩轴</text>
+
+  <text x="332" y="230" class="font bold">排除四个易混主位置：</text>
+  <text x="332" y="254" class="font body">✗ <tspan class="bold">不是 context</tspan>：删结果集，非组织提示</text>
+  <text x="332" y="278" class="font body">✗ <tspan class="bold">不是 checker</tspan>：改输入，非验输出</text>
+  <text x="332" y="302" class="font body">✗ <tspan class="bold">不是 action</tspan>：只管只读，不拦副作用</text>
+  <text x="332" y="326" class="font body">✗ <tspan class="bold">不是 commit</tspan>：无写凭证，不是写授权</text>
+
+  <rect x="332" y="346" width="240" height="126" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="342" y="368" class="font bold">区分 read-path 内部四子路径：</text>
+  <text x="342" y="390" class="font small">• post-filter（trustgraph）← 本文对象</text>
+  <text x="342" y="408" class="font small">• VoID 词表路由（sparql-llm, E-21）</text>
+  <text x="342" y="426" class="font small">• rewrite（sparql-guard，候选未入库）</text>
+  <text x="342" y="444" class="font small">• scan（holosdb，候选未入库）</text>
+  <text x="342" y="463" class="font small" style="fill:#475569;">注：E-21 不替代结果集权限过滤测试</text>
+
+  <!-- Arrow 2->3 -->
+  <text x="597" y="295" text-anchor="middle" class="font bold" style="fill:#475569;font-size:18px;">→</text>
+
+  <!-- Step 3: Four Hard Failure Boundaries -->
+  <rect x="608" y="96" width="276" height="392" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <rect x="608" y="96" width="276" height="38" rx="10" fill="#dc2626"/>
+  <rect x="608" y="122" width="276" height="12" fill="#dc2626"/>
+  <text x="622" y="120" class="font sec-title">第 3 步 · 源码核验四条硬边界</text>
+
+  <rect x="622" y="148" width="248" height="72" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="634" y="169" class="font bold" style="fill:#991b1b;">1. 异常 fail-open（E-20）</text>
+  <text x="634" y="189" class="font small" style="fill:#7f1d1d;">规则解析或执行出错即放行；SHACL-AF</text>
+  <text x="634" y="206" class="font small" style="fill:#7f1d1d;">未强制拒绝，属实现选择非标准必然</text>
+
+  <rect x="622" y="230" width="248" height="72" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="634" y="251" class="font bold" style="fill:#991b1b;">2. 源码已核只删主语侧（E-23）</text>
+  <text x="634" y="271" class="font small" style="fill:#7f1d1d;">_triple_blocked 仅查 triple.s，</text>
+  <text x="634" y="288" class="font small" style="fill:#7f1d1d;">敏感实体落在宾语 ?o 位置原样漏出</text>
+
+  <rect x="622" y="312" width="248" height="68" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="634" y="333" class="font bold" style="fill:#991b1b;">3. 完全不拦写与落盘（E-22）</text>
+  <text x="634" y="353" class="font small" style="fill:#7f1d1d;">只改只读结果集，无法替代动作闸或</text>
+  <text x="634" y="369" class="font small" style="fill:#7f1d1d;">进程外提交授权（commit gate）</text>
+
+  <rect x="622" y="390" width="248" height="82" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="634" y="411" class="font bold" style="fill:#92400e;">4. post-filter 仅单实现 + 别名暗漏</text>
+  <text x="634" y="431" class="font small" style="fill:#92400e;">入库 pin commit 仅 trustgraph；</text>
+  <text x="634" y="448" class="font small" style="fill:#92400e;">未类型化 alias 逃过 shape 靶点</text>
+  <text x="634" y="465" class="font small" style="fill:#92400e;">（生产泄漏率与误拦率当前均为 0 实测）</text>
+
+  <!-- Arrow 3->4 -->
+  <text x="895" y="295" text-anchor="middle" class="font bold" style="fill:#475569;font-size:18px;">→</text>
+
+  <!-- Step 4: Verdict & Action -->
+  <rect x="906" y="96" width="266" height="392" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="906" y="96" width="266" height="38" rx="10" fill="#0d9488"/>
+  <rect x="906" y="122" width="266" height="12" fill="#0d9488"/>
+  <text x="920" y="120" class="font sec-title">第 4 步 · 可辩护裁决与动作</text>
+
+  <rect x="920" y="148" width="238" height="92" rx="8" fill="#0f172a"/>
+  <text x="932" y="172" class="font bold" style="fill:#38bdf8;">最终定性（一句话）：</text>
+  <text x="932" y="196" class="font bold" style="fill:#ffffff;">best-effort 可见性过滤，</text>
+  <text x="932" y="218" class="font bold" style="fill:#fbbf24;">不是闸，也不是授权。</text>
+
+  <text x="920" y="264" class="font bold" style="fill:#0f766e;">方案评审落地四动作：</text>
+  <text x="920" y="288" class="font body">1. 当可见性用：明标 fail-open、</text>
+  <text x="932" y="306" class="font body">只删主语、post-filter 单实现</text>
+  <text x="920" y="330" class="font body">2. 当授权用：<tspan class="bold" style="fill:#b91c1c;">否决</tspan>，补外置闸</text>
+  <text x="920" y="354" class="font body">3. 验收必量：主/宾语分列泄漏率</text>
+  <text x="932" y="372" class="font body">+ 误拦率 + 异常故障注入</text>
+  <text x="920" y="396" class="font body">4. 写进文档：把四边界列为</text>
+  <text x="932" y="414" class="font body"><tspan class="bold">「未修清单」</tspan>而非「已知可接受」</text>
+
+  <rect x="920" y="432" width="238" height="40" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="930" y="456" class="font small" style="fill:#115e59;">01 定级：B（可试点受限），非 A</text>
+
+  <!-- Bottom Strip: Distinguish Unfixed vs Unmeasured -->
+  <rect x="28" y="508" width="1144" height="74" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="46" y="534" class="font bold" style="fill:#0f172a;">走查方法论铁律：严分「未修（§4）」与「未定义 / 未测（§5）」</text>
+  <text x="46" y="558" class="font body">• 未修清单（fail-open / 仅删主语 / 不拦写 / 单实现）修好前，绝不可把 B 读成 A；</text>
+  <text x="580" y="558" class="font body">• 未测空白（泄漏率、第二实现、向量检索覆盖）回上游 frontier，不在交付物补猜。</text>
+
+  <text x="32" y="604" class="font small">出处：03-mechanism-reference/05-reference/05-claim-walkthrough.md · 证据锚：E-20 / E-21 / E-22 / E-23</text>
+</svg>

@@ -8,7 +8,7 @@ parent: ../README.md
 
 > 本页给架构师与研究者规划最短阅读路径；读完即可把一条工程主张准确放进坐标并说出它不能证明什么。
 
-<img src="../../_figures/03-six-positions.svg" alt="六位置与谱外总图" width="100%">
+<img src="../_figures/03-six-positions.svg" alt="六位置与谱外总图" width="100%">
 
 ## 最短路径（10 分钟）
 

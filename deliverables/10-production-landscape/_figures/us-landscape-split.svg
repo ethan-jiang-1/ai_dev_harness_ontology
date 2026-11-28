@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+  <title id="title">美国公开证据分水岭：重型平台客户墙与四条 A 类内部生产落点</title>
+  <desc id="desc">左右双栏对比美国本体与语义层公开证据结构：左栏展示重型商业平台（Palantir、Stardog、Ontotext、TopQuadrant）的高传播客户名单(C)与客户侧反驳信号（英国NHS FDP 29/137家FOI否认使用与Westpac退出）；右栏展示美国四条过门A类生产证据（Snowflake、Sigma、Netflix、Apple Glyph），标注均为单公司内部系统、其中三条在10记probation且全部缺少美元TCO。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef4fa"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="540" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">美国证据分水岭：重型平台看客户墙，生产复盘重心已转轻语义层</text>
+    <text x="36" y="64" font-size="13" fill="#475569">重型平台把建模放进实施合同（公开面薄、缺失败复盘）；轻语义层把定义放进代码仓与 CI，因此产出了最密集的一手规模与避坑写作。</text>
+  </g>
+
+  <!-- LEFT COLUMN: Heavy Platforms (x=36..496, y=88..472) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="460" height="384" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="36" y="88" width="460" height="40" rx="12" fill="#fef3c7"/>
+    <rect x="36" y="114" width="460" height="14" fill="#fef3c7"/>
+    <text x="54" y="113" font-size="14" font-weight="700" fill="#92400e">战线一｜重型商业平台（公开面以 C 线索为主）</text>
+
+    <!-- Palantir -->
+    <rect x="52" y="142" width="428" height="122" rx="9" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="66" y="164" font-size="12.5" font-weight="700" fill="#78350f">Palantir Foundry / Ontology / AIP（C · 厂商舞台）</text>
+    <text x="66" y="185" font-size="10.8" fill="#334155">• 2026 AIPCon 10/11 具名客户：L3Harris、Nvidia、Novartis、</text>
+    <text x="66" y="202" font-size="10.8" fill="#334155">  McCarthy、FAA、Tampa General（单院自报 866/886 待核）</text>
+    <text x="66" y="222" font-size="10.5" font-weight="700" fill="#b45309">• 能证：2026 仍有重型大单；不能证：本体深度/TCO/失败率</text>
+    <text x="66" y="242" font-size="10" fill="#64748b">• 采购锚：Cambridgeshire £10.09M/5年 · IRS $4.9M/4月（B）</text>
+
+    <!-- Counter-signals: NHS FOI & Westpac -->
+    <rect x="52" y="276" width="428" height="94" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="66" y="298" font-size="12" font-weight="700" fill="#991b1b">反方向客户侧信号（2026-11 · signal，非工程复盘）</text>
+    <text x="66" y="319" font-size="10.5" fill="#7f1d1d">• 英国 NHS FDP（£330M）：至少 29 家 trust 的 FOI 否认使用</text>
+    <text x="66" y="336" font-size="10.5" fill="#7f1d1d">  （137 家分母两报口径不一），英国统计监管 OSR 已介入</text>
+    <text x="66" y="355" font-size="10.5" fill="#7f1d1d">• Westpac 退出 Foundry（外部施压）→ 客户 Logo ≠ 长期在用</text>
+
+    <!-- Stardog / Ontotext / TopQuadrant -->
+    <rect x="52" y="382" width="428" height="76" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="66" y="403" font-size="12" font-weight="700" fill="#334155">Stardog / TopQuadrant / Ontotext（C 客户页）</text>
+    <text x="66" y="423" font-size="10.5" fill="#475569">• 长期存活商业平台，列有 NASA / NIH / Springer Nature 等</text>
+    <text x="66" y="441" font-size="10.2" font-weight="700" fill="#b45309">• 多数无日期、无 2026 失败复盘（披露动机缺 ≠ 无失败）</text>
+  </g>
+
+  <!-- RIGHT COLUMN: 4 US A-Class Production Cases (x=514..1144, y=88..472) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="514" y="88" width="630" height="384" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="514" y="88" width="630" height="40" rx="12" fill="#d1fae5"/>
+    <rect x="514" y="114" width="630" height="14" fill="#d1fae5"/>
+    <text x="532" y="113" font-size="14" font-weight="700" fill="#065f46">战线二｜美国 4 条过门 A 类生产证据（全为单公司内部系统）</text>
+
+    <!-- Card 1: Snowflake -->
+    <rect x="530" y="142" width="292" height="148" rx="9" fill="#f0fdf4" stroke="#6ee7b7"/>
+    <text x="544" y="164" font-size="12.5" font-weight="700" fill="#065f46">① Snowflake（数仓语义层）</text>
+    <rect x="716" y="150" width="94" height="20" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="763" y="164" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">A (probation)</text>
+    <text x="544" y="186" font-size="10.8" fill="#1e293b">• 规模：5,600 员工 / 320k 问/月</text>
+    <text x="544" y="203" font-size="10" fill="#475569">  （折算 ≈ 2–3 次/人·工作日）</text>
+    <text x="544" y="222" font-size="10.5" fill="#b91c1c">• 坑：十亿行视图延迟 + 预聚合爆炸</text>
+    <text x="544" y="240" font-size="10.2" fill="#334155">• 做法：版本/CI/eval/物化当软件养</text>
+    <text x="544" y="276" font-size="9.5" fill="#64748b">单公司自述 · 无美元成本 · 2027-02 到期</text>
+
+    <!-- Card 2: Sigma -->
+    <rect x="836" y="142" width="292" height="148" rx="9" fill="#f0fdf4" stroke="#6ee7b7"/>
+    <text x="850" y="164" font-size="12.5" font-weight="700" fill="#065f46">② Sigma（dbt 语义工程）</text>
+    <rect x="1022" y="150" width="94" height="20" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="1069" y="164" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">A (probation)</text>
+    <text x="850" y="186" font-size="10.8" fill="#1e293b">• 规模：2,883 dbt 模型 / 63 job</text>
+    <text x="850" y="203" font-size="10" fill="#475569">  覆盖 6 个数据 region 持续部署</text>
+    <text x="850" y="222" font-size="10.5" fill="#b91c1c">• 限制：需 PII 与列级暴露控制</text>
+    <text x="850" y="240" font-size="10.2" fill="#334155">• 做法：编译落 Snowflake + Cortex</text>
+    <text x="850" y="276" font-size="9.5" fill="#64748b">厂商自用 · dbt Labs 报道 · 2027-04 到期</text>
+
+    <!-- Card 3: Netflix -->
+    <rect x="530" y="302" width="292" height="156" rx="9" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="544" y="324" font-size="12.5" font-weight="700" fill="#1e3a8a">③ Netflix（严格 OWL 例外）</text>
+    <rect x="752" y="310" width="58" height="20" rx="10" fill="#2563eb"/>
+    <text x="781" y="324" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">A 类</text>
+    <text x="544" y="346" font-size="10.8" fill="#1e293b">• 规模：49,000 目录 / 2B 请求/日</text>
+    <text x="544" y="363" font-size="10.2" fill="#475569">  38M 日志/秒 · 12 namespace</text>
+    <text x="544" y="382" font-size="10.5" fill="#1e40af">• 形态：OWL/SHACL/SPARQL + QuipuDB</text>
+    <text x="544" y="400" font-size="10.5" fill="#b91c1c">• 限制：假设有时错、依赖边需封顶</text>
+    <text x="544" y="444" font-size="9.5" fill="#64748b">领域专用自建图存储例外 · 无成本/前后对比</text>
+
+    <!-- Card 4: Apple Glyph -->
+    <rect x="836" y="302" width="292" height="156" rx="9" fill="#f5f3ff" stroke="#8b5cf6"/>
+    <text x="850" y="324" font-size="12.5" font-weight="700" fill="#5b21b6">④ Apple Glyph（目录标签）</text>
+    <rect x="1022" y="310" width="94" height="20" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="1069" y="324" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">A (probation)</text>
+    <text x="850" y="346" font-size="10.8" fill="#1e293b">• 规模：3.4M 列 / 98K 表 / 275 叶</text>
+    <text x="850" y="363" font-size="10.2" fill="#475569">  6 周 ~24,000 判定（接受 63→99.8%）</text>
+    <text x="850" y="382" font-size="10.5" fill="#b91c1c">• 坑：权限前置禁读值 · 对漏标 FN 盲</text>
+    <text x="850" y="400" font-size="10.2" fill="#334155">• 形态：长在数据目录上的治理标签层</text>
+    <text x="850" y="444" font-size="9.5" fill="#64748b">源卡 §4.4 admitted · 缺独立信号 · 2027-03</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="486" width="1108" height="38" rx="8" fill="#0f172a"/>
+    <text x="58" y="510" font-size="12.5" font-weight="700" fill="#f8fafc">看懂美国证据的底线：可借鉴的是「语义层当生产软件养（版本/CI/eval/物化）」，而非拿单公司自述推行业 ROI 或能力排序。</text>
+  </g>
+</svg>

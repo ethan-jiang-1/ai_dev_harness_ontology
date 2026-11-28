@@ -22,7 +22,9 @@ evidence: [E-05, E-17, E-36]
 
 **与相邻位置的分界**：上下文供给只管单轮看到什么，跨轮记忆管多轮会话之间「实体是谁、状态怎么变、哪段契约绝不能被摘要洗掉」；至于「同一输入重跑两次结果一不一致」，那是跨运行确定性，归谱外单列。
 
-<img src="../../02-engineering-playbook/_figures/context-vs-compaction-tension.svg" alt="长视野下静态语义与压缩区外锁契约张力图" width="100%">
+<img src="../_figures/memory-dual-state-mechanisms.svg" alt="跨轮记忆三类状态机制、cognee 严格模式源码陷阱与跨运行边界" width="100%">
+
+<sub>图注：上栏拆解注册表对齐（FIRME）、关系态×推理态分离（EvoMemState）与压缩区外契约锁（+S+C）三类状态机制；下栏揭示 cognee strict 源码盲区与 memory 相对 context、commit、跨运行确定性的硬分界。</sub>
 
 ## 2. 现役三件克制做法与落地前提
 

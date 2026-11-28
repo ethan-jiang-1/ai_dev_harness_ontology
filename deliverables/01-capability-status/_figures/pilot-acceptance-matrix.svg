@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" role="img" aria-labelledby="title desc">
+  <title id="title">01 × 10 首期试点立项核对单与 X1–X9 通用验收硬门槛</title>
+  <desc id="desc">决策闭环看板：将01能力成熟度与10业界载体路线合在一张四行看板中，按四类企业首要痛点（口径单位混用、结构报告违规、高危工具越权错写、跨期实体碎裂）逐一映射优先接缝与档位、业界主流底座载体、首期典型投入上限及硬止损红线；底栏汇总X1到X9共用的四条评测与放行纪律。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="560" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">01 × 10 首期试点立项核对单：按主痛点对号入座，不买大而全</text>
+    <text x="36" y="64" font-size="13" fill="#475569">把 01 的「能做到哪」与 10 的「业界怎么长在底座上」合在一张评审图：先锁首期边界、人力封顶与止损红线再开工。</text>
+  </g>
+
+  <!-- Main Table Card -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="86" width="1108" height="378" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+    <!-- Header bar -->
+    <rect x="36" y="86" width="1108" height="40" rx="12" fill="#1e293b"/>
+    <rect x="36" y="112" width="1108" height="14" fill="#1e293b"/>
+    <text x="54" y="111" font-size="12.5" font-weight="700" fill="#ffffff">你的首要业务痛点</text>
+    <text x="272" y="111" font-size="12.5" font-weight="700" fill="#ffffff">01 优先接缝与档位</text>
+    <text x="488" y="111" font-size="12.5" font-weight="700" fill="#ffffff">10 业界主流载体路线</text>
+    <text x="726" y="111" font-size="12.5" font-weight="700" fill="#ffffff">首期投入封顶（推测参考）</text>
+    <text x="938" y="111" font-size="12.5" font-weight="700" fill="#ffffff">击穿即停的硬止损线</text>
+
+    <!-- Row 1: Semantics / Units -->
+    <rect x="37" y="126" width="1106" height="84" fill="#ffffff"/>
+    <rect x="48" y="138" width="208" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="60" y="162" font-size="12.5" font-weight="700" fill="#1e3a8a">① 问答看错口径与单位</text>
+    <text x="60" y="182" font-size="10.2" fill="#475569">指标同名异义、bar/MPa 混用</text>
+
+    <text x="272" y="158" font-size="12" font-weight="700" fill="#065f46">薄点位语义（A 最先做）</text>
+    <text x="272" y="178" font-size="11" fill="#92400e">+ 按需受控投影（B）</text>
+    <text x="272" y="195" font-size="9.8" fill="#64748b">验收门槛：X1 ≥+10pp · X2 ≥+5pp</text>
+
+    <text x="488" y="158" font-size="11.2" font-weight="700" fill="#0f172a">长在既有数仓语义层或 OKF</text>
+    <text x="488" y="177" font-size="10.2" fill="#475569">Snowflake / Sigma / 中泰 / 百度</text>
+    <text x="488" y="194" font-size="9.8" fill="#0369a1">不另造重型本体平台</text>
+
+    <text x="726" y="158" font-size="11.2" font-weight="700" fill="#1e293b">1 业务 owner + 1 工程</text>
+    <text x="726" y="177" font-size="10.2" fill="#475569">先跑 3 任务 × 5 轮字典清零</text>
+    <text x="726" y="194" font-size="9.8" fill="#64748b">参考农商行轻起步封顶</text>
+
+    <rect x="932" y="138" width="198" height="60" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="942" y="158" font-size="10.5" font-weight="700" fill="#991b1b">单位冲突未清零不动工</text>
+    <text x="942" y="176" font-size="10" fill="#7f1d1d">强模型出现停查掉准即停</text>
+    <text x="942" y="192" font-size="9.5" fill="#b91c1c">投影 &gt;60k 字符即停</text>
+
+    <!-- Row 2: Structured Reports / Violations -->
+    <rect x="37" y="210" width="1106" height="84" fill="#f8fafc"/>
+    <rect x="48" y="222" width="208" height="60" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="60" y="246" font-size="12.5" font-weight="700" fill="#065f46">② 结构报告漏必填违规</text>
+    <text x="60" y="266" font-size="10.2" fill="#475569">字段缺漏、Schema 漂移、假绿</text>
+
+    <text x="272" y="242" font-size="12" font-weight="700" fill="#065f46">离线 / CI SHACL（A）</text>
+    <text x="272" y="262" font-size="11" fill="#92400e">+ 旁路双 SHACL 校验（B）</text>
+    <text x="272" y="279" font-size="9.8" fill="#64748b">验收门槛：X4 零空靶 · 负控全检</text>
+
+    <text x="488" y="242" font-size="11.2" font-weight="700" fill="#0f172a">嵌入数据质量 / CI 流水线</text>
+    <text x="488" y="261" font-size="10.2" fill="#475569">pySHACL + TopQuadrant 双引擎</text>
+    <text x="488" y="278" font-size="9.8" fill="#0369a1">长依赖语义抽检留离线异步</text>
+
+    <text x="726" y="242" font-size="11.2" font-weight="700" fill="#1e293b">1 数据工程 + 1 平台工程</text>
+    <text x="726" y="261" font-size="10.2" fill="#475569">200 题分层样本 + 负控夹具</text>
+    <text x="726" y="278" font-size="9.8" fill="#64748b">约 3–5 人日双人盲标核对</text>
+
+    <rect x="932" y="222" width="198" height="60" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="942" y="242" font-size="10.5" font-weight="700" fill="#991b1b">空靶或异常仍判通过即停</text>
+    <text x="942" y="260" font-size="10" fill="#7f1d1d">净修复 ≤ 0 或退码折叠即停</text>
+    <text x="942" y="276" font-size="9.5" fill="#b91c1c">禁单 LLM 裁判自动硬拒</text>
+
+    <!-- Row 3: Irreversible Actions & Writes -->
+    <rect x="37" y="294" width="1106" height="84" fill="#ffffff"/>
+    <rect x="48" y="306" width="208" height="60" rx="8" fill="#fef2f2" stroke="#f87171"/>
+    <text x="60" y="330" font-size="12.5" font-weight="700" fill="#991b1b">③ 高危工具越权或错写</text>
+    <text x="60" y="350" font-size="10.2" fill="#475569">转账、外发、删生产库、投毒</text>
+
+    <text x="272" y="326" font-size="12" font-weight="700" fill="#991b1b">外部动作硬闸（B）</text>
+    <text x="272" y="346" font-size="11" fill="#991b1b">+ 进程外延迟提交闸（B）</text>
+    <text x="272" y="363" font-size="9.8" fill="#64748b">验收门槛：X5 / X8 风险账配对</text>
+
+    <text x="488" y="326" font-size="11.2" font-weight="700" fill="#0f172a">物理隔离的网关与 OS/代理</text>
+    <text x="488" y="345" font-size="10.2" fill="#475569">Cedar + MFOTL + 摘要收据 ACID</text>
+    <text x="488" y="362" font-size="9.8" fill="#b91c1c">写密钥绝对移出 Agent 进程</text>
+
+    <text x="726" y="326" font-size="11.2" font-weight="700" fill="#1e293b">安全 + 宿主开发 + 审批人</text>
+    <text x="726" y="345" font-size="10.2" fill="#475569">200–500 条旁路 + 100 拦截标</text>
+    <text x="726" y="362" font-size="9.8" fill="#64748b">先跑 shadow 演练真实回滚</text>
+
+    <rect x="932" y="306" width="198" height="60" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="942" y="326" font-size="10.5" font-weight="700" fill="#991b1b">缺宿主三元日志不开硬阻断</text>
+    <text x="942" y="344" font-size="10" fill="#7f1d1d">审批率 &gt;15% · 并发 hold≥2</text>
+    <text x="942" y="360" font-size="9.5" fill="#b91c1c">回滚未演练严禁切强执行</text>
+
+    <!-- Row 4: Cross-turn Identity & Memory -->
+    <rect x="37" y="378" width="1106" height="84" fill="#f8fafc"/>
+    <rect x="48" y="390" width="208" height="60" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="60" y="414" font-size="12.5" font-weight="700" fill="#92400e">④ 跨期实体碎裂与漂移</text>
+    <text x="60" y="434" font-size="10.2" fill="#475569">别名串门、长对话洗掉硬规矩</text>
+
+    <text x="272" y="410" font-size="12" font-weight="700" fill="#92400e">注册表 + 双层状态（B）</text>
+    <text x="272" y="430" font-size="11" fill="#92400e">+ 历史压缩外锁契约</text>
+    <text x="272" y="447" font-size="9.8" fill="#64748b">验收门槛：X6 合并精度 ≥90%</text>
+
+    <text x="488" y="410" font-size="11.2" font-weight="700" fill="#0f172a">依托主数据 / CRM 注册表</text>
+    <text x="488" y="429" font-size="10.2" fill="#475569">关系态与推理态物理分离</text>
+    <text x="488" y="446" font-size="9.8" fill="#b45309">勿信记忆库 strict 当公理校验</text>
+
+    <text x="726" y="410" font-size="11.2" font-weight="700" fill="#1e293b">1 数据治理 + 1 后端工程</text>
+    <text x="726" y="429" font-size="10.2" fill="#475569">200–500 跨期样本 + 回滚演练</text>
+    <text x="726" y="446" font-size="9.8" fill="#64748b">独立复查别名净增益 ≥+5pp</text>
+
+    <rect x="932" y="390" width="198" height="60" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="942" y="410" font-size="10.5" font-weight="700" fill="#991b1b">合并精度 &lt;90% 立即回滚</text>
+    <text x="942" y="428" font-size="10" fill="#7f1d1d">出现无审批自动合并即停</text>
+    <text x="942" y="444" font-size="9.5" fill="#b91c1c">长对话压缩后复发死循环即停</text>
+  </g>
+
+  <!-- Bottom X1-X9 Shared Discipline Bar -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="480" width="1108" height="62" rx="10" fill="#0f172a"/>
+    <text x="58" y="505" font-size="13" font-weight="700" fill="#f8fafc">X1–X9 全部验收共享四条铁律（缺一不签放行单）：</text>
+    <text x="58" y="528" font-size="11.5" fill="#cbd5e1">① 同配置 ≥5 轮量出噪声带（防 54% 噪声） ｜ ② 任务账与风险账物理分表并列报 ｜ ③ 最高证据等级为「已核」非「已证」 ｜ ④ 单价缺项 &gt;2 只报敏感性区间</text>
+  </g>
+</svg>

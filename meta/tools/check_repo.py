@@ -704,11 +704,26 @@ def main() -> int:
 
     referenced_svgs = set()
     svg_ref_re = re.compile(r"""(?:!\[[^\]]*\]\(([^)\s]+\.svg)\)|<img\b[^>]*\bsrc=["']([^"']+\.svg)["'])""")
+    md_svg_link_re = re.compile(r"""(?<!!)\[[^\]]*\]\(([^)\s]+\.svg)\)""")
+    deliverable_dirs = {
+        "01-capability-status",
+        "02-engineering-playbook",
+        "03-mechanism-reference",
+        "10-production-landscape",
+    }
     for path, text in texts.items():
         name = rel(path)
         if not name.startswith("deliverables/") or "/_workpapers/" in name:
             continue
-        for m in svg_ref_re.finditer(strip_code(text)):
+        parts = name.split("/")
+        local_deliv = parts[1] if len(parts) > 2 and parts[1] in deliverable_dirs else None
+        expected_fig_prefix = (
+            os.path.normpath(os.path.join(deliv_root, local_deliv, "_figures")) + os.sep
+            if local_deliv
+            else None
+        )
+        cleaned_svg_text = strip_code(text)
+        for m in svg_ref_re.finditer(cleaned_svg_text):
             target = m.group(1) or m.group(2)
             if target.startswith(("http://", "https://")):
                 continue
@@ -717,6 +732,20 @@ def main() -> int:
                 errors.append(f"broken svg ref: {name} -> {target}")
             else:
                 referenced_svgs.add(resolved)
+                if expected_fig_prefix and not resolved.startswith(expected_fig_prefix):
+                    errors.append(
+                        f"cross-deliverable svg ref (violates deliverable self-containment): {name} -> {target}"
+                    )
+        if expected_fig_prefix:
+            for m in md_svg_link_re.finditer(cleaned_svg_text):
+                target = m.group(1)
+                if target.startswith(("http://", "https://")):
+                    continue
+                resolved = os.path.normpath(os.path.join(os.path.dirname(path), target))
+                if not resolved.startswith(expected_fig_prefix):
+                    errors.append(
+                        f"cross-deliverable svg link (violates deliverable self-containment): {name} -> {target}"
+                    )
     for spath in sorted(all_svgs - referenced_svgs):
         warnings.append(f"orphan svg (unreferenced): {rel(spath)}")
     for req_page in (

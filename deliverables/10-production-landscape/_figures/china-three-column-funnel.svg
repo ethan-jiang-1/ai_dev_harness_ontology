@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="550" viewBox="0 0 1180 550" role="img" aria-labelledby="title desc">
+  <title id="title">中国区三栏证据漏斗：有方案 ≠ 有商业外部客户 ≠ 有生产证据</title>
+  <desc id="desc">三栏递进对比图解析中国本体落地公开证据结构：第一栏展示五家大厂商业平台（阿里PolarDB/Context0、腾讯DataBuddy、华为DataArts、百度胜算、蚂蚁/京东）方案完整但2026-06后商业外部具名客户为0；第二栏展示真实需求与外围采用（小红书DIBP B类、三家农商行非五平台底座自述含投入锚点、银行央企49-190万采购与7例供给端投标不足流标）；第三栏展示三条过门A类生产证据（中泰证券、百度CoeusBI自用、联通UniDataAgent自建）。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="550" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">中国区三栏证据漏斗：「产品存在」绝不等于「商业外部落地」</text>
+    <text x="36" y="64" font-size="13" fill="#475569">传播热度从左到右递减，证据硬度从左到右递增；切忌拿第一栏的产品发布会密度去填第三栏的上线验收。</text>
+  </g>
+
+  <!-- Column 1: Have Solutions (C) x=36..386 -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="350" height="390" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="36" y="88" width="350" height="44" rx="12" fill="#e2e8f0"/>
+    <rect x="36" y="118" width="350" height="14" fill="#e2e8f0"/>
+    <text x="54" y="115" font-size="14" font-weight="700" fill="#1e293b">栏 1｜有方案：五家大厂平台（C）</text>
+
+    <rect x="52" y="146" width="318" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="64" y="166" font-size="11.5" font-weight="700" fill="#0f172a">阿里云（产品文档最完整 · C）</text>
+    <text x="64" y="185" font-size="10.2" fill="#334155">• PolarDB 本体平台（灰度 · $37.59/月组件）</text>
+    <text x="64" y="203" font-size="10.2" fill="#334155">• Context0 薄本体上限：类型≤100 / 关系≤300</text>
+
+    <rect x="52" y="228" width="318" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="64" y="248" font-size="11.5" font-weight="700" fill="#0f172a">蚂蚁 / 腾讯 / 华为 / 百度 / 京东</text>
+    <text x="64" y="268" font-size="10.2" fill="#334155">• 腾讯 DataBuddy（C）/ 华为 DataArts（公测 C）</text>
+    <text x="64" y="286" font-size="10.2" fill="#334155">• 百度胜算（C）· 蚂蚁 TuGraph / 腾讯 Topbase 超窗</text>
+    <text x="64" y="304" font-size="10.2" fill="#334155">• 京东 Oxygen（数十亿 SKU，公司自报 signal）</text>
+    <text x="64" y="322" font-size="10" fill="#64748b">• CCSA WG15 标准立项中（定词不证效果）</text>
+
+    <rect x="52" y="346" width="318" height="118" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="66" y="370" font-size="12.5" font-weight="700" fill="#991b1b">关键阴性判定（2026-06 后）</text>
+    <text x="66" y="396" font-size="16" font-weight="700" fill="#dc2626">商业外部具名客户 = 0 条</text>
+    <text x="66" y="420" font-size="10.2" fill="#7f1d1d">五家商业平台无一条「客户署名 + 可追一手」；</text>
+    <text x="66" y="438" font-size="10.2" fill="#7f1d1d">属公开证据缺口，不等于「没做」，但绝不能当</text>
+    <text x="66" y="454" font-size="10.2" font-weight="700" fill="#991b1b">上线可行性背书。</text>
+  </g>
+
+  <line x1="386" y1="282" x2="410" y2="282" stroke="#475569" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Column 2: External Adoption & Procurement (B / signal) x=414..764 -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="414" y="88" width="350" height="390" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="414" y="88" width="350" height="44" rx="12" fill="#fef3c7"/>
+    <rect x="414" y="118" width="350" height="14" fill="#fef3c7"/>
+    <text x="432" y="115" font-size="14" font-weight="700" fill="#92400e">栏 2｜有采用与采购（B / signal）</text>
+
+    <!-- Xiaohongshu B -->
+    <rect x="430" y="146" width="318" height="72" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="442" y="166" font-size="11.5" font-weight="700" fill="#92400e">小红书 DIBP（QCon 2026 · B 类）</text>
+    <text x="442" y="185" font-size="10.2" fill="#334155">• 覆盖 80%+ 员工、周活 8,800+（Context Layer）</text>
+    <text x="442" y="203" font-size="10" fill="#78350f">• 仅议题摘要无 PPT，缺成本与失败细节</text>
+
+    <!-- 3 Rural Commercial Banks signal -->
+    <rect x="430" y="228" width="318" height="110" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="442" y="248" font-size="11.5" font-weight="700" fill="#155e75">三家农商行客户自述（signal · 非五平台）</text>
+    <text x="442" y="268" font-size="10.2" fill="#334155">• 贵州农商（HugeGraph）：1,000 日活 / TPS 100</text>
+    <text x="442" y="286" font-size="10.2" fill="#0e7490" font-weight="700">• 江西农商（NebulaGraph）：86 家 · 投入 &lt;50 万</text>
+    <text x="442" y="304" font-size="10.2" fill="#0e7490" font-weight="700">• 江南农商（Neo4j）：3 人×12 月 ≈ 36 人月</text>
+    <text x="442" y="324" font-size="9.8" fill="#475569">仅有的两条客户自述投入量级，均缺失败与审计</text>
+
+    <!-- Procurement -->
+    <rect x="430" y="348" width="318" height="116" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="442" y="368" font-size="11.5" font-weight="700" fill="#0f172a">公开采购与供给侧信号（¥49.4–190 万）</text>
+    <text x="442" y="388" font-size="10.2" fill="#334155">• 银行/央企单：上海银行 49.4万 / 北京银行 115万 /</text>
+    <text x="442" y="405" font-size="10.2" fill="#334155">  中船 142.5万 / 联通 190万（中标：海致/知因/亚信）</text>
+    <text x="442" y="425" font-size="10.2" font-weight="700" fill="#b45309">• 至少 7 例采购因「投标人 &lt;3 家」流标转谈判</text>
+    <text x="442" y="444" font-size="9.8" fill="#64748b">→ 说明需求真实但供给端薄，无一例中标后被砍</text>
+  </g>
+
+  <line x1="764" y1="282" x2="788" y2="282" stroke="#475569" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Column 3: A-Class Production Evidence (3 Orgs / 4 Items) x=792..1144 -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="792" y="88" width="352" height="390" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#sh)"/>
+    <rect x="792" y="88" width="352" height="44" rx="12" fill="#d1fae5"/>
+    <rect x="792" y="118" width="352" height="14" fill="#d1fae5"/>
+    <text x="810" y="115" font-size="14" font-weight="700" fill="#065f46">栏 3｜过门生产证据（3 家 A 类 / 4 条）</text>
+
+    <!-- Zhongtai -->
+    <rect x="808" y="146" width="320" height="114" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="820" y="166" font-size="12" font-weight="700" fill="#065f46">① 中泰证券（A 弱 · 2 条 · 金融自建）</text>
+    <text x="820" y="186" font-size="10.2" fill="#1e293b">• 900 万客户 / 9,137 目录 / 6,503 指标 / 12万+ 血缘</text>
+    <text x="820" y="204" font-size="10.2" fill="#1e293b">• OKF 权威源 + 治理语义层生产，业务本体试点中</text>
+    <text x="820" y="222" font-size="10.2" fill="#b91c1c">• 坑：3 个退役判例 · 影子实体 · 权限特批 · 聚合泄露</text>
+    <text x="820" y="244" font-size="9.5" fill="#475569">缺成本、失败率与第三方独立审计</text>
+
+    <!-- Baidu CoeusBI -->
+    <rect x="808" y="270" width="320" height="94" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="820" y="290" font-size="12" font-weight="700" fill="#065f46">② 百度 CoeusBI（A · VLDB 2026 · 自用）</text>
+    <text x="820" y="310" font-size="10.2" fill="#1e293b">• 日服务数千用户；自动生成视图；EX 6.03%→23.49%</text>
+    <text x="820" y="328" font-size="10.2" fill="#047857">• 灰度 50 人/3 周，查询完成时间 −55.7%</text>
+    <text x="820" y="348" font-size="9.8" fill="#b91c1c">限制：90.8% 含 JOIN · 单业务线 · 非对外客户交付</text>
+
+    <!-- Unicom UniDataAgent -->
+    <rect x="808" y="374" width="320" height="90" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="820" y="394" font-size="12" font-weight="700" fill="#065f46">③ 联通 UniDataAgent（A · ICDM · 自建）</text>
+    <text x="820" y="414" font-size="10.2" fill="#1e293b">• 27 表/数千指标；40 问严格准 95.0% vs RAG 72.5%</text>
+    <text x="820" y="432" font-size="10.2" fill="#047857">• OAV 本体构建「数小时 vs 一周」（定性）</text>
+    <text x="820" y="450" font-size="9.8" fill="#b91c1c">限制：单域小样本 · 勿与 190 万采购合并叙述</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="494" width="1108" height="38" rx="8" fill="#0f172a"/>
+    <text x="58" y="518" font-size="12.5" font-weight="700" fill="#f8fafc">读中国材料先看三件事：日期（是否 ≥2026-06）、是谁在说（厂商/甲方自建/独立复核）、有没有规模与失败数字；缺一只当线索。</text>
+  </g>
+</svg>

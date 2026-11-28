@@ -22,7 +22,9 @@ evidence: [E-37]
 
 **与相邻位置的分界**：它不是校验器（校验器判对错，证据契约管产出是否带可复核依据），也不是上下文供给（它约束输出结构而非输入提示），本身**不承担动作阻断**。
 
-<img src="../../02-engineering-playbook/_figures/evidence-dag-vs-self-report.svg" alt="运行期类型化证据图与模型自述对比" width="100%">
+<img src="../_figures/evidence-grounding-mechanisms.svg" alt="证据契约过程失真解剖与 VeriGraph、GraphRail 两条互补机制边界" width="100%">
+
+<sub>图注：左栏解剖「终态判对但 19.6–55.1% 过程无据」与「缺轨迹监督刷出 95.01% 伪高接地」两类失真及 W-02 撤回边界；中栏展示 VeriGraph 四基准消融对照；右栏展示 GraphRail 0.5B 六态核查与在线直连 ReAct 掉 3.0pp 红线。</sub>
 
 ## 2. 现役两条互补路径与落地前提
 

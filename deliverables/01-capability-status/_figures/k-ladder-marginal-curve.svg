@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+  <title id="title">K0–K4 累积知识条件阶梯与边际收益实测（非行业标准）</title>
+  <desc id="desc">左右对照图：左侧以五级阶梯展示论文Narrow and Deep(arXiv:2610.11768, probation)的五个累积实验条件K0到K4及其单厂9任务实测效应，突出K0到K1(+54.6pp)吃掉大部分收益、K1到K2(+19.8pp)次之、而K3流程摘要(-0.025)与K4运行日志检索(仅调4/80次)边际衰减且不进01主路径；右侧列出三条防误读红线，区分论文操纵与工程扩展，澄清非ISA-95/DIKW/本体成熟度标准。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="540" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">K0–K4 到底是什么：单论文实验条件（非行业标准）与边际衰减</text>
+    <text x="36" y="64" font-size="13" fill="#475569">K 不是成熟度等级，编号越大不代表越强；只有 K1（点位语义）与 K2（知识投影）有明确工程动作，K3/K4 不进 01 主路径（E-12，probation）。</text>
+  </g>
+
+  <!-- LEFT PANEL: 5 Cumulative Conditions Ladder (x=36..726, y=86..474) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="86" width="690" height="388" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="36" y="86" width="690" height="38" rx="12" fill="#dbeafe"/>
+    <rect x="36" y="110" width="690" height="14" fill="#dbeafe"/>
+    <text x="54" y="110" font-size="13.5" font-weight="700" fill="#1e3a8a">Narrow &amp; Deep（单工厂 · 9 任务）五个累积条件：每多喂一层，收益怎么变？</text>
+
+    <!-- Row K0 -->
+    <rect x="52" y="138" width="658" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="64" y="149" width="54" height="34" rx="6" fill="#64748b"/>
+    <text x="91" y="171" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">K0</text>
+    <text x="130" y="162" font-size="12" font-weight="700" fill="#334155">原始点位（仅 PLC 地址 + 整数，无 tag 名）</text>
+    <text x="130" y="181" font-size="10.5" fill="#64748b">基线参照：避坑率仅约 5.9%（不算能力）</text>
+    <rect x="564" y="152" width="132" height="28" rx="14" fill="#e2e8f0"/>
+    <text x="630" y="170" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">对照基线</text>
+
+    <!-- Row K1 -->
+    <rect x="52" y="202" width="658" height="60" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <rect x="64" y="215" width="54" height="34" rx="6" fill="#059669"/>
+    <text x="91" y="237" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">K1</text>
+    <text x="130" y="227" font-size="12.5" font-weight="700" fill="#065f46">点位语义（tag 名 + 物理单位 + 质量码）</text>
+    <text x="130" y="247" font-size="11" font-weight="700" fill="#047857">避坑率跃升 +54.6 pp（吃掉约 73% 边际增益，最便宜可回退）</text>
+    <rect x="564" y="218" width="132" height="28" rx="14" fill="#059669"/>
+    <text x="630" y="236" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">01 判 A · 最先做</text>
+
+    <!-- Row K2 -->
+    <rect x="52" y="270" width="658" height="60" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="64" y="283" width="54" height="34" rx="6" fill="#d97706"/>
+    <text x="91" y="305" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">K2</text>
+    <text x="130" y="295" font-size="12.5" font-weight="700" fill="#92400e">知识投影文本（约 45k 字符，不含 16 个推导量）</text>
+    <text x="130" y="315" font-size="10.8" fill="#78350f">避坑率再 +19.8 pp（60.5%→80.2%）；打乱分节元素分 0.777→0.685</text>
+    <rect x="564" y="286" width="132" height="28" rx="14" fill="#fef3c7" stroke="#d97706"/>
+    <text x="630" y="304" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">01 判 B · 受控试点</text>
+
+    <!-- Row K3 -->
+    <rect x="52" y="338" width="658" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 2"/>
+    <rect x="64" y="350" width="54" height="34" rx="6" fill="#94a3b8"/>
+    <text x="91" y="372" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">K3</text>
+    <text x="130" y="362" font-size="12" font-weight="700" fill="#475569">流程摘要（6 份操作流程 SOP 文本，塔外信息）</text>
+    <text x="130" y="381" font-size="10.5" fill="#b91c1c">相对 K2 的元素分不升反降（−0.025，探索性）→ 并非「升级版」</text>
+    <rect x="564" y="353" width="132" height="28" rx="14" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="630" y="371" font-size="10.5" fill="#475569" text-anchor="middle">不进 01 主路径</text>
+
+    <!-- Row K4 -->
+    <rect x="52" y="404" width="658" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 2"/>
+    <rect x="64" y="416" width="54" height="34" rx="6" fill="#94a3b8"/>
+    <text x="91" y="438" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">K4</text>
+    <text x="130" y="428" font-size="12" font-weight="700" fill="#475569">运行记录检索工具（历史日志与事故调查报告）</text>
+    <text x="130" y="447" font-size="10.5" fill="#64748b">避坑率 +6.9 pp 但 80 次诊断仅调用 4 次；去本事故(K4x)几乎无差</text>
+    <rect x="564" y="419" width="132" height="28" rx="14" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="630" y="437" font-size="10.5" fill="#475569" text-anchor="middle">不进 01 主路径</text>
+  </g>
+
+  <!-- RIGHT PANEL: 3 Misreading Guardrails (x=744..1144, y=86..474) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="744" y="86" width="400" height="388" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="744" y="86" width="400" height="38" rx="12" fill="#fef2f2"/>
+    <rect x="744" y="110" width="400" height="14" fill="#fef2f2"/>
+    <text x="762" y="110" font-size="13.5" font-weight="700" fill="#991b1b">三条防误读红线（对外沟通必查）</text>
+
+    <!-- Rule 1 -->
+    <rect x="760" y="138" width="368" height="102" rx="9" fill="#fff1f2" stroke="#fca5a5"/>
+    <text x="774" y="160" font-size="12" font-weight="700" fill="#991b1b">① 不是行业标准，别撞名 ISA-95 / DIKW</text>
+    <text x="774" y="180" font-size="10.5" fill="#334155">• 仅是单篇预印本的 5 个实验条件号，无标准维护</text>
+    <text x="774" y="198" font-size="10.5" fill="#334155">• 不等同本体成熟度、不等于 ISA-95 层级 0–4</text>
+    <text x="774" y="216" font-size="10.5" font-weight="700" fill="#b91c1c">• 对外请说「点位语义 / 知识投影」，禁说「K1 本体」</text>
+
+    <!-- Rule 2 -->
+    <rect x="760" y="252" width="368" height="102" rx="9" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="774" y="274" font-size="12" font-weight="700" fill="#92400e">② 切分「论文操纵」与「工程扩展」</text>
+    <text x="774" y="294" font-size="10.5" fill="#334155">• 论文 K1 = tag 名 + 单位 + 质量码（不含别名槽位）</text>
+    <text x="774" y="312" font-size="10.5" fill="#334155">• 论文 K2 不含 16 个推导量；「固定分节」属工程建议</text>
+    <text x="774" y="330" font-size="10.5" font-weight="700" fill="#b45309">• 两项增益都是整包条件差，要拆因子需自做消融</text>
+
+    <!-- Rule 3 -->
+    <rect x="760" y="366" width="368" height="94" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="774" y="388" font-size="12" font-weight="700" fill="#1e3a8a">③ 换域必重定义，并叠加模型行为分流</text>
+    <text x="774" y="408" font-size="10.5" fill="#334155">• 实证限于单工厂 9 任务（probation 观察期内）</text>
+    <text x="774" y="426" font-size="10.5" fill="#334155">• 强调查者模型硬塞 K2 静态手册反诱发停查（E-36）</text>
+    <text x="774" y="444" font-size="10.5" font-weight="700" fill="#1d4ed8">• 换业务域先写清本域 K0/K1 实测门槛 ≥ +10pp</text>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="488" width="1108" height="36" rx="8" fill="#0f172a"/>
+    <text x="58" y="511" font-size="12.5" font-weight="700" fill="#f8fafc">一句话底线：先花最小代价拿下点位名/单位/质量码（K1）；有共识的是点位元数据本身，不是 K0–K4 编号。</text>
+  </g>
+</svg>

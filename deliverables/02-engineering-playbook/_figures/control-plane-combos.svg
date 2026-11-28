@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+  <title id="title">底座一次定型、业务接缝逐个开闸：共享治理底座与三条起步路线</title>
+  <desc id="desc">三层落地架构图：顶层为阶段0一次规划定型的四块共享治理底座（不可变快照信封、宿主三元规范化事件流、写凭证物理离进程代理、物理分立双账本）；中层展示阶段1到2的业务接缝单条灰度开闸序列（R0体检到R1薄语义到R5双SHACL到R6动作硬闸到R9进程外落盘授权）；底层按工业运维问答、受监管合规核算、跨期主数据治理三条业务线给出起步组合与绝对红线。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="540" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">多防线试点组装法则：共享治理底座一次定型，业务接缝逐条开闸</text>
+    <text x="36" y="64" font-size="13" fill="#475569">把「架构底座规划」与「门禁灰度切换」解耦：既不反复推倒重来，也不三条业务接缝同时切硬阻断导致故障互相掩盖。</text>
+  </g>
+
+  <!-- Band 1: Shared Governance Foundation (Phase 0) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="86" width="1108" height="122" rx="12" fill="#0f172a" filter="url(#sh)"/>
+    <text x="56" y="112" font-size="13.5" font-weight="700" fill="#f8fafc">阶段 0｜共享治理底座（立项一次成型 · 跨全部配方共用同一套契约）</text>
+
+    <rect x="56" y="126" width="254" height="68" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="70" y="149" font-size="12" font-weight="700" fill="#7dd3fc">① 不可变版本快照信封</text>
+    <text x="70" y="168" font-size="10.2" fill="#cbd5e1">锁 snapshot_id / ontology /</text>
+    <text x="70" y="184" font-size="10.2" fill="#cbd5e1">policy / shapes / model 版本</text>
+
+    <rect x="326" y="126" width="254" height="68" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+    <text x="340" y="149" font-size="12" font-weight="700" fill="#fde68a">② 宿主三元规范化事件流</text>
+    <text x="340" y="168" font-size="10.2" fill="#cbd5e1">宿主强制注入 ts_epoch_ms /</text>
+    <text x="340" y="184" font-size="10.2" fill="#cbd5e1">approval_id / call_id 防伪造</text>
+
+    <rect x="596" y="126" width="254" height="68" rx="8" fill="#1e293b" stroke="#f87171"/>
+    <text x="610" y="149" font-size="12" font-weight="700" fill="#fca5a5">③ 写凭证进程外代理</text>
+    <text x="610" y="168" font-size="10.2" fill="#cbd5e1">CommitAdapter 独立持密钥，</text>
+    <text x="610" y="184" font-size="10.2" fill="#cbd5e1">Agent 进程零直写生产凭证</text>
+
+    <rect x="866" y="126" width="258" height="68" rx="8" fill="#1e293b" stroke="#34d399"/>
+    <text x="880" y="149" font-size="12" font-weight="700" fill="#6ee7b7">④ 物理分立双账本</text>
+    <text x="880" y="168" font-size="10.2" fill="#cbd5e1">Query Ledger（任务账）与</text>
+    <text x="880" y="184" font-size="10.2" fill="#cbd5e1">Decision Ledger（风险账）分表</text>
+  </g>
+
+  <!-- Band 2: Staged Seam Rollout Order (Phase 1 -> 2) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="224" width="1108" height="114" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="56" y="248" font-size="13" font-weight="700" fill="#1e293b">阶段 1 → 2｜业务接缝逐条灰度开闸（每条按 Shadow → Advisory → Enforce 过停线后再叠下一条）</text>
+
+    <!-- 5 Step Boxes -->
+    <rect x="56" y="262" width="186" height="60" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="149" y="285" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">R0 准入体检</text>
+    <text x="149" y="305" font-size="10.2" fill="#334155" text-anchor="middle">4+1 硬门 + 5 轮噪声基线</text>
+    <line x1="242" y1="292" x2="274" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="280" y="262" width="186" height="60" rx="8" fill="#ecfdf5" stroke="#059669"/>
+    <text x="373" y="285" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">R1 薄点位语义 (A)</text>
+    <text x="373" y="305" font-size="10.2" fill="#047857" text-anchor="middle">对齐名/单位/质量码即见效</text>
+    <line x1="466" y1="292" x2="498" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="504" y="262" width="186" height="60" rx="8" fill="#fffbeb" stroke="#d97706"/>
+    <text x="597" y="285" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">R5 双 SHACL 旁路 (B)</text>
+    <text x="597" y="305" font-size="10.2" fill="#78350f" text-anchor="middle">防空靶与异常漏报 + 负控</text>
+    <line x1="690" y1="292" x2="722" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="728" y="262" width="186" height="60" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="821" y="285" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">R6 外部动作硬闸 (B)</text>
+    <text x="821" y="305" font-size="10.2" fill="#7f1d1d" text-anchor="middle">Cedar 默认拒绝 + 因果 MFOTL</text>
+    <line x1="914" y1="292" x2="946" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="952" y="262" width="172" height="60" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="1.6"/>
+    <text x="1038" y="285" font-size="12.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">R9 延迟落盘闸 (B)</text>
+    <text x="1038" y="305" font-size="10.2" fill="#991b1b" text-anchor="middle">OS/代理暂扣 · hold&lt;2</text>
+  </g>
+
+  <!-- Band 3: Three Typical Starting Routes -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <!-- Route 1 -->
+    <rect x="36" y="356" width="352" height="164" rx="11" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="36" y="356" width="352" height="36" rx="11" fill="#d1fae5"/>
+    <rect x="36" y="378" width="352" height="14" fill="#d1fae5"/>
+    <text x="54" y="379" font-size="13" font-weight="700" fill="#065f46">路线 1｜工业设备与运维问答</text>
+    <text x="54" y="414" font-size="11.2" fill="#1e293b">• 起步：<tspan font-weight="700" fill="#065f46">R0 体检 → R1 点位语义对齐 (A)</tspan></text>
+    <text x="54" y="436" font-size="11.2" fill="#1e293b">• 达标再叠：弱模型按需加 R2 投影 + R5 校验</text>
+    <text x="54" y="458" font-size="11.2" fill="#334155">• 强调查者模型：改给按需查表工具，防停查</text>
+    <rect x="52" y="472" width="320" height="34" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="64" y="493" font-size="10.5" font-weight="700" fill="#b91c1c">千万别做：一上来造重本体塔，或直接放开写回</text>
+
+    <!-- Route 2 -->
+    <rect x="414" y="356" width="352" height="164" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="414" y="356" width="352" height="36" rx="11" fill="#dbeafe"/>
+    <rect x="414" y="378" width="352" height="14" fill="#dbeafe"/>
+    <text x="432" y="379" font-size="13" font-weight="700" fill="#1e3a8a">路线 2｜受监管工程与合规核算</text>
+    <text x="432" y="414" font-size="11.2" fill="#1e293b">• 起步：<tspan font-weight="700" fill="#1d4ed8">R0 体检 → R10 离线 CI 三态门 (A)</tspan></text>
+    <text x="432" y="436" font-size="11.2" fill="#1e293b">• 达标再叠：R11 OBDA 只读 + 外部求解器</text>
+    <text x="432" y="458" font-size="11.2" fill="#334155">• 必保链路：法规条文溯源 + 具名人工签核链</text>
+    <rect x="430" y="472" width="320" height="34" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="442" y="493" font-size="10.5" font-weight="700" fill="#b91c1c">千万别做：只靠文本投影替代外部求解与签核</text>
+
+    <!-- Route 3 -->
+    <rect x="792" y="356" width="352" height="164" rx="11" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="792" y="356" width="352" height="36" rx="11" fill="#fef3c7"/>
+    <rect x="792" y="378" width="352" height="14" fill="#fef3c7"/>
+    <text x="810" y="379" font-size="13" font-weight="700" fill="#92400e">路线 3｜跨期客户与主数据治理</text>
+    <text x="810" y="414" font-size="11.2" fill="#1e293b">• 起步：<tspan font-weight="700" fill="#b45309">R0 体检 → R7 注册表 + 双态分离 (B)</tspan></text>
+    <text x="810" y="436" font-size="11.2" fill="#1e293b">• 达标再叠：历史压缩豁免槽 + 高危合并接 R9</text>
+    <text x="810" y="458" font-size="11.2" fill="#334155">• 硬止损：合并精度 &lt;90% 立即回退主 ID</text>
+    <rect x="808" y="472" width="320" height="34" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="820" y="493" font-size="10.5" font-weight="700" fill="#b91c1c">千万别做：允许记忆库 strict 无审批自动合并</text>
+  </g>
+</svg>

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .sub { font-size: 13px; fill: #cbd5e1; }
+      .sec-title { font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .body { font-size: 12.5px; fill: #334155; }
+      .bold { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .small { font-size: 11.5px; fill: #64748b; }
+      .badge { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .num { font-size: 17px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="650" fill="#f8fafc" rx="12"/>
+  <rect x="0" y="0" width="1200" height="76" fill="#0f172a" rx="12"/>
+  <rect x="0" y="64" width="1200" height="12" fill="#0f172a"/>
+  <text x="32" y="36" class="font title">跨轮记忆（memory）：三类状态机制、源码陷阱与跨运行边界</text>
+  <text x="32" y="59" class="font sub">回答「下一轮记得什么」 · 仅改跨轮状态，绝不承担主数据写授权 · E-05 / E-17 / E-36</text>
+
+  <!-- Pillar 1: FIRME Registry -->
+  <rect x="28" y="96" width="368" height="278" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="28" y="96" width="368" height="38" rx="10" fill="#2563eb"/>
+  <rect x="28" y="122" width="368" height="12" fill="#2563eb"/>
+  <text x="44" y="120" class="font sec-title">机制 A · 注册表身份对齐（FIRME）</text>
+  <rect x="316" y="105" width="68" height="20" rx="10" fill="#1d4ed8"/>
+  <text x="350" y="119" text-anchor="middle" class="font badge">E-05 已核</text>
+
+  <rect x="44" y="148" width="336" height="32" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="212" y="169" text-anchor="middle" class="font bold" style="fill:#1e40af;">主 ID → 规范名 → 持久别名 → 同类语义兜底</text>
+
+  <rect x="44" y="192" width="162" height="54" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="211" class="font small">末期 CMR（相对 no-alias）</text>
+  <text x="56" y="236" class="font num" style="fill:#2563eb;">+7.8–12.1 pp</text>
+
+  <rect x="218" y="192" width="162" height="54" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="230" y="211" class="font small">语义匹配 token 开销</text>
+  <text x="230" y="236" class="font num" style="fill:#16a34a;">-40.3%</text>
+
+  <text x="44" y="272" class="font body">• 人工审计 CMR <tspan class="bold">+9.0–16.5pp</tspan>，重连召回 <tspan class="bold">+22.5–29.0pp</tspan></text>
+  <text x="44" y="296" class="font body">• 专有数据 3 期测试，不含初次建库成本</text>
+  <rect x="44" y="312" width="336" height="48" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="54" y="332" class="font bold" style="fill:#92400e;">⚠ 风险边界：错合长期污染未测</text>
+  <text x="54" y="350" class="font small" style="fill:#92400e;">合并精度 85.6%–97.5%；错误别名会持续带偏后续挂接</text>
+
+  <!-- Pillar 2: EvoMemState Dual State -->
+  <rect x="416" y="96" width="368" height="278" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="416" y="96" width="368" height="38" rx="10" fill="#0d9488"/>
+  <rect x="416" y="122" width="368" height="12" fill="#0d9488"/>
+  <text x="432" y="120" class="font sec-title">机制 B · 关系态 × 推理态物理分离</text>
+  <rect x="704" y="105" width="68" height="20" rx="10" fill="#0f766e"/>
+  <text x="738" y="119" text-anchor="middle" class="font badge">E-17 已核</text>
+
+  <rect x="432" y="148" width="162" height="62" rx="7" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="444" y="168" class="font bold" style="fill:#115e59;">关系态（持久化）</text>
+  <text x="444" y="186" class="font small">生效范围 · 取代边</text>
+  <text x="444" y="202" class="font small">显式冲突边不覆写</text>
+
+  <rect x="606" y="148" width="162" height="62" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="618" y="168" class="font bold" style="fill:#5b21b6;">推理态（按次现算）</text>
+  <text x="618" y="186" class="font small">本轮事实筛选与排布</text>
+  <text x="618" y="202" class="font small" style="fill:#b91c1c;">严禁回写污染主事实</text>
+
+  <text x="432" y="236" class="font bold" style="fill:#0f766e;">收益在「会用」不在「多查」：</text>
+  <text x="432" y="258" class="font body">• 完整检索率持平基线（85.6%）</text>
+  <text x="432" y="280" class="font body">• 完整检索下答对率跃升 <tspan class="bold" style="fill:#0d9488;">+11.5 / +31.2 pp</tspan></text>
+  <text x="432" y="302" class="font body">• 去掉关系态/推理态/RL 信号各掉 <tspan class="bold">6.4–16.4 pp</tspan></text>
+  <rect x="432" y="314" width="336" height="46" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="442" y="333" class="font bold" style="fill:#92400e;">⚠ 适用条件：纯文本、依赖评分训练信号</text>
+  <text x="442" y="351" class="font small" style="fill:#92400e;">固定模板无监督自反反而倒扣分（50.5 → 48.9）</text>
+
+  <!-- Pillar 3: Compaction-Exempt Slot -->
+  <rect x="804" y="96" width="368" height="278" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="804" y="96" width="368" height="38" rx="10" fill="#7c3aed"/>
+  <rect x="804" y="122" width="368" height="12" fill="#7c3aed"/>
+  <text x="820" y="120" class="font sec-title">机制 C · 压缩区外契约锁（+S+C）</text>
+  <rect x="1076" y="105" width="84" height="20" rx="10" fill="#6d28d9"/>
+  <text x="1118" y="119" text-anchor="middle" class="font badge">E-36 试运行</text>
+
+  <rect x="820" y="148" width="166" height="58" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="832" y="168" class="font bold">可压缩对话窗</text>
+  <text x="832" y="186" class="font small">寒暄/中间试错按轮摘要</text>
+  <text x="832" y="200" class="font small">普通摘要易洗没硬规则</text>
+
+  <rect x="996" y="148" width="160" height="58" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="1008" y="168" class="font bold" style="fill:#5b21b6;">🔒 压缩豁免槽</text>
+  <text x="1008" y="186" class="font small" style="fill:#5b21b6;">单位表 / 主ID白名单</text>
+  <text x="1008" y="200" class="font small" style="fill:#5b21b6;">物理锁在重写窗之外</text>
+
+  <text x="820" y="236" class="font bold" style="fill:#6d28d9;">Same Context 1,514 题实测效果：</text>
+  <text x="820" y="260" class="font body">• 超百步死循环比例：<tspan class="bold" style="fill:#16a34a;">9 pp → 6 pp</tspan></text>
+  <text x="820" y="284" class="font body">• 工具调用次数膨胀：<tspan class="bold" style="fill:#16a34a;">4.1× → 3.0×</tspan></text>
+  <text x="820" y="308" class="font body">• 长程掉接地分收窄：<tspan class="bold" style="fill:#16a34a;">-6 pp → &lt; 1 pp</tspan></text>
+  <text x="820" y="340" class="font small">注：锁「不可变契约」不同于向强模型硬塞整本静态说明书</text>
+
+  <!-- Bottom Left: cognee strict源码 trap -->
+  <rect x="28" y="394" width="564" height="214" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <rect x="28" y="394" width="564" height="36" rx="10" fill="#dc2626"/>
+  <rect x="28" y="418" width="564" height="12" fill="#dc2626"/>
+  <text x="44" y="417" class="font sec-title">源码暗坑：迷信记忆库 ONTOLOGY_MODE=strict（cognee, E-36）</text>
+
+  <rect x="44" y="446" width="166" height="90" rx="8" fill="#dcfce7" stroke="#86efac"/>
+  <text x="56" y="468" class="font bold" style="fill:#166534;">✓ 它实际只做了什么</text>
+  <text x="56" y="490" class="font body">仅核对实体节点名</text>
+  <text x="56" y="508" class="font body">是否命中 class 或</text>
+  <text x="56" y="526" class="font body">individual 词表</text>
+
+  <rect x="224" y="446" width="172" height="90" rx="8" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="236" y="468" class="font bold" style="fill:#991b1b;">✗ 它完全没查什么</text>
+  <text x="236" y="490" class="font body">• 不验边谓词合法性</text>
+  <text x="236" y="508" class="font body">• 不验 domain / range</text>
+  <text x="236" y="526" class="font body">• 不验基数与 OWL 公理</text>
+
+  <rect x="410" y="446" width="166" height="90" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="422" y="468" class="font bold" style="fill:#991b1b;">✗ 向量库旁路泄漏</text>
+  <text x="422" y="490" class="font body">原始未校验文本块</text>
+  <text x="422" y="508" class="font body">照常写进向量库，</text>
+  <text x="422" y="526" class="font body">后续检索照样读出</text>
+
+  <text x="44" y="564" class="font bold" style="fill:#b91c1c;">必修正道：需要公理与结构一致性，必须外接独立防空转 SHACL 校验器（R5 / R10）</text>
+  <text x="44" y="586" class="font small">同时严防 altk-evolve 同进程绕过与多客户端重置全局插件单例风险</text>
+
+  <!-- Bottom Right: Boundary with adjacent positions -->
+  <rect x="612" y="394" width="560" height="214" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <rect x="612" y="394" width="560" height="36" rx="10" fill="#334155"/>
+  <rect x="612" y="418" width="560" height="12" fill="#334155"/>
+  <text x="628" y="417" class="font sec-title">与相邻位置的硬分界（绝不互相替代）</text>
+
+  <rect x="628" y="444" width="528" height="44" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="640" y="463" class="font bold">memory ≠ context（单轮供给）</text>
+  <text x="640" y="481" class="font small">context 管本轮看什么；memory 管跨轮实体是谁、生命周期怎么演变、哪段契约免压缩</text>
+
+  <rect x="628" y="498" width="528" height="44" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="640" y="517" class="font bold" style="fill:#b91c1c;">memory ≠ commit（落盘授权）</text>
+  <text x="640" y="535" class="font small">涉及主数据合并/拆分的高危写入严禁由记忆引擎自动落盘，须过进程外提交闸与人工复核</text>
+
+  <rect x="628" y="552" width="528" height="44" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="640" y="571" class="font bold" style="fill:#92400e;">memory ≠ 跨运行确定性（谱外）</text>
+  <text x="640" y="589" class="font small">跨轮记住实体 ≠ 同输入重跑两次产出一致；后者需无锁读快照与单写者事务（E-41，多轮实测空白）</text>
+
+  <text x="32" y="634" class="font small">出处：03-mechanism-reference/02-positions/02-memory.md · 证据锚：E-05 / E-17 / E-36（含 probation 标注）</text>
+</svg>

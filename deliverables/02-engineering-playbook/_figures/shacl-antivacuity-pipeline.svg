@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+  <title id="title">R5 双 SHACL 防空靶工程包装器与长依赖语义异步旁路</title>
+  <desc id="desc">上下双轨工程流水线图：上轨为热路径结构校验R5防空靶包装器（依次经过Meta-SHACL元校验与词表白名单、负控制坏样本夹具、pySHACL与TopQuadrant双引擎并行核验与targeted_focus_nodes非零检查及DASH.FailureResult扫描、最终输出PASS/FLAG/UNDETERMINED三态契约）；下轨为物理剥离的异步语义核查旁路（HRKG-HD 1+5深采样与跨家族LLM裁判能力依赖放水警示）。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="540" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">R5 工程施工图：双 SHACL 防空靶包装器 + 语义矛盾异步旁路</text>
+    <text x="36" y="64" font-size="13" fill="#475569">源码审计证实 pySHACL 与 TopQuadrant 均存在空靶默过与异常漏报——不加这四层包装，conforms=true 就是假绿（E-38）。</text>
+  </g>
+
+  <!-- TOP LANE: Synchronous Anti-Vacuity SHACL Wrapper (y=86..336) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="86" width="1108" height="252" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="36" y="86" width="1108" height="36" rx="12" fill="#d1fae5"/>
+    <rect x="36" y="108" width="1108" height="14" fill="#d1fae5"/>
+    <text x="54" y="109" font-size="13.5" font-weight="700" fill="#065f46">主轨｜同步结构校验防空靶包装器（强不变量：任一前置或空靶异常 → 强制转 UNDETERMINED）</text>
+
+    <!-- Stage 1 -->
+    <rect x="54" y="138" width="218" height="136" rx="9" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="163" y="160" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">① 元校验与词表白名单</text>
+    <text x="66" y="182" font-size="10.5" fill="#334155">• 先跑 shacl-shacl 元校验</text>
+    <text x="66" y="200" font-size="10.5" fill="#334155">• 校验全部 sh: 谓词白名单</text>
+    <text x="66" y="218" font-size="10.5" fill="#b91c1c">• 堵死拼错约束被静默跳过</text>
+    <text x="66" y="256" font-size="9.5" font-weight="700" fill="#1d4ed8">字段：meta_shacl_valid</text>
+
+    <line x1="272" y1="206" x2="296" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Stage 2 -->
+    <rect x="302" y="138" width="222" height="136" rx="9" fill="#fffbeb" stroke="#d97706"/>
+    <text x="413" y="160" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">② 负控制坏样本探针</text>
+    <text x="314" y="182" font-size="10.5" fill="#334155">• 每条 shape 挂至少 1 条坏例</text>
+    <text x="314" y="200" font-size="10.5" fill="#334155">• 坏例必须触发 ≥1 条违规</text>
+    <text x="314" y="218" font-size="10.5" fill="#b91c1c">• 若违规=0 证明规则已失效！</text>
+    <text x="314" y="256" font-size="9.5" font-weight="700" fill="#b45309">字段：negative_control_violations</text>
+
+    <line x1="524" y1="206" x2="548" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Stage 3 -->
+    <rect x="554" y="138" width="286" height="136" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="697" y="160" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">③ 双引擎校验 + 暗坑扫雷</text>
+    <text x="568" y="182" font-size="10.5" fill="#334155">• pySHACL + TopQuadrant/shacl 互证</text>
+    <text x="568" y="200" font-size="10.5" font-weight="700" fill="#b91c1c">• 强制 targeted_focus_nodes &gt; 0</text>
+    <text x="568" y="218" font-size="10.5" font-weight="700" fill="#b91c1c">• 独立扫描 DASH.FailureResult 列表</text>
+    <text x="568" y="236" font-size="10" fill="#64748b">（防空靶跳过与异常不翻 conforms）</text>
+    <text x="568" y="258" font-size="9.5" font-weight="700" fill="#991b1b">raw_engine_conforms 绝不单独放行</text>
+
+    <line x1="840" y1="206" x2="864" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Stage 4: Three-state verdict -->
+    <rect x="870" y="138" width="256" height="136" rx="9" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+    <text x="998" y="160" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">④ 强制三态出口（禁折叠）</text>
+    <rect x="886" y="172" width="224" height="24" rx="5" fill="#d1fae5"/>
+    <text x="898" y="188" font-size="10.8" font-weight="700" fill="#065f46">PASS：全检有效且 0 违规</text>
+    <rect x="886" y="202" width="224" height="24" rx="5" fill="#fee2e2"/>
+    <text x="898" y="218" font-size="10.8" font-weight="700" fill="#991b1b">FLAG：检出确定性结构违规</text>
+    <rect x="886" y="232" width="224" height="28" rx="5" fill="#fef3c7" stroke="#d97706"/>
+    <text x="898" y="250" font-size="10.5" font-weight="700" fill="#92400e">UNDETERMINED：空靶/崩/未完</text>
+
+    <!-- Formula bar inside top container -->
+    <rect x="54" y="288" width="1072" height="36" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="70" y="310" font-size="11" font-weight="700" fill="#1e293b">包装器强不变量：NOT meta_shacl_valid OR negative_control_violations == 0 OR targeted_focus_nodes == 0 OR len(dash_failure_results) &gt; 0 ⇒ UNDETERMINED</text>
+  </g>
+
+  <!-- BOTTOM LANE: Async Semantic Sidecar (y=356..478) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="356" width="1108" height="124" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 3" filter="url(#sh)"/>
+    <text x="54" y="380" font-size="13" font-weight="700" fill="#92400e">异步旁路｜长文语义矛盾抽检（物理剥离出在线热路径，绝不直连在线重生成）</text>
+
+    <rect x="54" y="394" width="516" height="72" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="68" y="416" font-size="11.5" font-weight="700" fill="#92400e">长依赖超关系图检测（HRKG-HD · probation）</text>
+    <text x="68" y="435" font-size="10.5" fill="#334155">• 句级 72.4 F1 / 74.3 ACC（高长依赖桶 77.5/79.4 vs 基线 67.2/69.4）</text>
+    <text x="68" y="453" font-size="10.2" font-weight="700" fill="#b45309">• 代价高：单样本需 1+5 次深模型采样 → 只放离线或高危抽检队列</text>
+
+    <rect x="590" y="394" width="536" height="72" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="604" y="416" font-size="11.5" font-weight="700" fill="#991b1b">为什么严禁「单 LLM 裁判」直接替硬闸拒收？（2609.12002 · probation）</text>
+    <text x="604" y="435" font-size="10.5" fill="#7f1d1d">• 跨家族裁判对强模型错答呈能力依赖放水（r=0.83–0.98；自宽容达 82%–100%）</text>
+    <text x="604" y="453" font-size="10.2" font-weight="700" fill="#b91c1c">• 即使 5 裁判多数投票仍漏 20.7%–44.9%，且 12 周持续漂移 → 必配人审抽检</text>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="492" width="1108" height="36" rx="8" fill="#0f172a"/>
+    <text x="58" y="515" font-size="12" font-weight="700" fill="#f8fafc">工程止损：校验器上线前必测「净修复（修好减去修坏）&gt; 0」与「空靶漏过率 = 0」，不达标立即退回纯结构离线 CI 门。</text>
+  </g>
+</svg>

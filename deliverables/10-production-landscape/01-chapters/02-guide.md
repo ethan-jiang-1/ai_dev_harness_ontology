@@ -10,7 +10,7 @@ parent: ../README.md
 
 <img src="../_figures/10-map.svg" alt="10 一页读懂：问题链五步与证据天花板" width="100%">
 
-<sub>**先看图再读文**：五步各留一个结论和一个数；图为索引，数字与判断以正文和 [11 来源](./11-sources.md) 为准。下方 2.1–2.4 是阅读路径与术语，2.5 是全份 8 张图总目录。</sub>
+<sub>**先看图再读文**：五步各留一个结论和一个数；图为索引，数字与判断以正文和 [11 来源](./11-sources.md) 为准。下方 2.1–2.4 是阅读路径与术语，2.5 是全份 11 张图总目录。</sub>
 
 ## 2.1 三类读者，三条路
 
@@ -98,10 +98,13 @@ parent: ../README.md
 | [一页读懂图（10-map.svg）](../_figures/10-map.svg) | 本页顶部 | 问题链五步 + 证据天花板：一屏读完「谁在跑→坑→国别→钱→怎么做」 |
 | [四层结构图（landscape-stack.svg）](../_figures/landscape-stack.svg) | [01 一页答案 §1.3](./01-overview.md#13-一页地图) | 四层结构与 8 条 A 类案例落位：底座五选一可并存，语义层统一 |
 | [重→轻谱系图（heavy-to-light.svg）](../_figures/heavy-to-light.svg) | [03 地图 §3.3](./03-map.md#33-重--轻谱系) | 重→轻谱系、证据等级与「三问」 |
+| [美国证据分水岭图（us-landscape-split.svg）](../_figures/us-landscape-split.svg) | [04 美国 §4.2](./04-us.md#42-两种形态重型平台-vs-轻语义层) | 重型平台客户墙与反驳信号 vs 美国 4 条 A 类单公司生产落点 |
+| [中国三栏证据漏斗图（china-three-column-funnel.svg）](../_figures/china-three-column-funnel.svg) | [05 中国 §5.2](./05-china.md#52-先把三件事拆开) | 五家大厂商业方案（C·0 客户）vs 采购与外围采用 vs 3 家 A 类生产证据 |
 | [OKF 与本体双向边界图（okf-wiki-vs-ontology.svg）](../_figures/okf-wiki-vs-ontology.svg) | [06 OKF/Wiki §6.5](./06-okf-wiki.md#65-okf-和本体是什么关系两个方向一条缝) | 投影丢语义 vs 上提需人工定型、关系定型缝与 3 条升级触发信号 |
 | [价格与投入锚点图（cost-anchors.svg）](../_figures/cost-anchors.svg) | [07 经济 §7.5](./07-economics.md#75-价格与投入锚点五类都有数但没有账) | A–E 五类价目/客户投入锚点（与正文五表 1:1 对应）与 TCO 缺口 |
 | [证据台账图（evidence-ledger.svg）](../_figures/evidence-ledger.svg) | [08 案例 §8.1](./08-cases.md#81-主台账) | 8 条 A 类逐项查「规模/成本/失败/独立印证」；成本 0/8 |
 | [失败形态图（failure-map.svg）](../_figures/failure-map.svg) | [08 案例 §8.1.3](./08-cases.md#813-失败形态清单公开复盘里到底摔在哪) | 七种失败形态落在语义运维的五道关 |
 | [选型路由与试点停线图（decision-routing-tree.svg）](../_figures/decision-routing-tree.svg) | [09 决策 §9.5](./09-decision.md#95-选型路由图与决策卡可抄) | 从底座盘点、执行语义核验、小流量四数试点到红线停机的决策流 |
+| [九缺口与翻盘条件图（landscape-gaps-falsification.svg）](../_figures/landscape-gaps-falsification.svg) | [10 边界 §10.2](./10-boundaries.md#102-证据缺口按重要性) | 9 条未闭合实证缺口三簇热图与 7 条可证伪改判触发器 |
 
 > 图只做索引与速读；判断、限定条件与出处仍以正文为准，图内数字都能在正文与 [11 来源](./11-sources.md) 找到原值。图文件在本份 `_figures/` 下，由本页统一索引。

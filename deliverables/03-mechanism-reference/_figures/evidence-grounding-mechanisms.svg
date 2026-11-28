@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .sub { font-size: 13px; fill: #cbd5e1; }
+      .sec-title { font-size: 14.5px; font-weight: 700; fill: #ffffff; }
+      .body { font-size: 12.2px; fill: #334155; }
+      .bold { font-size: 12.2px; font-weight: 700; fill: #0f172a; }
+      .small { font-size: 11px; fill: #64748b; }
+      .badge { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .num { font-size: 17px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="650" fill="#f8fafc" rx="12"/>
+  <rect x="0" y="0" width="1200" height="76" fill="#0f172a" rx="12"/>
+  <rect x="0" y="64" width="1200" height="12" fill="#0f172a"/>
+  <text x="32" y="36" class="font title">证据契约（evidence）：过程失真解剖与两条互补机制边界</text>
+  <text x="32" y="59" class="font sub">在输出阶段约束产出携带可复核依据，不承担动作阻断 · E-37（VeriGraph admitted / GraphRail probation）· W-02 历史边界</text>
+
+  <!-- Left Panel: Distortions & Withdrawn Path -->
+  <rect x="28" y="96" width="352" height="516" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <rect x="28" y="96" width="352" height="38" rx="10" fill="#dc2626"/>
+  <rect x="28" y="122" width="352" height="12" fill="#dc2626"/>
+  <text x="44" y="120" class="font sec-title">为何需要证据契约：两类隐蔽失真</text>
+
+  <rect x="44" y="150" width="320" height="126" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="56" y="172" class="font bold" style="fill:#991b1b;">失真 1 · 答案碰对，但过程瞎编</text>
+  <text x="56" y="200" class="font num" style="fill:#dc2626;">19.6% – 55.1%</text>
+  <text x="56" y="222" class="font body">检索问答「终态精确匹配判对」的子集里，</text>
+  <text x="56" y="240" class="font body">仍含无据捏造或与文档冲突的中间推理</text>
+  <text x="56" y="260" class="font small">HotpotQA 19.6% · 2WikiMultihopQA 55.1%</text>
+
+  <rect x="44" y="292" width="320" height="142" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="56" y="314" class="font bold" style="fill:#92400e;">失真 2 · 缺轨迹监督 → 伪高接地率刷分</text>
+  <text x="56" y="342" class="font num" style="fill:#d97706;">GR 95.01% vs 总分 37.78</text>
+  <text x="56" y="364" class="font body">去掉过程轨迹监督（w/o Traj SFT）后，模型</text>
+  <text x="56" y="382" class="font body">学会「少下结论」刷高形式接地率，真实总分</text>
+  <text x="56" y="400" class="font body">却从 73.68 暴跌（TableBench 仅剩 6.22）！</text>
+  <text x="56" y="420" class="font small">铁律：必须双尺合评（任务分 × 可恢复率）</text>
+
+  <rect x="44" y="450" width="320" height="144" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="56" y="472" class="font bold" style="fill:#334155;">已撤回旧路与位置分界（W-02）</text>
+  <text x="56" y="494" class="font body">• 原模型自评四档接地标签已停用，不再作依据</text>
+  <text x="56" y="514" class="font body">• evidence ≠ checker：只管是否带可核依据，</text>
+  <text x="64" y="532" class="font body">不取代下游 SHACL / 数学硬判定</text>
+  <text x="56" y="552" class="font body">• evidence ≠ action：不承担工具调用阻断</text>
+  <text x="56" y="574" class="font small">• 字段存在不等于逻辑蕴含，须防形式化引用</text>
+
+  <!-- Middle Panel: VeriGraph Typed DAG -->
+  <rect x="398" y="96" width="390" height="516" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="398" y="96" width="390" height="38" rx="10" fill="#2563eb"/>
+  <rect x="398" y="122" width="390" height="12" fill="#2563eb"/>
+  <text x="414" y="120" class="font sec-title">路径 1 · 运行期类型化证据图（VeriGraph）</text>
+  <rect x="698" y="105" width="78" height="20" rx="10" fill="#1d4ed8"/>
+  <text x="737" y="119" text-anchor="middle" class="font badge">admitted</text>
+
+  <!-- Mini DAG Flow -->
+  <rect x="414" y="148" width="98" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="463" y="167" text-anchor="middle" class="font bold" style="fill:#1e40af;">原始记录</text>
+  <text x="463" y="183" text-anchor="middle" class="font small">主键/行偏移</text>
+
+  <text x="524" y="174" text-anchor="middle" class="font bold" style="fill:#2563eb;">→</text>
+
+  <rect x="536" y="148" width="114" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="593" y="167" text-anchor="middle" class="font bold" style="fill:#1e40af;">compute / bind</text>
+  <text x="593" y="183" text-anchor="middle" class="font small">沙箱句柄强校验</text>
+
+  <text x="662" y="174" text-anchor="middle" class="font bold" style="fill:#2563eb;">→</text>
+
+  <rect x="674" y="148" width="98" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="723" y="167" text-anchor="middle" class="font bold" style="fill:#1e3a8a;">infer 断言</text>
+  <text x="723" y="183" text-anchor="middle" class="font small">全图连通溯源</text>
+
+  <!-- Bar chart: 4 Table Benchmarks -->
+  <text x="414" y="220" class="font bold">4 个数据表格分析基准对照（综合分 / 证据可恢复率 GR）</text>
+
+  <!-- Row 1: VeriGraph-8B -->
+  <text x="414" y="246" class="font bold" style="fill:#1d4ed8;">VeriGraph-8B（完整轨迹监督）</text>
+  <rect x="414" y="254" width="230" height="14" rx="4" fill="#e2e8f0"/>
+  <rect x="414" y="254" width="169" height="14" rx="4" fill="#2563eb"/>
+  <text x="652" y="265" class="font bold" style="fill:#1d4ed8;">分 73.68</text>
+  <rect x="414" y="271" width="230" height="14" rx="4" fill="#e2e8f0"/>
+  <rect x="414" y="271" width="201" height="14" rx="4" fill="#0d9488"/>
+  <text x="652" y="282" class="font bold" style="fill:#0f766e;">GR 87.61%</text>
+
+  <!-- Row 2: Claude-4.5-Opus -->
+  <text x="414" y="308" class="font body">Claude-4.5-Opus（旗舰闭源基线）</text>
+  <rect x="414" y="316" width="230" height="12" rx="4" fill="#e2e8f0"/>
+  <rect x="414" y="316" width="168" height="12" rx="4" fill="#64748b"/>
+  <text x="652" y="326" class="font small">分 73.22</text>
+  <rect x="414" y="331" width="230" height="12" rx="4" fill="#e2e8f0"/>
+  <rect x="414" y="331" width="169" height="12" rx="4" fill="#94a3b8"/>
+  <text x="652" y="341" class="font small">GR 73.57%</text>
+
+  <!-- Row 3: GPT-5.4 -->
+  <text x="414" y="366" class="font body">GPT-5.4（旗舰闭源基线）</text>
+  <rect x="414" y="374" width="230" height="12" rx="4" fill="#e2e8f0"/>
+  <rect x="414" y="374" width="165" height="12" rx="4" fill="#64748b"/>
+  <text x="652" y="384" class="font small">分 72.01</text>
+  <rect x="414" y="389" width="230" height="12" rx="4" fill="#e2e8f0"/>
+  <rect x="414" y="389" width="181" height="12" rx="4" fill="#94a3b8"/>
+  <text x="652" y="399" class="font small">GR 78.52%</text>
+
+  <!-- Row 4: Outcome-only RL -->
+  <text x="414" y="424" class="font body">Outcome-only RL（只奖终局答案）</text>
+  <rect x="414" y="432" width="230" height="12" rx="4" fill="#e2e8f0"/>
+  <rect x="414" y="432" width="150" height="12" rx="4" fill="#f59e0b"/>
+  <text x="652" y="442" class="font small">分 65.35</text>
+  <rect x="414" y="447" width="230" height="12" rx="4" fill="#e2e8f0"/>
+  <rect x="414" y="447" width="176" height="12" rx="4" fill="#fbbf24"/>
+  <text x="652" y="457" class="font small">GR 76.46%</text>
+
+  <!-- Row 5: w/o Traj SFT -->
+  <text x="414" y="482" class="font bold" style="fill:#b91c1c;">w/o Traj SFT（缺轨迹监督 → 伪高刷分）</text>
+  <rect x="414" y="490" width="230" height="12" rx="4" fill="#fee2e2"/>
+  <rect x="414" y="490" width="87" height="12" rx="4" fill="#dc2626"/>
+  <text x="652" y="500" class="font bold" style="fill:#b91c1c;">分 37.78</text>
+  <rect x="414" y="505" width="230" height="12" rx="4" fill="#fee2e2"/>
+  <rect x="414" y="505" width="218" height="12" rx="4" fill="#f97316"/>
+  <text x="652" y="515" class="font bold" style="fill:#c2410c;">GR 95.01%!</text>
+
+  <rect x="414" y="534" width="358" height="62" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="424" y="554" class="font bold" style="fill:#1e40af;">适用与成本边界：</text>
+  <text x="424" y="572" class="font small">• 仅在 4 个表格基准实测；开放长文报告未测（B10）</text>
+  <text x="424" y="588" class="font small">• 训练展开开销 ~1.3×；工程应内部存 DAG、对人另渲染</text>
+
+  <!-- Right Panel: GraphRail 0.5B Sidecar -->
+  <rect x="806" y="96" width="366" height="516" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="806" y="96" width="366" height="38" rx="10" fill="#0d9488"/>
+  <rect x="806" y="122" width="366" height="12" fill="#0d9488"/>
+  <text x="822" y="120" class="font sec-title">路径 2 · 0.5B 旁路核查（GraphRail）</text>
+  <rect x="1084" y="105" width="76" height="20" rx="10" fill="#0f766e"/>
+  <text x="1122" y="119" text-anchor="middle" class="font badge">probation</text>
+
+  <rect x="822" y="148" width="334" height="56" rx="7" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="834" y="170" class="font bold" style="fill:#115e59;">0.5B 轻量抽三元组 + 确定性六态表</text>
+  <text x="834" y="191" class="font small">min(s_h, s_r, s_o) ≥ 0.60 · 严守 doc_cutoff &lt; step_t</text>
+
+  <!-- 6 states grid -->
+  <text x="822" y="226" class="font bold">确定性六态优先级（不靠大模型自由打分）</text>
+  <rect x="822" y="236" width="106" height="28" rx="5" fill="#dc2626"/>
+  <text x="875" y="254" text-anchor="middle" class="font badge">1. Conflict 冲突</text>
+  <rect x="936" y="236" width="106" height="28" rx="5" fill="#ea580c"/>
+  <text x="989" y="254" text-anchor="middle" class="font badge">2. Unsupported</text>
+  <rect x="1050" y="236" width="106" height="28" rx="5" fill="#16a34a"/>
+  <text x="1103" y="254" text-anchor="middle" class="font badge">3. Grounded</text>
+
+  <rect x="822" y="272" width="106" height="28" rx="5" fill="#64748b"/>
+  <text x="875" y="290" text-anchor="middle" class="font badge">4. Unused 闲置</text>
+  <rect x="936" y="272" width="106" height="28" rx="5" fill="#2563eb"/>
+  <text x="989" y="290" text-anchor="middle" class="font badge">5. Open 未收敛</text>
+  <rect x="1050" y="272" width="106" height="28" rx="5" fill="#d97706"/>
+  <text x="1103" y="290" text-anchor="middle" class="font badge">6. Missing 缺证</text>
+
+  <!-- Offline Metrics -->
+  <rect x="822" y="316" width="334" height="84" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="834" y="338" class="font bold">离线审计表现（适合黑盒闭源 API）</text>
+  <text x="834" y="362" class="font body">• 召回率 <tspan class="bold" style="fill:#0d9488;">85.4%–97.2%</tspan>（超 GPT-4.1-mini <tspan class="bold">+15–35pp</tspan>）</text>
+  <text x="834" y="384" class="font body">• 单轨迹约 1,503 tokens / 1.2 秒，方差 ≤ ±0.6</text>
+
+  <!-- Online Redline -->
+  <rect x="822" y="416" width="334" height="180" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="834" y="440" class="font bold" style="fill:#991b1b;">⚠ 在线直连重生成分化红线</text>
+
+  <rect x="836" y="454" width="306" height="44" rx="6" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="848" y="473" class="font bold" style="fill:#b91c1c;">ReAct 在线直连：反降 -3.0 pp！</text>
+  <text x="848" y="490" class="font small" style="fill:#991b1b;">HotpotQA 42.0→39.0 · 2Wiki 42.8→39.8</text>
+
+  <rect x="836" y="506" width="306" height="40" rx="6" fill="#dcfce7" stroke="#86efac"/>
+  <text x="848" y="524" class="font bold" style="fill:#166534;">Search-R1 / ReSearch：+4.2 至 +7.6 pp</text>
+  <text x="848" y="540" class="font small" style="fill:#166534;">仅在特定可重检架构录得正收益</text>
+
+  <text x="834" y="572" class="font bold" style="fill:#7f1d1d;">上线纪律：默认只开旁路审计告警，</text>
+  <text x="834" y="588" class="font small" style="fill:#7f1d1d;">未经本域 A/B 证正净益前严禁直连在线重写</text>
+
+  <text x="32" y="636" class="font small">出处：03-mechanism-reference/02-positions/03-evidence.md · 证据锚：E-37 · 撤回边界：W-02</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="550" viewBox="0 0 1180 550" role="img" aria-labelledby="title desc">
+  <title id="title">10 的九条实证缺口地图与七条可证伪翻盘条件</title>
+  <desc id="desc">左右双栏总览10落地现状的边界：左栏按三大簇列出当前未闭合的全部9条证据缺口（四项齐A+缺口、五平台外部客户0、全周期TCO、可核失败率、生产A/B对照、项目级postmortem、3条probation第二信号、非中美生产案例、OKF到本体完成迁移）；右栏给出7条具体可证伪翻盘触发器及四件套判定口径与30天回填纪律。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="550" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">边界与可证伪地图：九条未闭合实证缺口 × 七条翻盘触发条件</text>
+    <text x="36" y="64" font-size="13" fill="#475569">答不了的问题直接标 gap，绝不偷换概念；出现右侧任一实证材料即在 30 天内回填改判——不改就是叙事，不是研究。</text>
+  </g>
+
+  <!-- LEFT PANEL: 9 Gaps in 3 Clusters (x=36..626, y=88..480) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="590" height="392" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="36" y="88" width="590" height="38" rx="12" fill="#fee2e2"/>
+    <rect x="36" y="112" width="590" height="14" fill="#fee2e2"/>
+    <text x="54" y="112" font-size="14" font-weight="700" fill="#991b1b">一、当前公开实证的 9 条显式缺口（与 10/README · §10.2 逐条对齐）</text>
+
+    <!-- Cluster 1 -->
+    <rect x="52" y="138" width="558" height="104" rx="8" fill="#fff1f2" stroke="#fca5a5"/>
+    <text x="66" y="159" font-size="11.5" font-weight="700" fill="#991b1b">簇 A｜证据完整性缺口（#1 / #6 / #7）</text>
+    <text x="66" y="180" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 1（无四项齐 A+）</tspan>：8 条 A 类全缺美元成本，无一条四项全齐</text>
+    <text x="66" y="200" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 6（无项目级 postmortem）</tspan>：只有运行中的坑，无上线后关停一手复盘</text>
+    <text x="66" y="220" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 7（3 条 probation 第二信号）</tspan>：Snowflake / Sigma / Glyph 到期前未补即降级</text>
+
+    <!-- Cluster 2 -->
+    <rect x="52" y="252" width="558" height="104" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="66" y="273" font-size="11.5" font-weight="700" fill="#92400e">簇 B｜经济、成功率与因果对照缺口（#3 / #4 / #5）</text>
+    <text x="66" y="294" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 3（无全周期 TCO/ROI）</tspan>：五类锚点买方各异，缺同一买方建+维配对</text>
+    <text x="66" y="314" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 4（无失败率/成功率）</tspan>：Atlan &lt;15% 不可核已撤，窗口内无样本框分母</text>
+    <text x="66" y="334" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 5（无生产同数据集 A/B）</tspan>：仅见厂商自测与学术对照，缺生产影子对照</text>
+
+    <!-- Cluster 3 -->
+    <rect x="52" y="366" width="558" height="102" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="66" y="387" font-size="11.5" font-weight="700" fill="#1e3a8a">簇 C｜生态覆盖与迁移路径缺口（#2 / #8 / #9）</text>
+    <text x="66" y="408" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 2（中国五平台外部客户=0）</tspan>：阿里/蚂蚁/腾讯/华为/京东商业外客缺一手</text>
+    <text x="66" y="428" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 8（非中美无生产复盘）</tspan>：欧亚仅见采购预算与标准活动，缺企业复盘</text>
+    <text x="66" y="448" font-size="10.5" fill="#334155">• <tspan font-weight="700">缺口 9（OKF→本体迁移=0）</tspan>：仅见工具文档与规划，无披露全迁移成本与结局</text>
+  </g>
+
+  <!-- RIGHT PANEL: 7 Falsification Triggers (x=646..1144, y=88..480) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="646" y="88" width="498" height="392" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="646" y="88" width="498" height="38" rx="12" fill="#d1fae5"/>
+    <rect x="646" y="112" width="498" height="14" fill="#d1fae5"/>
+    <text x="664" y="112" font-size="14" font-weight="700" fill="#065f46">二、什么新证据出现就必须改判？（7 条可证伪触发器）</text>
+
+    <!-- 7 compact trigger rows -->
+    <g font-size="10.5" fill="#1e293b">
+      <rect x="662" y="138" width="466" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="674" y="160"><tspan font-weight="700" fill="#065f46">1. 中国五平台商业客户一手复盘</tspan> → 改写 E-30（证据不对称减弱）</text>
+
+      <rect x="662" y="180" width="466" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="674" y="202"><tspan font-weight="700" fill="#065f46">2. 从零自建通用本体塔公开成功</tspan> → 推翻 E-28 默认「先找底座」</text>
+
+      <rect x="662" y="222" width="466" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="674" y="244"><tspan font-weight="700" fill="#065f46">3. 生产级本体 vs 无本体同集对照</tspan> → 10 从「无 ROI」升「条件 ROI」</text>
+
+      <rect x="662" y="264" width="466" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="674" y="286"><tspan font-weight="700" fill="#065f46">4. 带样本框与分母的失败率统计</tspan> → 从「失败形态」升「失败概率」</text>
+
+      <rect x="662" y="306" width="466" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="674" y="328"><tspan font-weight="700" fill="#065f46">5. Palantir 客户侧技术复盘（规模+失败）</tspan> → 重型平台升 A 级实证</text>
+
+      <rect x="662" y="348" width="466" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="674" y="370"><tspan font-weight="700" fill="#065f46">6. 阿里 PolarDB/Context0 具名客户+规模</tspan> → 从产品文档升采用证据</text>
+
+      <rect x="662" y="390" width="466" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+      <text x="674" y="412"><tspan font-weight="700" fill="#065f46">7. 同一买方建设 + 维护配对合同</tspan> → 07 经济从价格锚点升 3 年 TCO</text>
+    </g>
+
+    <!-- Admission rule callout -->
+    <rect x="662" y="434" width="466" height="36" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+    <text x="674" y="456" font-size="10.2" font-weight="700" fill="#92400e">准入判据：客户署名 + 平台名 + 日期 + 规模四件齐才算出现（转载不算）</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="494" width="1108" height="38" rx="8" fill="#0f172a"/>
+    <text x="58" y="518" font-size="12.5" font-weight="700" fill="#f8fafc">三大克制：不拿 C 类厂商材料拼行业现状 ｜ 不把「没公开」读成「没做」 ｜ 不把单公司自述直接外推成跨行业规律。</text>
+  </g>
+</svg>

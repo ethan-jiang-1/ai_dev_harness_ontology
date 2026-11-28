@@ -8,7 +8,7 @@ parent: ../README.md
 
 > 本章提供全份机制参考的总坐标系：五类主张标记、三根正交分类轴、六位置总表，以及从「强度直线」升级到「失效覆盖矩阵」的操作定义。
 
-<img src="../../_figures/03-six-positions.svg" alt="六位置与谱外总图" width="100%">
+<img src="../_figures/03-six-positions.svg" alt="六位置与谱外总图" width="100%">
 
 ## 3.1 主张类型：证据、冲突、假设、设计与缺口
 

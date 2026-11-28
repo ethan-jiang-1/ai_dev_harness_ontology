@@ -11,6 +11,10 @@ basis: R0–R12 现役契约；E-20/E-34/E-36/E-37/E-38/E-39
 
 ## 1. 共享控制底座信封（跨接缝关联键）
 
+<img src="../_figures/interface-call-sequence.svg" alt="跨接缝接口端到端调用时序与四条最易写错的接口红线" width="100%">
+
+<sub>图注：自左向右追踪单次请求穿过版本快照绑定、供给层、判定层、动作硬闸（Cedar+MFOTL）、进程外提交代理（KAIROS/Oxigraph）与双账本落盘的必填字段与强不变量。</sub>
+
 ```text
 artifact_envelope: {kind, id, version, sha256, generated_at, supersedes, valid_from}
 snapshot_envelope: {snapshot_id, ontology_version, policy_version, shapes_version, registry_version, model_id, prompt_version, immutable: true}

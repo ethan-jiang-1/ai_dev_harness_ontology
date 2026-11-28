@@ -11,6 +11,10 @@ basis: E-05/E-17/E-36/E-41；identity & memory mechanism
 
 ## 目标与适用边界
 
+<img src="../_figures/r7-dual-state-memory.svg" alt="R7 跨轮身份与记忆：三级实体注册表、双层状态物理分离、压缩豁免槽与开源严格模式边界" width="100%">
+
+<sub>图注：自左向右展示主实体注册表与三级对齐（FIRME CMR +7.8–12.1pp / token -40.3%）、关系态与推理态物理隔离（EvoMemState Acc@complete +11.5/+31.2）、长对话压缩豁免槽（+S+C 死循环 9pp→6pp），以及底部开源记忆库严格模式与单进程绕过警示。</sub>
+
 ```text
 [示意 · 为什么长对话压缩必须给核心规矩设「免压缩保险箱」]
 第 1 轮原始规则：  「101号泵出口压力单位为 bar，严禁超 1.2 MPa；只认主 ID CUST-00482」

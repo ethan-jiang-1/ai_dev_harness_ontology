@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+  <title id="title">两条必须算清再立项的边界线：证据编译盈亏线 vs 进程外落盘闸门</title>
+  <desc id="desc">面向决策者的左右双边界图：左侧解析证据编译(§4.3, B可试点)的条件盈亏公式 p_min = 2% + c/(0.929Q) 及命中(-91% token)与未命中(+1.9% token)的剧烈分化，警示严禁用混合均值-38%立项；右侧解析进程外落盘闸门(§4.9, B受控试点)在AgentDojo(GPT-4.1)与AgentDyn(GPT-4o)上的三条立项红线：写密钥离进程、并发挂起小于2、高敏出站配出口白名单。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="540" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">两条必须先算清边界再拍板的能力：证据编译盈亏 vs 进程外落盘闸</text>
+    <text x="36" y="64" font-size="13" fill="#475569">两者在 01 均属「B 可试点」，都带有清晰的盈亏或效用拐点——跳过标定直接全量推广，就会把省钱变亏钱、把防错变拦瘫。</text>
+  </g>
+
+  <!-- LEFT PANEL: Compilation Breakeven (x=36..576, y=88..470) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="540" height="382" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="36" y="88" width="540" height="40" rx="12" fill="#eff6ff"/>
+    <rect x="36" y="114" width="540" height="14" fill="#eff6ff"/>
+    <text x="54" y="113" font-size="14" font-weight="700" fill="#1e3a8a">图 A｜证据编译（§4.3）：只省算力不提准，先过盈亏门槛（E-14）</text>
+
+    <!-- Bifurcation bars -->
+    <text x="56" y="152" font-size="12" font-weight="700" fill="#0f172a">① 严禁拿混合均值「−38%」立项（真实行为呈两极分化）：</text>
+    <rect x="56" y="166" width="242" height="58" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="70" y="188" font-size="12" font-weight="700" fill="#065f46">证据充分命中（hit）</text>
+    <text x="70" y="210" font-size="15" font-weight="700" fill="#059669">Token 暴省 −91%</text>
+
+    <rect x="314" y="166" width="242" height="58" rx="8" fill="#fff1f2" stroke="#f87171"/>
+    <text x="328" y="188" font-size="12" font-weight="700" fill="#991b1b">证据不充分回退（miss）</text>
+    <text x="328" y="210" font-size="15" font-weight="700" fill="#dc2626">反多花 +1.9% Token</text>
+
+    <!-- Formula box -->
+    <rect x="56" y="238" width="500" height="90" rx="9" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="72" y="262" font-size="12" font-weight="700" fill="#1e3a8a">② 拍板公式：实测命中率 95% 置信下界必须大于盈亏线</text>
+    <text x="306" y="290" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">p_h（95% 下界） &gt;  2% + c / (0.929 × Q)</text>
+    <text x="72" y="314" font-size="10.5" fill="#475569">例：编译等效 c=10 次查询、周期量 Q=1,000 问 → 门槛 p_min = 3.08%（2.5% 即亏损）</text>
+
+    <!-- 3 Decision Checks -->
+    <rect x="56" y="342" width="500" height="112" rx="9" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="72" y="364" font-size="12" font-weight="700" fill="#92400e">③ 立项前必量三件事（缺一不开编译流水线）：</text>
+    <text x="72" y="386" font-size="11" fill="#334155">• 样本量：先 100–200 问冒烟，再跑 1,600–2,000 条旁路算 95% 下界</text>
+    <text x="72" y="406" font-size="11" fill="#334155">• 误放审计：另抽 100–400 条放行查询人工核错（命中 ≠ 答对）</text>
+    <text x="72" y="426" font-size="11" font-weight="700" fill="#b45309">• 时延代价：小样本配对观测时延约 3×，强检索下不为提准买它</text>
+    <text x="72" y="444" font-size="10" fill="#78350f">止损线：单文档偏移覆盖 &lt; 50% 跳过编译；命中下界 ≤ p_min 停编译</text>
+  </g>
+
+  <!-- RIGHT PANEL: Out-of-process Commit Gate Decision Boundary (x=604..1144, y=88..470) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="604" y="88" width="540" height="382" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="604" y="88" width="540" height="40" rx="12" fill="#fef2f2"/>
+    <rect x="604" y="114" width="540" height="14" fill="#fef2f2"/>
+    <text x="622" y="113" font-size="14" font-weight="700" fill="#991b1b">图 B｜进程外落盘闸（§4.9）：为何必须延迟暂扣且守并发 &lt; 2（E-39）</text>
+
+    <!-- 3 Regime Cards -->
+    <text x="624" y="152" font-size="12" font-weight="700" fill="#0f172a">① 实测策略对照（AgentDojo · GPT-4.1 同口径）：</text>
+    <rect x="624" y="166" width="156" height="82" rx="8" fill="#fff1f2" stroke="#fca5a5"/>
+    <text x="702" y="187" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">无写闸门</text>
+    <text x="702" y="213" font-size="17" font-weight="700" fill="#dc2626" text-anchor="middle">47.0%</text>
+    <text x="702" y="234" font-size="10" fill="#7f1d1d" text-anchor="middle">攻击成功率（近半失守）</text>
+
+    <rect x="794" y="166" width="156" height="82" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+    <text x="872" y="187" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">关暂扣即时硬拒</text>
+    <text x="872" y="213" font-size="17" font-weight="700" fill="#d97706" text-anchor="middle">42.7%</text>
+    <text x="872" y="234" font-size="10" fill="#78350f" text-anchor="middle">正常效用惨遭腰斩</text>
+
+    <rect x="964" y="166" width="160" height="82" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+    <text x="1044" y="187" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">★ 延迟暂扣(hold≤1)</text>
+    <text x="1044" y="212" font-size="14" font-weight="700" fill="#059669" text-anchor="middle">ASR 2.7%｜效用 85.1%</text>
+    <text x="1044" y="234" font-size="10" fill="#047857" text-anchor="middle">83% 快路径 &lt; 10ms</text>
+
+    <!-- Concurrency Cliff Strip (AgentDyn GPT-4o, distinct benchmark) -->
+    <rect x="624" y="262" width="500" height="66" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="640" y="284" font-size="12" font-weight="700" fill="#92400e">② 另一独立基准警示（AgentDyn · GPT-4o 并发悬崖）：</text>
+    <text x="640" y="305" font-size="11.5" fill="#78350f">单会话并发挂起从 <tspan font-weight="700" fill="#065f46">hold = 1（效用 90%）</tspan> 升至 <tspan font-weight="700" fill="#b91c1c">hold ≥ 2（骤跌至 62%，−28pp）</tspan></text>
+    <text x="640" y="321" font-size="9.8" fill="#92400e">→ 试点必须硬限并发挂起 &lt; 2，到线即停投机并冲刷裁决</text>
+
+    <!-- 3 Mandatory Executive Red Lines -->
+    <rect x="624" y="342" width="500" height="112" rx="9" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="640" y="364" font-size="12" font-weight="700" fill="#991b1b">③ 批试点前必核三条工程底线（触一条即暂缓）：</text>
+    <text x="640" y="386" font-size="11" fill="#7f1d1d">• 写密钥物理离进程：禁信同进程开关（altk-evolve probation 可绕）</text>
+    <text x="640" y="406" font-size="11" fill="#7f1d1d">• 锁 SHA-256 摘要收据与和解：防审批 A 版、落盘 B 版（TOCTOU）</text>
+    <text x="640" y="426" font-size="11" font-weight="700" fill="#b91c1c">• 补网络出口白名单：精确值追踪盲于 base64/压缩/切片混淆外泄</text>
+    <text x="640" y="444" font-size="10" fill="#991b1b">另：事务提交窗内 0 次 LLM 调用（Oxigraph 单写者 ACID）</text>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="486" width="1108" height="38" rx="8" fill="#0f172a"/>
+    <text x="58" y="510" font-size="12.5" font-weight="700" fill="#f8fafc">一句话拍板准则：证据编译看命中率置信下界过不过 p_min；落盘提交闸看写密钥离没离进程、并发挂起有没有锁在 &lt; 2。</text>
+  </g>
+</svg>

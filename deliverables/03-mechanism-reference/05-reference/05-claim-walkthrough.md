@@ -20,6 +20,10 @@ parent: ../README.md
 
 ## 1. 把 claim 拆成三句
 
+<img src="../_figures/claim-provenance-walkthrough.svg" alt="Claim 四步解剖示范：读路径过滤能防止敏感数据泄漏吗？" width="100%">
+
+<sub>图注：四步示范如何用 03 坐标系拆解一条常见主张——先拆三句可判句，再定坐标为轴外 read-path，逐项核实源码四条硬边界，最终收口为「best-effort 可见性过滤，非闸非授权」并区分未修清单与未测空白。</sub>
+
 | # | 可判句 | 判定 | 依据 |
 |---|---|---|---|
 | 1 | 机器在检索返回前，按 policy 删除了被 block 的 subject 侧三元组 | **成立** | E-20：trustgraph 加载 SHACL-AF NodeShape，跑 `sh:SPARQLTarget` + `sh:SPARQLRule`，命中 `tg-pol:blocks` 的 subject 侧三元组从结果删除 |

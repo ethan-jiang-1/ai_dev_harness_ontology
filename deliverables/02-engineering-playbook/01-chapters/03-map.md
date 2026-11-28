@@ -8,7 +8,7 @@ parent: ../README.md
 
 > 本章回答「先定什么错、该挂在哪个位置与执行形态」；读完即可用排除法锁定唯一主配方，不并开三条。
 
-<img src="../../_figures/02-recipes-map.svg" alt="十三条工程配方选型地图" width="100%">
+<img src="../_figures/02-recipes-map.svg" alt="十三条工程配方选型地图" width="100%">
 
 <a id="21-五步法与决策树"></a>
 ## 3.1 五步法与决策树

@@ -109,13 +109,13 @@ basis: E-20/E-25/E-27/E-37/E-38；evidence / checker / output-validation mechani
 <a id="r5--输出后-checker先超过空结果重试"></a>
 ## 二、输出后校验器：双 SHACL 防静默假通过 + 离线长依赖语义审计
 
-### 2.1 五大开源「严格模式 / 校验器」静默放行暗坑并排示众
+### 2.1 R5 工程防空靶流水线与长依赖语义旁路
 
-工程上最大的错觉，是以为「接入了标准校验引擎或打开 `strict` 模式就等于兜底」。本仓对五个主流开源项目的逐行源码审计揭示了完全一致的现实——**不包外层防御，引擎自身就会静默放行**：
+工程上最大的错觉，是以为「接入标准 SHACL 校验引擎返回 `conforms = true` 就等于数据合规」。本仓对两套主流 W3C SHACL 引擎（`pySHACL` 与 `TopQuadrant/shacl`）的源码核对证实：不包外层防御，引擎在空目标集或运行时异常下会直接静默放行（五大开源严格模式横向源码剖面可另查 [03 checker 卡](../../03-mechanism-reference/02-positions/04-checker.md)）。线上必须将结构层与语义层物理拆成上下双轨：
 
-<img src="../../03-mechanism-reference/_figures/silent-fail-open-traps.svg" alt="为什么有引擎、开 strict、conforms=true 不等于安全：五大开源项目源码级静默放行暗坑与防线" width="100%">
+<img src="../_figures/shacl-antivacuity-pipeline.svg" alt="R5 双 SHACL 防空靶工程包装器与长依赖语义异步旁路" width="100%">
 
-<sub>图注：五大开源项目 pin commit 源码剖面并排对照——pySHACL 与 TopQuadrant/shacl 的空靶与 FailureResult 暗坑、cognee strict 的边与向量块绕过、trustgraph 的异常放行与单侧过滤、openfga 的静默降级、altk-evolve 的同进程与全局插件重置风险。</sub>
+<sub>图注：上轨为热路径结构防空靶四关包装器（Meta-SHACL 元校验与词表白名单 → 负控制坏样本 → 双引擎并行核验 targeted_focus_nodes&gt;0 与 DASH.FailureResult=[] → 显式三态输出）；下轨为物理剥离的长依赖异步语义审计旁路（HRKG-HD 1+5 采样与跨家族异构裁判防放水）。</sub>
 
 把焦点收回到输出后校验层，它物理上分为**确定性结构层**与**开放长文本语义层**两截，绝不能互相替代：
 

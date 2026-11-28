@@ -8,7 +8,7 @@ parent: ../README.md
 
 > 本章给出十四项能力的统一判定口径、总盘点矩阵与九条立项期待的现行核验结论；读完即可为任意能力准确定档并说出它的硬边界。
 
-<img src="../../_figures/01-capability-map.svg" alt="十四项能力成熟度总图" width="100%">
+<img src="../_figures/01-capability-map.svg" alt="十四项能力成熟度总图" width="100%">
 
 <a id="21-判定口径"></a>
 ## 3.1 判定口径与七步排定顺序
