@@ -31,7 +31,7 @@ updated: 2026-11-13
 | 一份交付物评估/底稿 | `deliverables/_workpapers/YYYY-MM-DD-<slug>.md` | `deliverables/_workpapers/README.md` | 给底稿加 `plan_status`；把底稿当成交付正文 |
 | 一个字段或枚举值 | [meta/schema.md](../schema.md) + 新 ADR | `meta/tools/check_repo.py`、受影响模板与 `checklist.md` | 在正文自造字段值；在 `conventions.md` 另抄枚举 |
 | 淘汰/撤回一条源 | 移出 `src/` + 写入 [excluded-sources](../rules/excluded-sources.md) + `meta/audits/` | 受影响 `L-xx`/`E-xx`/`O-xx` 标撤回/降级、交付物同步清理 | 静默删源；保留历史源当作背景证据 |
-| 一份新交付物 | `deliverables/NN-<name>/`（必含 `SCOPE.md` + `README.md`） | [scope.md](../deliverables/scope.md)、[loading.md](./loading.md)、`deliverables/README.md`、[state](../status/state.md)、新 ADR | 没写 `SCOPE.md` 就开写；新交付物与已有定性混用 |
+| 一份新交付物 | `deliverables/NN-<name>/`（必含 `SCOPE.md` + `README.md` + `01..N` 连续编号） | [scope.md](../deliverables/scope.md)、[loading.md](./loading.md)、`deliverables/README.md`、[state](../status/state.md)、新 ADR；遵守[品控五条](../rules/conventions.md#交付物内容品控五条)与真图表 SVG 实渲核验 | 没写 `SCOPE.md` 就开写；跳号命名；新交付物与已有定性混用 |
 
 ## 3. 什么时候该升级 / 不要急着升级
 

@@ -6,7 +6,7 @@
 
 > **先读宪章**：[CHARTER](./CHARTER.md)。这是研究档案，不是软件项目；我们消化、组织、研究资料，交付物是文档，不是可运行系统。
 >
-> **2026-11-11 证据重置（持续更新）**：宪章 §4 素材准入已生效——首轮论文 28→10（截至最近一次盘点共 12 篇，见 `state.md`）、9 条 E 撤回。只有 `admitted`（含 probation）材料能撑 E/L/交付物；`signal` 只进 `frontier`；源撤回后，引用它的判断同步失效。入口：[CHARTER §4](./CHARTER.md#4-素材准入material-gate) · [当前状态](./meta/status/state.md) · [术语基线 v0](./meta/status/term-baseline.md)。
+> **2026-11-11 证据重置（持续更新）**：宪章 §4 素材准入已生效——未过门旧源已移出，当前活跃论文/开源/结论计数见 [state.md](./meta/status/state.md)。只有 `admitted`（含 probation）材料能撑 E/L/交付物；`signal` 只进 `frontier`；源撤回后，引用它的判断同步失效。入口：[CHARTER §4](./CHARTER.md#4-素材准入material-gate) · [当前状态](./meta/status/state.md) · [术语基线 v0](./meta/status/term-baseline.md)。
 
 ---
 
@@ -32,8 +32,8 @@
 | 素材准入（G1–G5） | [CHARTER §4](./CHARTER.md#4-素材准入material-gate) |
 | 术语基线 v0 | [meta/term-baseline](./meta/status/term-baseline.md) |
 | 当前目标 / 计数 / 阻塞 | [meta/state](./meta/status/state.md#当前目标下一步做什么) |
-| 第一次接触（人，10 分钟） | [START](./deliverables/START.md) |
-| 质量口径 / 最新评分 | [rubric](./meta/deliverables/quality.md) · [review](./deliverables/_workpapers/2026-11-11-quality-review.md) |
+| 第一次接触（人，5 分钟） | [START](./deliverables/START.md) |
+| 质量口径 / 最新评分 | [rubric v1.3](./meta/deliverables/quality.md) · [2026-11-28 复评](./deliverables/_workpapers/2026-11-28-quality-review.md) |
 | 按需加载 | [meta/loading](./meta/workflow/loading.md) |
 
 ## 1. 一句话问题
@@ -88,7 +88,7 @@
 |---|---|---|---|---|
 | [`src/`](./src/) | **Agent** | 干货：思想、工程实践、事实、数字与条件、代码锚、失败模式；digest 自包含 | 面向人的导读、路线图、总结陈词 | Agent 不读原文就能取用一条事实/锚点 |
 | [`topics/`](./topics/) | **Agent + 人** | 组织话题：findings、compare、mechanism、frontier；把 src 压成判断、对照、边界 | 最终交付文案、通俗导读 | 同一话题的判断/边界/缺口可查 |
-| [`deliverables/`](./deliverables/) | **人** | 通俗、按任务组织；把 topics 消化成读者能照着做/判断的文档；细节可链 topics | 让读者自己拼 topics；内部术语堆叠 | 读者不打开 topics 也能完成任务；要细节时知道去哪 |
+| [`deliverables/`](./deliverables/) | **人** | **前浅后深（硬核置尾）、图文并茂**、按任务组织；前半屏场景与真图表建立直觉，硬核源码/实验边界与正式规格沉尾 | 让读者自己拼 topics；补丁横幅叠僵尸正文；正文内码墙；主观日历排期 | 读者不打开 topics 也能完成任务；全层级 `01..N` 连续编号；要细节时知道去哪 |
 
 **一条链**：`src` 是原料，`topics` 是加工，`deliverables` 是成品。成品不要求读者回原料；可以给“细节/出处”链接，但**主路径必须自包含**。
 
@@ -98,7 +98,7 @@
 
 | 派 | 回答的问题 | 核心工程思想 |
 |---|---|---|
-| [01 约束](./topics/01-constraint/README.md) | 怎么不让它做错事 | 安全是结构问题：问「存在可逆序列吗」 |
+| [01 约束](./topics/01-constraint/README.md) | 怎么不让它做错事 | 安全是外部结构边界问题：动作前默认拒绝+因果绑定、落盘前进程外暂扣 |
 | [02 判定](./topics/02-judgment/README.md) | 怎么知道它做错了 | 判据必须外部且可度量 |
 | [03 知识](./topics/03-knowledge/README.md) | 怎么让它知道得对 | 投影 pooled 最高但非普适；编译只省预算、准确率 neutral |
 | [04 状态](./topics/04-state/README.md) | 怎么让它记得对 | 记忆是状态不是集合 |

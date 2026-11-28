@@ -5,9 +5,9 @@ parent: ../README.md
 ---
 
 <a id="0-一页结论"></a>
-# 0. 一页答案：本体落地到底到哪了
+# 1. 一页答案：本体落地到底到哪了
 
-> 本页是 10 的正文第 0 章。索引见 [README](../README.md)；证据台账见 [06 案例](./08-cases.md)；边界见 [08](./10-boundaries.md)。
+> 本页是 10 的开篇第 1 章。索引见 [README](../README.md)；证据台账见 [08 案例](./08-cases.md)；边界见 [10 边界](./10-boundaries.md)。
 
 ## 0.1 先看一个真实问题
 
@@ -81,22 +81,9 @@ LLM 让候选 schema、抽取、摘要、别名、问法生成变便宜：阿里
 
 ## 0.3 一页地图
 
-```
-应用层        Agent / BI / 风控 / 运维 / 客服
-                 ↑ 用同一套定义
-语义层        本体 / 指标 / 同义词 / 权限 / 版本 / 证据
-                 ↑ 长在所选底座上
-底座/载体层   可多选，可并存：
-              数仓语义层（Snowflake/dbt/Sigma）
-              本体平台（Palantir/Stardog/Ontotext）
-              图数据库/GraphRAG（Neo4j/蚂蚁 TuGraph）
-              数据库内嵌（阿里 PolarDB/Context0）
-              Wiki/OKF（Markdown + YAML；低成本、LLM 友好；可长期）
-                 ↑
-数据/治理层    表 / 文档 / 血缘 / 质量规则 / 权限
-```
+<img src="../_figures/landscape-stack.svg" alt="本体落地的四层结构：底座可选可并存，语义层统一" width="100%">
 
-图见 [02 地图](./03-map.md) 与 [`_figures/landscape-stack.svg`](../_figures/landscape-stack.svg)（若预览器不解析，直接打开文件）。
+<sub>图注：应用层统一消费语义层，底座载体五选一可并存；详图与重到轻谱系见 [02 地图](./03-map.md)。</sub>
 
 **底座不是单选题**：数仓语义层、本体平台、图数据库、数据库内嵌、Wiki/OKF 是五种常见**载体**，可以单选，也可以同时用几个（例如数仓语义层做指标口径、Wiki/OKF 做概念与文档）。Wiki/OKF 只是其中一种；它成本低、对 LLM 友好，可以长期用；出现跨页关系查询、约束/权限要执行时再另建本体/语义层（OKF 不会自动升级，见 4b.5）；不是所有团队都走它。详见 [4b](./06-okf-wiki.md)。
 

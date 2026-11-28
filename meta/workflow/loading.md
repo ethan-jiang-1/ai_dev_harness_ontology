@@ -50,7 +50,7 @@
 | 做 03 机制 | [03 GUIDE](../../deliverables/03-mechanism-reference/01-chapters/02-guide.md) + [03 §2–§4](../../deliverables/03-mechanism-reference/README.md) + [sections/map](../../deliverables/03-mechanism-reference/01-chapters/03-map.md) + [positions](../../deliverables/03-mechanism-reference/02-positions/README.md) + `positions/<位置>.md` + [boundaries](../../deliverables/03-mechanism-reference/04-evidence/02-boundaries.md) + [conclusions](../../topics/conclusions.md)；长版论证再看[附录](../../deliverables/03-mechanism-reference/05-reference/01-constraint-spectrum.md) §3.1–3.3/§3.7 | `src/` 原文、其他派 `mechanism.md`、全部 `paper.md` |
 | 做 10 现状 | [10 SCOPE](../../deliverables/10-production-landscape/SCOPE.md) + [10 README](../../deliverables/10-production-landscape/README.md) + [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) + 真实生产/业界候选源 | 01/02/03 全篇、外部原文 |
 | 用模型做第二意见（不用于实验） | [meta/models](../status/models.md) | 本地模型/实验被试 |
-| 查结构决策 | [adr/](../../adr/README.md)（0001–0016） | 全部 meta |
+| 查结构决策 | [adr/](../../adr/README.md)（0001–0017） | 全部 meta |
 | 查 meta 有什么 | [meta/README](../README.md)：现行 / 模板 / 历史 | `archive/` |
 
 ## 从交付物倒查（反向加载）
@@ -61,15 +61,15 @@
 D1 期待 → meta/archive/2026-11/plans/01-capability-status.md H1–H6 → topics 子主题 → digest §4/§5 → paper.md 指定节
 D2 recipe → topics/<子主题>/mechanism.md → digest §6.5 → open-source digest/代码
 D3 边界 → conclusions E 表 → digest §5/§9 → 附录 §3.7/§3.8
-D4 落地现状 → deliverables/10-production-landscape/02-sections/ → E-28–E-32 / admitted digest → src/web
+D4 落地现状 → deliverables/10-production-landscape/01-chapters/ → E-28–E-32 / admitted digest → src/web
 ```
 
 | 交付物 | 起点 | 走到哪停 | 默认不读 |
 |---|---|---|---|
-| 01 现状 | `01/sections/acceptance.md` + `meta/archive/2026-11/plans/01-capability-status.md` | 能填出 E1–E9 的 verdict + boundary | 全部 `paper.md`（只读指定节）、`card.md`（只作 provenance）、`references.md`/`appendix.md`、其他派 |
-| 02 工程 | `02/README §0 + sections/map + sections/approach + recipes/` | 能写出接口/字段/验收/停线 | 在库论文正文、其他派 mechanism、`conclusions` 全表 |
-| 03 机制 | `03/sections/map + positions + sections/boundaries` | 能指到 E-xx 与「不能证明什么」 | `src/` 原文、其他派 mechanism、全部 `paper.md` |
-| 10 落地现状 | `10/README + SCOPE.md + 02-sections/` | 能指到业界采用/失败与 E-28–E-32 / admitted 实证边界 | 01/02/03 全篇、未过门材料原文 |
+| 01 现状 | `01/01-chapters/06-acceptance.md` + `meta/archive/2026-11/plans/01-capability-status.md` | 能填出 E1–E9 的 verdict + boundary | 全部 `paper.md`（只读指定节）、`card.md`（只作 provenance）、`references.md`/`appendix.md`、其他派 |
+| 02 工程 | `02/README + 01-chapters/{03-map,04-approach} + 02-recipes/` | 能写出接口/字段/验收/停线 | 在库论文正文、其他派 mechanism、`conclusions` 全表 |
+| 03 机制 | `03/01-chapters/{03-map,04-boundaries} + 02-positions/` | 能指到 E-xx 与「不能证明什么」 | `src/` 原文、其他派 mechanism、全部 `paper.md` |
+| 10 落地现状 | `10/README + SCOPE.md + 01-chapters/` | 能指到业界采用/失败与 E-28–E-32 / admitted 实证边界 | 01/02/03 全篇、未过门材料原文 |
 
 **三条反向规则**：
 

@@ -1,10 +1,10 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-28
 parent: ../README.md
 ---
 
-# 5. 验收与缺口
+# 6. 验收与缺口
 
 > 本章回答：距离与期待。 ｜ 读完你应该能：写出一页 go/no-go 前必须量什么。
 

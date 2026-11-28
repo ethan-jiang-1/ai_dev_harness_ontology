@@ -99,13 +99,14 @@
     <text x="540" y="352" font-size="8.5" fill="#991b1b">Formal RV · 离线回放已核</text>
   </g>
 
-  <!-- Sidecar under Stage 1 & 2: StepSafe (x=304..710, y=406..504) -->
+  <!-- Sidecar under Stage 1 & 2: StepSafe (x=304..710, y=402..504) -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <rect x="304" y="406" width="406" height="98" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 3" filter="url(#shadow)"/>
-    <text x="320" y="428" font-size="12" font-weight="700" fill="#92400e">旁路步级语义预警：StepSafe-4B / 8B（CONTINUE / ASK / STOP）</text>
-    <text x="320" y="448" font-size="10.5" fill="#78350f">只对越过静态白名单的灰色多步意图做追问/复核信号（5 基准 J = 54.4，保住 74.8% 效用）；</text>
-    <text x="320" y="466" font-size="10.5" font-weight="700" fill="#b45309">硬警告：精准在危害步 h 介入仅 29.3%，全程漏检 10.9%（ASR 21.7%）——严禁取代 Cedar / MFOTL 硬闸！</text>
-    <text x="320" y="488" font-size="9.5" fill="#92400e">若将 ASK 粗暴映射成直接报错终止，三态优势归零；高频只读步须由静态白名单跳过（防思考 token 延迟爆炸）。</text>
+    <rect x="304" y="402" width="406" height="102" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 3" filter="url(#shadow)"/>
+    <text x="318" y="423" font-size="11.5" font-weight="700" fill="#92400e">旁路步级语义预警：StepSafe-4B / 8B（CONTINUE / ASK / STOP）</text>
+    <text x="318" y="443" font-size="10" fill="#78350f">只对越过白名单的灰色多步意图发追问/复核（5 基准 J=54.4，效用 74.8%）。</text>
+    <text x="318" y="462" font-size="10" font-weight="700" fill="#b45309">硬警告：精准危害步介入仅 29.3%，全程漏检 10.9%（ASR 21.7%）</text>
+    <text x="318" y="478" font-size="9.5" font-weight="700" fill="#b91c1c">→ 严禁替代 Cedar / MFOTL 硬闸！仅作人工升级或参数复核信号。</text>
+    <text x="318" y="495" font-size="9" fill="#92400e">高频只读步由白名单跳过防延迟；勿将 ASK 粗暴映射为直接报错终止。</text>
   </g>
 
   <!-- Stage 3: KAIROS (x=732..924) -->

@@ -76,7 +76,7 @@ closure_diff → {entailments_lost, lost_by_warrant,
 ### 做法
 
 1. **先写负例**：已知违反、干净数据、未覆盖约束各一组；没有负例的 shape 不算验收。
-2. **派生或手写 shapes**：semantica 的 `OntologyEngine.to_shacl` 可把本体转成 shapes；派生结果要人工审。
+2. **派生或手写 shapes**：semantica 的 `OntologyEngine.to_shacl` 可把本体转成 shapes；若借助大模型从自然语言规则草拟 shapes，必须警觉 `NL2SHACL-Bench`（probation）揭示的六类语义失效（自造非标谓词、路径截断、空靶假阳性等），所有派生/生成结果一律过 `shacl-shacl` 元校验、负控制坏样本与人工审阅。
 3. **跑两条路径**（若用 open-ontologies）：
    - 默认 SHACL：支持 `sh:sparql`，但会 skip 不支持的约束。
    - verified：覆盖 SHACL Core，拒绝 `sh:sparql`/自定义组件（120 条里 22 条）。

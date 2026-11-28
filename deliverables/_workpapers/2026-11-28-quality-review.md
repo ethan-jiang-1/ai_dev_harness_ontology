@@ -101,3 +101,10 @@ reviewer: project-owner agent (proxy cold-read + mechanical + D2 full spot-check
 1. **安排一次独立真人冷读（不增加新文档）**：请一位未参与本仓编写的架构师或工程负责人冷读 `START.md → 01 → 02`，记录 10 分钟内卡点后，再决定是否将 `01/02/03/10` 提案升为 `deliverable_status: stable`。
 2. **持续盯防 A 轨 `probation` 转正与四处真缺口**：按 `state.md` 窗口跟踪 10 篇 `probation` 论文、4 张 web 卡与 `altk-evolve` 的第二独立信号，同时盯紧 `#11/R12` 推理期、多轮 `determinism` 实测、`read-path` 权限第二实现与 `10` 的四项齐全生产案例。
 3. **精简 `03/05-reference/01-constraint-spectrum.md` 历史长文（可选低优）**：该页属历史存档长文（不阻塞主路径），后续若更新 `03` 大版本时可进一步收窄与位置卡的重复段落，把 `03` 全文件内码密度也拉低至 `2/1k` 附近。
+
+## 6. 同日二轮增补：图文并茂 + 前浅后深（硬核置尾）体验升级
+
+响应负责人「图文并茂、深入浅出还不够，硬核的放在尾巴上」反馈，在不改动上游结论与总分重评口径的前提下，完成一轮针对读者可读性与可视化信息量的专项升级：
+
+- **全套 SVG 扩充至 23 张并逐张实渲目视校对**：新增 8 张数据柱图/回路图/泳道图/悬崖图/执行链断裂矩阵（总索引见 [deliverables/_figures/README.md](../_figures/README.md)），同步修复 5 张旧图（含 `constraint-defense-in-depth.svg` 底部黄框溢出等）并全部经 `rsvg-convert` 实渲 PNG 逐张目视核验零裁切、零重叠；`02/04-approach.md` 与 `10/01-overview.md` 的 ASCII 框图全部替换为高清 SVG，`03/02-positions/` 全部 7 张位置卡均配专属机制图。
+- **「前浅后深、硬核在尾巴」统一阅读节奏**：`START.md` 及 `01/02/03` 旗舰正文统一改为「15 秒现场微剧场 + 白话类比 + 真图表建立直觉」前置、「精确实验边界 + 开源 pin commit 源码暗坑 + 正式契约与停线」集中沉到每篇尾部；实测 `check_repo.py` 主章散文内码密度进一步压低至 **`01=0.44 / 02=1.56 / 03=0.57 / 10=0.55` 每千字**（`0 errors / 0 warnings`，23 张 SVG 0 孤儿、0 破链）。

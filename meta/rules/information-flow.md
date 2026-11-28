@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-13
+updated: 2026-11-28
 ---
 
 # 信息流：三层分工、文体与层间接口
@@ -17,14 +17,15 @@ updated: 2026-11-13
 |---|---|---|---|---|---|
 | [`src/`](../../src/README.md) | **Agent**（研究员/写作者）为主；人按需溯源 | 原文、`card.md`（来源卡）、`digest.md`（自包含干货：条件/数字/边界/工程用法/`file:symbol`） | **干货**：短句、表、锚点；自包含 | 另一个 Agent 不读原文，仅靠 `digest.md` 就能写出 `topics/` 判断 | 面向人的科普导读、总结陈词、未核推测 |
 | [`topics/`](../../topics/README.md) | **Agent + 人**（查判断与边界） | 六派 `claims.md`（`L-xx`）、跨派 `conclusions.md`（`E/Q/C`）、子主题 `findings`/`mechanism`/`frontier`、四轴、硬对象 `O-xx` | **组织**：一句判断 + 等级 + 条件/反例 + 回 `src` 的锚 | 每条判断引得出（进交付物）、复核得了（回得到 digest） | 无出处的断言、科普铺垫、复制 `src/` 原文 |
-| [`deliverables/`](../../deliverables/README.md) | **人**（决策者/架构师/工程团队）；**不假设读过 `topics/`** | 按 `SCOPE.md` 定位抽取的四份成品（01 现状 / 02 工程 / 03 机制 / 10 落地现状）与 `_workpapers/`（底稿） | **通俗自包含**：先问题后判断、术语首现解释、主路径不跳层 | 没读过 `topics/` 的人能完成该份 `SCOPE.md` 的问题；细节可链 `topics/` | `topics/` 没有的新判断、未升 `E` 的 `L-xx`、偷换问题（拿合成教程冒充现状） |
+| [`deliverables/`](../../deliverables/README.md) | **人**（决策者/架构师/工程团队）；**不假设读过 `topics/`** | 按 `SCOPE.md` 定位抽取的四份成品（01 现状 / 02 工程 / 03 机制 / 10 落地现状，全层级 `01..N` 连续编号）与 `_workpapers/`（底稿） | **前浅后深（硬核置尾）+ 图文并茂 + 自包含**：前半屏微剧场/白话类比与真图表建立直觉，硬核源码/实验边界与非可执行正式规格沉尾 | 没读过 `topics/` 的人能完成该份 `SCOPE.md` 的问题；细节可链 `topics/` | `topics/` 没有的新判断、未升 `E` 的 `L-xx`、偷换问题、补丁横幅叠僵尸正文、正文内码墙、主观日历排期 |
 
-## 2. 四条流规则
+## 2. 五条流规则
 
 1. **只抽不增**：`deliverables/` 只从 `topics/` 抽取并组织，不新增 `topics/` 没有的判断；发现交付物缺口或错误，必须走 [AGENTS 修复回路](../../AGENTS.md#修复回路交付物被指错时的常设路径) 回上游补证后再回写。
 2. **E 只做索引，做法住在 `mechanism`**：`conclusions.md` 保持窄表，每条现役 `E-xx` 只放一句「做法」并链接到对应 `mechanism.md` 等详细程序页；交付物涉及「怎么做」时须同时给 `mechanism` 链接（放「出处/可选」即可，主路径仍自包含）。
 3. **交付物主路径自包含，但按 `SCOPE.md` 守边界**：概念、边界与操作步骤在交付物内讲完，`topics/` 链接只作「可选/出处」；答不了 `SCOPE.md` 的初心问题就标 gap + 记 `frontier`，禁止偷换成更容易的问题（[ADR 0014](../../adr/0014-deliverable-scope-single-home.md)）。
 4. **底稿不进阅读路径**：`deliverables/_workpapers/`（冷读、评分、缺口盘点）和 `meta/plans/` 不构成 E、不新增规则、不进对外阅读路径。
+5. **成品呈现守品控五条与零跳号**：所有对外交付物遵守 [交付物内容品控五条](./conventions.md#交付物内容品控五条)（前浅后深/硬核置尾、禁补丁叠僵尸、反脱牙与内码 `< 2.0/1k`、CHARTER §8 正式规格与零日历、真图表 SVG 实渲核验）及 [ADR 0017](../../adr/0017-deliverable-structural-slimming.md) 连续编号契约。
 
 ## 3. 层间接口
 

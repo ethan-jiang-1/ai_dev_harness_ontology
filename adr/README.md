@@ -25,6 +25,6 @@ updated: 2026-11-28
 | [0014](./0014-deliverable-scope-single-home.md) | 交付物定位单一出处 | 定位→meta/deliverable-scope；AGENTS/README 是指针；答不了标 gap、不偷换问题 |
 | [0015](./0015-retire-04-and-renumber-05-to-10.md) | 退役 04，实证份改为 10 系列 | 04 的示例对象过期（教人从第 5 步开始）；判据打捞进 topics/02，35 文件删除；05→10 与 01–03 分架 |
 | [0016](./0016-unify-meta-structure.md) | 统一 `meta/` 治理结构与工作底稿分家 | 单入口 + `schema.md` + `rules/`/`workflow/` 二分 + 模板收归 `meta/templates/` + 计划与 `_workpapers/` 分家 |
-| [0017](./0017-deliverable-structural-slimming.md) | 交付物轻量化减脂与路径消歧 | 删除 7 个空壳子目录 README、消解 `01/03-capabilities/` 套娃、`03/05-appendix`→`06-appendix`、`02/03-recipes/` 改用 `rXX-*` 区间前缀 |
+| [0017](./0017-deliverable-structural-slimming.md) | 交付物轻量化减脂与零跳号连续编号 | 删除 7 个空壳子目录 README、消解单文件套娃与顶层冲突，四份交付物全层级目录/文件/章标题统一为严格 `01..N` 连续编号，Check 15 机检防旧名回流 |
 
 **新增 ADR 的判据**：改变目录/层级/字段契约，或引入新的源类型/验证方式。只改内容判断，不写 ADR。

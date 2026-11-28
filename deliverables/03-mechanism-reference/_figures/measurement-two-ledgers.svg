@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="510" viewBox="0 0 1180 510" role="img" aria-labelledby="title desc">
+  <title id="title">尺子跟机制走：两本账对照与 54% 随机噪声地板</title>
+  <desc id="desc">左右双图：左侧直观对比任务账与风险账的职责分工，展示为什么拿任务准确率验收安全闸会得出完全相反的错误结论；右侧用实测条形图展示8640次实验中的54%同配置随机噪声方差地板，以及提示词自检（19%到22%）与外部工具校验（翻3倍）的悬殊差距。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="510" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">尺子跟机制走：先分清「任务账」与「风险账」，再防 54% 随机噪声</text>
+    <text x="36" y="64" font-size="13" fill="#475569">拿错了尺子，上线前看到的分数会刚好相反——安全闸被判成「零收益甚至负分」，单次跑出来的 +3% 可能全是随机抖动（E-18）。</text>
+  </g>
+
+  <!-- LEFT PANEL: Two Ledgers Paradox (x=36..584, y=88..434) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="548" height="346" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="36" y="88" width="548" height="40" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="36" y="114" width="548" height="14" fill="#eff6ff"/>
+    <text x="54" y="113" font-size="14" font-weight="700" fill="#1e3a8a">图 A｜两本账绝不能混算（混算会得出反向结论）</text>
+
+    <!-- Ledger 1 -->
+    <rect x="54" y="144" width="248" height="148" rx="9" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="68" y="155" width="22" height="18" rx="4" fill="#0284c7"/>
+    <text x="79" y="168" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">账1</text>
+    <text x="96" y="168" font-size="13" font-weight="700" fill="#0369a1">任务账（供给 / 记忆 / 证据）</text>
+    <text x="70" y="191" font-size="11" fill="#334155">• 避坑率与任务准确率</text>
+    <text x="70" y="210" font-size="11" fill="#334155">• 单问 token 与端到端时延</text>
+    <text x="70" y="229" font-size="11" fill="#334155">• 证据可恢复率（必配任务分）</text>
+    <rect x="66" y="244" width="224" height="36" rx="6" fill="#e0f2fe"/>
+    <text x="76" y="260" font-size="10" font-weight="700" fill="#0c4a6e">盲区：看不见「被拦住的大事故」</text>
+    <text x="76" y="274" font-size="10" fill="#0c4a6e">会错把「保命挂起」记成任务失败</text>
+
+    <!-- Ledger 2 -->
+    <rect x="318" y="144" width="248" height="148" rx="9" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <rect x="332" y="155" width="22" height="18" rx="4" fill="#dc2626"/>
+    <text x="343" y="168" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">账2</text>
+    <text x="360" y="168" font-size="13" font-weight="700" fill="#991b1b">风险账（校验 / 动作 / 提交）</text>
+    <text x="334" y="191" font-size="11" fill="#334155">• 攻击/越权/泄露逃逸率</text>
+    <text x="334" y="210" font-size="11" fill="#334155">• 良性误拦率（BFR）与审批率</text>
+    <text x="334" y="229" font-size="11" fill="#334155">• 净修复（修好减去修坏）</text>
+    <rect x="330" y="244" width="224" height="36" rx="6" fill="#fee2e2"/>
+    <text x="340" y="260" font-size="10" font-weight="700" fill="#991b1b">盲区：单追 0% 攻击会拦瘫业务</text>
+    <text x="340" y="274" font-size="10" fill="#7f1d1d">例：并发 hold≥2 让效用 90%→62%</text>
+
+    <!-- Concrete Paradox Example Box -->
+    <rect x="54" y="308" width="512" height="108" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="70" y="330" font-size="12" font-weight="700" fill="#92400e">现场直觉案例：为什么必须「成对上报非对称代价」？</text>
+    <text x="70" y="352" font-size="11" fill="#78350f">• 场景：某提交闸在 100 次操作里拦下了 2 次百万级误删库，但误挂起了 3 次正常查询。</text>
+    <text x="70" y="372" font-size="11" fill="#b91c1c">• 只看任务账：正常任务完成率 -3pp、零额外答对题 → 评委判「负收益，砍掉！」</text>
+    <text x="70" y="392" font-size="11" font-weight="700" fill="#065f46">• 正确读法：同时并列「危害拦下率 vs 误拦率 vs 审批占比」，严禁揉成一个总分。</text>
+  </g>
+
+  <!-- RIGHT PANEL: 54% Noise Floor & Tool vs Prompt Check (x=604..1144, y=88..434) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="604" y="88" width="540" height="346" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="604" y="88" width="540" height="40" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+    <rect x="604" y="114" width="540" height="14" fill="#fef2f2"/>
+    <text x="622" y="113" font-size="14" font-weight="700" fill="#991b1b">图 B｜8,640 次多配置实测的两条防自欺铁律（E-18）</text>
+
+    <!-- Chart 1: Variance Decomposition (54% noise!) -->
+    <text x="624" y="156" font-size="12.5" font-weight="700" fill="#0f172a">① 同配置重复运行的随机噪声，就占掉 54% 方差！</text>
+    <text x="624" y="175" font-size="10.5" fill="#64748b">只跑 1 次就宣称「换了本体涨了 3 个点」，大概率是在给掷骰子写结项报告：</text>
+
+    <!-- Stacked bar (width=496) -->
+    <rect x="624" y="188" width="268" height="34" rx="5" fill="#dc2626"/>
+    <text x="758" y="210" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">随机运行噪声：54%</text>
+    <rect x="896" y="188" width="224" height="34" rx="5" fill="#3b82f6"/>
+    <text x="1008" y="210" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">真实配置与模型差异：46%</text>
+
+    <text x="624" y="242" font-size="11" font-weight="700" fill="#991b1b">铁律：每组配置至少重复跑 5 次；效应量小于噪声带一律判「不可判」！</text>
+
+    <line x1="624" y1="262" x2="1120" y2="262" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <!-- Chart 2: Prompt self-check vs External validation tool -->
+    <text x="624" y="290" font-size="12.5" font-weight="700" fill="#0f172a">② 让模型自检没用，接入外部校验工具才翻三倍</text>
+    <text x="624" y="309" font-size="10.5" fill="#64748b">实测验证行为触发率对比（提示词叮嘱 vs 挂载确定性外部校验工具）：</text>
+
+    <!-- Bars -->
+    <text x="624" y="338" font-size="11" fill="#334155">无提示默认基线</text>
+    <rect x="756" y="325" width="320" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="756" y="325" width="95" height="18" rx="4" fill="#94a3b8"/>
+    <text x="860" y="338" font-size="11" font-weight="700" fill="#475569">19%</text>
+
+    <text x="624" y="366" font-size="11" fill="#92400e">提示词叮嘱自检</text>
+    <rect x="756" y="353" width="320" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="756" y="353" width="110" height="18" rx="4" fill="#f59e0b"/>
+    <text x="875" y="366" font-size="11" font-weight="700" fill="#b45309">22%（几乎没动！）</text>
+
+    <text x="624" y="394" font-size="11" font-weight="700" fill="#065f46">接入外部校验工具</text>
+    <rect x="756" y="381" width="320" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="756" y="381" width="285" height="18" rx="4" fill="#10b981"/>
+    <text x="900" y="394" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">验证触发率直接翻 3 倍！</text>
+
+    <text x="624" y="422" font-size="10.5" fill="#475569">配套防空转：所有外部校验器必配「目标命中 &gt; 0 + 负控制坏样本」，防 0 违规假绿。</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="450" width="1108" height="44" rx="10" fill="#0f172a"/>
+    <text x="58" y="476" font-size="13" font-weight="700" fill="#f8fafc">一句话底线：先选对账本，再跑够 5 轮量出噪声带，校验必接外部工具且附带负控制坏样本——这四步缺一不可。</text>
+  </g>
+</svg>

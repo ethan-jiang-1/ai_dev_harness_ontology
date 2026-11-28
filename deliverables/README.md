@@ -4,27 +4,17 @@ updated: 2026-11-28
 
 # deliverables：交付（索引与维护规则）
 
-> **两页分工（别混）**：
-> - **[START.md](./START.md) = 读者入口**：人第一次来，10 分钟看懂「这份档案在说什么、我该读哪份」。**只有叙事，不做索引。**
-> - **本页 = 索引 + 维护规则**：四份各是什么、目录契约、抽取规则、质量口径。**给维护者/agent 用，不做开场故事。**
->
-> 分工写死在这里：新增内容先判断它属于「读者叙事」还是「索引/规则」，别两边都放。
+> **两页分工**：首次读者请走 5 分钟叙事入口 [START.md](./START.md)；本页是维护者/agent 用的**四份总索引、目录契约与抽取规则**（[CHARTER](../CHARTER.md)：交付物是文档而非软件；定位权威以各份 `SCOPE.md` 为准，见 [ADR 0014](../adr/0014-deliverable-scope-single-home.md)）。
 
-流水线的第三个工位。把 `topics/` 里已经站得住的判断，重新组织成**对外可用的形态**：手册、Deck、图、讲稿。
-
-> **第一次来？先读 [START.md](./START.md)**（10 分钟）。**宪章**：[CHARTER](../CHARTER.md)——交付物是文档，不以可运行性为标准；示例数据/查询文本是说明材料。
->
-> **2026-11-11 证据重置**：按被删源写成的段落重写完成前不得作为结论；撤回清单以 [审计](../meta/audits/2026-11-11-source-purge.md) 为唯一出处。定义已接规范主干（定义句标 `（N: 标准名）` 或 `（local）`）；收口记录见 [_workpapers 索引](./_workpapers/README.md)。
->
-> **定位权威（[ADR 0014](../adr/0014-deliverable-scope-single-home.md)）**：**每份的初心/定性/边界/红线以它自己的 `SCOPE.md` 为准**；[meta/deliverables/scope](../meta/deliverables/scope.md) 只是四份总索引与共用规矩。改/建任何交付物前，先读该份 `SCOPE.md`。**10 是「业界真实怎么样」的实证份**（已有正文；成本有价目/合同 + 两条客户自述投入，五平台外部采用仍缺）；它和 01–03 是两个视角，不排成一条阅读链。
+流水线的第三个工位：把 `topics/` 里已站得住的判断重组为**对外可用的成品**。`01–03` 谈「你的项目」，`10` 谈「业界真实落地」（纯实证，两组分架，不排成第 4 步）；2026-11-11 撤回清单见 [清查审计](../meta/audits/2026-11-11-source-purge.md)，收口记录见 [_workpapers 索引](./_workpapers/README.md)。
 
 ## 0. 读者与写法：deliverables 是给人的成品
 
 - **读者**：人（落地团队、评审、决策者），不是 Agent 检索层。
-- **写什么**：按任务/问题组织；通俗、步骤、产物、验收、卡住怎么办；把 `topics` 的矩阵/目录消化成读者表。
-- **不写什么**：让读者自己拼 `topics`；内部术语堆叠（首次出现要解释）。
-- **细节**：可以链 `topics/`，但要标“可选/出处”；**主路径必须自包含**，读者不打开 `topics` 也能完成任务。
-- **完成信号**：读者不打开 `topics` 能照着做；要细节时知道去哪。
+- **写法节奏（前浅后深、硬核置尾）**：前半屏用 **15 秒真实场景微剧场 + 一句话白话类比 + 真图表 SVG** 建立直觉，让读者迅速看懂「管什么、别踩啥坑」；把硬核源码行号、实验消融细节、正式非可执行规格与「不能证明什么」集中沉到每章/每卡尾部深潜区，兼顾深入浅出与工程深度。
+- **不写什么**：让读者自己拼 `topics`；顶层多层免责墙；补丁横幅叠已撤回僵尸正文；正文内码墙（`> 2.0/1k`）；主观日历排期（`Week 0..3 / 90 天试点`）。
+- **细节与视觉**：可以链 `topics/`，但要标“可选/出处”；**主路径必须自包含**；凡新建/修改 SVG 均须实渲目视核验零文字重叠裁切。
+- **完成信号**：读者不打开 `topics` 能照着做；要硬核细节时在章末与引用处一眼找得到。
 
 <img src="./_figures/three-layers.svg" alt="三个层次的阅读顺序" width="100%">
 
@@ -36,7 +26,7 @@ updated: 2026-11-28
 4. **标注可信度。** 已核与推测必须区分开——对外物最容易犯的错是把推测写成既成事实。
 5. **定义引 N，效应引 I，线索只进 frontier。** 规范主干（标准能定义什么/不能定义什么）见 [topics/trunk.md](../topics/trunk.md)；交付物首现的定义要指 N 或标 `local`。
 6. **只抽 admitted 源支撑的判断。** 每个要点必须沿 E/L → digest 追到 `admission: admitted`（含 probation）的材料；追不到的删掉或标 `推测`，不能靠“行业普遍认为”补位。源被撤回的，对应段落同步失效；撤回清单以 [审计](../meta/audits/2026-11-11-source-purge.md) 为唯一出处。
-7. **正文遵守交付物内容品控五条。** 零顶层免责墙、禁补丁横幅叠僵尸正文、反脱牙与正文内码 `< 2.0/1k`、`CHARTER §8` 合规非可执行正式规格 + 零保姆日历排期、核心主体章配机制 SVG——细则见 [conventions 交付物内容品控五条](../meta/rules/conventions.md#交付物内容品控五条)。
+7. **正文遵守交付物内容品控五条。** 零顶层免责墙 + **前浅后深（硬核置尾）**、禁补丁横幅叠僵尸正文、反脱牙与正文内码 `< 2.0/1k`、`CHARTER §8` 合规非可执行正式规格 + 零保姆日历排期、核心主体章配经实渲目视核验的真图表 SVG——细则见 [conventions 交付物内容品控五条](../meta/rules/conventions.md#交付物内容品控五条)。
 
 ## 子目录：01–03 = 3 层（判断 / 操作 / 依据）；10 = 落地现状（实证）
 
@@ -44,31 +34,15 @@ updated: 2026-11-28
 
 > 原 04（合成走查）已退役：它教人从「建塔」那一步开始，而 01/10 都说那一步不是起点。判据打捞进 topics 与 02 附录 D，见 [ADR 0015](../adr/0015-retire-04-and-renumber-05-to-10.md)。
 
-```
-01-capability-status/     判断层：今天能做成什么、不能承诺什么
-        │
-        ▼
-02-engineering-playbook/  操作层：拿本体做某件事，具体怎么做
-        │
-        ▼
-03-mechanism-reference/   依据层：为什么是这些位置/形态，边界在哪
-
-10-production-landscape/  实证层：业界真实落地怎么样（与前三层分架）
-```
-
 | 子目录 | 回答什么 | 形态 | 状态 | 依据 |
 |---|---|---|---|---|
-| [01-capability-status](./01-capability-status/README.md) | 哪些能落地、哪些能试点、哪些只能设计；距离多远 | 判断 + 能力矩阵 | draft | E-01–E-20、C-01–C-04 |
-| [02-engineering-playbook](./02-engineering-playbook/README.md) | 选位置/形态、R0–R12、开源与论文指示分级、账本/成本/上线、验收与 stop | 步骤 + 接口 + 验收 | draft | E-xx + 各派 mechanism |
-| [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 六张位置卡 + 谱外页 + 三张横切页 + 证据台账 | draft | E-xx + [topics/README](../topics/README.md) |
-| └ [附录：约束强度谱](03-mechanism-reference/05-reference/01-constraint-spectrum.md) | 03 的长版论证（约 0.97 万字）；位置细节以卡为准 | Markdown 长文 | draft | E-01–E-05、E-12–E-17、E-20、C-03 |
-| [10-production-landscape](./10-production-landscape/README.md) | 业界真实落地现状、成本收益、靠谱与否有无证据 | 实证现状（**已有正文：8 条 admitted/probation 生产证据 + 15+ 条 C/signal 线索；五类价 + 两条客户自述投入 + 收益点；五平台外部采用、失败率、TCO 配对仍缺**） | draft | 真实生产/业界证据（8 条 admitted/probation，CHARTER §4.4）+ Google OKF 格式卡 |
+| [01-capability-status](./01-capability-status/README.md) | 哪些能落地、哪些能试点、哪些只能设计；距离多远 | 判断 + 能力矩阵（A=3/B=8/C=1/非本体=1/gap=1） | draft | E-01–E-41、C-01–C-04 |
+| [02-engineering-playbook](./02-engineering-playbook/README.md) | 选位置/形态、R0 准入 + 12 条配方（R1–R12）、契约包、运维与停线 | 步骤 + 接口 + 验收（A=3/B=8/C=0/gap=1，不含 R0） | draft | E-01–E-41 + 各派 mechanism |
+| [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 七张位置卡 + 三张横切页 + 证据台账 | draft | E-01–E-41 + [topics/README](../topics/README.md) |
+| └ [附录：约束强度谱](03-mechanism-reference/05-reference/01-constraint-spectrum.md) | 03 的长版论证（约 0.97 万字）；位置细节以位置卡为准 | Markdown 长文 | draft | E-01–E-05、E-12–E-17、E-20、C-03 |
+| [10-production-landscape](./10-production-landscape/README.md) | 业界真实落地现状、成本收益、靠谱与否有无证据 | 实证现状（**8 条 A 类 admitted/probation 生产证据 + 15+ 条 C/signal 线索；五类价 + 两条客户自述投入；五平台外部采用、失败率、TCO 配对仍缺**） | draft | 真实生产/业界证据（CHARTER §4.4）+ Google OKF 格式卡 |
 
-> **实证与合成分界**：10 只收真实生产证据（CHARTER §4），缺证据标 gap；合成示例已退役（ADR 0015），仓库内不再有「照着建一遍」的样例。定位详见 [meta/deliverable-scope](../meta/deliverables/scope.md)。
-
-> `_workpapers/` 是[工作底稿](./_workpapers/README.md)，不是交付物；不进对外阅读路径，也不构成 E。推进计划在 [meta/plans/](../meta/plans/README.md)。
->
-> **2026-11-11 整改**：01/02/03 按 [差距评估报告](./_workpapers/2026-11-10-gap-assessment-report.md) 与 [整改计划](../meta/archive/2026-11/plans/2026-11-11-remediation-plan.md) 补了读者层（01 决策记录/术语/canonical、02 产物包/术语/canonical/读者检查、03 claim 走查/读者检查/术语）。三份仍 `draft`；M1/M2 未关，02 的 citation 正确性仍是 gap。
+> **实证与合成分界**：10 只收真实生产证据（CHARTER §4），缺证据标 gap；合成示例已退役（ADR 0015），仓库内不再有「照着建一遍」的样例。`_workpapers/` 是[工作底稿](./_workpapers/README.md)，推进计划在 [meta/plans/](../meta/plans/README.md)。定位详见 [meta/deliverable-scope](../meta/deliverables/scope.md)。
 
 ## 导读：先读哪份、按什么顺序
 
@@ -143,16 +117,16 @@ updated: 2026-11-28
 **维护规则（01–03、10 共用）：**
 
 - 新判断先回 `topics/` 的 claims/E，再改交付物；交付物不新增判断。结构性修改后跑 `python3 meta/tools/check_repo.py`。
-- 01：A/B/C/D 是交付层排序，不是 E；`09-data/` 与 `_workpapers/` 是工作底稿，不构成稳定判断。
-- 02：先改 `03-recipes/`，再回 README 索引；02 不新增 E。
-- 03：canonical 在 `03-positions/` 与 `04-across-positions/`；`06-appendix...` 是长版论证；`H`/`D` 必须始终带标记。
-- 10：只收 admitted 生产证据（CHARTER §4）；C/signal 只进 `90-sources` 与案例台账的「线索」列，不撑结论。
+- 01：A/B/C/D 是交付层排序，不是 E；`03-data/` 与 `_workpapers/` 是工作底稿，不构成稳定判断。
+- 02：先改 `02-recipes/`，再回 README 与 `04-approach.md` 索引；02 不新增 E。
+- 03：canonical 在 `02-positions/` 与 `03-across-positions/`；`05-reference/01-constraint-spectrum.md` 是长版论证；`H`/`D` 必须始终带标记。
+- 10：只收 admitted 生产证据（CHARTER §4）；C/signal 只进 `01-chapters/11-sources.md` 与案例台账的「线索」列，不撑结论。
 
-**规则**：README 只做索引；正文按「02-sections / 03-主体 / 04-支撑 / 05-附录 / 09-工作底稿 / 90+ 查阅」放，不把长文塞回 README。目录与文件编号规则见 [IA 整改计划](../meta/archive/2026-11/plans/2026-11-12-deliverable-ia-plan.md)。导航图统一在 [`_figures/`](./_figures/README.md)，用 SVG。**每份**的图由该份 `02-sections/01-GUIDE.md` 嵌；**本页（共享索引）只嵌一张三层信息流总图**，这是唯一例外。
+**规则**：README 只做索引；全层级目录与文件实行零跳号 `01..N` 连续编号（见 [ADR 0017](../adr/0017-deliverable-structural-slimming.md)）。图件按归属存放在共享 [`_figures/`](./_figures/README.md) 或各份交付物自己的 `_figures/` 下，统一用 SVG；鼓励在 `START.md` 与各份核心正文/配方/位置卡直接嵌入高可读性机制图与数据对照图（禁止孤儿图、禁文字溢出，由 `check_repo.py` Check 11 守门）。
 
 ## 期待 → 数据（验收规格）
 
-01–03 的 `02-sections/05-acceptance.md` 都有一节「期待与数据需求」：把交付物要回答的问题写成**可证伪的期待**，再倒推「支持它需要什么数据、现在有什么、缺什么」。
+01–03 的验收章（01/02 为 `01-chapters/06-acceptance.md`，03 为 `01-chapters/05-acceptance.md`）都有一节「期待与数据需求」：把交付物要回答的问题写成**可证伪的期待**，再倒推「支持它需要什么数据、现在有什么、缺什么」。
 
 它的作用不是承诺结果，而是让缺口显形：**量不出「支持它需要的数据」，就说明这条期待还停在推测。** 这是交付物的验收规格（非 E），不是新结论；数据回 `topics/` 或 `frontier` 补，不在交付物里补。
 

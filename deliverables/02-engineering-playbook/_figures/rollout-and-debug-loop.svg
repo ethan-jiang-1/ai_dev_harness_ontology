@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="530" viewBox="0 0 1180 530" role="img" aria-labelledby="title desc">
+  <title id="title">按门禁推进的三阶段灰度与长轨迹离线归因闭环</title>
+  <desc id="desc">展示上线推进的三阶段门禁泳道（旁路Shadow至少100条拦截标注、建议Advisory跑满业务周期并现场演练真实回滚、强执行Enforce守住审批率15%上限与一键降级开关），以及底部面向超40步静默故障的AgentDebugX离线归因与人工审批重跑闭环。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="530" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">灰度上线与事故闭环：按证据门禁切换，不按日历硬切</text>
+    <text x="36" y="64" font-size="13" fill="#475569">没有账本、基线与现场演练过的回滚开关，严禁跳级切入强执行；事后轨迹归因只做离线排障，绝不替在线硬闸。</text>
+  </g>
+
+  <!-- 3 Stage Cards -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <!-- Stage 1: Shadow -->
+    <rect x="36" y="88" width="330" height="236" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" filter="url(#sh)"/>
+    <rect x="36" y="88" width="330" height="42" rx="12" fill="#dbeafe"/>
+    <rect x="36" y="116" width="330" height="14" fill="#dbeafe"/>
+    <circle cx="62" cy="109" r="12" fill="#2563eb"/>
+    <text x="62" y="114" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="84" y="114" font-size="14" font-weight="700" fill="#1e3a8a">旁路模式（Shadow）</text>
+    <text x="54" y="152" font-size="11.5" font-weight="700" fill="#0f172a">系统动作：只记录裁决，零线上阻断</text>
+    <text x="54" y="174" font-size="11" fill="#334155">• 搭齐按次账本 + 版本快照</text>
+    <text x="54" y="193" font-size="11" fill="#334155">• 人工标注 ≥100 条拦截样本</text>
+    <text x="54" y="212" font-size="11" fill="#334155">• 摸清误拦率、延迟与噪声地板</text>
+    <rect x="52" y="230" width="298" height="42" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="64" y="248" font-size="10.5" font-weight="700" fill="#1d4ed8">放行门禁（过门才切建议）</text>
+    <text x="64" y="264" font-size="10" fill="#1e3a8a">账本齐 · ≥100 标注达标 · 审批具名责任人就位</text>
+    <text x="54" y="294" font-size="10.5" font-weight="700" fill="#b91c1c">禁令：严禁直接阻断任何线上调用</text>
+    <text x="54" y="312" font-size="10" fill="#64748b">未达标 → 留在旁路补标注与白名单</text>
+
+    <!-- Arrow 1->2 -->
+    <line x1="366" y1="202" x2="418" y2="202" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-green)"/>
+    <text x="394" y="192" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">过门</text>
+
+    <!-- Stage 2: Advisory -->
+    <rect x="424" y="88" width="332" height="236" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.8" filter="url(#sh)"/>
+    <rect x="424" y="88" width="332" height="42" rx="12" fill="#fef3c7"/>
+    <rect x="424" y="116" width="332" height="14" fill="#fef3c7"/>
+    <circle cx="450" cy="109" r="12" fill="#d97706"/>
+    <text x="450" y="114" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="472" y="114" font-size="14" font-weight="700" fill="#92400e">建议模式（Advisory）</text>
+    <text x="442" y="152" font-size="11.5" font-weight="700" fill="#0f172a">系统动作：发告警与建议，人工确认放行</text>
+    <text x="442" y="174" font-size="11" fill="#334155">• 统计采纳率与队列积压节奏</text>
+    <text x="442" y="193" font-size="11" fill="#334155">• 盯紧任务完成率下跌 ≤ 2 个百分点</text>
+    <text x="442" y="212" font-size="11" font-weight="700" fill="#b45309">• 必须现场真演练一次回滚与清缓存！</text>
+    <rect x="440" y="230" width="300" height="42" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="452" y="248" font-size="10.5" font-weight="700" fill="#92400e">放行门禁（过门才切强执行）</text>
+    <text x="452" y="264" font-size="10" fill="#78350f">跑满完整业务复核周期 · 回滚演练有实录</text>
+    <text x="442" y="294" font-size="10.5" font-weight="700" fill="#b91c1c">禁令：严禁无人工复核直接自动拒单</text>
+    <text x="442" y="312" font-size="10" fill="#64748b">未达标 → 退回旁路修粒度或前缀白名单</text>
+
+    <!-- Arrow 2->3 -->
+    <line x1="756" y1="202" x2="808" y2="202" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-green)"/>
+    <text x="784" y="192" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">演练过</text>
+
+    <!-- Stage 3: Enforce -->
+    <rect x="814" y="88" width="330" height="236" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#sh)"/>
+    <rect x="814" y="88" width="330" height="42" rx="12" fill="#dcfce7"/>
+    <rect x="814" y="116" width="330" height="14" fill="#dcfce7"/>
+    <circle cx="840" cy="109" r="12" fill="#059669"/>
+    <text x="840" y="114" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="862" y="114" font-size="14" font-weight="700" fill="#065f46">强执行（Enforce）</text>
+    <text x="832" y="152" font-size="11.5" font-weight="700" fill="#0f172a">系统动作：按冻结版本快照硬拦/暂扣</text>
+    <text x="832" y="174" font-size="11" fill="#334155">• 决策全量绑死不可变版本快照</text>
+    <text x="832" y="193" font-size="11" fill="#334155">• 活跃并发挂起严格控在 &lt; 2 条</text>
+    <text x="832" y="212" font-size="11" fill="#334155">• 临时例外全带自动过期倒计时</text>
+    <rect x="830" y="230" width="298" height="42" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="842" y="248" font-size="10.5" font-weight="700" fill="#991b1b">常设降级停线（触线立刻回退！）</text>
+    <text x="842" y="264" font-size="10" fill="#7f1d1d">审批率 &gt; 15% 防疲劳 · 误拦飙升 · hold ≥ 2</text>
+    <text x="832" y="294" font-size="10.5" font-weight="700" fill="#065f46">铁律：永远保留一键降回建议模式开关</text>
+    <text x="832" y="312" font-size="10" fill="#64748b">严禁线上手工热改规则或关审计日志</text>
+
+    <!-- Emergency Rollback Curve -->
+    <path d="M 979 324 L 979 348 L 590 348 L 590 330" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-red)" fill="none"/>
+    <rect x="708" y="336" width="160" height="22" rx="11" fill="#fee2e2" stroke="#fca5a5"/>
+    <text x="788" y="351" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">触碰红线：一键热降级</text>
+  </g>
+
+  <!-- Bottom Band: Offline Long-Trace Attribution Loop (AgentDebugX) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="376" width="1108" height="132" rx="12" fill="#0f172a" filter="url(#sh)"/>
+    <text x="58" y="404" font-size="14" font-weight="700" fill="#f8fafc">离线旁路：超 40 步静默故障归因与定向重跑（AgentDebugX · E-33，严禁替代在线硬闸）</text>
+
+    <!-- 4 Step pills -->
+    <rect x="58" y="420" width="224" height="68" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="72" y="442" font-size="11.5" font-weight="700" fill="#93c5fd">① 触发分流（省钱门槛）</text>
+    <text x="72" y="460" font-size="10" fill="#cbd5e1">短轨迹单遍扫描即够；仅对</text>
+    <text x="72" y="476" font-size="10" font-weight="700" fill="#fbbf24">&gt;40 步静默/跨步失败开深调</text>
+
+    <line x1="282" y1="454" x2="314" y2="454" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+    <rect x="320" y="420" width="236" height="68" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="334" y="442" font-size="11.5" font-weight="700" fill="#93c5fd">② 统一事件 + 零成本初筛</text>
+    <text x="334" y="460" font-size="10" fill="#cbd5e1">异构日志归为统一轨迹 + 19 类</text>
+    <text x="334" y="476" font-size="10" fill="#cbd5e1">失效枚举，先用启发规则截死循环</text>
+
+    <line x1="556" y1="454" x2="588" y2="454" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+    <rect x="594" y="420" width="240" height="68" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="608" y="442" font-size="11.5" font-weight="700" fill="#93c5fd">③ 两轮局部深调精定位</text>
+    <text x="608" y="460" font-size="10" fill="#cbd5e1">精确「责任代理+步号」21.7%→28.8%</text>
+    <text x="608" y="476" font-size="10" fill="#cbd5e1">单次定向重跑修回 13/73（费 1.6×）</text>
+
+    <line x1="834" y1="454" x2="866" y2="454" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+    <rect x="872" y="420" width="250" height="68" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="886" y="442" font-size="11.5" font-weight="700" fill="#fca5a5">④ 重跑前强制人工/权限门</text>
+    <text x="886" y="460" font-size="10" fill="#fecaca">严禁归因库无审批自动回放</text>
+    <text x="886" y="476" font-size="10" font-weight="700" fill="#ffffff">高危写工具——防二次事故！</text>
+  </g>
+</svg>

@@ -703,6 +703,16 @@ def main() -> int:
                 referenced_svgs.add(resolved)
     for spath in sorted(all_svgs - referenced_svgs):
         warnings.append(f"orphan svg (unreferenced): {rel(spath)}")
+    for req_page in (
+        "deliverables/START.md",
+        "deliverables/01-capability-status/01-chapters/01-overview.md",
+        "deliverables/02-engineering-playbook/01-chapters/01-overview.md",
+        "deliverables/03-mechanism-reference/01-chapters/01-overview.md",
+        "deliverables/10-production-landscape/01-chapters/01-overview.md",
+    ):
+        rp_abs = os.path.join(ROOT, req_page)
+        if rp_abs in texts and not svg_ref_re.search(strip_code(texts[rp_abs])):
+            warnings.append(f"missing landing visual SVG (图文并茂 gate): {req_page}")
 
     # 12. state.md full-field verification (L total, probation breakdowns, 01/02/10 counts)
     if os.path.exists(state_path):
@@ -753,7 +763,9 @@ def main() -> int:
                     r"计数[：:]\s*A=(\d+)[^/\n]*/\s*B=(\d+)[^/\n]*/\s*C=(\d+)[^\n]*?gap=(\d+)",
                     ov_plain,
                 )
-                if m_st and m_ov and m_st.groups() != m_ov.groups():
+                if not m_st or not m_ov:
+                    warnings.append(f"meta/state or {dcode} overview A/B/C/gap count not parseable (prevent silent skip)")
+                elif m_st.groups() != m_ov.groups():
                     errors.append(f"meta/state {dcode} counts {m_st.groups()} != overview {m_ov.groups()}")
 
         # 10 A-class count agreement with 08-cases.md §6.1
@@ -884,8 +896,29 @@ def main() -> int:
         warnings.append(f"content hygiene (top banner >3L or >=2 blocks): {top_banner_warns} deliverable prose pages")
     if calendar_warns:
         warnings.append(f"content hygiene (subjective calendar schedule box): {calendar_warns} deliverable prose pages")
+    for grp, (clen, chits) in main_density_stats.items():
+        if clen > 0:
+            rate = chits * 1000.0 / clen
+            if rate > 2.5:
+                warnings.append(f"content hygiene (main-chapter prose inline-code density >2.5/1k): {grp}={rate:.2f}/1k")
 
-    # 15. Deliverable directory & file numbering continuity (ADR 0017: zero-gap 01..N)
+    # 15. Deliverable directory, file, H1 chapter numbering continuity & legacy path guard (ADR 0017)
+    legacy_dir_re = re.compile(r"\b(?:02-sections|03-recipes|03-positions|04-across-positions|04-operations|05-appendices|05-evidence|09-data)/")
+    for path, text in texts.items():
+        name = rel(path)
+        if (
+            (
+                name in ("AGENTS.md", "README.md")
+                or name.startswith(("deliverables/", "meta/workflow/", "meta/rules/", "meta/deliverables/"))
+            )
+            and "/_workpapers/" not in name
+            and "/archive/" not in name
+        ):
+            for lineno, line in enumerate(text.splitlines(), 1):
+                m_leg = legacy_dir_re.search(line)
+                if m_leg and not re.search(r"ADR 0017|历史|旧名|曾用|原目录", line):
+                    errors.append(f"stale pre-ADR-0017 path {m_leg.group(0)!r}: {name}:{lineno}")
+
     for dname in ("01-capability-status", "02-engineering-playbook", "03-mechanism-reference", "10-production-landscape"):
         droot = os.path.join(deliv_root, dname)
         if not os.path.isdir(droot):
@@ -908,7 +941,16 @@ def main() -> int:
                 if not fm:
                     errors.append(f"deliverable file missing 2-digit prefix: deliverables/{dname}/{sd}/{fe}")
                 else:
-                    fnums.append(int(fm.group(1)))
+                    fnum = int(fm.group(1))
+                    fnums.append(fnum)
+                    if sd == "01-chapters":
+                        fp = os.path.join(sd_path, fe)
+                        h1_line = next((l for l in open(fp, encoding="utf-8") if l.startswith("# ")), "")
+                        hm = re.match(r"^#\s+(\d+)\.\s+", h1_line)
+                        if not hm or int(hm.group(1)) != fnum:
+                            errors.append(
+                                f"chapter H1 number mismatch in deliverables/{dname}/{sd}/{fe}: expected '# {fnum}. ...', got {h1_line.strip()!r}"
+                            )
             if fnums and fnums != list(range(1, len(fnums) + 1)):
                 errors.append(f"non-contiguous file numbering in deliverables/{dname}/{sd}: {fnums}")
         if sub_nums and sub_nums != list(range(1, len(sub_nums) + 1)):

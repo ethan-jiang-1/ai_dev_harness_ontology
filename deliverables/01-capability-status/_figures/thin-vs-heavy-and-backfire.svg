@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+  <title id="title">两条反直觉数据：薄语义吃掉 73% 增益，长手册反坑强模型</title>
+  <desc id="desc">左右双数据图：左侧柱状阶梯展示工业单工厂9任务中，薄点位语义单层带来+54.6pp避坑率（占两步总增益约73%），再叠加45k知识投影文本仅多+19.8pp；右侧对比柱图展示1514题长视野基准中，向强推理模型硬塞静态说明书诱发停查工具，导致停查回合准确率从68%暴跌至31%、费用涨至1.86倍，而弱模型却获+4.6pp正收益。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="540" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">两条反直觉实测数据：先做薄层，别盲塞强模型</text>
+    <text x="36" y="66" font-size="13" fill="#475569">左图证明「把字段名和单位对齐」就能吃掉大部分收益（E-12）；右图证明「整篇静态说明书塞给强模型反会帮倒忙」（E-36）。</text>
+  </g>
+
+  <!-- LEFT CHART: Narrow & Deep Bar Ladder (x=36..574, y=88..452) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="538" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="36" y="88" width="538" height="42" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <rect x="36" y="116" width="538" height="14" fill="#ecfdf5"/>
+    <text x="56" y="114" font-size="14" font-weight="700" fill="#065f46">图 A｜工业 9 任务：薄语义层吃掉约 73% 边际收益</text>
+
+    <!-- Y-axis gridlines (0% to 100%, y=360 down to y=170, height=190 => 1.9px per %) -->
+    <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3">
+      <line x1="94" y1="170" x2="546" y2="170"/>
+      <line x1="94" y1="208" x2="546" y2="208"/>
+      <line x1="94" y1="246" x2="546" y2="246"/>
+      <line x1="94" y1="284" x2="546" y2="284"/>
+      <line x1="94" y1="322" x2="546" y2="322"/>
+    </g>
+    <line x1="94" y1="360" x2="546" y2="360" stroke="#94a3b8" stroke-width="1.5"/>
+
+    <!-- Y-axis labels -->
+    <g font-size="10.5" fill="#64748b" text-anchor="end">
+      <text x="86" y="174">100%</text>
+      <text x="86" y="212">80%</text>
+      <text x="86" y="250">60%</text>
+      <text x="86" y="288">40%</text>
+      <text x="86" y="326">20%</text>
+      <text x="86" y="364">0%</text>
+    </g>
+
+    <!-- Bar 1: Raw K0 = 5.9% (60.5 - 54.6 = 5.9% => 11.2px) -->
+    <rect x="136" y="348" width="84" height="12" rx="3" fill="#94a3b8"/>
+    <text x="178" y="340" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">~5.9%</text>
+    <text x="178" y="380" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">裸地址 + 整数</text>
+    <text x="178" y="396" font-size="10" fill="#64748b" text-anchor="middle">只见 P-101 = 0.42</text>
+
+    <!-- Bar 2: Thin Semantic K1 = 60.5% (115px) -->
+    <rect x="278" y="245" width="84" height="115" rx="5" fill="#10b981"/>
+    <text x="320" y="236" font-size="13.5" font-weight="700" fill="#065f46" text-anchor="middle">60.5%</text>
+    <!-- Callout badge +54.6pp -->
+    <rect x="264" y="182" width="112" height="28" rx="14" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="320" y="200" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">+54.6 pp 跃升!</text>
+    <text x="320" y="380" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">+ 薄点位语义</text>
+    <text x="320" y="396" font-size="10" fill="#047857" text-anchor="middle">名称 + 单位 + 质量码</text>
+
+    <!-- Bar 3: Full 45k Projection K2 = 80.2% (152.4px) -->
+    <rect x="420" y="208" width="84" height="152" rx="5" fill="#0284c7"/>
+    <!-- Highlight top increment (+19.8pp = 37.6px) -->
+    <rect x="420" y="208" width="84" height="37" rx="5" fill="#38bdf8"/>
+    <text x="462" y="199" font-size="13.5" font-weight="700" fill="#0369a1" text-anchor="middle">80.2%</text>
+    <rect x="412" y="150" width="100" height="26" rx="13" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="462" y="167" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">再加 +19.8 pp</text>
+    <text x="462" y="380" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">+ 45k 知识投影</text>
+    <text x="462" y="396" font-size="10" fill="#64748b" text-anchor="middle">打乱句序即掉 -9.2pp</text>
+
+    <!-- Left takeaway strip -->
+    <rect x="54" y="412" width="502" height="30" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="68" y="431" font-size="11" font-weight="600" fill="#166534">决策启发：先花最小成本把字段名与单位对齐；够用即停，别一上来造本体塔（限单厂9任务）。</text>
+  </g>
+
+  <!-- RIGHT CHART: Same Context Backfire vs Weak Model Help (x=594..1144, y=88..452) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="594" y="88" width="550" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="594" y="88" width="550" height="42" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+    <rect x="594" y="116" width="550" height="14" fill="#fef2f2"/>
+    <text x="614" y="114" font-size="14" font-weight="700" fill="#991b1b">图 B｜1,514 题长视野：同一份静态说明书，救弱模型却坑强模型</text>
+
+    <!-- Sub-panel Top: Strong Investigator Backfire (Horizontal bars) -->
+    <rect x="614" y="146" width="510" height="140" rx="9" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="630" y="170" font-size="12.5" font-weight="700" fill="#991b1b">① 强「调查者」模型（擅长自主查库）→ 塞入汇总说明书后诱发偷懒停查！</text>
+
+    <!-- Bar: Normal query accuracy 68% -->
+    <text x="630" y="198" font-size="11" fill="#334155">照常查表回合准确率</text>
+    <rect x="768" y="185" width="240" height="18" rx="4" fill="#e2e8f0"/>
+    <rect x="768" y="185" width="163" height="18" rx="4" fill="#2563eb"/>
+    <text x="939" y="198" font-size="11.5" font-weight="700" fill="#1e3a8a">68%</text>
+
+    <!-- Bar: Tool-skipping turn accuracy 31% -->
+    <text x="630" y="226" font-size="11" font-weight="700" fill="#991b1b">看说明书后停查回合</text>
+    <rect x="768" y="213" width="240" height="18" rx="4" fill="#e2e8f0"/>
+    <rect x="768" y="213" width="74" height="18" rx="4" fill="#dc2626"/>
+    <text x="850" y="226" font-size="12" font-weight="700" fill="#b91c1c">31%（暴跌 -37pp！）</text>
+
+    <!-- Bar: Cost 1.86x -->
+    <text x="630" y="254" font-size="11" fill="#334155">端到端单题费用</text>
+    <rect x="768" y="241" width="100" height="18" rx="4" fill="#94a3b8"/>
+    <text x="818" y="254" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">基线 1.0×</text>
+    <rect x="876" y="241" width="186" height="18" rx="4" fill="#ef4444"/>
+    <text x="969" y="254" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">塞说明书后 1.86× 飙升</text>
+
+    <text x="630" y="276" font-size="10" fill="#7f1d1d">根因：每 100 例由对变错中，仅 2 例是说明书写错，25 例是模型偷懒不再查原表！</text>
+
+    <!-- Sub-panel Bottom: Weak / Abandon-prone Model Benefit -->
+    <rect x="614" y="298" width="510" height="104" rx="9" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="630" y="321" font-size="12.5" font-weight="700" fill="#065f46">② 易放弃的弱模型 → 同一份静态说明书当成「低价地图」反救场</text>
+
+    <!-- Bar: Abandonment drop 39% -> 20% -->
+    <text x="630" y="348" font-size="11" fill="#334155">中途提前放弃率</text>
+    <rect x="768" y="335" width="156" height="17" rx="4" fill="#fca5a5"/>
+    <text x="846" y="347" font-size="10" font-weight="700" fill="#7f1d1d" text-anchor="middle">无语义层 39%</text>
+    <text x="932" y="348" font-size="11" font-weight="700" fill="#047857">→</text>
+    <rect x="950" y="335" width="80" height="17" rx="4" fill="#10b981"/>
+    <text x="990" y="347" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">降至 20%</text>
+
+    <!-- Net Gain badge -->
+    <text x="630" y="378" font-size="11" fill="#334155">端到端净效果</text>
+    <rect x="768" y="363" width="150" height="22" rx="11" fill="#d1fae5" stroke="#10b981"/>
+    <text x="843" y="378" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">准确率 +4.6 pp</text>
+    <rect x="930" y="363" width="124" height="22" rx="11" fill="#e0f2fe" stroke="#38bdf8"/>
+    <text x="992" y="378" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">费用仅 1.14×</text>
+
+    <rect x="614" y="412" width="510" height="30" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="628" y="431" font-size="11" font-weight="600" fill="#92400e">决策启发：先按模型画像分组——强模型给按需查表工具，弱模型补薄语义地图，禁一刀切硬塞。</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="470" width="1108" height="50" rx="10" fill="#0f172a"/>
+    <text x="58" y="499" font-size="13" font-weight="700" fill="#f8fafc">出处与边界：图 A 为单工厂 9 任务（Narrow &amp; Deep，E-12）；图 B 为 1,514 题长视野对照（Same Context，E-36，probation）。切勿跨题直接相减。</text>
+  </g>
+</svg>

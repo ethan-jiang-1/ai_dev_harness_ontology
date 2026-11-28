@@ -140,7 +140,8 @@
   <circle cx="1085" cy="501" r="9" fill="#f59e0b"/>
 
   <!-- Takeaways footer -->
-  <rect x="36" y="542" width="1108" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="54" y="566" font-size="12.5" font-weight="700" fill="#0f172a">三句工程选型结论（查矩阵，不背口号）</text>
-  <text x="54" y="588" font-size="12" fill="#334155">1. 全表仅 3 格达「受限阻断 ●」（D×memory / A×action / E×commit），其余 B/C/F/G 四类均无单点硬闸，必须多层组合 + 离线抽检兜底。   2. 强端管得少但守底线，弱端管得广但不能当阻断用。</text>
+  <rect x="36" y="542" width="1108" height="62" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="54" y="564" font-size="12.5" font-weight="700" fill="#0f172a">三条工程选型结论（查矩阵，不背口号）</text>
+  <text x="54" y="584" font-size="11.5" fill="#334155">1. 全表仅 3 格达「受限阻断 ●」（D×memory / A×action / E×commit），其余 B/C/F/G 均无单点硬闸，须多层组合 + 离线抽检；</text>
+  <text x="54" y="599" font-size="11.5" fill="#334155">2. 强端管得窄但守底线，弱端管得广但不能当阻断用；   3. 先定要防的失效类别，再按行查列选单一接缝开旁路。</text>
 </svg>
