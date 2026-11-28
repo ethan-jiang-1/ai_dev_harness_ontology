@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 01 约束派 · 局部结论
@@ -38,5 +38,6 @@ updated: 2026-11-28
 | 01-L27 | 多步动作概率判断的瓶颈在于介入时机而非灵敏度阈值：阶段对齐三态模型 `StepSafe-4B/8B`（CONTINUE/ASK/STOP）跨 5 基准取得开源最高 J（53.0/54.4）与 `h` 点精准拦截（29.3%），摆脱轨迹守门员误杀一半良性任务（Util 34.7–41.3%）的困境；但仍有 21.7% 残余 ASR，不可单独替代 Cedar/MFOTL 等硬闸 | 已核（论文实验） | [StepSafe digest](../../src/papers/2610.20960-stepsafe/digest.md)；**已升 E-40** | `admitted`（Yale+NetApp + `carriegu0818/StepSafe`）；离线前缀评测，thinking 模式预算 ≤2,048 token |
 | 01-L28 | CNCF ReBAC 图策略引擎 `openfga/openfga` 验证基于不可变 `authorization_model_id` 与 TypeSystem `1.1/1.2` 的递归关系图授权可达性与环路/深度硬保护；其不原生解析 OWL/SHACL，且存在 `v2Check` 非超时失败静默回退 v1 与调用方忽略 `err` 将零值当拒绝的接入风险 | 已核（代码） | [openfga digest](../../src/open-source/openfga-openfga/digest.md) | `admitted`（6,142★）；与 OPA/Cedar 并列策略层源码基准；`go test` 未测 |
 | 01-L29 | Rust 语义账本数据库 `fluree/db`（`v4.2.9`, `BUSL-1.1`）提供独立于 `trustgraph` 的**内核级读/写路径第二实现**：`fluree-db-policy/src/evaluate.rs:550-660` 逐 flake 执行 Deny-Overrides 并绑定 `subject` + `object (&FlakeValue)` + `op` + `identity`，查询错误沿 `?` fail-closed 传播，`PolicyAuthorization::from_trusted_options` 空输入设 `default_allow=Some(false)` 并 `remove_dataset_overrides` 防查询夹带提权；但源码亦暴露 `is_schema_flake` 读路径默认跳过策略、未类型化 alias 仍失配 `f:onClass`、裸 `f:modify` 只检事务前类型、裸 SDK 可绕过包装层等边界 | 已核（代码） | [fluree/db digest](../../src/open-source/fluree-db/digest.md)；**已升 E-20/E-23** | `admitted`（pin `9c67894264`, 14 贡献者/年，`BUSL-1.1`）；闭合 E-23 单实现缺口；未跑 `cargo test` |
+| 01-L30 | 任务级语义事务运行时 `Cordon`（EuroSys 2027，`admitted`）将可逆本地变更（Shadow-State Engine）与不可逆外部效应（Effect Outbox）在提交前统一绑定至在线派生结果血缘图 `G`：在 45 个跨 6 域关联风险流上实现提交前拦截 **`45/45`**（现有单点防御适配器仅 `14/45`、明文 `0/45`），不计审批等待均耗时反降 `24.6%–27.9%`、token 降 `23.6%–28.4%`（STX 控制面占去等待耗时 `22.2%–23.4%`）；本地确定性回滚中位 **`4.17ms`**、残留文件差 **`0`**、恢复续跑 **`15/15`**（vs `git restore`/`reset` 残留 73 项 `0/15`、`git reset+clean` 因文件权限漂移仅 `12/15`）；`τ-bench`/`Terminal-Bench` 良性子集无可见退化（`90.0%` vs `87.5%`、`100%` vs `100%`） | 已核（论文实验） | [Cordon digest](../../src/papers/2606.17573-cordon-semantic-transactions/digest.md)；**强化 E-39** | `admitted`（EuroSys '27 + 4 机构）；保障限于受管可观测工具边界内，不含未受管黑盒插件与大仓 CoW 压测，未开源代码 |
 
 > **历史勘误注（2026-11-09 修；2026-11-11 后注）**：Commit Boundary（2610.37407）与 OntoAct（2610.21983）原入库卡/E-16 已于 2026-11-11 随准入清除撤回（[审计](../../meta/audits/2026-11-11-source-purge.md)）；`conclusions` 的 E-05 属 FIRME，不属于本派。

@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 01 约束派 · 证据源
@@ -30,6 +30,7 @@ updated: 2026-11-28
 | [openfga digest](../../src/open-source/openfga-openfga/digest.md) | open-source | 已读代码 | 01-L28, policy F2 | [card](../../src/open-source/openfga-openfga/card.md)（provenance）；`admitted` CNCF ReBAC（6,142★）；TypeSystem 1.1/1.2 + `ResolveCheck` + `v2Check` 静默回退；不消费 OWL/SHACL；未跑 `go test` |
 | [oxigraph digest](../../src/open-source/oxigraph-oxigraph/digest.md) | open-source | 已读代码 | 03/01/04 参照 | [card](../../src/open-source/oxigraph-oxigraph/card.md)（provenance）；`admitted`（2,043★）；`Store::snapshot()` + ACID `start_transaction()/commit()` + HTTP `read_only`；无细粒度写前语义授权 |
 | [fluree/db digest](../../src/open-source/fluree-db/digest.md) | open-source (`BUSL-1.1`) | 已读代码 | 01-L29, E-20, E-23 | [card](../../src/open-source/fluree-db/card.md)（provenance）；`admitted`（v4.2.9, pin `9c67894264`）；Rust 内核级 per-flake Deny-Overrides（绑 subject/object/op/identity，fail-closed）+ W3C SHACL；`is_schema_flake` 读路径默认放行，未跑 `cargo test` |
+| [Cordon digest](../../src/papers/2606.17573-cordon-semantic-transactions/digest.md) | paper (EuroSys 2027) | 精读 | 01-L30, E-39 | [card](../../src/papers/2606.17573-cordon-semantic-transactions/card.md)（provenance）；`admitted`（EuroSys '27 + 清华/上交/人大/AetherHeart 4 机构）；任务级语义事务（派生血缘 + Shadow-State 4.17ms 零残留回滚 + Effect Outbox）；45/45 提交前拦截 vs 14/45 适配器；未开源代码 |
 
 > **本派没有 Commit Boundary 的 E-xx**：`01-L13/L14` 只在派内使用。`conclusions` 的 E-05 是 FIRME；Commit Boundary digest 的 `claims: [E-05]` 与 §8 的 E-05 回链都是错挂，**2026-11-09 已回改**（`claims: []`，§8 改为“不挂 E-xx”）。
 >

@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 rq: [RQ1, RQ2, RQ5]
 ---
 
@@ -31,9 +31,9 @@ rq: [RQ1, RQ2, RQ5]
 
 `engine` 是统称：代码核对发现它至少覆盖 OWL 2 QL 查询重写（ontop）、应用层 SHACL-AF 策略后过滤（trustgraph）、Rust 内核级 per-flake Deny-Overrides + W3C SHACL（`fluree/db`，`BUSL-1.1`）、SHACL 校验（semantica / pySHACL / TopQuadrant-shacl）与无推理 RDF 事务存储（oxigraph）等不同语义（原 `open-ontologies` 已于 2026-11-28 移出作历史参考）。计数时不要把它们合成一个「强执行」。
 
-## 43 个来源的判定（2026-11-28 源头质量审计对账：26 论文 + 17 开源）
+## 45 个来源的判定（2026-11-29 对账：28 论文 + 17 开源）
 
-计数：`engine` 9（2 论文 + 7 开源） / `compiled` 14（9 论文 + 5 开源） / `context` 5（4 论文 + 1 开源） / `label` 1 / `none` 14（10 论文 + 4 开源）。与 [meta/state](../meta/status/state.md) 一致。注：非 arXiv 顶会与一线工程实证卡（`src/conferences/` 与 `src/engineering/`：`IndusSpec-KG`、`HRKG-HD`、`MartinFowler`、`Anthropic`、`Stripe Evals` 等）属材料卡 lane，未单列在本 43 篇 `execution_form` 字段内；2026-11-11 与 2026-11-28 移出源的形态判定随源撤回，见 [2026-11-11 清除审计](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/audits/2026-11-28-source-quality-audit.md)，不再列。
+计数：`engine` 9（2 论文 + 7 开源） / `compiled` 15（10 论文 + 5 开源） / `context` 5（4 论文 + 1 开源） / `label` 1 / `none` 15（11 论文 + 4 开源）。与 [meta/state](../meta/status/state.md) 一致。注：非 arXiv 顶会与一线工程实证卡（`src/conferences/` 与 `src/engineering/`：`IndusSpec-KG`、`HRKG-HD`、`MartinFowler`、`Anthropic`、`Stripe Evals` 等）属材料卡 lane，未单列在本 45 篇 `execution_form` 字段内；2026-11-11 与 2026-11-28 移出源的形态判定随源撤回，见 [2026-11-11 清除审计](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/audits/2026-11-28-source-quality-audit.md)，不再列。
 
 | 来源 | 形态 | 依据（digest） | 备注 |
 |---|---|---|---|
@@ -55,6 +55,7 @@ rq: [RQ1, RQ2, RQ5]
 | VeriGraph (2606.16603) | `compiled` | 运行期 Typed Provenance DAG（`bind/compute/infer`）+ 轨迹 SFT | `02/evidence` 4 表格基准 `73.68 / GR 87.61%` |
 | GraphRail (2611.06662) | `compiled` | 0.5B 三元组分解 + 6 状态确定性核对表 | `02/evidence`（`probation`）；在线阻断反降 `3.0pp` |
 | KAIROS (2610.18457) | `compiled` | OS/HTTP 边界精确值来源策略 + 延迟提交 hold 队列 | `01/commit-gate` AgentDojo `47.0%→2.7%`；`>=2` holds 实用率降 |
+| Cordon (2606.17573) | `compiled` | 任务级语义事务：在线派生血缘 + Shadow-State 影子层 + Effect Outbox + I1–I9 提交校验 | `01/commit-gate`（EuroSys '27）45/45 提交前拦截；4.17ms 零残留回滚 |
 | Guarded Commits (2610.00037) | `compiled` | 治理有向无环图校验与账本状态谓词重构 | `01/commit-gate`（`probation`）；无原生凭证开销 |
 | sib-swiss/sparql-llm | `compiled` | `SparqlVoidShapesLoader` 编译 VoID 分区为静态字典 | `read-path`；发往端点前拦截幻觉 PREFIX/词表 |
 | FIRME | `compiled` | product–topic 本体 + registry/规则融合 | 记忆对齐 |
@@ -67,6 +68,7 @@ rq: [RQ1, RQ2, RQ5]
 | AgentDebugX 代码 | `context` | `taxonomy.py` + `core/rules.py` + `DiagnosePipeline` | `06` 开源实现（含局部启发规则） |
 | Glyph | `label` | 列描述 + 敏感本体打标；不产策略判定 | 标签/治理 |
 | SWE-Explore (2606.07297) | `none` | 848 issues / 203 仓 / 10 语言代码仓探索基准（文件命中 vs 行召回） | `03/querying` & `06/metrics` harness 证据 |
+| Harness Design (2609.20804) | `none` | 176 组受控编码 harness 部件消融（上下文管理 / 规划 / 动作空间），无本体变量 | `06/feasibility`（`probation`）harness 部件角色翻转实证 |
 | SafeMCP (2606.01991) | `none` | `Qwen3-8B` 学习型世界模型动态工具裁剪（非符号本体契约） | 仿真安全对照基线 |
 | Trust LLM Judges (2609.12002) | `none` | 测 LLM 裁判对强模型错案的能力依赖性放水（`r=0.83–0.98`）与 12 周漂移 | `02-judgment`（`probation`）边界证据 |
 | Refusal Transfer (2610.28982) | `none` | 测文本拒答向工具模式迁移的系统失败 | `01-constraint` 存在论证标尺 |
@@ -100,12 +102,12 @@ rq: [RQ1, RQ2, RQ5]
 |---|---|---|---|---|
 | `fluree/db` `9c67894`（`v4.2.9`, `BUSL-1.1`） | `read-path` | `engine` | Rust 内核 `fluree-db-policy/src/evaluate.rs:550-660` 逐 flake 执行 Deny-Overrides，绑定 `subject`/`object (&FlakeValue)`/`op`/`identity`，异常经 `?` 传播（fail-closed）；`PolicyAuthorization::from_trusted_options` 空输入置 `default_allow=Some(false)` 并 `remove_dataset_overrides` 防夹带；内建 W3C SHACL 写前校验 | `is_schema_flake` 读路径默认放行；未类型化 alias 失配 `f:onClass`；裸 `f:modify` 只检事务前类型；绕过 `PolicyAuthorization` 调裸 SDK 可放行；`BUSL-1.1` 非 OSI 开源；未跑 `cargo test` |
 
-**四条代码级判断**（`已核（代码）`；只读代码，不等于跑通）：
+**四条代码级判断（2026-11-09 基线，已核（代码）；`open-ontologies` 已于 2026-11-28 移出仅留历史对照，读路径已由上方 `fluree/db` 闭合双实现）**：
 
-1. **`engine` 不是一种语义。** ontop 是 OWL 2 QL 的 TBox 饱和 + 查询重写；semantica 是 SHACL 校验且 `inference="none"`；trustgraph 是 SHACL-AF 策略求值；open-ontologies 是 SHACL→SPARQL 或 verified Core。四者都叫「执行」，只有 ontop 动 TBox 蕴含。
-2. **执行 ≠ 健全。** trustgraph 在 target/rule 异常时返回 False/None，无策略直接放行；且 `_triple_blocked` 只查 `triple.s`。read-path 是 best-effort gate，不是强闸门。
-3. **执行 ≠ 授权。** open-ontologies 有真求值器、影响报告与 `enforce` CI 规则门，但没有单次写授权/commit gate；semantica 是 CLI 校验，不在回路内。唯一 read-path gate 仍是 trustgraph，不够第二个独立实现，`read-path` 保持轴外。
-4. **三态在接口上会被折叠。** `oo-shacl` 的 exit 3（undetermined）进入 wrapper 后变成 `conforms: null`；外层 `gate_exit_code` 把 null 映射为 exit 2，与解析失败同码。JSON 保留第三态，shell 退出码不保留——这是「执行形态」之外的一个接口层发现。
+1. **`engine` 不是一种语义。** ontop 是 OWL 2 QL 的 TBox 饱和 + 查询重写；semantica 是 SHACL 校验且 `inference="none"`；trustgraph 是 SHACL-AF 策略求值；原 `open-ontologies`（已移出）是 SHACL→SPARQL 或 verified Core；`fluree/db` 是内核级 per-flake Deny-Overrides + W3C SHACL。五者都叫「执行」，只有 ontop 动 TBox 蕴含。
+2. **执行 ≠ 健全。** trustgraph 在 target/rule 异常时返回 False/None，无策略直接放行；且 `_triple_blocked` 只查 `triple.s`。`fluree/db` 虽内核默认拒绝，但 `is_schema_flake` 读路径默认放行且裸 SDK 可绕过。
+3. **执行 ≠ 授权。** 原 `open-ontologies`（已移出）虽有真求值器、影响报告与 `enforce` CI 规则门，但没有单次写授权/commit gate；semantica 是 CLI 校验，不在回路内；`trustgraph` 与 `fluree/db` 均属读路径过滤，不能替代独立写前业务审批授权（见 E-39）。
+4. **三态在接口上会被折叠。** 原 `open-ontologies`（已移出）的 `oo-shacl` exit 3（undetermined）进入 wrapper 后变成 `conforms: null`、外层 `gate_exit_code` 映射为 exit 2 与解析失败同码；`TopQuadrant/shacl` 的 `DASH.FailureResult` 亦不反转 `sh:conforms=true`——这是「执行形态」之外的共性接口层陷阱。
 
 > 以上 4 条已收进 [E-20](./conclusions.md)（`已核（代码）`）；不升 `已证`，因为没有跑测试和对照实验。
 
@@ -134,16 +136,16 @@ rq: [RQ1, RQ2, RQ5]
 
 | 层 | 问什么 | 典型输出 | E-20 里的例子 | 这一层的失败 |
 |---|---|---|---|---|
-| 求值 evaluate | 本体算出了什么？ | 蕴含/违反/查询结果/重写查询 | ontop 的 TBox 饱和 + 查询重写；semantica 的 `to_shacl` + pyshacl；trustgraph 的 SHACL-AF；open-ontologies 的 SHACL→SPARQL | 求值错、`inference="none"` 不展开、skip、fail-open |
-| 决策 decide | 通过/违反/未检查完？放行/拒绝/升级？ | pass / flag / unknown；approve / veto / escalate | trustgraph 的 `tg-pol:blocks`；open-ontologies 的 verified 三态 | 第三态被折叠、策略缺失、unknown 并进 pass |
-| 执行 enforce | 真的改变走向了吗？ | 删/拦/拒/放；CI 失败 | trustgraph 从查询结果删除 subject 侧三元组；open-ontologies 的 `enforce` CI 规则门 | 只删 subject、fail-open、只做报告 |
-| 授权 authorize | 谁有权推动写？证据够不够？ | PASS / BREACH / UNKNOWN_EVIDENCE；promotion / hold | 受控试点锚点已现（`KAIROS` 进程外延迟提交 + `Guarded Commits` / `altk-evolve` 收据和解，E-39）；通用生产授权仍薄 | 并发 hold 退化、同进程 `_authorize` 可绕过、false-defer、批准越界复用 |
-| 审计 audit | 为什么允许/拒绝？能重放吗？ | 影响报告、JSON 三态、promotion 记录 | open-ontologies 的 `closure_diff`；JSON 保留第三态 | 日志不可追、shell 退出码丢第三态 |
+| 求值 evaluate | 本体算出了什么？ | 蕴含/违反/查询结果/重写查询 | ontop 的 TBox 饱和 + 查询重写；semantica 的 `to_shacl` + pyshacl；trustgraph 的 SHACL-AF；`fluree/db` 的内核策略与 SHACL | 求值错、`inference="none"` 不展开、skip、fail-open |
+| 决策 decide | 通过/违反/未检查完？放行/拒绝/升级？ | pass / flag / unknown；approve / veto / escalate | trustgraph 的 `tg-pol:blocks`；`fluree/db` Deny-Overrides；TopQuadrant `DASH.FailureResult` | 第三态被折叠、策略缺失、unknown 并进 pass |
+| 执行 enforce | 真的改变走向了吗？ | 删/拦/拒/放；CI 失败 | trustgraph 删除 subject 侧三元组；`fluree/db` 内核裁剪；`cedar-for-agents` Default-Deny（原 `open-ontologies` 已移出） | 只删 subject、fail-open、只做报告 |
+| 授权 authorize | 谁有权推动写？证据够不够？ | PASS / BREACH / UNKNOWN_EVIDENCE；promotion / hold | 受控试点锚点已现（`Cordon` 任务级语义事务 + `KAIROS` 进程外延迟提交 + `Guarded Commits`/`altk-evolve` 收据和解，E-39）；通用生产授权仍薄 | 并发 hold 退化、同进程 `_authorize` 可绕过、false-defer、批准越界复用 |
+| 审计 audit | 为什么允许/拒绝？能重放吗？ | 影响报告、JSON 三态、promotion 记录 | `Cordon` 不可变恢复日志、`Guarded Commits` 决议账本、JSON 保留第三态（原 `open-ontologies` 已移出） | 日志不可追、shell 退出码丢第三态 |
 
 三条读法（`推测`，框架不是 E）：
 
 1. **求值 ≠ 执行。** 一个 engine 可以只算不拦：ontop 把 SPARQL 重写成 SQL，semantica 只在 CLI 里校验；也可以算了才拦：trustgraph 在查询返回前删除被 block 的 subject 侧三元组。
-2. **执行 ≠ 授权。** CI 规则门、读路径过滤都不是单次写授权；open-ontologies 有 `enforce`，但没有 commit gate。不能因为「有 enforce」就说「已授权」。
+2. **执行 ≠ 授权。** CI 规则门、读路径过滤都不是单次写授权（`trustgraph`/`fluree/db` 与已移出的 `open-ontologies` 均无单次业务写审批授权）。不能因为「有 enforce」就说「已授权」。
 3. **授权 ≠ 正确。** commit gate 只保证按 contract 执行，不保证 policy 本身对；policy 错时，gate 会把错误执行得更一致。
 
 这条链不增加新位置：它把六位置里的 `checker`/`action`/`commit` 与轴外 `read-path`/`supply` 放在同一张工序图上。位置与形态仍按 [seams](./seams.md) 与本文「五档」判。

@@ -1,15 +1,15 @@
 ---
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 论文清单
 
-**26 篇过门 / 20 篇移出**（2026-11-11 首轮清源；2026-11-14 Wave-1/2 补强；**2026-11-28 上游提质审计**清退 `2610.06255`〔0 实验纯概念〕与 `2610.36570`〔非顶会纯模拟单腿源〕，并定向引入 3 篇高信噪比论文 `2606.15828`、`2606.07297`、`2606.03145`）。这是全仓唯一的论文登记处（非 arXiv 会议论文 `IndusSpec-KG` 与 `HRKG-HD` 按规则入 [web 台账](../README.md#6-台账)）。
+**28 篇过门 / 20 篇移出**（2026-11-11 首轮清源；2026-11-14 Wave-1/2 补强；2026-11-28 上游提质审计清退 `2610.06255` 与 `2610.36570` 并引入 `2606.15828`/`2606.07297`/`2606.03145`；**2026-11-29 `1+3 AGENTS.md` 工作流端到端验证**定向补入 `2606.17573`〔EuroSys '27，admitted〕与 `2609.20804`〔4 机构 176 组受控消融，probation〕）。这是全仓唯一的论文登记处（非 arXiv 会议论文 `IndusSpec-KG` 与 `HRKG-HD` 按规则入 [src 总账](../manifest.md)）。
 
 > 旧口径“28 篇”“历史语料不回填”已作废。判定与理由见 [2026-11-11 来源清除审计](../../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28 上游信噪比审计](../../meta/audits/2026-11-28-source-quality-audit.md)。
-> **17 篇 `admitted`、9 篇 `admitted (probation)`**；probation 到 **2027-05-11**（Wave-1/2 为 2027-05-14，本轮新进为 2027-05-28）补不到第二信号就移出。
+> **18 篇 `admitted`、10 篇 `admitted (probation)`**；probation 到 **2027-05-11**（Wave-1/2 为 2027-05-14，2026-11-28 新进为 2027-05-28，2026-11-29 新进为 2027-05-29）补不到第二信号就移出。
 
-## 过门（26）
+## 过门（28）
 
 | # | 准入 | arXiv | 短标题 | 页 | 归位 | 文件 | 卡片 | 消化 |
 |---|---|---|---|---|---|---|---|---|
@@ -39,6 +39,8 @@ updated: 2026-11-28
 | 24 | admitted | 2606.15828 | Configuration Smells in AGENTS.md | 11 | 03/projection | [pdf](./2606.15828-agents-md-smells/2606.15828-agents-md-smells.pdf) | [✓](./2606.15828-agents-md-smells/card.md) | [✓](./2606.15828-agents-md-smells/digest.md) |
 | 25 | admitted | 2606.07297 | SWE-Explore | 20 | 03/querying | [pdf](./2606.07297-swe-explore/2606.07297-swe-explore.pdf) | [✓](./2606.07297-swe-explore/card.md) | [✓](./2606.07297-swe-explore/digest.md) |
 | 26 | admitted (probation) | 2606.03145 | Text-to-SQL Friendly Logical Design | 13 | 03/projection | [pdf](./2606.03145-text2sql-friendly-logical-design/2606.03145-text2sql-friendly-logical-design.pdf) | [✓](./2606.03145-text2sql-friendly-logical-design/card.md) | [✓](./2606.03145-text2sql-friendly-logical-design/digest.md) |
+| 27 | admitted | 2606.17573 | Cordon: Semantic Transactions | 14 | 01/commit-gate | [pdf](./2606.17573-cordon-semantic-transactions/2606.17573-cordon-semantic-transactions.pdf) | [✓](./2606.17573-cordon-semantic-transactions/card.md) | [✓](./2606.17573-cordon-semantic-transactions/digest.md) |
+| 28 | admitted (probation) | 2609.20804 | Harness Design for Coding Agents | 43 | 06/feasibility | [pdf](./2609.20804-harness-design-coding-agents/2609.20804-harness-design-coding-agents.pdf) | [✓](./2609.20804-harness-design-coding-agents/card.md) | [✓](./2609.20804-harness-design-coding-agents/digest.md) |
 
 ## 移出（20）
 
@@ -69,8 +71,8 @@ updated: 2026-11-28
 
 | 项 | 状态 |
 |---|---|
-| 26 篇 ID 有效、PDF 可下载 | 已核（2026-11-07 / 11-09 / 11-12 / 11-14 / **11-28**） |
-| 26 篇标题与首页一致 | 已核（PDF 首页标题比对） |
-| 26 篇建卡 + digest | 全部；深度见各卡 |
-| 20 篇移出 | 已核（2026-11-11 / **2026-11-28**）；原文在 git 历史 |
-| 准入判定 | **17 admitted + 9 probation**（全量 probation 已于 2026-11-28 复核）；依据见 [2026-11-28 审计](../../meta/audits/2026-11-28-source-quality-audit.md) 与各自卡 |
+| 28 篇 ID 有效、PDF 可下载 | 已核（2026-11-07 / 11-09 / 11-12 / 11-14 / 11-28 / **11-29**） |
+| 28 篇标题与首页一致 | 已核（PDF 首页标题比对） |
+| 28 篇建卡 + digest | 全部；深度见各卡 |
+| 20 篇移出 | 已核（2026-11-11 / 2026-11-28）；原文在 git 历史 |
+| 准入判定 | **18 admitted + 10 probation**（前批 probation 已于 2026-11-28 复核，2026-11-29 新增 1 admitted + 1 probation）；依据见 [2026-11-28 审计](../../meta/audits/2026-11-28-source-quality-audit.md) 与各自卡 |

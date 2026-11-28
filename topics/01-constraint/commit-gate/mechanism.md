@@ -1,6 +1,6 @@
 # 持久化前 · 机制
 
-> **2026-11-14 升级**：本页已从单一已移出概念提案升级为**实证+代码支撑的三段现役写入边界机制**（`KAIROS` + `Guarded Commits` + `altk-evolve`/`Oxigraph`）。下方后半段的原 `Commit Boundary (2610.37407)` 仅作历史契约术语参照（`推测`）。
+> **2026-11-29 升级**：本页现役写入边界机制已由 **四段互补实证+代码锚点** 支撑（`Cordon` 任务级语义事务〔EuroSys '27, `admitted`〕+ `KAIROS` 边界延迟暂扣 + `Guarded Commits` 凭证隔离账本 + `altk-evolve`/`Oxigraph` 存储事务与收据）。下方后半段的原 `Commit Boundary (2610.37407)` 仅作历史契约术语参照（`推测`）。
 >
 > 只写「它怎么跑」。判断回 [findings](./findings.md)，边界/下一步回 [frontier](./frontier.md)。
 
@@ -8,17 +8,21 @@
 
 变更即将落盘或溢出外部系统的那一刻。前面所有环节都是「工作态推理」，这里是唯一「晋升到权威状态或改变外部世界」的关卡。
 
-## 机制一（现役）：隔离边界投机暂扣 + 凭证隔离提交适配器
+## 机制一（现役）：任务级语义事务 + 边界投机暂扣 + 凭证隔离适配器
 
-完整写前提交闸拆成物理互补的两道机制（`E-39`）：
+完整写前提交闸拆成物理互补的机制组合（`E-39`）：
 
-1. **边界延迟暂扣与占位回执（[KAIROS](../../../src/papers/2610.18457-kairos/digest.md)，`admitted`）**：
+1. **任务级语义事务：本地影子态 + 外部发件箱 + 派生血缘校验（[Cordon](../../../src/papers/2606.17573-cordon-semantic-transactions/digest.md)，EuroSys 2027，`admitted`）**：
+   - 在工具分发边界插入事务管理器，把同一委派任务的意图、读锚点 `R`、结果对象 `O`、派生血缘图 `G`（显式追踪 `o_log → o_summary → e_slack` 等转换链，不依赖字面量正则）、可逆本地写删 `W/D`、待发外写 `E` 与作用域审批 `A` 绑成单一事务 `T`。
+   - **物理分治可逆与不可逆效应**：本地受管变更与沙盒命令 diff 落入 **Shadow-State Engine**（清单式隔离视图，提交时原子晋升，中止时中位 **`4.17ms`** 零残留回滚并恢复文件权限位，15/15 续跑通过 vs `git restore/reset` 残留 73 项 `0/15`）；不可逆外部效应一律入 **Effect Outbox** 携带 `idempotency_key` 与血缘句柄暂存，提交前按 9 条包含不变量（I1–I9）统一校验（45 个跨 6 域关联风险流提交前拦截 **`45/45`** vs 单点策略适配器 `14/45`），崩溃恢复通过两段提交清单保证已派发外写绝不无幂等证据重发（转审计/补偿态）。
+   - **边界**：仅覆盖受管且副作用可观测的工具，不支持的黑盒插件须记边界违例；用户态拷贝式影子层面向大仓须替换为 CoW/overlayfs；STX 控制面占去审批等待耗时 `22.2%–23.4%`，未开源复现。
+2. **边界延迟暂扣与占位回执（[KAIROS](../../../src/papers/2610.18457-kairos/digest.md)，`admitted`）**：
    - 将闭源 Agent 包裹在文件挂载层与出站 HTTP 代理之后（拦截工具、shell 与临时脚本的全部跨界效应，开销 `9.62ms/周期` FS、`1.15ms/请求` HTTP）。
-   - **三路分流**：明确 `Refuse` 规则硬拦截（Oracle 不可覆盖）→ 来源可精确溯源到可信域的效应直接 `Release`（占良性 `83%`/攻击环境常规操作 `72%`）→ 其余不可逆或来源不明的效应入 **`Hold` 暂扣区**并返回占位回执（stub/abort notice）令 Agent 投机续跑，待积累足量轨迹上下文后由有界 Oracle 批量释放或丢弃。
-2. **凭证隔离账本与四重提交谓词（[Guarded Commits](../../../src/papers/2610.00037-guarded-commits/digest.md)，`probation`）**：
+   - **三路分流**：明确 `Refuse` 规则硬拦截（Oracle 不可覆盖）→ 来源可精确溯源到可信域的效应直接 `Release`（占良性 `83%`/攻击环境常规操作 `72%`）→ 其余不可逆或来源不明的效应入 **`Hold` 暂扣区**并返回占位回执（stub/abort notice）令 Agent 投机续跑，待积累足量轨迹上下文后由有界 Oracle 批量释放或丢弃（注意并发 hold `≥2` 令实用率从 `90%→62%`，精确值追踪盲于派生/混淆外传）。
+3. **凭证隔离账本与四重提交谓词（[Guarded Commits](../../../src/papers/2610.00037-guarded-commits/digest.md)，`probation`）**：
    - **收回凭证**：彻底从 Agent 编排器环境变量剥夺写 API / PR 合并凭证，仅交由独立的 `Credential-Confined Commit Adapter` 保管。
    - **只追加账本绑定**：审批 UI 强制渲染内容寻址的不可变工件，决议写入带 `(ledger_prefix_hash, policy_version, artifact_hash, executed_gate_path_digest)` 的 `Resolution Record`，堵死批准后被悄悄偷换文档（TOCTOU）的漏洞；无强契约哈希与严格同键缓存禁止开启粗粒度旁路豁免。
-3. **存储层事务与同进程两阶段收据对照（`oxigraph` + `altk-evolve` 代码审计）**：
+4. **存储层事务与同进程两阶段收据对照（`oxigraph` + `altk-evolve` 代码审计）**：
    - `oxigraph::Store::start_transaction()`→`commit()` 保证存储级全有或全无，CLI `read_only` 提供物理读写分离，但不做策略授权；
    - `altk-evolve` 的 `PreparedWrites` 先经钩子与 `reconcile_decisions` 核验后签发 SHA-256 收据，在禁调 LLM 的 `transaction()` 内先跑 `_assert_authorized` 校验（防误调用，防不住同进程越权）。
 

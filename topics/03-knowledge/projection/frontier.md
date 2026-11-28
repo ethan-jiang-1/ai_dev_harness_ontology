@@ -28,5 +28,6 @@
 
 | 候选 | 为什么重要 | 状态 | 下一步 |
 |---|---|---|---|
+| [OaK: Toward Effective and Reliable LLM Agents via Dynamic Ontology (arXiv:2608.22974)](https://arxiv.org/abs/2608.22974) | 2026-08-24 动态构建与迭代精化任务本体并编译为可执行图推理函数（TravelPlanner / CRMArenaPro / ToolQA），与静态投影形成动态内核对照 | `signal`（NJU/NUIST 预印本，PDF 未公开代码仓、尚未见顶会接收，不进 `src/`） | 追踪公开代码发布或顶会录用后再审五门 |
 | 自动投影/同步 | 降维护成本 | 待扫描 | N2 |
 | 可追溯投影 | 兼得可用/审计 | 待扫描 | N3 |

@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # deliverables/AGENTS.md — 交付层抽取与品控门禁
@@ -28,7 +28,7 @@ updated: 2026-11-28
 
 ## 4. 改完 `deliverables/` 必做的四步收口
 
-1. **同步本份口径**：更新本份 `canonical` / `ledger` / `glossary` 与跨份统一的 `W` 表，确保跨页数字、A/B/C/gap 计数与 [state.md](../meta/status/state.md) 一致。
+1. **同步本份口径与反向核数**：更新本份 `canonical` / `ledger` / `glossary` 与跨份统一的 `W` 表，确保跨页数字、A/B/C/gap 计数与 [state.md](../meta/status/state.md) 一致；**凡新增或改写承重数字与 `probation` 标注，必回核 [evidence-anchors](../topics/evidence-anchors.md)（及对应 `digest.md §4`）防跨层抄错或漏标观察期**。
 2. **图件实渲验收**：确认本轮每张新增/改动 SVG 均已实渲目视复核并清除临时 PNG。
 3. **重大改版打分**：结构或主力章大改后，按 [质量评分卡](../meta/deliverables/quality.md) 评估并将报告落 `_workpapers/`。
 4. **门禁验证**：运行 `python3 meta/tools/check_repo.py`，达到 **Exit 0（0 errors / 0 warnings）** 方可收口。

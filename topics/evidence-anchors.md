@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 scope: evidence-anchors
 ---
 
@@ -246,10 +246,10 @@ scope: evidence-anchors
 
 ## E-39
 
-- **承重数/条件**：`KAIROS`（`admitted`，开源 `UzL-ITS/Kairos`）OS/HTTP 边界延迟提交使 AgentDojo GPT-4.1 `ASR` `47.0%→2.7%`（Banking/Workspace `0%`，`Ub 85.1%` / `U 69.5%` / `NRP 82.8` vs Progent `69.2`、CaMeL `37.9`）；禁用 hold 使 `Ub` 跌至 `42.7%`；AgentDyn GPT-4o `37.8%→1.7%`（**`1` hold `90%` → `>=2` holds `62%`**）；AutoDojo `52.4%→8.8%`；`83%` 良性/`72%` 攻击走确定性快路径（FS `9.62ms`/轮、HTTP `1.15ms`/req，token 开销 `+17.7%` 良性/`+33.6%` 攻击），明确不防编码混淆外传。`Guarded Commits`（`probation`）在 `999/999` 治理 DAG 与 `252,386/252,386` 含构件轨迹复算一致（`W-Tran` 门禁总体分歧 `10.6%`、条件 `42%–63%`，原生凭证明细 `0%`）。开源 `oxigraph`（`78734be`）提供单 writer ACID 事务、`altk-evolve`（`2c28547`，`probation`）提供 `PreparedWrites` SHA-256 摘要与 `reconcile_decisions` 和解。
-- **digest 节**：[KAIROS §4–§5](../src/papers/2610.18457-kairos/digest.md) · [Guarded Commits §4–§5](../src/papers/2610.00037-guarded-commits/digest.md) · [Oxigraph §3–§6](../src/open-source/oxigraph-oxigraph/digest.md) · [altk-evolve §3–§6](../src/open-source/agenttoolkit-altk-evolve/digest.md)
-- **不能证明**：抵抗任意加密/语义变形后的外传载荷；真实企业生产多并发写延迟分布。
-- **适用**：01 commit-gate；04 memory 落盘一致性；交付物 `#13`/`R9`（从 `C` 升为 `B 可试点`）。
+- **承重数/条件**：① `Cordon`（EuroSys 2027，`admitted`，4 机构，14.4 KLOC 运行时）任务级语义事务（派生血缘 + Shadow-State + Effect Outbox）在 45 个跨 6 域风险流上提交前拦下 `45/45`（单点适配器 `14/45`、明文 `0/45`），去审批等待均耗时 `-24.6%–27.9%`、token `-23.6%–28.4%`（STX 控制面占去等待耗时 `22.2%–23.4%`），本地确定性回滚中位 `4.17ms` / 残留差异 `0` / 续跑 `15/15`（vs `git restore/reset` 残留 73 项 `0/15`、`git reset+clean` `12/15`），`τ-bench` `90.0% vs 87.5%`、`Terminal-Bench` `100% vs 100%`；② `KAIROS`（`admitted`，开源 `UzL-ITS/Kairos`）OS/HTTP 边界延迟提交使 AgentDojo GPT-4.1 `ASR` `47.0%→2.7%`（Banking/Workspace `0%`，`Ub 85.1%` / `U 69.5%` / `NRP 82.8`）；禁用 hold 使 `Ub` 跌至 `42.7%`；AgentDyn GPT-4o `37.8%→1.7%`（**`1` hold `90%` → `>=2` holds `62%`**）；AutoDojo `52.4%→8.8%`；`83%` 良性/`72%` 攻击走确定性快路径（FS `9.62ms`/轮、HTTP `1.15ms`/req），明确不防编码混淆外传；③ `Guarded Commits`（`probation`）`999/999` DAG 与 `252,386/252,386` 含构件回放一致（`W-Tran` 总体分歧 `10.6%`、条件 `42%–63%`，原生凭证明细 `0%`）；开源 `oxigraph`（`78734be`）单 writer ACID、`altk-evolve`（`2c28547`，`probation`）`PreparedWrites` SHA-256 收据与 `reconcile_decisions` 和解。
+- **digest 节**：[Cordon §4–§5](../src/papers/2606.17573-cordon-semantic-transactions/digest.md#4-结果数字与条件) · [KAIROS §4–§5](../src/papers/2610.18457-kairos/digest.md) · [Guarded Commits §4–§5](../src/papers/2610.00037-guarded-commits/digest.md) · [Oxigraph §3–§6](../src/open-source/oxigraph-oxigraph/digest.md) · [altk-evolve §3–§6](../src/open-source/agenttoolkit-altk-evolve/digest.md)
+- **不能证明**：覆盖未受管黑盒插件或任意加密/隐写外传；超大 monorepo 全量拷贝影子层无延迟退化；真实企业生产多并发写延迟分布。
+- **适用**：01 commit-gate；04 memory 落盘一致性；交付物 `#13`/`R9`（双 `admitted` 锚巩固 `B 可试点`）。
 
 ## E-40
 
@@ -267,9 +267,9 @@ scope: evidence-anchors
 
 ## E-42
 
-- **承重数/条件**：① MartinFowler / Naresh Jain（`2026-10-13`, `admitted`, 10 Docker runs/arm × 178 验收项）：`GPT-6 Sol` 无护栏 `1.08M` tok / `~\$0.406` / `10/10` vs 加护栏 `11.33M` tok（**`10.5×`**）/ `~\$2.679`（`6.6×`）/ `10/10`；`GPT-6 Luna` 无护栏 `5.86M` tok / `~\$0.086` / `3/10` vs 加护栏 `22.93M` tok / `~\$0.273` / **`10/10`**（比无护栏 Sol 省 **`33%`**）；② Stripe Evals（`2026-11-19`, `admitted`, 69 场景 × 14 模型×Harness = 3,864 次运行，`stripe/forge`）：全代理均值标准分 **`78.1%`** vs 严格全过率 **`29.4%`**；挂 MCP 插件全线提分 `+2.7%`–`+7.9%`、过时参数 `7%→1.3%`、网搜 `-96%`、写测试行 `-40%`，但工具调用跨模型反向分化（`Fable 5.1` `+53%`、`Gemini 4 Argon` `+80%` 且费用 `\$1.64→\$3.86` vs `Gemini 3.8 Flash` `-26%`、`Fable 5.2` 费用 `\$5.76→\$5.35`）；③ IEEE SCAM 2026 `2606.15828`（`admitted`, 100 OSS 仓）：**`91/100`** 含异味，`Lint Leakage` `62`（93% 精确率）、`Context Bloat` `42`、`Skill Leakage` `35`、`Conflicting` `28`（57%）；④ `SWE-Explore` `2606.07297`（`admitted`, 848 issues / 203 仓 / 10 语言）：`HitFile 64.0–68.2%` vs `Rec_l 14.0–18.5%`，`CtxEff r=+0.950`，`α=50→75%` 跃升。
-- **digest 节**：[MartinFowler 卡](../src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md) · [Stripe Evals 卡](../src/engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md) · [AGENTS.md Smells §4](../src/papers/2606.15828-agents-md-smells/digest.md#4-结果数字与条件) · [SWE-Explore §4](../src/papers/2606.07297-swe-explore/digest.md#4-结果数字与条件)
-- **不能证明**：棕地遗留仓先期契约改造成本；Stripe 静态规格打分等同运行时执行正确；OWL 本体增益。
+- **承重数/条件**：① MartinFowler / Naresh Jain（`2026-10-13`, `admitted`, 10 Docker runs/arm × 178 验收项）：`GPT-6 Sol` 无护栏 `1.08M` tok / `~\$0.406` / `10/10` vs 加护栏 `11.33M` tok（**`10.5×`**）/ `~\$2.679`（`6.6×`）/ `10/10`；`GPT-6 Luna` 无护栏 `5.86M` tok / `~\$0.086` / `3/10` vs 加护栏 `22.93M` tok / `~\$0.273` / **`10/10`**（比无护栏 Sol 省 **`33%`**）；② `2609.20804`（`probation`，4 机构，SWE-Bench 500 题 + Terminal-Bench 89 题 × 4 模型 × 176 设置）：托管上下文相对 T0 增益随 32k→128k 由 `+35.7pp` 缩至 `+2.7pp`（同步 T0 爆窗 `78.7%→8.7%`），`T4` 7/8 面板成本最低，无损召回 `recall_event` 在 `56.3%` 设置零调用（T2 vs T1 `-0.36pp`）；规划在 30B 提 SWE `+11.6pp`（未编辑中止 `68.6%→27.8%`）而在 550B/Mistral 省 SWE 费 `30%`/`32%`；动作空间在 30B 预定义工具 `+15.0pp`，550B `bash-only` 反胜 `+3.6pp`/省费 `53%`，Mistral SWE 需工具 `+23.2pp` 而 TB 偏 `bash-only` `+6.7pp`；③ Stripe Evals（`2026-11-19`, `admitted`, 69 场景 × 14 模型×Harness = 3,864 次运行，`stripe/forge`）：全代理均值标准分 **`78.1%`** vs 严格全过率 **`29.4%`**；挂 MCP 插件全线提分 `+2.7%`–`+7.9%`、过时参数 `7%→1.3%`、网搜 `-96%`、写测试行 `-40%`，但工具调用跨模型反向分化（`Fable 5.1` `+53%`、`Gemini 4 Argon` `+80%` 且费用 `\$1.64→\$3.86` vs `Gemini 3.8 Flash` `-26%`、`Fable 5.2` 费用 `\$5.76→\$5.35`）；④ IEEE SCAM 2026 `2606.15828`（`admitted`, 100 OSS 仓）：**`91/100`** 含异味，`Lint Leakage` `62`（93% 精确率）、`Context Bloat` `42`、`Skill Leakage` `35`、`Conflicting` `28`（57%）；⑤ `SWE-Explore` `2606.07297`（`admitted`, 848 issues / 203 仓 / 10 语言）：`HitFile 64.0–68.2%` vs `Rec_l 14.0–18.5%`，`CtxEff r=+0.950`，`α=50→75%` 跃升。
+- **digest 节**：[MartinFowler 卡](../src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md) · [Harness Design §4](../src/papers/2609.20804-harness-design-coding-agents/digest.md#4-结果数字与条件) · [Stripe Evals 卡](../src/engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md) · [AGENTS.md Smells §4](../src/papers/2606.15828-agents-md-smells/digest.md#4-结果数字与条件) · [SWE-Explore §4](../src/papers/2606.07297-swe-explore/digest.md#4-结果数字与条件)
+- **不能证明**：棕地遗留仓先期契约改造成本；闭源前沿模型上的精确部件交叉点（`2609.20804` 仅开源单 run）；Stripe 静态规格打分等同运行时执行正确；OWL 本体增益。
 - **适用**：01 boundaries/economics；02 R1/R2/evaluation；03 measurement & context；06 feasibility。
 
 ## E-43

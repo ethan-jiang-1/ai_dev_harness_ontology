@@ -2,7 +2,7 @@
 
 > `G` = gap（还没站住的判断）；`N` = next（下一步看什么）。稳定判断回 [findings](./findings.md)。
 >
-> **2026-11-12 对账注**：本页原定锚 POLAR（2610.08082）、Same Operation（2610.16838）、What Can Be Enforced（2607.22868）均已未过准入门移出（[审计](../../../meta/audits/2026-11-11-source-purge.md)）；CASEL（2610.36570）当前为 `probation`。下表 G1–G3/N1–N2 中的 POLAR 线索仅作历史方向参考，新源按 [01 frontier](../frontier.md) 五门重找。
+> **2026-11-29 对账注**：本页原定锚 POLAR（2610.08082）、Same Operation（2610.16838）、What Can Be Enforced（2607.22868）已于 2026-11-11 移出（[审计](../../../meta/audits/2026-11-11-source-purge.md)）；CASEL（2610.36570）亦已于 2026-11-28 审计移出（[质量审计](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)）。下表 G1–G3/N1–N2 中的 POLAR/CASEL 线索仅作历史方向参考，新源按 [01 frontier](../frontier.md) 五门重找。
 
 ## 未发现（G）
 
@@ -33,6 +33,7 @@
 
 | 候选 | 为什么重要 | 状态 | 下一步 |
 |---|---|---|---|
+| [Can You Undo It? Reversibility Classes (arXiv:2611.22075)](https://arxiv.org/abs/2611.22075) | 2026-11-17 提出 R0–R4 声明式可逆性分级契约，覆盖 20 个 MCP Server / 536 工具与 2,158 次运行实测，直击 `W-03` 可逆性空缺且披露 Git merge-state 恢复例外 | `signal`（单创业公司 Two Much Labs 2 作者，无 I1–I3，不进 `src/`） | 追踪顶会接收、独立评估或外部 MCP 生态采用后再过五门 |
 | POLAR 后续 / 动态门 | 可能解决强模型回退 | 待扫描 | N2 |
 | CASEL 部署版 | γ_m/审批成本的实测 | 待扫描 | N3 |
 | Saga/事务补偿线 | 复合可逆性 | 待扫描 | G2 |

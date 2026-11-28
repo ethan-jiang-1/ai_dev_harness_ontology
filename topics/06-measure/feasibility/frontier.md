@@ -64,15 +64,16 @@
 | CAI `p_min`/`c`/`Q`、miss 敏感度、φ 抽样 100→400、3× 时延（仅 7 题） | 吸收 | [mechanism §三个可算的盈亏平衡](./mechanism.md#三个可算的盈亏平衡)、§实施与客户价值 |
 | `[已移出]` POLAR 人日（Layer A 2–5、Layer B 1–2 人周）、φ/τ 账本字段、false-veto stop | 历史记录（源已移出） | [mechanism §组织/成本](./mechanism.md#组织成本)、[§数据/接口](./mechanism.md#数据接口)、§stop condition |
 | `[已移出]` POLAR Layer A/B schema、DecisionPolicy 接口、反向搜索参数 | 不重复 | 控制器细节归 [01/action-gate](../../01-constraint/action-gate/mechanism.md)（源已移出） |
-| CASEL E4 单位经济学、NPV 决策线 | 吸收 | [mechanism §单位经济学](./mechanism.md#单位经济学e4把单价代进公式)、[findings F5](./findings.md) |
-| CASEL 校准协议（Eq(5) 40k/160k、disjoint、one record/trajectory、κ≥0.6） | 吸收 | [mechanism §数据/接口](./mechanism.md#数据接口)、[findings F6](./findings.md) |
-| CASEL γ CI stop（±3pp、只上静态 gate、AUC 未显著更低） | 吸收 | [mechanism §stop condition](./mechanism.md#stop-condition) |
-| CASEL `c_base` 锚点、动作混合 58/28/14、approve `ĉ≥0.55` | 不重复 | 控制器参数已由 [01/action-gate](../../01-constraint/action-gate/mechanism.md) 吸收；本页只在账本与分母敏感性里用到动作混合 |
+| `[已移出]` CASEL E4 单位经济学、NPV 决策线 | 历史记录（源已于 2026-11-28 移出） | [mechanism §单位经济学](./mechanism.md#单位经济学e4把单价代进公式)（仅保留建模公式，撤回模拟锚） |
+| `[已移出]` CASEL 校准协议（Eq(5) 40k/160k、disjoint、one record/trajectory、κ≥0.6） | 历史记录（源已移出） | [mechanism §数据/接口](./mechanism.md#数据接口) |
+| `[已移出]` CASEL γ CI stop（±3pp、只上静态 gate、AUC 未显著更低） | 历史记录（源已移出） | [mechanism §stop condition](./mechanism.md#stop-condition) |
+| `[已移出]` CASEL `c_base` 锚点、动作混合 58/28/14、approve `ĉ≥0.55` | 历史记录（源已移出） | 不再作现役定锚 |
 | CAI 工具 schema、topN=20/k=100/anchor 20 | 不适用 | 检索参数归 [03/compilation](../../03-knowledge/compilation/mechanism.md) |
 
 ## 候选队列
 
 | 候选 | 为什么重要 | 状态 | 下一步 |
 |---|---|---|---|
+| [A Deterministic Control Plane for LLM Coding Agents (arXiv:2606.26924)](https://arxiv.org/abs/2606.26924) | 10,008 个公开 GitHub 仓编码代理配置治理普查 + SHA-256 锁文件控制面提案（Zenodo 数据集） | `signal`（单作者 Padmaraj Madatha / Happiest Minds，无 I1–I3，不进 `src/`） | 追踪顶会录用或外部采用后再审准入 |
 | 部署测量协议 | 补治理回报 | 待扫描 | N1 |
 | false-veto 标注 | 护栏隐性成本 | 待扫描 | N2 |

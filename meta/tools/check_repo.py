@@ -417,6 +417,58 @@ def main() -> int:
                 if standing and standing not in {"normative", "informative"}:
                     errors.append(f"invalid standing {standing!r}: {rel(cpath)}")
 
+    # 6d. src/manifest.md & src/README.md lane/total counts agree with filesystem (zero-drift SSOT)
+    lane_actual = {
+        "papers/": len(paper_dirs),
+        "open-source/": len(oss_projects),
+    }
+    for lane_rel in MATERIAL_LANES:
+        lane_abs = os.path.join(ROOT, lane_rel.rstrip("/"))
+        lane_key = lane_rel.split("/", 1)[1]
+        lane_actual[lane_key] = (
+            sum(
+                1 for _, _, fs in os.walk(lane_abs)
+                for f in fs if f.endswith(".card.md")
+            )
+            if os.path.isdir(lane_abs)
+            else 0
+        )
+    actual_mat_cards = sum(lane_actual[k] for k in ("standards/", "production/", "engineering/", "conferences/"))
+    actual_src_total = sum(lane_actual.values())
+
+    src_manifest_path = os.path.join(ROOT, "src/manifest.md")
+    if src_manifest_path in texts:
+        sm_txt = texts[src_manifest_path]
+        for lkey, expected_n in lane_actual.items():
+            m_row = re.search(rf"^\|\s*`{re.escape(lkey)}`\s*\|\s*(\d+)\s*\|", sm_txt, re.M)
+            if not m_row:
+                errors.append(f"src/manifest.md missing lane row for `{lkey}`")
+            elif int(m_row.group(1)) != expected_n:
+                errors.append(f"src/manifest.md `{lkey}` count {m_row.group(1)} != actual {expected_n}")
+        m_tot = re.search(r"6\s*条\s*lane\s*/\s*(\d+)\s*份在库材料", sm_txt)
+        if not m_tot:
+            warnings.append("src/manifest.md missing '6 条 lane / <N> 份在库材料' total")
+        elif int(m_tot.group(1)) != actual_src_total:
+            errors.append(f"src/manifest.md total {m_tot.group(1)} != actual {actual_src_total}")
+        m_mat_sec = re.search(r"## 2\. 四条材料卡 Lane 逐项台账（(\d+)\s*张", sm_txt)
+        if m_mat_sec and int(m_mat_sec.group(1)) != actual_mat_cards:
+            errors.append(f"src/manifest.md §2 header count {m_mat_sec.group(1)} != actual {actual_mat_cards}")
+        mat_rows = re.findall(r"^\|\s*`(?:standards|production|engineering|conferences)`\s*\|", sm_txt, re.M)
+        if len(mat_rows) != actual_mat_cards:
+            errors.append(f"src/manifest.md §2 table rows {len(mat_rows)} != actual {actual_mat_cards}")
+
+    src_readme_path = os.path.join(ROOT, "src/README.md")
+    if src_readme_path in texts:
+        sr_txt = re.sub(r"[*`]", "", texts[src_readme_path])
+        m_sr = re.search(r"(\d+)\s*篇论文\s*\+\s*(\d+)\s*开源\s*\+\s*(\d+)\s*材料卡（(\d+)\s*份）", sr_txt)
+        if m_sr:
+            sr_p, sr_o, sr_m, sr_t = map(int, m_sr.groups())
+            if (sr_p, sr_o, sr_m, sr_t) != (len(paper_dirs), len(oss_projects), actual_mat_cards, actual_src_total):
+                errors.append(
+                    f"src/README.md summary counts ({sr_p}+{sr_o}+{sr_m}={sr_t}) != actual "
+                    f"({len(paper_dirs)}+{len(oss_projects)}+{actual_mat_cards}={actual_src_total})"
+                )
+
     # 7. conclusion level counts (section based; rows do not repeat the level)
     counts = Counter()
     section = None
@@ -578,6 +630,7 @@ def main() -> int:
     excl_path = os.path.join(ROOT, "meta/rules/excluded-sources.md")
     excl_ids: set[str] = set()
     excl_name_res: list[tuple[str, re.Pattern[str]]] = []
+    excl_live_contradiction_res: list[tuple[str, re.Pattern[str]]] = []
     if os.path.exists(excl_path):
         excl_txt = open(excl_path, encoding="utf-8").read()
         excl_ids = set(re.findall(r"^\|\s*(\d{4}\.\d{4,5})\b", excl_txt, re.M))
@@ -585,11 +638,31 @@ def main() -> int:
             pid = pdir.split("-", 1)[0]
             if pid in excl_ids:
                 errors.append(f"blacklisted paper dir present in src/papers/: {pdir}")
+        seen_excl_names: set[str] = set()
+        for m_p in re.finditer(r"^\|\s*\d{4}\.\d{4,5}\s+([^|]+?)\s*\|", excl_txt, re.M):
+            nm = m_p.group(1).strip()
+            if (nm == "Ontology Catch" or (" " not in nm and len(nm) >= 4)) and nm not in seen_excl_names:
+                seen_excl_names.add(nm)
+                excl_name_res.append((nm, re.compile(rf"(?<![A-Za-z0-9_-]){re.escape(nm)}(?![A-Za-z0-9_-])")))
+        for m_o in re.finditer(r"^\|\s*[A-Za-z0-9_-]+/([A-Za-z0-9_-]+)\s*\|", excl_txt, re.M):
+            slug = m_o.group(1).strip()
+            if slug and slug not in seen_excl_names:
+                seen_excl_names.add(slug)
+                excl_name_res.append((slug, re.compile(rf"(?<![A-Za-z0-9_-]){re.escape(slug)}(?![A-Za-z0-9_-])")))
         for raw_nm in ("Kirrane 2020", "老刘说NLP"):
-            if raw_nm in excl_txt:
+            if raw_nm in excl_txt and raw_nm not in seen_excl_names:
+                seen_excl_names.add(raw_nm)
                 excl_name_res.append((raw_nm, re.compile(re.escape(raw_nm))))
-        if re.search(r"^\|\s*ALCE\s*\|", excl_txt, re.M):
+        if re.search(r"^\|\s*ALCE\s*\|", excl_txt, re.M) and "ALCE" not in seen_excl_names:
+            seen_excl_names.add("ALCE")
             excl_name_res.append(("ALCE", re.compile(r"\bALCE\b")))
+        for nm, _ in excl_name_res:
+            pat = re.compile(
+                rf"(?<![A-Za-z0-9_-]){re.escape(nm)}(?:（[^）]{{0,24}}）|\([^)]{{0,24}}\))?"
+                rf"\s*(?:当前为|目前为|仍为|处于)\s*`?(?:probation|admitted)`?"
+                rf"|^\|\s*{re.escape(nm)}[^|]*\|\s*吸收\s*\|"
+            )
+            excl_live_contradiction_res.append((nm, pat))
 
     for path, text in texts.items():
         name = rel(path)
@@ -606,7 +679,7 @@ def main() -> int:
                 errors.append(f"dead src backtick path `{raw_target}` in {name}")
 
     caveat_re = re.compile(
-        r"已撤回|撤回|withdrawn|作历史|历史|W-\d|移出|待新源|不再作|停用|停摆|不可用|降为|原锚|原\s*E-|原\s*O-|重找|清除|淘汰|黑名单|tombstone|excluded|未过"
+        r"已撤回|撤回|withdrawn|作历史|历史|W-\d|移出|待新源|不再作|停用|停摆|不可用|降为|原锚|原\s*E-|原\s*O-|重找|清除|淘汰|清退|已剔除|黑名单|tombstone|excluded|未过"
     )
     withdrawn_l = set()
     for path, text in texts.items():
@@ -680,6 +753,9 @@ def main() -> int:
                     for nm, nre in excl_name_res:
                         if nre.search(line) and not caveat_re.search(line):
                             errors.append(f"uncaveated blacklisted source {nm!r} in {name}:{lineno}")
+                for nm, lre in excl_live_contradiction_res:
+                    if lre.search(line):
+                        errors.append(f"blacklisted source {nm!r} marked as live/absorbed in {name}:{lineno}")
 
     # 11. SVG XML validity, broken/orphan refs, and staleness (ADR 0005 read-only)
     deliv_root = os.path.join(ROOT, "deliverables")

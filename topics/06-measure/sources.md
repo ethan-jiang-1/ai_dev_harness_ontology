@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 06 测量派 · 证据源
@@ -22,3 +22,4 @@ updated: 2026-11-28
 | [SWE-Explore digest](../../src/papers/2606.07297-swe-explore/digest.md) | paper + public bench | 精读 | metrics；06-L26 / E-42 | [card](../../src/papers/2606.07297-swe-explore/card.md)；848 issues / 203 仓 / 10 语言；`CtxEff r=+0.950`、文件命中 vs 行召回断层 |
 | [MartinFowler Harness ROI 卡](../../src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md) | engineering (`admitted`) | 精读 | feasibility；06-L27 / E-42 | MartinFowler.com / Naresh Jain（2026-10-13，含全文快照）；10 Docker runs/arm × 178 验收项，前沿模型 10.5× token 零增量 vs 低价模型 3/10→10/10 |
 | [Stripe Evals 卡](../../src/engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md) | engineering (`admitted`) | 精读 | metrics / feasibility；06-L28 / E-42 | Stripe Engineering（2026-11-19，含全文快照 + `stripe/forge`）；69 场景 × 14 模型×Harness（3,864 runs）：均值 78.1% vs 严格全过 29.4%、MCP 插件全线提分但跨模型调用分化 +80% vs -26% |
+| [Harness Design for Coding Agents digest](../../src/papers/2609.20804-harness-design-coding-agents/digest.md) | preprint (`probation`) | 精读 | feasibility / metrics；06-L29 / E-42 | [card](../../src/papers/2609.20804-harness-design-coding-agents/card.md)；UMass/Emory/UNCC/Zoom 4 机构 176 组受控消融（SWE-Bench 500 题 + Terminal-Bench 89 题 × 4 模型）：防爆窗增益衰减、可逆召回 56.3% 零调用、规划强弱翻转、bash-only 能力×任务交叉 |

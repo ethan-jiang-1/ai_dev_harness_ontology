@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # src：来源层（六条认知分流 lane，总账见 `manifest.md`）
@@ -27,12 +27,12 @@ updated: 2026-11-28
 - **完成信号**：Agent 不读原文，就能从 digest/材料卡取用一条事实/锚点/条件。
 - **边界**：不追求“好读”，追求“可取用”；面向人的重述是 `deliverables/` 的事。
 
-> `standards/`、`production/`、`engineering/`、`conferences/` 四条材料卡 lane 统一采用「原文快照 + `<stem>.card.md` 完整消化」结构，不另建 `digest.md`；每条 lane 均设独立 `README.md` 声明准入门槛与红牌规则，全仓 65 份材料统一索引见 [`src/manifest.md`](./manifest.md)。
+> `standards/`、`production/`、`engineering/`、`conferences/` 四条材料卡 lane 统一采用「原文快照 + `<stem>.card.md` 完整消化」结构，不另建 `digest.md`；每条 lane 均设独立 `README.md` 声明准入门槛与红牌规则，全仓 67 份材料统一索引见 [`src/manifest.md`](./manifest.md)。
 
 ```
 src/
-├── manifest.md                       # 全仓 6 条 lane 唯一全局索引（65 份在库材料）
-├── papers/                           # 1. arXiv 论文（26 篇：17 admitted + 9 probation）
+├── manifest.md                       # 全仓 6 条 lane 唯一全局索引（67 份在库材料）
+├── papers/                           # 1. arXiv 论文（28 篇：18 admitted + 10 probation）
 │   ├── manifest.md                   # 论文细账
 │   └── {arxiv_id}-{slug}/            # PDF + paper.md + card.md + digest.md + figures/
 ├── open-source/                      # 2. 开源项目（17 项：16 admitted + 1 probation）
@@ -216,7 +216,7 @@ open-source/{org}-{repo}/
 
 | 材料 | 卡 / 消化 | 阅读 / 来源 | 已喂到 |
 |---|---|---|---|
-| 26 篇过门论文（17 admitted + 9 probation） | 各目录 `card.md` / `digest.md` | 精读/L2/L1 见各卡；probation 已于 2026-11-28 复核 | 01/02/03/04/05/06 派页与 E 表 |
+| 28 篇过门论文（18 admitted + 10 probation） | 各目录 `card.md` / `digest.md` | 精读/L2/L1 见各卡；2026-11-29 增补 `2606.17573`（Cordon）与 `2609.20804`（Harness Design） | 01/02/03/04/05/06 派页与 E 表 |
 | MartinFowler / Naresh Jain · Are Harnesses Worth the Cost?（2026-10-13） | [card](./engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md) | 精读 / 原文完整快照 | 06/feasibility、01/02 与 **`E-42`**（§4.4.4 实战 KOL） |
 | Anthropic Engineering / Lance Martin · Components of Agent Memory（2026-11-06） | [card](./engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md) | 精读 / 原文完整快照 | 04/memory、03/knowledge 与 **`E-43`**（§4.4.4 实战团体） |
 | Stripe Engineering · Stripe Integration Evals（2026-11-19，含开源 `stripe/forge`） | [card](./engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md) | 精读 / 原文完整快照 | 06/feasibility、01/02/03 与 **`E-42`**（§4.4.4 实战团体） |
@@ -245,12 +245,12 @@ open-source/{org}-{repo}/
 | 开源项目 | 状态与进度见 [open-source/README](./open-source/README.md) | 17 个已消化（本轮移除 `open-ontologies`，补入 `fluree/db` 闭合读路径双实现） | `topics/01-constraint`、`02-judgment`、`03-knowledge`、`04-state`、`05-produce`、`06-measure` |
 
 > 论文按篇记；开源按项目记在 `open-source/README`；其余四条材料卡 lane 统一索引见 [src/manifest.md](./manifest.md)。**一处明细，一处总账（总计数见 [state.md](../meta/status/state.md)）。**
-> 2026-11-28 审计清退 2 篇违规论文 + 1 开源项目，定向补入 3 篇高信噪比论文 + 3 张一线工程实证卡 + `fluree/db`，并按 [ADR 0018](../adr/0018-src-epistemic-lanes.md) 拆分为 6 条 lane，全仓现行 **26 篇论文 + 17 开源 + 22 材料卡（65 份）**。
+> 2026-11-28 审计清退 2 篇违规论文 + 1 开源项目并按 [ADR 0018](../adr/0018-src-epistemic-lanes.md) 拆分为 6 条 lane；2026-11-29 工作流验证再增补 `2606.17573`（Cordon，EuroSys '27）与 `2609.20804`（Harness Design，probation），全仓现行 **28 篇论文 + 17 开源 + 22 材料卡（67 份）**。
 
 ## 7. 已知缺口
 
 - **持续维护被删源的长尾引用。** 20 篇论文 + 1 开源 + 3 个旧网页已移出，新增/修改引用前必查 [黑名单](../meta/rules/excluded-sources.md)。
-- 在库过门论文中仍有 **9 篇 arXiv + 2 篇 EMNLP/ACL + 2 张生产卡 + 1 开源** 处于 `probation`（`2026-11-28` 已全量复核）；试用期满未获第二独立信号则移出。
+- 在库过门论文中仍有 **10 篇 arXiv + 2 篇 EMNLP/ACL + 2 张生产卡 + 1 开源** 处于 `probation`（前批于 `2026-11-28` 复核，2026-11-29 新增 `2609.20804`）；试用期满未获第二独立信号则移出。
 - 10 条 E 已撤回（E-02/03/04/06/10/11/13/15/16/26），E-19 降为 `推测`；`E-33..E-43` 已建锚。
 - 部署层 TCO / 人月核算与生产级独立失败复盘仍缺公开账本。
 - `quality` 是粗分，不是同行评审结论；引用时仍看证据等级。

@@ -26,11 +26,13 @@
 | 2026-11-11 | sparql-guard / holosdb（EXP-001） | 第二/第三执行点成形；sparql-guard 76/76 tests 复跑通过；仍无泄漏率 | F8 入档；不建卡，等评测 |
 | 2026-11-11 | sparql-guard 10 用例（EXP-002） | 7 pass、1 alias leak、0 false-block；trustgraph/holosdb 未跑同协议 | 协议可执行；下一步补两列 |
 | 2026-11-14 | KAIROS + Guarded Commits + Oxigraph + altk-evolve 补强 | 补齐系统边界延迟暂扣（F9）、凭证隔离账本（F10）与事务/收据源码对照（F11）；写路径从空白升级为实证+机制 | F9–F11 入档；转追活体联调与编码混淆污点 |
+| 2026-11-29 | Cordon (`2606.17573`, EuroSys '27) + Janus (`2609.38266`) 扫描 | Cordon 过五门（I1+I2）入库并补齐任务级语义事务/影子回滚/派生血缘；Janus 为单作者预印本仅记 `signal` | Cordon 升 `01-L30 / E-39`；继续追 Cordon 开源复现与大仓 CoW 并发压测 |
 
 ## 候选队列
 
 | 候选 | 为什么重要 | 状态 | 下一步 |
 |---|---|---|---|
+| [Janus: Evidence-Before-Effect Sagas (arXiv:2609.38266)](https://arxiv.org/abs/2609.38266) | 提出签名哈希链「证据先于效应」Saga 与离线可验证来源日志（2026-09-29） | `signal`（单作者 Mustafa Arslan，无 I1–I3，不进 `src/`） | 等顶会接收或独立采用后再审准入 |
 | 实现版 commit gate | 从概念到 false-defer | 待扫描 | N1 |
 | trustgraph 读路径策略引擎 | 授权判据的独立执行者；不是 commit gate | 已核（代码） | 验证 fail-open 与对象方向 |
 | 冲突降级语义 | 域差异 | 待扫描 | N2 |

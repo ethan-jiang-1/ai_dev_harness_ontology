@@ -1,7 +1,7 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 section: boundaries
 evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-17, E-18, E-20, E-21, E-22, E-23, E-24, E-33, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, E-42, E-43, C-03]  # E-02/03/04/13/15/16 withdrawn
 ---
@@ -25,7 +25,7 @@ evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-17, E-18, E-20, E-21, E-22, E-2
 | N06 | 有引擎就能拦 | trustgraph fail-open、只删 subject；fluree/db 强绑专用账本缺代理压测；pySHACL/TopQuadrant 空靶默过；semantica 校验时 `inference="none"`；ontop 重写不是 gate；`cognee strict` 不验边与公理 | 端到端低耦合 fail-closed 且含写授权实测 | O-R06 | E-20 / E-23 / E-36 |
 | N07 | 有标签就能做访问控制 | 标签层（Glyph）/策略层（OPA/OpenFGA 无领域本体）/执行层（trustgraph post-filter + fluree/db 图内策略 + sparql-llm VoID 路由）不能互推；读路径 ≠ 写授权 | 端到端策略+执行验证 | O-R07 | E-21 / E-22 / E-23 / E-24 |
 | N08 | 平均 −38% 可上线 | −38% = 43%×−91% + 57%×+1.9%；p_h=43% 是反推；时延 3× 只在 7 题上测 | 实测 p_h 与 43% 差 >10pp 且平均收益翻转 | O-R08 | E-08 / E-14 |
-| N09 | 重型护栏对所有模型都划算 / 均值高即能上生产 | 强模型套重型护栏耗 10.5× token 零增量（弱模型 3/10→10/10）；Stripe Evals 3,864 次运行均分 78.1% 但严苛全过仅 29.4%（原 CASEL E-15 / O-R09 已撤回见 W-09） | 前沿模型在重护栏下展现低开销净增且均值贴近严苛通过率 | O-R18 | E-42（E-15 withdrawn） |
+| N09 | 重型护栏、可逆召回或统一脚手架对所有模型都划算 / 均值高即能上生产 | 强模型套重型护栏耗 10.5× token 零增量（弱模型 3/10→10/10）；176 组受控消融（`2609.20804`，`probation`）示无损召回 56.3% 零调用（-0.36pp）、550B 规划仅省 30% 验证费且 bash-only 反胜满工具省 53%；Stripe Evals 3,864 次运行均分 78.1% 但严苛全过仅 29.4%（原 CASEL E-15 / O-R09 已撤回见 W-09） | 前沿模型在重护栏/可逆召回下展现低开销净增且均值贴近严苛通过率 | O-R18 / O-R20 | E-42（E-15 withdrawn） |
 | N10 | 不用别名记忆也能靠 ID 对齐 | 相对保留规范 ID 与语义回退的 `no-alias` 基线，加 alias memory 仍带来末期 CMR +7.8–12.1pp、人工审计 CMR +9.0–16.5pp（重连召回 +22.5–29.0pp）；纯 LLM-Norm 差 2.3–3.7× | 无 alias 对照显示同等 CMR 与召回 | O-R10 | E-05 |
 | N11 | SLB 可靠提示词消除 | cautionary prompts 只减约 1/4；placeholders 减 SLB token 97% 而准确率 +2.6；85% traces/24% tokens | prompt 使 SLB 降至 <5% 且不损准确率 | O-R11 | E-09 |
 | N12 | reward/内生拒绝可保工具安全 | 原 E-04 撤回（W-03）；E-35 证实对话可拒请求挂工具后仍以 9.8%–65.7% 越权，权重强拦在清零前先毁 82%–90% 良性调用，须靠外部确定性策略与因果配对监控 | 域内 mis-false-block + harm 前沿重测 | O-R12 | E-34 / E-35（E-04 withdrawn） |
@@ -44,15 +44,15 @@ evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-17, E-18, E-20, E-21, E-22, E-2
 | B2 | **E-01 的 ontology 是 `not measured`。** 不能写「本体无增益」；它测的是摘要树/大纲/wiki/实体图 | context；C-04 | 同一实验把 ontology 作为被测变量；或跨 harness 复现 |
 | B3 | **原 E-04 撤回（W-03）；现役 E-34/E-40 亦有硬盲区。** MFOTL 对 R-Judge 语义欺诈仅覆 23.6%、StepSafe 全程漏检 10.9%、SafeMCP 为仿真学习型世界模型 | action；M1/M3 | 同轨迹端到端联合测串联延迟、语义欺诈与误拦前沿 |
 | B4 | **原 E-13 撤回（W-03）；模型能力分化仅在供给侧有新证（E-36）。** Same Context（`probation`）显示静态说明书反噬强模型，但动作闸跨模型能力斜率仍缺新源 | action / context | 更多模型-域点复测动作闸与供给侧能力梯度 |
-| B5 | **E-12 已获数据库逻辑重构第二独立域佐证（+11.6–28.6pp），但工业侧仍为单工厂 9 任务（`probation`）。** 排序非普适；深度本体未测；`0.777→0.685` 是 element score 非准确率 | context；P1b/P1c | 跨域复现；答案不在文本里的任务；深度结构对照 |
-| B6 | **E-42 是非本体编码代理一线工程实测（原 E-15 CASEL 模拟已撤回，W-09）。** 揭示模型层级 ROI 反转与均值 vs 严苛通过率悬崖，但非本体增益，且 Stripe Evals 不含沙箱真执行校验 | action / measurement；M4 | 沙箱真执行版实测；带本体变量的对照；真实审批疲劳数据 |
+| B5 | **E-12 已获数据库逻辑重构第二独立域佐证（`2606.03145`，`probation`，全组合最高 +4.2pp、单算子偶发 -0.1/-0.8pp），工业侧仍为单工厂 9 任务（`probation`）。** 排序非普适；深度本体未测；`0.777→0.685` 是 element score 非准确率 | context；P1b/P1c | 跨域复现；答案不在文本里的任务；深度结构对照 |
+| B6 | **E-42 是非本体编码代理一线工程与部件消融实测（原 E-15 CASEL 模拟已撤回，W-09）。** 揭示模型层级 ROI 反转、176 组部件角色翻转（`2609.20804`，`probation` 单 run）与均值 vs 严苛通过率悬崖，但非本体增益，且 Stripe Evals 不含沙箱真执行校验 | action / measurement；M4 | 闭源多 run 部件复测；沙箱真执行版实测；带本体变量的对照；真实审批疲劳数据 |
 | B7 | **E-16 撤回（W-04）；推理期条件验证仍为空白。** 尚无过门活跃实证 | reasoning（谱外） | 新源 + 真实工厂或百条带前提决策三值实测 |
 | B8 | **全仓 17 个活跃开源项目（核心对照表列 14 项 + 3 项底座参照）均为固定 commit 只读源码核查（除早期 4 项附单测外未联网跑全套测试）。** 不是效应量；不能证明「形态改变行为」 | execution-forms；checker / commit | 跑测试/对照；更多实现；同本体换形态消融 |
 | B9 | **E-38 闭合 W-01 但仍带双边界。** 双开源 SHACL 引擎同现空靶默过与 `DASH.FailureResult` 漏算；语义侧 `HRKG-HD`（1+5 采样）、`NL2SHACL-Bench` 与 `2609.12002`（裁判放水 `r=0.83–0.98`）均处 `probation` | checker；M4 | 开源引擎修复空靶默认行为 + 真实域 200 题误报/漏检实测 |
 | B10 | **E-37 闭合 W-02 但限于表格分析与旁路告警。** `VeriGraph` 仅测 4 表格基准；`GraphRail`（`probation`）直连 ReAct 重生成反降 3.0pp | evidence | 开放长文域复现 + 受控重生成净增益实证 |
 | B11 | **E-05 是专有数据、3 period。** 未匹配 ≠ 关系结束；无年度周期；`no-alias` 基线仍含规范 ID 回退 | memory | 跨域/跨年；公开数据复现；false merge 传播测量 |
 | B12 | **E-17 是文本 only、需训练信号。** 跨模态未测；reasoning state 不可形式验证 | memory | 跨模态；无训练信号的 state；形式审计 |
-| B13 | **commit 写路径已入受控试点（E-39），但远非通用无条件落地。** `KAIROS` 在 AgentDyn（GPT-4o）并发 hold `≥2` 时实用率从 90% 跌至 62% 且盲于混淆外传；`altk-evolve`（`probation`）同进程 `_authorize` 可绕过；生产级 false-defer 长期统计仍空白 | commit | 生产持久化流 false-defer 实测 + 并发依赖重排 + 防混淆外传验证 |
+| B13 | **commit 写路径已入受控试点（E-39），但远非通用无条件落地。** `Cordon`（EuroSys '27）虽以任务级语义事务达 45/45 跨步拦截与 4.17ms 零残留本地回滚，但未开源且仅覆受管可观测工具（大仓拷贝影子层须换 CoW）；`KAIROS` 在 AgentDyn（GPT-4o）并发 hold `≥2` 时实用率从 90% 跌至 62% 且盲于混淆外传；`altk-evolve`（`probation`）同进程 `_authorize` 可绕过；生产级 false-defer 长期统计仍空白 | commit | 开源复现 + 大仓 CoW 并发压测 + 生产持久化流 false-defer 实测 + 防混淆外传验证 |
 | B14 | **单来源与 `probation` 源占比较高、无跨企业独立复现。** 没有同一本体跨 harness 的对照；最高等级是已核 | 全篇；M1/M5 | 独立复现；`probation` 源补齐第二独立信号；同本体跨位置/形态实验 |
 | B15 | **C-03 不是新证据。** 它是方法论冲突；「按机制选尺」的分派框架没有被独立检验，且 `E-18`（`probation`）的验证翻三倍测自基准 `oracle` 非无真值工具 | measurement；M4 | 配对度量实验；同一机制两把尺子的对照 |
 

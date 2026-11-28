@@ -107,7 +107,7 @@ scope: evidence-objects
 | O-M03 | 度量分派 | 八行：位置 → 主指标/过程指标/反事实/停；行 ID `row-<position>` | topics/06-measure/metrics/mechanism.md#按位置分派八行设计 | 设计，非测量 | 06-L13 + C-03 | H3 | 同一机制换尺子结论一致，错配不成立 | 02 §5.1；06 metrics |
 | O-M04 | 机制类型 × 尺子 2×2 | 2 行（约束/知识供给）× 2 列（任务账/风险成本账）；逐格已核，方向翻转是跨来源综合；行 ID `row-<机制>` | deliverables/03-mechanism-reference/03-across-positions/03-measurement.md#25-机制类型与尺子分派 | 无同数据集两把尺子对照；C-03 的具体化 | 06-L16；C-03；E-01/E-08/E-12/E-14/E-34/E-39/E-42（原 E-04/E-15 均已撤回） | H3 | 同数据集两把尺子结论一致，或某格证据被推翻 | 03 measurement；02 §5.1 |
 
-## N · 数值（44）
+## N · 数值（46）
 
 | ID | claim | value | address | domain | provenance | 硬度 | falsifier | feeds |
 |---|---|---|---|---|---|---|---|---|
@@ -155,8 +155,10 @@ scope: evidence-objects
 | O-N42 | Text2SQL 薄逻辑视图/分区/重命名增益 | BIRD-Union（75 表/1,534 题）+ Spider-Union（78 表/1,004 题）× 4 管线 × 3 骨干：+A+P+R 全正收益最高 +4.2pp，零历史 +R 直接有效，隐晦 N3 库收益最大；局部单算子偶发微退（-0.1/-0.8pp） | src/papers/2606.03145-text2sql-friendly-logical-design/digest.md#4-结果数字与条件 | 2 大合并基准 × 4 管线 × 3 骨干（probation） | E-12；Tables 2–5 / Fig. 7 | H2 | 跨库语义等价重命名/视图无正收益或始终劣于原始 Schema | 01 map；02 knowledge；03 context |
 | O-N43 | 长视野记忆体积失控、Wiki+Search 协同与并发覆写 | Pokémon Red Sonnet 3.7 413 文件/225 目录(1 徽章) vs Fable 5 9 文件(4 徽章)；Claude Code MEMORY.md 硬限 200 行/25KB；Stainless(~350k 文件) 纯 Wiki 48% < Search 53% < Wiki+Search 61%(省~20k tok/Q)；Harvey 多文档 Wiki 87% vs Search 73%；多代理共写表 41/57(72%)→分片独页 57/57(100%) | src/engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md | Anthropic 工程实战汇总（Stainless 25 题 / Harvey 24 题） | E-43；Anthropic 2026-11-06 | H2 | 无限扩张纯 Wiki 单独全面超越 Search 且并发共写表不丢事实 | 01 map；02 state；03 memory |
 | O-N44 | Stripe Evals 均值 vs 严格全过率断层与跨模型分化 | 69 场景 × 14 模型×Harness（3,864 次运行）：全代理均值标准分 78.1% vs 严格全过率 29.4%；MCP 插件全线提分 +2.7–7.9%、过时参数 7%→1.3%、网搜 -96%，但工具调用跨模型反向（Fable 5.1 +53%、Gemini 4 Argon +80% 费翻倍 vs Gemini 3.8 Flash -26%、Fable 5.2 费反降） | src/engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md | Stripe 真实支付集成基准（stripe/forge） | E-42；Stripe 2026-11-19 | H2 | 严格全过率接近均值分，或同一权威插件对所有模型同向降本 | 01 boundaries；02 evaluation；03 measurement |
+| O-N45 | Cordon 任务级语义事务拦截与零残留本地回滚 | 45 个跨 6 域风险流提交前拦截 45/45 vs 策略适配器 14/45（明文 0/45）；去等待耗时 -24.6–27.9%、token -23.6–28.4%（STX 控制面 22.2–23.4%）；本地回滚中位 4.17ms / 残留差异 0 / 续跑 15/15（vs git restore/reset 残留 73 项 0/15、reset+clean 12/15） | src/papers/2606.17573-cordon-semantic-transactions/digest.md#4-结果数字与条件 | 45 风险流 + 15 回滚试验 + τ-bench/TB 子集（EuroSys 2027） | E-39；Cordon Tables 4–6 & Fig. 5 | H2 | 单点防御覆盖跨步派生，或 git reset 零残留恢复全部未追踪/权限漂移 | 01 map；02 constraint；03 commit |
+| O-N46 | 编码代理 176 组 harness 部件受控消融与角色翻转 | SWE 托管上下文相对 T0 随 32k→128k 缩至 +35.7→+2.7pp（T0 爆窗 78.7→8.7%）；T4 7/8 面板最低价，recall_event M2 在 56.3% 设置零调用（-0.36pp）；规划 30B SWE +11.6pp vs 550B/Mistral 省费 30%/32%；动作空间 30B 满工具 +15.0pp vs 550B bash-only +3.6pp 省费 53% | src/papers/2609.20804-harness-design-coding-agents/digest.md#4-结果数字与条件 | SWE-Bench 500 题 + Terminal-Bench 89 题 × 4 模型（probation，单 run） | E-42；2609.20804 Tables 3–7 | H2 | 无损召回 M2 高频调用显著提分，或规划/工具集跨模型能力单向占优 | 01 boundaries；02 operations/cost；03 measurement |
 
-## R · 反例（19）
+## R · 反例（20）
 
 | ID | claim | value | address | domain | provenance | 硬度 | falsifier | feeds |
 |---|---|---|---|---|---|---|---|---|
@@ -179,6 +181,7 @@ scope: evidence-objects
 | O-R17 | 对不可逆副作用做即时二元严拦优于延迟暂扣 | KAIROS 关掉 hold 改即时严拦令 GPT-4.1 良性效用 85.1%→42.7% 腰斩；而打开 hold 但并发 ≥2 时效用再从 90%→62% | src/papers/2610.18457-kairos/digest.md#4-结果数字与条件 | AgentDojo / AgentDyn | E-39 / O-N37 | H2 | 即时严拦在多步间接注入下保持 >80% 良性效用 | 02 constraint；03 commit |
 | O-R18 | 给前沿编码模型加行为护栏或把 Linter 写进 AGENTS.md 总能提效 | GPT-6 Sol 叠行为护栏 token 涨 10.5× / 成本涨 6.6× 而通过率不变（10/10）；62% 开源仓把确定性 Linter 塞进自然语言 AGENTS.md 造成 Lint Leakage 与 Context Bloat | src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md | 绿地编码实验 + 100 OSS 仓实证 | E-42 / O-N39 / O-N40 | H2 | 前沿模型叠行为护栏净降总成本且自然语言 Lint 规则等价确定性执行 | 01 boundaries；02 operations/cost；03 context |
 | O-R19 | 纯 LLM Wiki 可替代搜索且多代理共写同一汇总记忆表安全 | Stainless 350k 文件大仓纯 Wiki 48% < Search 53%（须 Wiki+Search 协同达 61%）；多代理共写共享表因并发覆写只存 41/57 事实（72%），分片独页+逐字引文才达 57/57 | src/engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md | Stainless / Harvey LAB 实战 | E-43 / O-N43 | H2 | 大仓纯 Wiki 独立全面胜过 Search 且无分片并发写不丢事实 | 01 map；02 state；03 memory |
+| O-R20 | 无损可逆上下文召回、全套预定义工具或统一规划脚手架在所有模型上都提分 | 176 组受控消融（2609.20804，probation）：可逆召回 M2 在 56.3% 设置零调用（T2 vs T1 -0.36pp）；强模型 550B 改 bash-only 反胜全工具 +3.6pp 且省费 53%；强模型开规划不提分（-0.4/-2.0pp）仅省 30–32% 验证费 | src/papers/2609.20804-harness-design-coding-agents/digest.md#4-结果数字与条件 | SWE-Bench 500 + Terminal-Bench 89 × 4 模型（probation） | E-42 / O-N46 | H2 | 无损召回、规划与全套工具在强弱模型上一致提分且降本 | 01 boundaries；02 operations/cost；03 measurement |
 
 ## P · 协议（6）
 
@@ -219,19 +222,19 @@ scope: evidence-objects
 | E-36 | 3 | 1 | 2 | O-C20 O-N33 O-R15 |
 | E-37 | 4 | 0 | 4 | O-T15 O-N34 O-N35 O-R16 |
 | E-38 | 5 | 3 | 2 | O-C17 O-C18 O-T16 O-N36 O-R16 |
-| E-39 | 7 | 4 | 3 | O-C22 O-C24 O-T17 O-M04 O-N37 O-N38 O-R17 |
+| E-39 | 8 | 4 | 4 | O-C22 O-C24 O-T17 O-M04 O-N37 O-N38 O-N45 O-R17 |
 | E-40 | 2 | 0 | 2 | O-T14 O-N32 |
 | E-41 | 2 | 2 | 0 | O-C22 O-C24 |
-| E-42 | 6 | 1 | 5 | O-M04 O-N39 O-N40 O-N41 O-N44 O-R18 |
+| E-42 | 8 | 1 | 7 | O-M04 O-N39 O-N40 O-N41 O-N44 O-N46 O-R18 O-R20 |
 | E-43 | 2 | 0 | 2 | O-N43 O-R19 |
 
 ## 索引 · 按交付物
 
 | 交付物 | 对象数 | H3 | 对象 |
 |---|---|---|---|
-| 01 现状 | 60 | 18 | 含原项 + O-N39..O-N43 O-R18 O-R19（扣撤回 E-15 项） |
-| 02 工程 | 90 | 30 | 含原项 + O-C25 O-N39..O-N43 O-R18 O-R19 |
-| 03 机制 | 61 | 31 | 含原项 + O-C25 O-N39..O-N43 O-R18 O-R19 |
+| 01 现状 | 63 | 18 | 含原项 + O-N39..O-N46 O-R18..O-R20（扣撤回 E-15 项） |
+| 02 工程 | 93 | 30 | 含原项 + O-C25 O-N39..O-N46 O-R18..O-R20 |
+| 03 机制 | 64 | 31 | 含原项 + O-C25 O-N39..O-N46 O-R18..O-R20 |
 
 ## 索引 · 按类型
 
@@ -241,13 +244,14 @@ scope: evidence-objects
 | F | 15 | 11 | 公式（inputs / 例 / 假设） |
 | T | 17 | 6 | 停线（阈值 + 出处 + 量不出时） |
 | M | 4 | 4 | 矩阵（行 ID + 每行出处） |
-| N | 44 | 2 | 数值（数 + 域 + 表/节地址） |
-| R | 19 | 0 | 反例（常见主张 + 已测反例 + 条件） |
+| N | 46 | 2 | 数值（数 + 域 + 表/节地址） |
+| R | 20 | 0 | 反例（常见主张 + 已测反例 + 条件） |
 | P | 6 | 0 | 协议（样本 / 臂 / 指标 / 判定 / 停） |
 
 ## 变更记录
 
-- 2026-11-28 源头质量审计对账：撤回 12 个随淘汰源（`open-ontologies` `O-C10..O-C13`、`CASEL/E-15` `O-F03..O-F05/O-F12/O-N25..O-N27/O-R09`）失效的对象（累计撤回 32），新增 8 个高信噪比对象（`O-C25` `fluree/db`、`O-N39..O-N43`、`O-R18..O-R19`），注册总数 121 → **129**（现存 97：H3 40 / H2 57；全表 H3 48 / H2 81）。
+- 2026-11-29 `1+3 AGENTS.md` 工作流端到端验证增补：新增 `O-N45`（Cordon 语义事务拦截与 4.17ms 零残留回滚）、`O-N46`（`2609.20804` 176 组 harness 部件消融）与 `O-R20`（无损召回/统一工具/规划反例），注册总数 130 → **133**（现存 101：H3 40 / H2 61；全表 H3 48 / H2 85）。
+- 2026-11-28 源头质量审计对账：撤回 12 个随淘汰源（`open-ontologies` `O-C10..O-C13`、`CASEL/E-15` `O-F03..O-F05/O-F12/O-N25..O-N27/O-R09`）失效的对象（累计撤回 32），新增 8 个高信噪比对象（`O-C25` `fluree/db`、`O-N39..O-N43`、`O-R18..O-R19`），注册总数 121 → **129**（现存 97：H3 40 / H2 57；全表 H3 48 / H2 81；随后同日补录 `O-N44` 达 130）。
 
 - 2026-11-12 purge 对账：O-T05/T06/T07/P02/P03 五个停线/协议补标「已撤回」（唯一锚 E-02/E-03/E-04 已撤回，按本页「E 撤销则 O 撤销」规则）；累计 20 撤回、现存 74（H3 33 / H2 41）。O-M04 的锚去掉 E-04，约束格改以 E-15 为锚。阈值/协议设计本身可在换锚过门新源后复用；撤回对象不得被交付物引用。
 - 2026-11-09 首轮：67 个对象入库（C15/F7/T13/M3/N29）；H3 27、H2 40。

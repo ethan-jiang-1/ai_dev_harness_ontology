@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 06 测量派 · 局部结论
@@ -37,3 +37,4 @@ updated: 2026-11-28
 | 06-L26 | 将代码仓探索从端到端补丁修复拆开度量（`SWE-Explore`，848 issues / 203 仓 / 10 语言）证实上游上下文效率 `CtxEff` 与下游修复率高度相关（`r=+0.950`，`HitFile +0.925`，`NoiseReg -0.812`），但主流 coding agent 文件命中 `64.0–68.2%` 与行级召回 `14.0–18.5%` 存在巨大落差，且漏掉核心证据（`α<75%`）比混入适量冗余伤更大 | 已核（公开多语言基准） | [SWE-Explore digest](../../src/papers/2606.07297-swe-explore/digest.md)；**已升 E-42** | `admitted`（SJTU+CUHK+UIUC + 公开评测仓）；协同 03-L20 |
 | 06-L27 | 编码代理的行为护栏 ROI 随模型层级翻转：在 10 独立 Docker runs/arm × 178 验收项受控实验中，对前沿模型 `GPT-6 Sol` 叠契约护栏令 token 涨 **`10.5×`**、耗时 `2.9×`、成本 `6.6×`（`\$0.406→\$2.679`）而通过率不变（`10/10`）；对低价模型 `GPT-6 Luna` 则将通过率由 **`3/10` 拉至 `10/10`** 且总费 `\$0.273` 反比无护栏前沿模型省 **`33%`**（不含先期契约编写工时） | 已核（一线工程受控实测） | [MartinFowler 卡](../../src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md)；**已升 E-42** | `admitted`（CHARTER §4.4.4，2026-10-13）；填补原 E-15 撤回后护栏经济学实证，限绿地 Java BFF 试点 |
 | 06-L28 | 编码代理在真实 API 集成评测中均值满足率严重掩盖严格全过率断层，且权威 MCP+Skills 供给在跨模型上呈剧烈成本/调用分化：Stripe Evals（69 场景 × 14 模型×Harness × 2 runs = 3,864 次运行，`stripe/forge`）实测全代理平均标准分 **`78.1%`** 而严格全过率仅 **`29.4%`**；挂 Stripe MCP 插件使 14/14 全部提分（`+2.7%`–`+7.9%`）、过时 API 参数引用由 `7%→1.3%`、Web 搜索 `-96%`，但工具调用变化跨模型反向（`Fable 5.1` `+53%`、`Gemini 4 Argon` `+80%` 且费用翻倍，而 `Gemini 3.8 Flash` `-26%`、`Fable 5.2` 费用反降） | 已核（一线工程基准 + 开源框架） | [Stripe Evals 卡](../../src/engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md)；**强化 E-42** | `admitted`（CHARTER §4.4.4，2026-11-19）；未做运行时沙盒执行验证，45 分钟超时作错误剔除分母 |
+| 06-L29 | 编码代理外围 harness 的三大部件均无普适最优，且随预算、模型档位与任务形态系统性翻转：`2609.20804`（`probation`，4 机构，SWE-Bench 500 题 + Terminal-Bench 89 题 × 4 模型 × 176 组受控消融）证实：① 上下文管理增益主要源于窄窗防爆窗（SWE 相对 T0 增益随 32k→128k 由 **`+35.7pp` 缩至 `+2.7pp`**），先规则省略再摘要的 `T4` 在 7/8 面板成本最低，而无损外部召回 `recall_event` 在 **`56.3%`（36/64）设置零调用**（T2 vs T1 均值 **`-0.36pp`**）；② 规划脚手架在弱模型（30B）是高费提分器（SWE **`+11.6pp`**、未编辑中止 `68.6%→27.8%`），在强模型（550B/Mistral）翻转为省钱止停器（SWE 成本降 **`30%`/`32%`**、砍冗余 Verify）；③ 动作空间呈能力×任务交叉（30B 预定义工具胜 `+15.0pp`，550B `bash-only` 反胜 SWE `+3.6pp`/省费 **`53%`**、TB `+5.6pp`/省费 **`30%`**，Mistral SWE 需工具 `+23.2pp` 而 TB 偏 `bash-only` `+6.7pp`） | 已核（论文受控消融，probation） | [Harness Design digest](../../src/papers/2609.20804-harness-design-coding-agents/digest.md)；**强化 E-42** | `admitted (probation)`（2026-09-17，无本体变量，单 run 无多轮方差，未开源代码，2027-05-29 前复核第二信号） |

@@ -1,16 +1,16 @@
 ---
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # src 全局来源台账（6 条 Lane 统一索引）
 
-> **单一全局目录视图（[ADR 0018](../adr/0018-src-epistemic-lanes.md)）**：本仓 `src/` 按**认知分工与证据天花板**分为 6 条 lane，替代原按格式归堆的 `src/web/`。论文细账见 [papers/manifest.md](./papers/manifest.md)（26 篇），开源细账见 [open-source/README.md](./open-source/README.md)（17 项目）；下表统一登记全仓 **6 条 lane / 65 份在库材料**（其中 64 份 `admitted`/`probation` + 1 份 HN 社区讨论 `signal`）。
+> **单一全局目录视图（[ADR 0018](../adr/0018-src-epistemic-lanes.md)）**：本仓 `src/` 按**认知分工与证据天花板**分为 6 条 lane，替代原按格式归堆的 `src/web/`。论文细账见 [papers/manifest.md](./papers/manifest.md)（28 篇），开源细账见 [open-source/README.md](./open-source/README.md)（17 项目）；下表统一登记全仓 **6 条 lane / 67 份在库材料**（其中 66 份 `admitted`/`probation` + 1 份 HN 社区讨论 `signal`）。
 
 ## 1. 六条 Lane 总览
 
 | Lane | 数量 | 准入构成 | 证据天花板 | 入口 |
 |---|---|---|---|---|
-| `papers/` | 26 | 17 `admitted` + 9 `probation` | CHARTER §4 五门学术论文（PDF+card+digest） | [papers/manifest.md](./papers/manifest.md) |
+| `papers/` | 28 | 18 `admitted` + 10 `probation` | CHARTER §4 五门学术论文（PDF+card+digest） | [papers/manifest.md](./papers/manifest.md) |
 | `open-source/` | 17 | 16 `admitted` + 1 `probation` | 源码 pin commit 审计（`已核（代码）`） | [open-source/README.md](./open-source/README.md) |
 | `standards/` | 11 | 11 `admitted` | **N 层**：只定词/合格性/边界，不证效果 | [standards/README.md](./standards/README.md) |
 | `production/` | 6 | 3 `admitted` + 2 `probation` + 1 `signal` | 企业生产案例（规模+失败披露，单公司限定） | [production/README.md](./production/README.md) |
