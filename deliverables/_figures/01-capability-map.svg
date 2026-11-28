@@ -1,40 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
-  <rect width="960" height="470" fill="#fbfbf9"/>
-  <text x="40" y="42" font-size="22" font-weight="600" fill="#111">01 能力地图：先看判定，再看机制</text>
-  <text x="40" y="68" font-size="13" fill="#666">A 可先落地 ｜ B 可试点 ｜ C 只能设计 ｜ D 反向；A=3 / B=5 / C=2 / gap=3；判定是交付层排序，不是新的 E</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <rect width="1180" height="560" fill="#f8fafc"/>
 
-  <g>
-    <rect x="40" y="96" width="880" height="76" rx="10" fill="#eef5ff" stroke="#3b6ea5"/>
-    <rect x="40" y="96" width="8" height="76" rx="4" fill="#3b6ea5"/>
-    <text x="66" y="124" font-size="17" font-weight="700" fill="#1d3f5e">A · 可先落地</text>
-    <text x="66" y="150" font-size="13" fill="#1d3f5e">K1 命名/单位 ｜ 离线/CI SHACL ｜ OBDA 查询重写</text>
-    <text x="690" y="124" font-size="12" fill="#3b6ea5">有实现/公式，失败可回退</text>
-    <text x="690" y="146" font-size="12" fill="#3b6ea5">但仍要本地复测</text>
-  </g>
+  <!-- Header -->
+  <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">01 能力成熟度总图（Wave-2 现行口径：A=3 / B=8 / C=1 / 非本体=1 / gap=1）</text>
+  <text x="36" y="64" font-size="13" fill="#475569">A 不是「效果最好」，而是「边界可写死且失败可回退」；B 全部带明示硬边界，必先开旁路量停线；全仓最高等级为「已核」非「已证」</text>
 
-  <g>
-    <rect x="40" y="184" width="880" height="76" rx="10" fill="#eefaf2" stroke="#2f7d54"/>
-    <rect x="40" y="184" width="8" height="76" rx="4" fill="#2f7d54"/>
-    <text x="66" y="212" font-size="17" font-weight="700" fill="#194d33">B · 可试点</text>
-    <text x="66" y="238" font-size="13" fill="#194d33">知识投影文本 ｜ 编译 ｜ 记忆 ｜ 读路径</text>
-    <text x="700" y="212" font-size="12" fill="#2f7d54">有效应量，但限定强</text>
-    <text x="700" y="234" font-size="12" fill="#2f7d54">先量 1–3 个数再决定</text>
-  </g>
+  <!-- Band A: 3 items -->
+  <rect x="36" y="84" width="1108" height="100" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <rect x="36" y="84" width="164" height="100" rx="10" fill="#059669"/>
+  <rect x="184" y="84" width="16" height="100" fill="#059669"/>
+  <text x="54" y="124" font-size="17" font-weight="700" fill="#ffffff">A · 可先落地</text>
+  <text x="54" y="148" font-size="13" fill="#d1fae5">共 3 项（先做 #1）</text>
+  <text x="54" y="168" font-size="11" fill="#ecfdf5">边界可验收 · 可回退</text>
 
-  <g>
-    <rect x="40" y="272" width="880" height="76" rx="10" fill="#fff8e8" stroke="#a8791f"/>
-    <rect x="40" y="272" width="8" height="76" rx="4" fill="#a8791f"/>
-    <text x="66" y="300" font-size="17" font-weight="700" fill="#5e4410">C · 只能设计</text>
-    <text x="66" y="326" font-size="13" fill="#5e4410">落盘授权 ｜ 跨运行确定性</text>
-    <text x="690" y="300" font-size="12" fill="#a8791f">机制在，效果没被独立测</text>
-    <text x="690" y="322" font-size="12" fill="#a8791f">可以设计，不能承诺</text>
-  </g>
+  <rect x="216" y="98" width="296" height="72" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="230" y="121" font-size="13.5" font-weight="700" fill="#065f46">#1 点位语义对齐（最优先）</text>
+  <text x="230" y="141" font-size="11.5" fill="#334155">名 + 单位 + 质量码：单工厂 +54.6pp</text>
+  <text x="230" y="159" font-size="11" fill="#047857">最便宜、可回退，是下游一切地基</text>
 
-  <g>
-    <rect x="40" y="360" width="880" height="76" rx="10" fill="#fdeeee" stroke="#a33b3b"/>
-    <rect x="40" y="360" width="8" height="76" rx="4" fill="#a33b3b"/>
-    <text x="66" y="388" font-size="17" font-weight="700" fill="#5e2020">D · 反向：在已测条件下不要做</text>
-    <text x="66" y="414" font-size="13" fill="#5e2020">强 RAG 下为准确率买工件 ｜ commit 概念架构当落地 ｜ 没有账本就上机制（curated/reward 两条待新源）</text>
-  </g>
-<text x="40" y="458" font-size="12" fill="#a33b3b">gap / 待新源：证据契约 ｜ checker ｜ 动作闸 ｜ 推理期（原锚 E-02/03/04/16 已撤回）；多智能体 = undetermined</text>
+  <rect x="524" y="98" width="296" height="72" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="538" y="121" font-size="13.5" font-weight="700" fill="#065f46">#10 离线 / CI SHACL 校验</text>
+  <text x="538" y="141" font-size="11.5" fill="#334155">pySHACL / TopQuadrant / open-ontologies</text>
+  <text x="538" y="159" font-size="11" fill="#b91c1c">必保三态与目标命中 &gt; 0，禁退码折叠</text>
+
+  <rect x="832" y="98" width="296" height="72" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="846" y="121" font-size="13.5" font-weight="700" fill="#065f46">#9 OBDA 查询重写</text>
+  <text x="846" y="141" font-size="11.5" fill="#334155">ontop：OWL 2 QL 展开为原生 SQL</text>
+  <text x="846" y="159" font-size="11" fill="#047857">只读数据供给，不是写授权闸门</text>
+
+  <!-- Band B: 8 items (2 rows x 4 cols) -->
+  <rect x="36" y="198" width="1108" height="194" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="36" y="198" width="164" height="194" rx="10" fill="#d97706"/>
+  <rect x="184" y="198" width="16" height="194" fill="#d97706"/>
+  <text x="54" y="276" font-size="17" font-weight="700" fill="#ffffff">B · 可试点</text>
+  <text x="54" y="300" font-size="13" fill="#fef3c7">共 8 项（受控边界）</text>
+  <text x="54" y="322" font-size="11" fill="#fffbeb">有活跃锚点，带明示红线</text>
+  <text x="54" y="340" font-size="11" fill="#fffbeb">必先开旁路测 1–3 数</text>
+
+  <!-- Row 1 of B -->
+  <rect x="216" y="212" width="218" height="78" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="228" y="233" font-size="12.5" font-weight="700" fill="#92400e">#2 知识投影文本</text>
+  <text x="228" y="251" font-size="11" fill="#334155">单工厂再 +19.8pp；句序敏感</text>
+  <text x="228" y="270" font-size="10.5" fill="#b91c1c">强模型硬塞反停查 68%→31%</text>
+
+  <rect x="444" y="212" width="218" height="78" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="456" y="233" font-size="12.5" font-weight="700" fill="#92400e">#3 证据编译（claim-leaf）</text>
+  <text x="456" y="251" font-size="11" fill="#334155">充分 -91% / 不充分 +1.9%</text>
+  <text x="456" y="270" font-size="10.5" fill="#b91c1c">禁均值立项；CI 下界 &gt; p_min</text>
+
+  <rect x="672" y="212" width="218" height="78" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="684" y="233" font-size="12.5" font-weight="700" fill="#92400e">#4 运行期证据契约</text>
+  <text x="684" y="251" font-size="11" fill="#334155">VeriGraph DAG（GR 87.61%）</text>
+  <text x="684" y="270" font-size="10.5" fill="#b91c1c">GraphRail 旁路禁直连（-3pp）</text>
+
+  <rect x="900" y="212" width="228" height="78" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="912" y="233" font-size="12.5" font-weight="700" fill="#92400e">#5 输出后双轨校验</text>
+  <text x="912" y="251" font-size="11" fill="#334155">双 SHACL + 离线 HRKG-HD</text>
+  <text x="912" y="270" font-size="10.5" fill="#b91c1c">防空靶/DASH 漏算；单裁判漂移</text>
+
+  <!-- Row 2 of B -->
+  <rect x="216" y="300" width="218" height="78" rx="8" fill="#ffffff" stroke="#f87171" stroke-width="1.3"/>
+  <text x="228" y="321" font-size="12.5" font-weight="700" fill="#991b1b">#6 动作前外部硬闸</text>
+  <text x="228" y="339" font-size="11" fill="#334155">Cedar + 因果 MFOTL + StepSafe</text>
+  <text x="228" y="358" font-size="10.5" fill="#b91c1c">内容欺诈 23.6% · 步级漏 10.9%</text>
+
+  <rect x="444" y="300" width="218" height="78" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="456" y="321" font-size="12.5" font-weight="700" fill="#92400e">#7 跨轮身份与记忆</text>
+  <text x="456" y="339" font-size="11" fill="#334155">注册表 + 双态 + 压缩外锁契约</text>
+  <text x="456" y="358" font-size="10.5" fill="#b91c1c">cognee strict 不验边与公理</text>
+
+  <rect x="672" y="300" width="218" height="78" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="684" y="321" font-size="12.5" font-weight="700" fill="#92400e">#8 读路径过滤 / 词表</text>
+  <text x="684" y="339" font-size="11" fill="#334155">trustgraph + sparql-llm VoID</text>
+  <text x="684" y="358" font-size="10.5" fill="#b91c1c">单侧过滤 fail-open · 绝非授权</text>
+
+  <rect x="900" y="300" width="228" height="78" rx="8" fill="#ffffff" stroke="#f87171" stroke-width="1.3"/>
+  <text x="912" y="321" font-size="12.5" font-weight="700" fill="#991b1b">#13 进程外延迟提交闸</text>
+  <text x="912" y="339" font-size="11" fill="#334155">KAIROS 47%→2.7% + 摘要+ACID</text>
+  <text x="912" y="358" font-size="10.5" fill="#b91c1c">并发 hold ≥2 跌至 62% · 盲混淆</text>
+
+  <!-- Bottom row: C (1) + Non-ontology (1) + gap (1) + D (reverse) -->
+  <rect x="36" y="408" width="268" height="128" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
+  <text x="52" y="434" font-size="14" font-weight="700" fill="#312e81">C · 只能设计（1 项）</text>
+  <text x="52" y="458" font-size="12.5" font-weight="600" fill="#1e293b">#14 跨运行确定性（E-41）</text>
+  <text x="52" y="480" font-size="11.5" fill="#475569">无锁快照、和解与事务原语已齐</text>
+  <text x="52" y="500" font-size="11.5" fill="#475569">SLB 证仅锁终态保不住重放</text>
+  <text x="52" y="520" font-size="11" font-weight="600" fill="#4338ca">缺端到端多轮重放实测曲线</text>
+
+  <rect x="316" y="408" width="268" height="128" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="332" y="434" font-size="14" font-weight="700" fill="#334155">非本体参照（1 项）</text>
+  <text x="332" y="458" font-size="12.5" font-weight="600" fill="#1e293b">#12 审批与多模式分配（CASEL）</text>
+  <text x="332" y="480" font-size="11.5" fill="#475569">模拟：7.02% 伤害 / 8.7% 审批</text>
+  <text x="332" y="500" font-size="11.5" fill="#475569">不含本体变量，不进 A/B/C</text>
+  <text x="332" y="520" font-size="11" fill="#64748b">另：多智能体共享本体 = 未定</text>
+
+  <rect x="596" y="408" width="268" height="128" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="612" y="434" font-size="14" font-weight="700" fill="#991b1b">gap · 待新源（1 项）</text>
+  <text x="612" y="458" font-size="12.5" font-weight="600" fill="#1e293b">#11 推理期条件验证（W-05）</text>
+  <text x="612" y="480" font-size="11.5" fill="#475569">原模拟源 OntoAct 已撤回</text>
+  <text x="612" y="500" font-size="11.5" fill="#475569">重启须 ≥100 题实测三值覆盖</text>
+  <text x="612" y="520" font-size="11" fill="#b91c1c">另：#6 POLAR 可逆支留 W-03</text>
+
+  <rect x="876" y="408" width="268" height="128" rx="10" fill="#450a0a"/>
+  <text x="892" y="434" font-size="14" font-weight="700" fill="#fecaca">D · 反向清单（不要做）</text>
+  <text x="892" y="458" font-size="11.5" fill="#fef2f2">• 强检索下为提准买结构工件</text>
+  <text x="892" y="478" font-size="11.5" fill="#fef2f2">• 靠提示/微调兜底高危工具</text>
+  <text x="892" y="498" font-size="11.5" fill="#fef2f2">• 轻量核查直连在线重生成</text>
+  <text x="892" y="518" font-size="11.5" fill="#fef2f2">• 同进程开关冒充写盘授权</text>
 </svg>

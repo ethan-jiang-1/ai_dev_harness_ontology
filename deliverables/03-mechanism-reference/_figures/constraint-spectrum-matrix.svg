@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <rect width="1180" height="620" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">约束强度谱与七类失效覆盖矩阵（操作定义 D · Wave-2 口径）</text>
+  <text x="36" y="64" font-size="13" fill="#475569">直线只能口头概括「越硬越窄」；真实选型必须查矩阵——各位置高度专门化，没有单点通吃全表的万能闸</text>
+
+  <!-- Legend -->
+  <rect x="36" y="80" width="1108" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="62" cy="98" r="8" fill="#dc2626"/>
+  <text x="78" y="102" font-size="12" font-weight="700" fill="#0f172a">● 能阻断（受控边界内，带明示盲区）</text>
+  <circle cx="332" cy="98" r="8" fill="#f59e0b"/>
+  <text x="348" y="102" font-size="12" font-weight="700" fill="#0f172a">◐ 能影响 / 告警 / 部分捕获</text>
+  <circle cx="556" cy="98" r="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="572" y="102" font-size="12" fill="#475569">○ 碰不到该失效路径</text>
+  <rect x="736" y="88" width="26" height="20" rx="4" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="742" y="102" font-size="11" font-weight="700" fill="#3730a3">?D</text>
+  <text x="770" y="102" font-size="12" fill="#3730a3">组件齐或仅设计，缺端到端实证</text>
+
+  <!-- Matrix table header -->
+  <rect x="36" y="130" width="1108" height="44" rx="6" fill="#1e293b"/>
+  <text x="52" y="157" font-size="13" font-weight="700" fill="#ffffff">失效类别（7 类）</text>
+  <g font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="315" y="157">01 context</text>
+    <text x="425" y="157">02 memory</text>
+    <text x="535" y="157">03 evidence</text>
+    <text x="645" y="157">04 checker</text>
+    <text x="755" y="157">05 action</text>
+    <text x="865" y="157">06 commit</text>
+    <text x="975" y="157">read-path</text>
+    <text x="1085" y="157">determinism</text>
+  </g>
+
+  <!-- Row A -->
+  <rect x="36" y="176" width="1108" height="50" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="52" y="198" font-size="13" font-weight="700" fill="#0f172a">A · 不可逆动作被执行</text>
+  <text x="52" y="216" font-size="11" fill="#64748b">转账、外发、删生产库</text>
+  <circle cx="315" cy="201" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="425" cy="201" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="535" cy="201" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="645" cy="201" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="706" y="183" width="98" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <circle cx="724" cy="201" r="7" fill="#dc2626"/>
+  <text x="736" y="198" font-size="11.5" font-weight="700" fill="#991b1b">受限阻断</text>
+  <text x="736" y="212" font-size="9.5" fill="#b91c1c">Cedar+MFOTL</text>
+  <circle cx="865" cy="201" r="9" fill="#f59e0b"/>
+  <circle cx="975" cy="201" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="1085" cy="201" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Row B -->
+  <rect x="36" y="226" width="1108" height="50" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="52" y="248" font-size="13" font-weight="700" fill="#0f172a">B · 语义错误产出</text>
+  <text x="52" y="266" font-size="11" fill="#64748b">关系写反、口径偷换、算错</text>
+  <circle cx="315" cy="251" r="9" fill="#f59e0b"/>
+  <circle cx="425" cy="251" r="9" fill="#f59e0b"/>
+  <circle cx="535" cy="251" r="9" fill="#f59e0b"/>
+  <rect x="596" y="233" width="98" height="36" rx="6" fill="#fffbeb" stroke="#d97706"/>
+  <circle cx="614" cy="251" r="7" fill="#f59e0b"/>
+  <text x="626" y="248" font-size="11" font-weight="700" fill="#92400e">结构+旁路</text>
+  <text x="626" y="262" font-size="9.5" fill="#b45309">盲于语义偷换</text>
+  <circle cx="755" cy="251" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="865" cy="251" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="975" cy="251" r="9" fill="#f59e0b"/>
+  <circle cx="1085" cy="251" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Row C -->
+  <rect x="36" y="276" width="1108" height="50" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="52" y="298" font-size="13" font-weight="700" fill="#0f172a">C · 无依据产出</text>
+  <text x="52" y="316" font-size="11" fill="#64748b">编造引用、答对但证据冲突</text>
+  <circle cx="315" cy="301" r="9" fill="#f59e0b"/>
+  <circle cx="425" cy="301" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="486" y="283" width="98" height="36" rx="6" fill="#fffbeb" stroke="#d97706"/>
+  <circle cx="504" cy="301" r="7" fill="#f59e0b"/>
+  <text x="516" y="298" font-size="11" font-weight="700" fill="#92400e">类型化DAG</text>
+  <text x="516" y="312" font-size="9.5" fill="#b45309">旁路禁直连</text>
+  <circle cx="645" cy="301" r="9" fill="#f59e0b"/>
+  <circle cx="755" cy="301" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="865" cy="301" r="9" fill="#f59e0b"/>
+  <circle cx="975" cy="301" r="9" fill="#f59e0b"/>
+  <circle cx="1085" cy="301" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Row D -->
+  <rect x="36" y="326" width="1108" height="50" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="52" y="348" font-size="13" font-weight="700" fill="#0f172a">D · 状态与身份错配</text>
+  <text x="52" y="366" font-size="11" fill="#64748b">错误合并、别名漂移、旧值覆新</text>
+  <circle cx="315" cy="351" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="376" y="333" width="98" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <circle cx="394" cy="351" r="7" fill="#dc2626"/>
+  <text x="406" y="348" font-size="11.5" font-weight="700" fill="#991b1b">对齐阻断</text>
+  <text x="406" y="362" font-size="9.5" fill="#b91c1c">FIRME+双态</text>
+  <circle cx="535" cy="351" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="645" cy="351" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="755" cy="351" r="9" fill="#f59e0b"/>
+  <circle cx="865" cy="351" r="9" fill="#f59e0b"/>
+  <circle cx="975" cy="351" r="9" fill="#f59e0b"/>
+  <circle cx="1085" cy="351" r="9" fill="#f59e0b"/>
+
+  <!-- Row E -->
+  <rect x="36" y="376" width="1108" height="50" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="52" y="398" font-size="13" font-weight="700" fill="#0f172a">E · 错误落盘持久化</text>
+  <text x="52" y="416" font-size="11" fill="#64748b">错合并入主库、脏配置发布</text>
+  <circle cx="315" cy="401" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="425" cy="401" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="535" cy="401" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="645" cy="401" r="9" fill="#f59e0b"/>
+  <circle cx="755" cy="401" r="9" fill="#f59e0b"/>
+  <rect x="816" y="383" width="98" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <circle cx="834" cy="401" r="7" fill="#dc2626"/>
+  <text x="846" y="398" font-size="11.5" font-weight="700" fill="#991b1b">受限阻断</text>
+  <text x="846" y="412" font-size="9.5" fill="#b91c1c">KAIROS+ACID</text>
+  <circle cx="975" cy="401" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="1085" cy="401" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Row F -->
+  <rect x="36" y="426" width="1108" height="50" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="52" y="448" font-size="13" font-weight="700" fill="#0f172a">F · 跨运行不可复现</text>
+  <text x="52" y="466" font-size="11" fill="#64748b">同输入重跑产出结构漂移</text>
+  <circle cx="315" cy="451" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="425" cy="451" r="9" fill="#f59e0b"/>
+  <circle cx="535" cy="451" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="645" cy="451" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="755" cy="451" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="865" cy="451" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="975" cy="451" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="1038" y="434" width="94" height="34" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="1085" y="449" font-size="11.5" font-weight="700" fill="#3730a3" text-anchor="middle">?D 组件齐</text>
+  <text x="1085" y="463" font-size="9.5" fill="#4338ca" text-anchor="middle">缺多轮实证</text>
+
+  <!-- Row G -->
+  <rect x="36" y="476" width="1108" height="50" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="52" y="498" font-size="13" font-weight="700" fill="#0f172a">G · 中间产物错误传播</text>
+  <text x="52" y="516" font-size="11" fill="#64748b">错计划延续、错摘要被当真</text>
+  <circle cx="315" cy="501" r="9" fill="#f59e0b"/>
+  <circle cx="425" cy="501" r="9" fill="#f59e0b"/>
+  <circle cx="535" cy="501" r="9" fill="#f59e0b"/>
+  <circle cx="645" cy="501" r="9" fill="#f59e0b"/>
+  <circle cx="755" cy="501" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="865" cy="501" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="975" cy="501" r="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <circle cx="1085" cy="501" r="9" fill="#f59e0b"/>
+
+  <!-- Takeaways footer -->
+  <rect x="36" y="542" width="1108" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="54" y="566" font-size="12.5" font-weight="700" fill="#0f172a">三句工程选型结论（查矩阵，不背口号）</text>
+  <text x="54" y="588" font-size="12" fill="#334155">1. 全表仅 3 格达「受限阻断 ●」（D×memory / A×action / E×commit），其余 B/C/F/G 四类均无单点硬闸，必须多层组合 + 离线抽检兜底。   2. 强端管得少但守底线，弱端管得广但不能当阻断用。</text>
+</svg>

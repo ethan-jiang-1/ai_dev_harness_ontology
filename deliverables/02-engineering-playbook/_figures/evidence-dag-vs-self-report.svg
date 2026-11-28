@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" role="img" aria-labelledby="title desc">
+  <title id="title">运行期强绑定证据 DAG vs 伪高接地陷阱与旁路六态监控</title>
+  <desc id="desc">三栏对比输出证据验证路线：左栏展示传统ReAct在EM答对子集上仍藏19.6%至55.1%过程幻觉且闭源API裁判低召回；中栏展示VeriGraph运行期Typed Provenance DAG的compute-bind-infer沙箱强绑定路径与w/o Traj SFT刷出95%伪高GR但总分暴跌至37.78的陷阱；右栏展示GraphRail 0.5B小模型抽三元组加确定性最低字段对齐六态表的高召回优势及在线直连ReAct降3pp红线。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef4fa"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="640" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="40" y="42" font-size="22" font-weight="700" fill="#0f172a">运行期强绑定证据 DAG vs 伪高接地陷阱与旁路六态监控</text>
+    <text x="40" y="67" font-size="13" fill="#475569">答案答对不等于证据用上了（E-37）：可控权重走沙箱强绑定 DAG，黑盒 API 走 0.5B 旁路六态核对，严禁单考 GR 或硬插 ReAct。</text>
+  </g>
+
+  <!-- Panel 1: Old ReAct & Self-Report Failure (x=40..360) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="94" width="320" height="414" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="40" y="94" width="320" height="44" rx="12" fill="#fee2e2" stroke="#fca5a5"/>
+    <text x="200" y="114" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">① 为什么不能只看答案对错或模型自评</text>
+    <text x="200" y="131" font-size="10" fill="#b91c1c" text-anchor="middle">Search-R1 正解子集逐句人工审计（500 条/库）</text>
+
+    <text x="58" y="164" font-size="11" font-weight="700" fill="#0f172a">即便 EM 判最终答案正确，中间仍藏大量幻觉：</text>
+
+    <!-- Horizontal bars -->
+    <text x="58" y="192" font-size="10.5" fill="#334155">HotpotQA 正解轨迹藏错</text>
+    <rect x="58" y="200" width="280" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="58" y="200" width="55" height="18" rx="4" fill="#ef4444"/>
+    <text x="120" y="213" font-size="10.5" font-weight="700" fill="#b91c1c">19.6%（空想 11.3%）</text>
+
+    <text x="58" y="242" font-size="10.5" fill="#334155">MuSiQue 正解轨迹藏错</text>
+    <rect x="58" y="250" width="280" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="58" y="250" width="122" height="18" rx="4" fill="#dc2626"/>
+    <text x="186" y="263" font-size="10.5" font-weight="700" fill="#b91c1c">43.7%（空想 31.0%）</text>
+
+    <text x="58" y="292" font-size="10.5" fill="#334155">2WikiMultihopQA 正解轨迹藏错</text>
+    <rect x="58" y="300" width="280" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="58" y="300" width="154" height="18" rx="4" fill="#991b1b"/>
+    <text x="218" y="313" font-size="10.5" font-weight="700" fill="#991b1b">55.1%（空想 21.6%）</text>
+
+    <rect x="58" y="340" width="284" height="148" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="72" y="362" font-size="11" font-weight="700" fill="#991b1b">自由打分裁判同样接不住：</text>
+    <text x="72" y="384" font-size="10" fill="#7f1d1d">· GPT-4.1-mini 在 ReAct 召回仅 38.1%</text>
+    <text x="72" y="401" font-size="10" fill="#7f1d1d">  （ReSearch 仅 31.8%），漏掉超半幻觉</text>
+    <text x="72" y="420" font-size="10" fill="#7f1d1d">· Self-RAG-7B 随机采样方差达 ±7.9</text>
+    <text x="72" y="439" font-size="10" fill="#7f1d1d">· 强模型把错答案写得精美，连 5 裁判</text>
+    <text x="72" y="455" font-size="10" font-weight="700" fill="#991b1b">  多数投票仍残留 20.7%–44.9% 放水</text>
+    <text x="72" y="476" font-size="8.5" fill="#991b1b">GraphRail Table 2-3 &amp; 2609.12002 (probation)</text>
+  </g>
+
+  <!-- Panel 2: VeriGraph Typed DAG (x=384..768) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="384" y="94" width="384" height="414" rx="12" fill="#ffffff" stroke="#34d399" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="384" y="94" width="384" height="44" rx="12" fill="#dcfce7" stroke="#34d399"/>
+    <text x="576" y="114" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">② VeriGraph：运行期沙箱强绑定 DAG</text>
+    <text x="576" y="131" font-size="10" fill="#047857" text-anchor="middle">适用可控权重的数据/表格分析（admitted · 4 基准）</text>
+
+    <!-- DAG flow boxes -->
+    <rect x="404" y="156" width="84" height="54" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
+    <text x="446" y="178" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">Raw Table</text>
+    <text x="446" y="196" font-size="9" fill="#047857" text-anchor="middle">原始数据节点</text>
+
+    <rect x="510" y="156" width="112" height="54" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="566" y="176" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">compute + bind</text>
+    <text x="566" y="193" font-size="9" font-weight="700" fill="#047857" text-anchor="middle">沙箱强验变量句柄</text>
+    <text x="566" y="205" font-size="8.5" fill="#065f46" text-anchor="middle">不存在即结构拒收</text>
+
+    <rect x="644" y="156" width="104" height="54" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
+    <text x="696" y="178" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">infer → Claim</text>
+    <text x="696" y="196" font-size="9" fill="#047857" text-anchor="middle">全图回溯连通</text>
+
+    <g stroke="#059669" stroke-width="2" marker-end="url(#arrow)">
+      <line x1="488" y1="183" x2="507" y2="183"/>
+      <line x1="622" y1="183" x2="641" y2="183"/>
+    </g>
+
+    <!-- Benchmark numbers -->
+    <rect x="404" y="226" width="344" height="96" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="418" y="247" font-size="11" font-weight="700" fill="#065f46">VeriGraph-8B（Atomic+Traj SFT + 复合奖励 RL）：</text>
+    <text x="418" y="270" font-size="14" font-weight="700" fill="#047857">Overall 73.68  ｜  GR 87.61%</text>
+    <text x="418" y="291" font-size="10" fill="#065f46">对比 ReAct：GPT-5.4 72.01 / 78.52% · Claude-4.5-Opus 73.22 / 73.57%</text>
+    <text x="418" y="309" font-size="9.5" fill="#475569">训练展开开销约 outcome-only 的 1.3×；不微调仅 Prompt 达不到此分</text>
+
+    <!-- Fake-High GR Trap Highlight Box -->
+    <rect x="404" y="336" width="344" height="152" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="418" y="359" font-size="11.5" font-weight="700" fill="#991b1b">高危反作弊警示：伪高接地率（GR）陷阱</text>
+    <text x="418" y="382" font-size="10.5" fill="#7f1d1d">· 去掉轨迹监督（w/o Traj SFT）：</text>
+    <text x="428" y="402" font-size="12.5" font-weight="700" fill="#b91c1c">GR 刷出 95.01%  但总分暴跌至 37.78！</text>
+    <text x="428" y="420" font-size="9.5" fill="#7f1d1d">（TableBench 跌至 6.22 — 模型只吐绝对安全废话交白卷）</text>
+    <text x="418" y="442" font-size="10.5" fill="#7f1d1d">· 只给终局答案奖励（outcome-only RL）：</text>
+    <text x="428" y="460" font-size="10" font-weight="700" fill="#991b1b">退回 65.35 / GR 76.46%（模型绕开证据图猜答案）</text>
+    <text x="418" y="479" font-size="9" fill="#991b1b">结论：必须 Task Score ∧ GR 双门限联合验收！</text>
+  </g>
+
+  <!-- Panel 3: GraphRail Sidecar 6-State (x=792..1140) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="792" y="94" width="348" height="414" rx="12" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="792" y="94" width="348" height="44" rx="12" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="966" y="114" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">③ GraphRail：0.5B 旁路六态核对</text>
+    <text x="966" y="131" font-size="10" fill="#1d4ed8" text-anchor="middle">适用黑盒 API 与多跳检索（probation · 3 基准）</text>
+
+    <!-- Flow -->
+    <rect x="810" y="154" width="312" height="58" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="966" y="174" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">职责切分：0.5B 小模型只抽三元组，不打分</text>
+    <text x="966" y="192" font-size="9.5" fill="#1d4ed8" text-anchor="middle">抽 G_Q / G_{D&lt;t} / G_{T_t} → 确定性 min(s_h, s_r, s_o) ≥ 0.60</text>
+    <text x="966" y="205" font-size="8.5" fill="#475569" text-anchor="middle">离线严格 D&lt;t 防事后追认 · vLLM 并发仅 ~1.2 秒</text>
+
+    <line x1="966" y1="212" x2="966" y2="230" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+    <!-- 6-state pills -->
+    <rect x="810" y="234" width="312" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="822" y="253" font-size="10.5" font-weight="700" fill="#0f172a">确定性六态优先表（自上而下命中即停）：</text>
+    <text x="822" y="273" font-size="10" font-weight="700" fill="#b91c1c">1. Conflict（有据但填错）  2. Unsupported（无据瞎编）</text>
+    <text x="822" y="291" font-size="10" fill="#047857">3. Grounded（全吻合）     4. Unused（查到未用）</text>
+    <text x="822" y="309" font-size="10" fill="#475569">5. Open（未收敛）         6. Missing（缺检索）</text>
+
+    <!-- Recall & Variance -->
+    <text x="812" y="344" font-size="11.5" font-weight="700" fill="#1e3a8a">0.5B 离线召回：85.4%–97.2%（5-seed ±0.4–0.8）</text>
+    <text x="812" y="362" font-size="9.5" fill="#475569">胜过 GPT-4.1-mini / Self-RAG-7B 约 15–35 个百分点</text>
+
+    <!-- Online Blocking Warning -->
+    <rect x="810" y="378" width="312" height="110" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="824" y="400" font-size="11.5" font-weight="700" fill="#92400e">在线直连红线：先置旁路，禁硬插 ReAct</text>
+    <text x="824" y="422" font-size="10" fill="#78350f">· 接入 Search-R1 / ReSearch 2Wiki：EM 升 +4.2–7.6pp</text>
+    <text x="824" y="442" font-size="10.5" font-weight="700" fill="#b91c1c">· 硬插刚性 ReAct 在线重生成：反跌 -3.0pp！</text>
+    <text x="824" y="460" font-size="9.5" fill="#78350f">  （Hotpot 42.0→39.0 / 2Wiki 42.8→39.8）</text>
+    <text x="824" y="478" font-size="9" fill="#92400e">做法：默认旁路告警或终局门控，不混入受限动作槽</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="528" width="1100" height="76" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+    <text x="62" y="556" font-size="15.5" font-weight="700" fill="#f8fafc">证据链铁律：沙箱句柄强绑定防编造 · Task Score ∧ GR 双尺防刷分 · 旁路小模型抽图防裁判抖动</text>
+    <text x="62" y="579" font-size="11" fill="#cbd5e1">出处：topics/conclusions.md E-37（VeriGraph admitted / GraphRail probation）· 内部存 DAG 供审计、对人另渲染，不把图序列化直接喂给文风裁判。</text>
+  </g>
+</svg>

@@ -31,23 +31,23 @@ scope: 核心计划第 7 步（01→02→03→04 定义段接规范主干）
 |---|---|---|
 | [START](../START.md) §2 | 三词表加「词源」列与读法说明 | 本体 `N: ISO/IEC 21838-1`（broader）；harness / 接缝 `local` |
 | [01 README](../01-capability-status/README.md) | 术语基线段改成「术语来源（读法）」；三条判断后加「词源速查」 | 本体/TLO、约束/校验、ODRL/XACML 有 N；领域本体、知识图谱、语义层、接地、动作闸、落盘授权、A/B/C/D、gap 为 `local` |
-| [01 术语 §0](../01-capability-status/02-sections/90-glossary.md#term-sources) | 新增 18 行来源表（v0/v1 的词在 01 的首现） | 10 张标准卡全部落到词；其余 `local` |
-| [01 map](../01-capability-status/02-sections/02-map.md) | 判定口径表后加来源注；§2.2 计数后加词源注；执行形态标 `local` | SHACL/OWL 2 Profiles 有 N；A/B/C/D、读路径、动作闸、落盘授权 `local` |
-| [01 capabilities](../01-capability-status/03-capabilities/README.md) | 顶部词源；§3.4/§3.6/§3.8/§3.9 加词源句 | SHACL/SHACL-AF/OWL 2 Profiles 有 N；接地、动作闸、读路径、commit gate `local` |
-| [01 K 页](../01-capability-status/02-sections/92-k-ladder.md) | K 的 `local` 判定改成标记形式；§2 表加「本表读法」 | K0–K4 `local`（论文条件，非术语） |
-| [01 decision-record](../01-capability-status/02-sections/09-decision-record.md) | 顶部加词源句 | 同 README；判定仍走证据 |
+| [01 术语 §0](../01-capability-status/02-reference/01-glossary.md#term-sources) | 新增 18 行来源表（v0/v1 的词在 01 的首现） | 10 张标准卡全部落到词；其余 `local` |
+| [01 map](../01-capability-status/01-chapters/03-map.md) | 判定口径表后加来源注；§2.2 计数后加词源注；执行形态标 `local` | SHACL/OWL 2 Profiles 有 N；A/B/C/D、读路径、动作闸、落盘授权 `local` |
+| [01 capabilities](../01-capability-status/01-chapters/04-capabilities.md) | 顶部词源；§3.4/§3.6/§3.8/§3.9 加词源句 | SHACL/SHACL-AF/OWL 2 Profiles 有 N；接地、动作闸、读路径、commit gate `local` |
+| [01 K 页](../01-capability-status/02-reference/03-k-ladder.md) | K 的 `local` 判定改成标记形式；§2 表加「本表读法」 | K0–K4 `local`（论文条件，非术语） |
+| [01 decision-record](../01-capability-status/01-chapters/07-decision-record.md) | 顶部加词源句 | 同 README；判定仍走证据 |
 | [02 README](../02-engineering-playbook/README.md) | 证据等级段后加词源 | 本体/TLO、SHACL、ODRL/XACML、ODCS 有 N；接缝/形态/动作闸/读路径/落盘/接地 `local` |
-| [02 术语 §0](../02-engineering-playbook/02-sections/90-glossary.md#term-sources) | 新增 14 行来源表 | 含 OMG Commons、ODCS、GB/T 两标 |
-| [02 R4/R5](../02-engineering-playbook/03-recipes/04-judgment.md) | 顶部加词源 | SHACL/SHACL-AF 有 N；接地、catch/FA `local` |
-| [02 R6/R8/R9](../02-engineering-playbook/03-recipes/06-constraint.md) | 顶部加词源 | ODRL/XACML 只到表达/架构；可逆性、动作闸、读路径、落盘 `local` |
-| [02 R10/R11](../02-engineering-playbook/03-recipes/10-offline-and-obda.md) | 顶部加词源 | SHACL/SHACL-AF、OWL 2 Profiles 有 N；效应回 E-20 |
-| [02 接口附录](../02-engineering-playbook/05-appendices/01-interfaces.md) | 加数据契约词源 | 数据契约 `N: ODCS v3.1.0`；字段名是 `local` 工程配方 |
+| [02 术语 §0](../02-engineering-playbook/04-appendices/05-glossary.md#term-sources) | 新增 14 行来源表 | 含 OMG Commons、ODCS、GB/T 两标 |
+| [02 R4/R5](../02-engineering-playbook/02-recipes/03-judgment-r04-r05.md) | 顶部加词源 | SHACL/SHACL-AF 有 N；接地、catch/FA `local` |
+| [02 R6/R8/R9](../02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md) | 顶部加词源 | ODRL/XACML 只到表达/架构；可逆性、动作闸、读路径、落盘 `local` |
+| [02 R10/R11](../02-engineering-playbook/02-recipes/06-offline-obda-r10-r11.md) | 顶部加词源 | SHACL/SHACL-AF、OWL 2 Profiles 有 N；效应回 E-20 |
+| [02 接口附录](../02-engineering-playbook/04-appendices/01-interfaces.md) | 加数据契约词源 | 数据契约 `N: ODCS v3.1.0`；字段名是 `local` 工程配方 |
 | [03 README](../03-mechanism-reference/README.md) | 顶部加词源 | 六位置/接缝/强度/覆盖率/形态 `local` |
-| [03 术语 §0](../03-mechanism-reference/02-sections/90-glossary.md#term-sources) | 新增 13 行来源表 | 含 OMG Commons、XACML、SHACL-AF |
-| [03 checker](../03-mechanism-reference/03-positions/04-checker.md) | 顶部加词源 | SHACL/SHACL-AF 有 N；checker/catch/FA/接地 `local`；E-02 仍 withdrawn |
-| [03 action](../03-mechanism-reference/03-positions/05-action.md) | 顶部加词源 | ODRL/XACML 只到表达/架构；可逆性、min φ、τ `local`；E-04/13/16 仍 withdrawn |
-| [03 commit](../03-mechanism-reference/03-positions/06-commit.md) | 顶部加词源 | XACML/ODRL 只到判定架构；commit gate/三段式 `local`（概念架构） |
-| [03 memory / evidence](../03-mechanism-reference/03-positions/02-memory.md) | 顶部加词源 | 记忆/接地 `local`；标准不定义机制 |
+| [03 术语 §0](../03-mechanism-reference/05-reference/02-glossary.md#term-sources) | 新增 13 行来源表 | 含 OMG Commons、XACML、SHACL-AF |
+| [03 checker](../03-mechanism-reference/02-positions/04-checker.md) | 顶部加词源 | SHACL/SHACL-AF 有 N；checker/catch/FA/接地 `local`；E-02 仍 withdrawn |
+| [03 action](../03-mechanism-reference/02-positions/05-action.md) | 顶部加词源 | ODRL/XACML 只到表达/架构；可逆性、min φ、τ `local`；E-04/13/16 仍 withdrawn |
+| [03 commit](../03-mechanism-reference/02-positions/06-commit.md) | 顶部加词源 | XACML/ODRL 只到判定架构；commit gate/三段式 `local`（概念架构） |
+| [03 memory / evidence](../03-mechanism-reference/02-positions/02-memory.md) | 顶部加词源 | 记忆/接地 `local`；标准不定义机制 |
 | 04 README | 内码后加词源 | 本体/SHACL/ODRL/XACML/GB-T/ODCS 有 N；TBox/ABox、principal、level、skip、leak oracle `local` |
 | 04 术语 §0 | 新增 12 行来源表 | 数据分级/个人信息/数据契约/OWL 有 N |
 | 04 build A.3 | TBox/ABox 段加词源 | TBox/ABox `local`；类/属性语义 `N: OWL 2 Profiles` |

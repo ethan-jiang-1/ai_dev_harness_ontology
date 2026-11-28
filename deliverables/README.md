@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-12
+updated: 2026-11-28
 ---
 
 # deliverables：交付（索引与维护规则）
@@ -36,6 +36,7 @@ updated: 2026-11-12
 4. **标注可信度。** 已核与推测必须区分开——对外物最容易犯的错是把推测写成既成事实。
 5. **定义引 N，效应引 I，线索只进 frontier。** 规范主干（标准能定义什么/不能定义什么）见 [topics/trunk.md](../topics/trunk.md)；交付物首现的定义要指 N 或标 `local`。
 6. **只抽 admitted 源支撑的判断。** 每个要点必须沿 E/L → digest 追到 `admission: admitted`（含 probation）的材料；追不到的删掉或标 `推测`，不能靠“行业普遍认为”补位。源被撤回的，对应段落同步失效；撤回清单以 [审计](../meta/audits/2026-11-11-source-purge.md) 为唯一出处。
+7. **正文遵守交付物内容品控五条。** 零顶层免责墙、禁补丁横幅叠僵尸正文、反脱牙与正文内码 `< 2.0/1k`、`CHARTER §8` 合规非可执行正式规格 + 零保姆日历排期、核心主体章配机制 SVG——细则见 [conventions 交付物内容品控五条](../meta/rules/conventions.md#交付物内容品控五条)。
 
 ## 子目录：01–03 = 3 层（判断 / 操作 / 依据）；10 = 落地现状（实证）
 
@@ -60,7 +61,7 @@ updated: 2026-11-12
 | [01-capability-status](./01-capability-status/README.md) | 哪些能落地、哪些能试点、哪些只能设计；距离多远 | 判断 + 能力矩阵 | draft | E-01–E-20、C-01–C-04 |
 | [02-engineering-playbook](./02-engineering-playbook/README.md) | 选位置/形态、R0–R12、开源与论文指示分级、账本/成本/上线、验收与 stop | 步骤 + 接口 + 验收 | draft | E-xx + 各派 mechanism |
 | [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 六张位置卡 + 谱外页 + 三张横切页 + 证据台账 | draft | E-xx + [topics/README](../topics/README.md) |
-| └ [附录：约束强度谱](03-mechanism-reference/05-appendix-constraint-spectrum.md) | 03 的长版论证（约 0.97 万字）；位置细节以卡为准 | Markdown 长文 | draft | E-01–E-05、E-12–E-17、E-20、C-03 |
+| └ [附录：约束强度谱](03-mechanism-reference/05-reference/01-constraint-spectrum.md) | 03 的长版论证（约 0.97 万字）；位置细节以卡为准 | Markdown 长文 | draft | E-01–E-05、E-12–E-17、E-20、C-03 |
 | [10-production-landscape](./10-production-landscape/README.md) | 业界真实落地现状、成本收益、靠谱与否有无证据 | 实证现状（**已有正文：8 条 admitted/probation 生产证据 + 15+ 条 C/signal 线索；五类价 + 两条客户自述投入 + 收益点；五平台外部采用、失败率、TCO 配对仍缺**） | draft | 真实生产/业界证据（8 条 admitted/probation，CHARTER §4.4）+ Google OKF 格式卡 |
 
 > **实证与合成分界**：10 只收真实生产证据（CHARTER §4），缺证据标 gap；合成示例已退役（ADR 0015），仓库内不再有「照着建一遍」的样例。定位详见 [meta/deliverable-scope](../meta/deliverables/scope.md)。
@@ -77,57 +78,56 @@ updated: 2026-11-12
 
 | 你手上是什么 | 先读 | 再读 | 不用读 |
 |---|---|---|---|
-| 只有一个模糊想法 | [01 §0](./01-capability-status/02-sections/00-overview.md#0-一页结论) + 本页图 | [01 地图](01-capability-status/02-sections/02-map.md) | 02 `recipes/`、03 `positions/` |
-| 有一个具体任务 | [01 地图](01-capability-status/02-sections/02-map.md)（A/B） | [02 地图](02-engineering-playbook/02-sections/02-map.md) → [02 主体](02-engineering-playbook/02-sections/03-approach.md)（R0 + 一条 recipe） | 03 附录、`src/` |
-| 要评审/说服别人 | [03 地图](03-mechanism-reference/02-sections/02-map.md) + [证据边界](03-mechanism-reference/02-sections/04-boundaries.md) | [01 验收](01-capability-status/02-sections/05-acceptance.md) + [02 边界](02-engineering-playbook/02-sections/04-boundaries.md) | `src/` 原文 |
-| 要落地一个接缝 | [02 地图](02-engineering-playbook/02-sections/02-map.md) → [R0 + recipe](02-engineering-playbook/02-sections/03-approach.md) | [02 运行](02-engineering-playbook/04-operations/01-ledger.md) + [02 验收](02-engineering-playbook/02-sections/05-acceptance.md) | 01 全篇 |
-| 要查某条判断的边界 | [03 地图](03-mechanism-reference/02-sections/02-map.md) + 对应 position | [03 证据](03-mechanism-reference/05-evidence/01-ledger.md) | 02 全篇 |
+| 只有一个模糊想法 | [01 §0](./01-capability-status/01-chapters/01-overview.md#0-一页结论) + 本页图 | [01 地图](01-capability-status/01-chapters/03-map.md) | 02 `recipes/`、03 `positions/` |
+| 有一个具体任务 | [01 地图](01-capability-status/01-chapters/03-map.md)（A/B） | [02 地图](02-engineering-playbook/01-chapters/03-map.md) → [02 主体](02-engineering-playbook/01-chapters/04-approach.md)（R0 + 一条 recipe） | 03 附录、`src/` |
+| 要评审/说服别人 | [03 地图](03-mechanism-reference/01-chapters/03-map.md) + [证据边界](03-mechanism-reference/01-chapters/04-boundaries.md) | [01 验收](01-capability-status/01-chapters/06-acceptance.md) + [02 边界](02-engineering-playbook/01-chapters/05-boundaries.md) | `src/` 原文 |
+| 要落地一个接缝 | [02 地图](02-engineering-playbook/01-chapters/03-map.md) → [R0 + recipe](02-engineering-playbook/01-chapters/04-approach.md) | [02 运行](02-engineering-playbook/03-operations/01-ledger.md) + [02 验收](02-engineering-playbook/01-chapters/06-acceptance.md) | 01 全篇 |
+| 要查某条判断的边界 | [03 地图](03-mechanism-reference/01-chapters/03-map.md) + 对应 position | [03 证据](03-mechanism-reference/04-evidence/01-ledger.md) | 02 全篇 |
 
 ### 按时间
 
 | 时间 | 读什么 | 得到什么 |
 |---|---|---|
-| 10 分钟 | 本页图 + [01 §0](./01-capability-status/02-sections/00-overview.md#0-一页结论) + [02 §0](./02-engineering-playbook/02-sections/00-overview.md#0-一页结论) | 知道四份分工与「先做什么」 |
+| 10 分钟 | 本页图 + [01 §0](./01-capability-status/01-chapters/01-overview.md#0-一页结论) + [02 §0](./02-engineering-playbook/01-chapters/01-overview.md#0-一页结论) | 知道四份分工与「先做什么」 |
 | 1 小时 | 01 地图 + 02 地图 + 02 主体（R0） | 能选一个接缝/一条 recipe |
 | 半天 | 01–03 的 0–6 + 10 | 能写 go/no-go 与边界评审 |
 
 ### 每份的阅读顺序
 
-- **01**（[GUIDE](01-capability-status/02-sections/01-GUIDE.md)）：0 → [地图](01-capability-status/02-sections/02-map.md) → [能力条目](01-capability-status/03-capabilities/README.md)（A→B→C→D）→ [边界](01-capability-status/02-sections/04-boundaries.md) → [验收](01-capability-status/02-sections/05-acceptance.md) → [关系](#关系与维护)。
-- **02**（[GUIDE](02-engineering-playbook/02-sections/01-GUIDE.md)）：0 → [地图](02-engineering-playbook/02-sections/02-map.md) → [R0 + 一条 recipe](02-engineering-playbook/02-sections/03-approach.md) → [边界](02-engineering-playbook/02-sections/04-boundaries.md) → [验收](02-engineering-playbook/02-sections/05-acceptance.md) → [关系](#关系与维护)。
-- **03**（[GUIDE](03-mechanism-reference/02-sections/01-GUIDE.md)）：0 → [地图](03-mechanism-reference/02-sections/02-map.md) → [位置卡](03-mechanism-reference/03-positions/README.md)（context→…→commit→outside）→ [横切页](03-mechanism-reference/04-across-positions/03-measurement.md) → [边界](03-mechanism-reference/02-sections/04-boundaries.md) → [验收](03-mechanism-reference/02-sections/05-acceptance.md) → [关系](03-mechanism-reference/02-sections/94-relations.md)。
+- **01**（[GUIDE](01-capability-status/01-chapters/02-guide.md)）：0 → [地图](01-capability-status/01-chapters/03-map.md) → [能力条目](01-capability-status/01-chapters/04-capabilities.md)（A→B→C→D）→ [边界](01-capability-status/01-chapters/05-boundaries.md) → [验收](01-capability-status/01-chapters/06-acceptance.md) → [关系](#关系与维护)。
+- **02**（[GUIDE](02-engineering-playbook/01-chapters/02-guide.md)）：0 → [地图](02-engineering-playbook/01-chapters/03-map.md) → [R0 + 一条 recipe](02-engineering-playbook/01-chapters/04-approach.md) → [边界](02-engineering-playbook/01-chapters/05-boundaries.md) → [验收](02-engineering-playbook/01-chapters/06-acceptance.md) → [关系](#关系与维护)。
+- **03**（[GUIDE](03-mechanism-reference/01-chapters/02-guide.md)）：0 → [地图](03-mechanism-reference/01-chapters/03-map.md) → [位置卡](03-mechanism-reference/02-positions/README.md)（context→…→commit→outside）→ [横切页](03-mechanism-reference/03-across-positions/03-measurement.md) → [边界](03-mechanism-reference/01-chapters/04-boundaries.md) → [验收](03-mechanism-reference/01-chapters/05-acceptance.md) → [关系](03-mechanism-reference/01-chapters/06-relations.md)。
 
-**反向加载**：从 [01 §5.2](01-capability-status/02-sections/05-acceptance.md#52-期待与数据需求验收规格)/[plan](../meta/archive/2026-11/plans/01-capability-status.md)、[02 §3.1](02-engineering-playbook/02-sections/03-approach.md#31-十二条工程做法r0r12)、[03 §2.3](03-mechanism-reference/02-sections/02-map.md#23-六个位置一页表) 出发，按 [meta/loading 的三条反向链](../meta/workflow/loading.md#从交付物倒查反向加载) 走；不要从 `src/papers/manifest.md` 开始扫。
+**反向加载**：从 [01 §5.2](01-capability-status/01-chapters/06-acceptance.md#52-期待与数据需求验收规格)/[plan](../meta/archive/2026-11/plans/01-capability-status.md)、[02 §3.1](02-engineering-playbook/01-chapters/04-approach.md#31-十二条工程做法r0r12)、[03 §2.3](03-mechanism-reference/01-chapters/03-map.md#23-六个位置一页表) 出发，按 [meta/loading 的三条反向链](../meta/workflow/loading.md#从交付物倒查反向加载) 走；不要从 `src/papers/manifest.md` 开始扫。
 
 ## 统一阅读结构
 
-01–03 内容不同，但**对读者的骨架是同一套**。10 是实证报告，用 00/01/02/03/04/04b/05/06/07/08/90 的骨架（一页答案 → 导读 → 地图 → 美/中 → OKF/Wiki 底座选项 → 经济 → 案例 → 决策 → 边界 → 来源），不套 01–03 的能力/recipe 骨架；但同样有读者卡与证据分级。
+01–03 内容不同，但**对读者的骨架是同一套**；全仓交付物内部实行**零跳号 `01..N` 连续编号**（[ADR 0017](../adr/0017-deliverable-structural-slimming.md)），主线章节统一在 `01-chapters/`，查阅参考独立成目录。10 是实证报告，用 `01-chapters/01..11` 单线性问题链，不套 01–03 的条目骨架。
 
 | 节 | 回答什么 | 01 现状 | 02 工程 | 03 机制 |
 |---|---|---|---|---|
-| **0 一页结论** | 这份东西一句话是什么、给谁、最重要三句 | `02-sections/00-overview.md` | 同左 | 同左 |
-| **1 导读** | 先读哪份、按任务/时间怎么走 | `02-sections/01-GUIDE.md` | 同左 | 同左 |
-| **2 地图** | 本份的核心框架（矩阵 / 五步法 / 四轴六位置） | `02-sections/02-map.md` | 同左 | 同左 |
-| **3 主体** | 逐项：能力 / recipe / 位置卡 | `03-capabilities/` | `03-recipes/` + `02-sections/03-approach.md` | `03-positions/` |
-| **4 边界** | 证据等级、不能证明、反例/反模式 | `02-sections/04-boundaries.md` | 同左 | 同左 |
-| **5 验收** | 指标、stop、缺口、期待与数据需求 | `02-sections/05-acceptance.md` | 同左 | 同左 |
-| **6 关系与维护** | 与另外两份的关系、附录、更新规则 | [本页](#关系与维护) | 同左 | 同左 |
+| **01 一页结论** | 一句话是什么、给谁、最重要三句 | `01-chapters/01-overview.md` | 同左 | 同左 |
+| **02 导读** | 先读哪份、按任务/时间怎么走 | `01-chapters/02-guide.md` | 同左 | 同左 |
+| **03 地图** | 本份的核心框架（矩阵 / 五步法 / 四轴六位置） | `01-chapters/03-map.md` | 同左 | 同左 |
+| **主体** | 逐项：能力 / recipe / 位置卡 | `01-chapters/04-capabilities.md` | `01-chapters/04-approach.md` + `02-recipes/`（`01..07`） | `02-positions/`（`01..07`） |
+| **边界** | 证据等级、不能证明、反例/反模式 | `01-chapters/05-boundaries.md` | `01-chapters/05-boundaries.md` | `01-chapters/04-boundaries.md` |
+| **验收** | 指标、stop、缺口、期待与数据需求 | `01-chapters/06-acceptance.md` | `01-chapters/06-acceptance.md` | `01-chapters/05-acceptance.md` |
+| **关系与维护** | 与另外两份的关系、附录、更新规则 | [本页](#关系与维护) | 同左 | `01-chapters/06-relations.md` |
 
 **同构不等于同文**：01 的主体是「能力条目」，02 是「recipe 条目」，03 是「位置卡」；三类条目都必须有 **一句话 / 适用 / 证据等级 / 边界 / 去哪** 这五个字段。
 
-### 目录契约
+### 目录契约（全层级 `01..N` 连续编号，Check 15 机检守门）
 
 | 角色 | 01 现状 | 02 工程 | 03 机制 |
 |---|---|---|---|
-| 索引 | `README.md`（只放 0/目录/关注） | 同左 | 同左 |
-| 导读 | `02-sections/01-GUIDE.md` | 同左 | 同左 |
-| 分节 | `02-sections/`（00-overview / 02-map / 04-boundaries / 05-acceptance） | 同左（多 03-approach） | 同左 |
-| 主体 | `03-capabilities/` | `03-recipes/`；总览在 `02-sections/03-approach.md` | `03-positions/` |
-| 支撑 | — | `04-operations/` | `04-across-positions/` |
-| 证据/工作底稿 | `09-data/` | `05-appendices/02-traceability.md` | `05-evidence/` |
-| 附录/查阅 | `90+` 查阅页 | `05-appendices/` | `09-appendix...` + `90+` |
+| 索引 | `README.md`（只放摘要/目录/阅读顺序） | 同左 | 同左 |
+| 主线章节 | `01-chapters/`（`01..07`） | `01-chapters/`（`01..06`） | `01-chapters/`（`01..06`） |
+| 条目主体 | `01-chapters/04-capabilities.md` | `02-recipes/`（`01..07`） | `02-positions/`（`01..07`） |
+| 运维/横切支撑 | — | `03-operations/`（`01..05`） | `03-across-positions/`（`01..03`） |
+| 证据/工作底稿 | `03-data/` | `04-appendices/02-traceability.md` | `04-evidence/`（`01..03`） |
+| 附录与查阅 | `02-reference/`（`01..04`） | `04-appendices/`（`01..06`） | `05-reference/`（`01..06`） |
 
-**10 的契约不同**：`02-sections/` 11 节（00/01/02/03/04/04b/05/06/07/08/90）+ 本份自己的 `_figures/`；不设主体/支撑子目录——它是一条线性问题链，不是条目库。
+**10 的契约**：`01-chapters/` 连续 11 章（`01..11`）+ 本份 `_figures/`，不设主体/支撑子目录——它是一条线性实证问题链。
 
 ## 关系与维护
 
@@ -145,7 +145,7 @@ updated: 2026-11-12
 - 新判断先回 `topics/` 的 claims/E，再改交付物；交付物不新增判断。结构性修改后跑 `python3 meta/tools/check_repo.py`。
 - 01：A/B/C/D 是交付层排序，不是 E；`09-data/` 与 `_workpapers/` 是工作底稿，不构成稳定判断。
 - 02：先改 `03-recipes/`，再回 README 索引；02 不新增 E。
-- 03：canonical 在 `03-positions/` 与 `04-across-positions/`；`09-appendix...` 是长版论证；`H`/`D` 必须始终带标记。
+- 03：canonical 在 `03-positions/` 与 `04-across-positions/`；`06-appendix...` 是长版论证；`H`/`D` 必须始终带标记。
 - 10：只收 admitted 生产证据（CHARTER §4）；C/signal 只进 `90-sources` 与案例台账的「线索」列，不撑结论。
 
 **规则**：README 只做索引；正文按「02-sections / 03-主体 / 04-支撑 / 05-附录 / 09-工作底稿 / 90+ 查阅」放，不把长文塞回 README。目录与文件编号规则见 [IA 整改计划](../meta/archive/2026-11/plans/2026-11-12-deliverable-ia-plan.md)。导航图统一在 [`_figures/`](./_figures/README.md)，用 SVG。**每份**的图由该份 `02-sections/01-GUIDE.md` 嵌；**本页（共享索引）只嵌一张三层信息流总图**，这是唯一例外。
@@ -166,21 +166,21 @@ updated: 2026-11-12
 - 第四章缺一手失败复盘、第六章缺按机制分派的度量方案、第七章是案例不是对照；按仓库规则，写不动的地方是研究没做完，不应在交付物里绕过去。
 - 主线「价值不在知道更多，而在让不该发生的事不发生」接近 P1a，但 E-01 的 ontology 是 `not measured`、原 E-04 已撤回（其结构贡献本就未隔离）；附录已把它收窄为「强端不是更好，是更窄」。
 
-唯一保留的是**论证资产**：原第三章成为 [03 的长版附录](03-mechanism-reference/05-appendix-constraint-spectrum.md)。原大纲与规划已删除，git 历史保留；不再有第四个 `handbook/` 目录。
+唯一保留的是**论证资产**：原第三章成为 [03 的长版附录](03-mechanism-reference/05-reference/01-constraint-spectrum.md)。原大纲与规划已删除，git 历史保留；不再有第四个 `handbook/` 目录。
 
 ## 质量评估（维护者用）
 
 评估 01–03 与 10 时**只用一套口径**：[交付物质量评分卡](../meta/deliverables/quality.md)（十二维 + 五条硬门槛 + 测量协议 + 使用纪律；维度定义不在本页复述）。评分不自动改 `status`；报告落 `_workpapers/YYYY-MM-DD-quality-review.md`，同维度比上次 ±1 才写 delta。
 
-**现行分（唯一口径）**：01=77 / 02=77 / 03=73 —— 取自 [独立评分修正 §12.4](./_workpapers/2026-11-11-quality-review.md)；10=88.8 为**自评**（六期），单独一表、不与前三份同表排序（[10 质量评估](./_workpapers/2026-11-12-05-quality-review.md)）。**§12.2 的 85/82/83/87 与 §12.3 的 87/84/85/86 已作废，不得再引用**。残留 C2 冗余/体量与真人冷读。
+**现行分（唯一口径）**：2026-11-28 Phase 0–3 提质后代理复评（[rubric v1.3 复评](./_workpapers/2026-11-28-quality-review.md)，G1–G5 全过、12 项 D2 全核）：`01=86.4` / `02=87.8` / `03=84.8`（较 2026-11-11 历史独立基准 `77/77/73` 分别 `+9.4/+10.8/+11.8`）；`10=91.0` 单独一表（较 2026-11-12 自评 `88.8` 升 `+2.2`），不与前三份同表排序。仍待外部独立真人冷读后再议 `deliverable_status: stable`。
 
 ## 待做
 
 | 交付物 | 形态 | 状态 | 依据 |
 |---|---|---|---|
-| 一页图：约束强度谱 | 图 | 待画 | [03 §2.4](03-mechanism-reference/02-sections/02-map.md#24-强度覆盖率直线是摘要矩阵是操作定义) + [coverage 矩阵](03-mechanism-reference/04-across-positions/01-coverage.md)（H/D，不是 E 结论） |
+| [一页图：约束强度谱与失效覆盖矩阵](./03-mechanism-reference/_figures/constraint-spectrum-matrix.svg) | 图 | **已画（2026-11-28）** | [03 地图](03-mechanism-reference/01-chapters/03-map.md#24-强度覆盖率直线是摘要矩阵是操作定义) + [01-coverage](03-mechanism-reference/03-across-positions/01-coverage.md)（H/D，不是 E 结论） |
 | Deck：给工程团队的 30 分钟 | 幻灯片 | 待做 | 02 §0 一页结论、§3.1 R 索引、§3.4 参考架构 |
-| 案例页：一个端到端示例 | Markdown | 示意已写；真实场景待补 | [02 附录 C](02-engineering-playbook/05-appendices/03-case.md)；标 illustrative，不是部署 |
+| 案例页：一个端到端示例 | Markdown | 示意已写；真实场景待补 | [02 附录 C](02-engineering-playbook/04-appendices/03-case.md)；标 illustrative，不是部署 |
 
 ## 交付阶段（`deliverable_status`）
 

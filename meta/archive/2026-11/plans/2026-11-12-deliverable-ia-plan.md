@@ -91,13 +91,13 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 | `sections/glossary.md` | `02-sections/90-glossary.md` |
 | `sections/canonical.md` | `02-sections/91-canonical.md` |
 | `recipes/README.md` | `03-recipes/README.md`（不编号） |
-| `recipes/readiness.md` | `03-recipes/00-readiness.md` |
-| `recipes/knowledge.md` | `03-recipes/01-knowledge.md` |
-| `recipes/judgment.md` | `03-recipes/04-judgment.md` |
-| `recipes/constraint.md` | `03-recipes/06-constraint.md` |
-| `recipes/state.md` | `03-recipes/07-state.md` |
-| `recipes/offline-and-obda.md` | `03-recipes/10-offline-and-obda.md` |
-| `recipes/regulated.md` | `03-recipes/12-regulated.md` |
+| `recipes/readiness.md` | `03-recipes/r00-readiness.md` |
+| `recipes/knowledge.md` | `03-recipes/r01-r03-knowledge.md` |
+| `recipes/judgment.md` | `03-recipes/r04-r05-judgment.md` |
+| `recipes/constraint.md` | `03-recipes/r06-r08-r09-constraint.md` |
+| `recipes/state.md` | `03-recipes/r07-state.md` |
+| `recipes/offline-and-obda.md` | `03-recipes/r10-r11-offline-obda.md` |
+| `recipes/regulated.md` | `03-recipes/r12-regulated.md` |
 | `operations/*` | `04-operations/01-ledger` … `05-domains` |
 | `appendices/*` | `05-appendices/01-interfaces` … `04-artifact-pack` |
 
@@ -119,7 +119,7 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 | `positions/context.md` … `outside.md` | `03-positions/01-context.md` … `07-outside.md` |
 | `across-positions/*` | `04-across-positions/01-coverage` … `03-measurement` |
 | `evidence/*` | `05-evidence/01-ledger` … `03-gaps` |
-| `appendix-constraint-spectrum.md` | `05-appendix-constraint-spectrum.md` |
+| `appendix-constraint-spectrum.md` | `06-appendix-constraint-spectrum.md` |
 
 ### 3.4 04
 

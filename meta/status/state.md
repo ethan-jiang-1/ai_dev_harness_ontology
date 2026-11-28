@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 仓库状态戳
@@ -8,24 +8,24 @@ updated: 2026-11-14
 > 这是全仓**权威的当前计数**。README 只保留结构性摘要，checklist 不再抄数；数字冲突时以本页为准。
 > 每次结构性提交前更新；自检命令见文末。历史日志见 [state-log](./state-log.md)。
 
-## 当前状态（2026-11-14）
+## 当前状态（2026-11-28）
 
 | 项 | 值 |
 |---|---|
 | 宪章 | [CHARTER](../../CHARTER.md)：研究档案，不做实施；交付物是文档 |
 | 阶段 | 内部研究档案；不做对外客户交付，因此不设客户资产/签核前置 |
-| 论文 | 25 个目录（17 `admitted` + 8 `admitted (probation)`）；18 篇已按 [准入审计](../audits/2026-11-11-source-purge.md) 移出 |
-| 开源 | 17 个项目（trustgraph / semantica / ontop / open-ontologies + OPA / Qlever + Great Expectations + OpenLineage + sparql-llm / pySHACL / AgentDebugX / cedar-for-agents / cognee + OpenFGA / TopQuadrant-shacl / oxigraph / altk-evolve），已 pin commit、已消化 |
-| 材料卡 | 19 张（1 张 HN + 10 张在役标准卡 + 5 张生产证据卡〔10 落地现状用〕 + 1 张 Google OKF + 1 张 EMNLP 2026 `IndusSpec-KG` 卡 + 1 张 ACL 2026 Findings `HRKG-HD` 卡） |
+| 论文 | 25 个目录（15 `admitted` + 10 `admitted (probation)`）；18 篇已按 [准入审计](../audits/2026-11-11-source-purge.md) 移出 |
+| 开源 | 17 个项目（16 `admitted` + 1 `admitted (probation)`：`altk-evolve`；trustgraph / semantica / ontop / open-ontologies + OPA / Qlever + Great Expectations + OpenLineage + sparql-llm / pySHACL / AgentDebugX / cedar-for-agents / cognee + OpenFGA / TopQuadrant-shacl / oxigraph / altk-evolve），已 pin commit、已消化 |
+| 材料卡 | 19 张（15 `admitted` + 4 `admitted (probation)`：Snowflake / Sigma / IndusSpec-KG / HRKG-HD；含 1 张 HN + 10 张在役标准卡 + 5 张生产证据卡〔10 落地现状用〕 + 1 张 Google OKF + 1 张 EMNLP 2026 `IndusSpec-KG` 卡 + 1 张 ACL 2026 Findings `HRKG-HD` 卡） |
 | 主题 | 6 派 + 23 个子主题 + 00-harness 七部件 + 6 时刻 + 1 条形态轴 |
 | 结论 | 41 条 E：26 已核原文 + 2 已核代码 + 4 推测 + **9 已撤回**（E-25 由已核降推测）；3 条 Q；4 条 C |
-| 局部判断 | 102 条 L（01:24 / 02:13 / 03:18 / 04:9 / 05:13 / 06:25）；其中 **31 条 withdrawn**（源移出） |
-| 硬对象 | 94 注册（**20 已随源撤回**；现存 74：H3 33 / H2 41）；明细见 [objects](../../topics/objects.md) 变更记录 |
+| 局部判断 | 113 条 L（01:28 / 02:17 / 03:18 / 04:12 / 05:13 / 06:25）；其中 **31 条 withdrawn**（源移出） |
+| 硬对象 | 121 注册（**20 已随源撤回**；现存 101：H3 44 / H2 57；全表 H3 47 / H2 74）；明细见 [objects](../../topics/objects.md) 变更记录 |
 | 证据配比（25 篇 + 17 开源） | 12 execution-test / 16 mechanism-only / 10 harness-evidence / 4 boundary-ruler |
 | 执行形态（42 源：25 论文 + 17 开源） | engine 9 / compiled 13 / context 4 / label 1 / none 15 |
-| 交付物 | 4 个子目录 + 共用入口 [START](../../deliverables/START.md)：01-capability-status（A=3 / B=5 / C=2 / 非本体=1 / gap=3）/ 02-engineering-playbook（A=3 / B=5 / C=1 / gap=3）/ 03-mechanism-reference（一组：判断/做法/机制，谈你的项目）+ **10-production-landscape**（另一组：实证，谈世界）；02 为 README 门厅 + 13 条 recipe（R0–R12）+ 账本/评测/成本/上线/领域 + 附录；03 为四层结构（入口 + 6 位置卡 + 谱外页 + 3 横切页 + 证据台账/边界/缺口）；10 为落地现状·实证（5 条 admitted/probation 生产证据 + 1 张 OKF admitted 格式卡 + 3 家农商行客户自述 signal〔江西 <50 万上限、江南 3 人×12 月〕 + 小红书 DIBP（B） + NHS FDP（signal） + 五类价锚点；五平台外部采用与失败率已判“窗口内不存在”；质量自评 88.8/100；仍缺同一买方建设+维护配对与项目级 postmortem）。**原 04 合成走查已退役（ADR 0015）**；另有 `_workpapers/` 工作底稿（非交付），推进计划已收归 [meta/plans/](../plans/README.md)；原 7 章书稿计划已废弃，没有独立 handbook |
+| 交付物 | 4 个子目录 + 共用入口 [START](../../deliverables/START.md)：01-capability-status（A=3 / B=8 / C=1 / 非本体=1 / gap=1）/ 02-engineering-playbook（A=3 / B=8 / C=0 / gap=1）/ 03-mechanism-reference（一组：判断/做法/机制，谈你的项目）+ **10-production-landscape**（另一组：实证，谈世界）；02 为 README 门厅 + 13 条 recipe（R0–R12）+ 账本/评测/成本/上线/领域 + 附录；03 为四层结构（入口 + 6 位置卡 + 谱外页 + 3 横切页 + 证据台账/边界/缺口）；10 为落地现状·实证（**8 条 A 类 admitted/probation 生产证据**〔5 张 web 卡 + 3 篇论文：Glyph/CoeusBI/UniDataAgent〕+ 1 张 OKF admitted 格式卡 + 3 家农商行客户自述 signal〔江西 <50 万上限、江南 3 人×12 月〕+ 小红书 DIBP（B）+ NHS FDP（signal）+ 五类价锚点；五平台外部采用与失败率已判“窗口内不存在”；质量自评 88.8/100；仍缺同一买方建设+维护配对与项目级 postmortem）。**原 04 合成走查已退役（ADR 0015）**；另有 `_workpapers/` 工作底稿（非交付），推进计划已收归 [meta/plans/](../plans/README.md)；原 7 章书稿计划已废弃，没有独立 handbook |
 | 模型 | 不本地安装；Yovole 两个：`DeepSeek-V4-Flash` / `qwen3.8-27b`；直连超时；harness override 可调用，但 subagent 会调用工具，**不用于实验**，只做第二意见；见 [models](./models.md) |
-| 最后自检 | 2026-11-14，`python3 meta/tools/check_repo.py`：0 errors / 0 warnings（632 个 md；E=41，Q=3，C=4，L=113；25 论文 / 17 开源 / 19 材料卡） |
+| 最后自检 | 2026-11-28，`python3 meta/tools/check_repo.py`：0 errors / 0 warnings（628 个 md；E=41，Q=3，C=4，L=113；25 论文 / 17 开源 / 19 材料卡；主章内码 01=0.53 / 02=1.74 / 03=0.74 / 10=0.55 每千字） |
 
 <a id="当前目标下一步做什么"></a>
 ## 当前目标（下一步做什么）
@@ -34,9 +34,9 @@ updated: 2026-11-14
 
 | 轨道 | # | 目标 | 为什么是它 | 关闭条件 |
 |---|---|---|---|---|
-| **A 轨（外部守门）** | 1 | **7 篇 `probation` 论文（及 3 张 web `probation` 卡）补第二独立信号**（含原 4 篇 GGC / Agents / N&D / CASEL + 新增 2608.07530 / 2609.12002 / 2610.20959） | 2026-11-14 复核原 4 篇仍缺第二独立信号（2027-05-11 窗口前未补将移出）；新进 3 篇同需补 I1–I3 第二信号 | 每篇卡上 `impact_evidence` 出现第二个独立信号（≥1 个 I1–I3）；如命中先查黑名单 |
-| **A 轨（空洞方向）** | 2 | **补 `evidence`（原 E-03）、`commit-gate` 写路径实现与 `checker` 实证 catch/FA 论文** | 2026-11-14 已补入 `action`（Cedar+MFOTL）、`failure-attribution`（AgentDebugX）、`read-path` 路由（sparql-llm）与 SHACL 生成边界；现仍空 `evidence` 接地、写授权实现及 post-filter 第二实现 | 入库过 G1–G5 论文/代码实现后更新 `topics` 与 `01/02/03` |
-| **B 轨（结构收口）** | 3 | **完成 `02/03` 信息架构对齐（继承 [已归档 IA 计划](../archive/2026-11/plans/2026-11-12-deliverable-ia-plan.md) 遗留）+ D4（02 R3 extractor 规格）** | 把 02/03 与 10 一样收紧读径字数与可检入口，并补齐 R3 唯一缺的下游消费接口契约 | 02/03 对齐评分过线，R3 写出输入/输出契约 + offset 校验 + 降级路径 |
+| **A 轨（外部守门）** | 1 | **10 篇 `probation` 论文 + 4 张 web `probation` 卡 + 1 个开源 `probation`（`altk-evolve`）补第二独立信号** | 2026-11-14 复核原 4 篇仍缺第二独立信号（2027-05-11 窗口前未补将移出）；Wave-1/2 新进 6 篇论文（2608.07530 / 2609.12002 / 2610.20959 / 2610.00037 / 2610.06255 / 2611.06662）、2 篇 web 会议卡（IndusSpec-KG / HRKG-HD）、2 篇生产卡（Snowflake / Sigma）与 `altk-evolve` 同需观察期转正 | 每张卡上 `impact_evidence` 出现第二个独立信号（≥1 个 I1–I3）；采引前必查黑名单 |
+| **A 轨（空洞方向）** | 2 | **补 `#11/R12` 推理期条件验证、跨运行多轮 `determinism` 实证曲线、`read-path` 权限过滤第二实现与 `W-03` 可逆性子支** | Wave-2 已用 `E-37..E-41` 补齐 `evidence`（R4）、`checker`（R5）与进程外 `commit-gate`（R9）至 `B 可试点`；上述四项为剩余真缺口 | 入库过 G1–G5 论文/代码实现后更新 `topics` 与 `01/02/03` |
+| **B 轨（外部验质）** | 3 | **安排外部独立真人冷读（`START → 01 → 02`）并评估是否将四份交付物升为 `deliverable_status: stable`** | 2026-11-28 已完成 Phase 0–3 全仓提质、ADR 0017 全层级 `01..N` 零跳号编号、5 张机制 SVG + 6 张总图更新、关闭 D4 并完成 `quality.md` v1.3 代理复评（`01=86.4 / 02=87.8 / 03=84.8 / 10=91.0`，G1–G5 全过，Checks 1–15 零错零告警） | 独立真人冷读记录落 `deliverables/_workpapers/` 且核心卡点清零 |
 
 > **方法论开放墙（M1/M2）**：同本体跨位置对照、覆盖率实测是全仓最大的方法论缺口（决定 `03` 能否从分类走向效应量）。若外部有 admitted 新源立即收入；若要通过仓外实验验证升「已证」，须经用户明确同意并在仓库外运行、以 `EXP-xxx` 回链（[CHARTER](../../CHARTER.md) 禁止在仓内写代码/建实验）。
 >
@@ -50,12 +50,12 @@ updated: 2026-11-14
 
 | # | 债务 | 现状 | 关闭判据 |
 |---|---|---|---|
-| D1 | **10 仍无“四项齐全”A 类** | 5 条 admitted/probation + 3 家农商行 signal + 小红书 B + NHS signal；成本有五类价，**2026-11-12 补到两条客户自述投入**（江西 <50 万上限、江南 3 人×12 月），仍无同一买方建设+维护配对、无人月单价、无回收期；失败只有运行中的坑 + NHS「宣称 vs 使用」，无项目级 postmortem；五平台客户侧 0（已判定“窗口内不存在”，见 [frontier](../../topics/06-measure/feasibility/frontier.md) 与 05 的 90.3） | 出现任一条：带人月的审计复盘、项目级失败 postmortem、五平台任一客户署名复盘；写进 05 且可追到卡 |
+| D1 | **10 仍无“四项齐全”A 类** | 8 条 A 类 admitted/probation（5 web + 3 论文）+ 3 家农商行 signal + 小红书 B + NHS signal；成本有五类价，**2026-11-12 补到两条客户自述投入**（江西 <50 万上限、江南 3 人×12 月），仍无同一买方建设+维护配对、无人月单价、无回收期；失败只有运行中的坑 + NHS「宣称 vs 使用」，无项目级 postmortem；五平台客户侧 0（已判定“窗口内不存在”，见 [frontier](../../topics/06-measure/feasibility/frontier.md) 与 10 的 90.3） | 出现任一条：带人月的审计复盘、项目级失败 postmortem、五平台任一客户署名复盘；写进 10 且可追到卡 |
 | D2 | **坏样本清单无实测入口** | 原 04 fixture 的 8 条未跑坏样本 + clean FP 随 fixture 退役（ADR 0015）；清单留在 [consumability §4](../../topics/05-produce/representation/consumability.md)，是设计检查表、不是实测 | 不关：需要新的可跑样例（新份立项或仓库外 EXP），不在退役文档里补跑 |
-| D4 | **02 R3 缺 extractor 规格** | 只有"span 对不上就丢"；谁抽 claim、怎么保 offset 未定 | 写出 extractor 的输入/输出契约 + offset 校验 + 抽不出的降级路径 |
+| D4 | **02 R3 缺 extractor 规格** | **已关闭（2026-11-28）**：已在 [02-knowledge-r01-r03.md](../../deliverables/02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md#r3--证据编译只买-claim--逐字-span) 落齐抽取器输入/输出契约、零宽容逐字偏移校验、覆盖 <50% 止损与原生分片回退规则（标 `示例/未测`） | 已关闭 |
 | D5 | **03 施工细节未补（有意为之）** | T1–T5、Layer B、τ 无定义 | **不关**：需先有新的 admitted 源；现在补=把 withdrawn 装成手册 |
 | D6 | **9 条 E 无做法（全是 withdrawn）** | 已撤回行不需要做法 | 不关；重新 admitted 时一并补 |
-| D7 | **7 篇 `probation` 论文（含原 P0 4 篇）缺第二信号** | GGC/Agents/N&D/CASEL（2026-11-14 复核仍仅单信号）+ 2608.07530/2609.12002/2610.20959（另 3 张 web `probation` 卡） | 到期前每篇卡上出现第二个 I1–I3 独立信号 |
+| D7 | **10 篇 `probation` 论文 + 4 张 web + 1 个开源缺第二信号** | 原 P0 4 篇（GGC/Agents/N&D/CASEL）+ Wave-1/2 6 篇（2608.07530/2609.12002/2610.20959/2610.00037/2610.06255/2611.06662）+ 4 张 web 卡（Snowflake/Sigma/IndusSpec-KG/HRKG-HD）+ `altk-evolve` | 到期前每张卡上出现第二个 I1–I3 独立信号 |
 
 ## 当前边界（不是阻塞）
 
@@ -63,17 +63,16 @@ updated: 2026-11-14
 2. **独立复现仍是空缺**：不影响 desk research；若要升「已证」，需要独立复现，但不在本仓库做；不设实验目录，也不再用模型做实验被试。
 3. **独立人类抽检**：只在对外交付时需要；内部研究不阻塞。
 4. **素材准入重置（2026-11-11）+ 叙述页对账（2026-11-12）**：18 篇论文 + 3 个旧网页材料已移出；9 条 E 撤回、E-21 改写、E-19 降为推测。**topics 对账：判断层（README/claims/mechanism）已完成；证据层（findings 索引）2026-11-12 补对账，8 处旧「已核」已声明作废，派 README 补撤源横幅**；admitted 源（CASTON/FIRME/CAI/CASEL/N&D/SLB/Agents/E-20 等）内容保留。交付物正文经扫描**无撤回源当活证据**。剩余长尾：个别历史 run 日志（`runs/`）为 pre-purge 快照，不作现役判断。
-5. **开源执行线**：共 9 个可执行/审计样本完成 pin commit 只读源码核对（原 4 项目 + 2026-11-14 补入 `sparql-llm`、`pySHACL`、`AgentDebugX`、`cedar-for-agents`、`cognee`；后 5 项未本地跑测试），矩阵进 [execution-forms](../../topics/execution-forms.md)；`read-path` 已有 `trustgraph`（post-filter）与 `sparql-llm`（VoID 路由）双实现（post-filter 仍单实现，`read-path` 暂不升第七时刻）。
-6. **2026-11-14 内容补强计划收口（[归档](../archive/2026-11/plans/2026-11-14-content-gap-closure-plan.md)）**：新增 7 篇论文（`2606.01991`/`2607.18754`/`2608.07530`/`2609.12002`/`2610.09793`/`2610.20959`/`2610.28982`）+ 1 张 EMNLP 网页卡（`IndusSpec-KG`）+ 5 个开源项目，`E-21` 复起，新增 `E-33..E-36`；`01`/`02` 动作闸升 **B 可试点**（POLAR 可逆性子支留 `W-03`）。
+5. **开源执行线**：共 **17 个开源项目**（含 13 个直接审计样本 + OPA/Qlever/GX/OpenLineage 4 个 adjunct）完成 pin commit 只读源码核对，矩阵进 [execution-forms](../../topics/execution-forms.md)；`read-path` 已有 `trustgraph`（post-filter）与 `sparql-llm`（VoID 路由）双实现（权限过滤仍单实现，`read-path` 暂不升第七时刻）；`checker` 已有 `pySHACL` 与 `TopQuadrant/shacl` 双 SHACL 引擎互证。
+6. **2026-11-14 Wave-1 & Wave-2 补强收口**：Wave-1（[归档](../archive/2026-11/plans/2026-11-14-content-gap-closure-plan.md)）与 Wave-2（[归档](../archive/2026-11/plans/2026-11-14-wave2-evidence-commit-determinism-plan.md)）累计新增 13 篇论文 + 2 张顶会网页卡（`IndusSpec-KG`/`HRKG-HD`）+ 9 个开源代码审计，复起 `E-21` 并立 `E-33..E-41`；将 `01`/`02` 中的 R4/R5/R6/R9 全部推入受控 **B 可试点**（POLAR 可逆性支留 `W-03`）。
 
 ## 最近改动
 
 > 仅保留最新 3 条里程碑摘要；全量历史快照见 [state-log](./state-log.md)（其中 `04` 已退役、`05` 已按 [ADR 0015](../../adr/0015-retire-04-and-renumber-05-to-10.md) 改名为 `10-production-landscape`）。
 
-- **2026-11-14 执行并收口内容补强计划（[归档](../archive/2026-11/plans/2026-11-14-content-gap-closure-plan.md)）**：复核 P0 4 篇 `probation`（仍保留观察）；新入库 7 篇 arXiv 论文、1 张 EMNLP 网页卡与 5 个 pin commit 开源代码审计；在 `topics/` 补齐 `01–06` L 判断并重立 `E-21`、新增 `E-33–E-36`；顺流回写 `deliverables/{01,02,03}`（`R6` 外部 Cedar/MFOTL 动作闸升 `B 可试点`，`01` 计数更新为 `A=3/B=5/C=2/gap=3`、`02` 计数更新为 `A=3/B=5/C=1/gap=3`），`10` 严格保持企业生产实证纯度；归档计划使 `active=0`。
-- **2026-11-14 立项内容补强计划并调整抓料范围口径**：将已完结 P0–P4 的 `2026-11-12-deliverable-ia-plan` 标记 `completed` 并归档（02/03 剩余对齐与 D4 保留在 B 轨 #3）；在不动 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) 五门的前提下，撤销 `src/open-source/README` 的 `stars ≥ 1,000` 临时门槛、解除 `src/README` 的地区限制，并立项内容补强计划（已归档至 [2026-11 归档](../archive/2026-11/plans/2026-11-14-content-gap-closure-plan.md)）。
-- **2026-11-13 `meta/` 治理结构与工作底稿对齐（[ADR 0016](../../adr/0016-unify-meta-structure.md)）**：合并 `meta/AGENTS.md` 到 [meta/README.md](../README.md)；抽离 [meta/schema.md](../schema.md) 为全仓字段/枚举唯一权威；拆分 `rules/`（静态口径，补 `information-flow.md`、`staleness.md`）与 `workflow/`（动态流程，移入 `loading`/`checklist`/`topic-research-protocol`，补 `extension-points.md`、`working-agreements.md`）；模板全收归 `meta/templates/{src,topics}/`；撤销 `deliverables/_plans/`，推进计划归 [meta/plans/](../plans/README.md) 与 `archive/2026-11/plans/`，冷读/评分底稿留 `deliverables/_workpapers/`；补 `meta/tools/README.md` 并强化 `check_repo` 对 `plan_status` 唯一性检验。
-- **2026-11-13 fresh-agent 防跑偏校准与闸门加固**：修正 `THESIS` / `01` / `02` / `03/compilation` / `05-produce` / `06/feasibility` / `01/09-data` 中残余的撤回源旧「已核」标号、死 `src/` 路径与退役 `04` / 旧计数错标；补全 `iso-iec-21838`、`omg-commons` 的 `provenance_type`；将 `check_repo` 升级覆盖 `10-*` `SCOPE`、动态比对 `结论` 计数、`src/web` 门禁字段、黑名单防复入、死 `src/` 路径与未标注撤回 `E-xx`；`当前目标` 改为「外部守门 + 仓内可推」双轨。详见 [state-log](./state-log.md#2026-11-13-fresh-agent-防跑偏校准与闸门加固)。
+- **2026-11-28 Phase 0–3 交付物全仓提质、零跳号连续编号与 v1.3 复评收口（[ADR 0017](../../adr/0017-deliverable-structural-slimming.md) · [归档计划](../archive/2026-11/plans/2026-11-28-deliverable-elevation-plan.md) · [v1.3 复评](../../deliverables/_workpapers/2026-11-28-quality-review.md)）**：① **止血与机检**：清零 3 处无源 `84.4%/48.6%` 错数、归档 Wave-2 计划、校准 `state.md` 7 处漂移、同步上游 `coverage.md` 与 `objects.md`（`94→121`），`quality.md` 升 `v1.3`，`check_repo.py` 扩展只读 **Checks 11–15**；② **零跳号重构**：四份交付物删 7 个微壳 README 并全层级统一为 `01..N` 连续目录与文件编号（正文 `01-chapters/`、查阅参考独立成夹），Check 15 机检锁死；③ **全仓换血与视觉升级**：新增 5 张高密度机制 SVG（含补画的 `constraint-spectrum-matrix.svg`）并重绘 6 张总览/实证图，打通 `03` Wave-2 顺流、清除 `01/02/03` 全部补丁僵尸正文与主观日历盒、关闭债务 **D4**（R3 extractor 契约）、`10` 保持 100% 实证纯度；主章内码全线压至 `< 2.0/1k`（`01=0.53 / 02=1.74 / 03=0.74 / 10=0.55`），`check_repo` 0 errors / 0 warnings，v1.3 复评 G1–G5 全过（`01=86.4 / 02=87.8 / 03=84.8 / 10=91.0`）。
+- **2026-11-14 Wave-2 补强收口（[归档](../archive/2026-11/plans/2026-11-14-wave2-evidence-commit-determinism-plan.md)）**：入库 6 篇 arXiv 论文（`VeriGraph`/`GraphRail`/`KAIROS`/`Guarded Commits`/`Controlled Variation Space`/`StepSafe`）+ 1 张 ACL 2026 Findings 论文卡（`HRKG-HD`）+ 4 个开源代码审计（`openfga`/`TopQuadrant-shacl`/`oxigraph`/`altk-evolve`）；新增 `E-37..E-41`（`L` 升至 113），闭环 `01`/`02` 的 R4/R5/R9 至受控 `B 可试点`（`01: A=3/B=8/C=1/非本体=1/gap=1`、`02: A=3/B=8/C=0/gap=1`）。
+- **2026-11-14 执行并收口内容补强计划（[归档](../archive/2026-11/plans/2026-11-14-content-gap-closure-plan.md)）**：复核 P0 4 篇 `probation`；新入库 7 篇 arXiv 论文、1 张 EMNLP 网页卡与 5 个 pin commit 开源代码审计；重立 `E-21`、新增 `E-33–E-36`，将 `R6` 外部 Cedar/MFOTL 动作闸升 `B 可试点`。
 
 ## 怎么刷新
 

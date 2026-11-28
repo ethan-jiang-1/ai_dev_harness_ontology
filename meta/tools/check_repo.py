@@ -23,6 +23,7 @@ import os
 import glob as glob_mod
 import re
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from urllib.parse import unquote
 
@@ -634,7 +635,7 @@ def main() -> int:
         name = rel(path)
         if name in skip_e_guard or re.match(r"^topics/0[1-6]-[^/]+/(claims|sources)\.md$", name):
             continue
-        if any(s in name for s in ("/_workpapers/", "/_plans/", "/runs/", "/09-data/", "91-canonical.md", "05-evidence/01-ledger.md", "05-appendix")):
+        if any(s in name for s in ("/_workpapers/", "/_plans/", "/runs/", "/03-data/", "/02-reference/02-canonical.md", "/04-appendices/06-canonical.md", "/04-evidence/01-ledger.md", "/05-reference/01-constraint-spectrum.md")):
             continue
         is_active_scope = (
             name in {"THESIS.md", "AGENTS.md", "README.md", "meta/workflow/loading.md"}
@@ -659,6 +660,260 @@ def main() -> int:
                 if bad_ids and not caveat_re.search(line):
                     errors.append(f"uncaveated blacklisted id {bad_ids} in {name}:{lineno}")
 
+    # 11. SVG XML validity, broken/orphan refs, and staleness (ADR 0005 read-only)
+    deliv_root = os.path.join(ROOT, "deliverables")
+    all_svgs = set()
+    for dirpath, _, filenames in os.walk(deliv_root):
+        for fname in sorted(filenames):
+            if not fname.endswith(".svg"):
+                continue
+            spath = os.path.join(dirpath, fname)
+            all_svgs.add(os.path.normpath(spath))
+            try:
+                ET.parse(spath)
+            except ET.ParseError as exc:
+                errors.append(f"invalid svg xml: {rel(spath)}: {exc}")
+            stext = open(spath, encoding="utf-8").read()
+            srel = rel(spath)
+            if srel.endswith("01-capability-map.svg") and ("B=5" in stext or "gap=3" in stext):
+                warnings.append(f"stale svg (01 counts outdated): {srel}")
+            if srel.endswith("02-recipes-map.svg") and ("R9 无实现" in stext or "R9 落盘前（设计）" in stext):
+                warnings.append(f"stale svg (02 R9 outdated): {srel}")
+            if srel.endswith("03-six-positions.svg") and "设计，无实现" in stext:
+                warnings.append(f"stale svg (03 commit outdated): {srel}")
+            if srel.endswith("three-layers.svg") and "三份交付物" in stext and "10-production-landscape" not in stext and "10 落地" not in stext:
+                warnings.append(f"stale svg (missing 10): {srel}")
+            if (srel.endswith("10-map.svg") or srel.endswith("evidence-ledger.svg")) and "5 条 A 类" in stext:
+                warnings.append(f"stale svg (10 A-class 5 vs 8): {srel}")
+
+    referenced_svgs = set()
+    svg_ref_re = re.compile(r"""(?:!\[[^\]]*\]\(([^)\s]+\.svg)\)|<img\b[^>]*\bsrc=["']([^"']+\.svg)["'])""")
+    for path, text in texts.items():
+        name = rel(path)
+        if not name.startswith("deliverables/") or "/_workpapers/" in name:
+            continue
+        for m in svg_ref_re.finditer(strip_code(text)):
+            target = m.group(1) or m.group(2)
+            if target.startswith(("http://", "https://")):
+                continue
+            resolved = os.path.normpath(os.path.join(os.path.dirname(path), target))
+            if not os.path.exists(resolved):
+                errors.append(f"broken svg ref: {name} -> {target}")
+            else:
+                referenced_svgs.add(resolved)
+    for spath in sorted(all_svgs - referenced_svgs):
+        warnings.append(f"orphan svg (unreferenced): {rel(spath)}")
+
+    # 12. state.md full-field verification (L total, probation breakdowns, 01/02/10 counts)
+    if os.path.exists(state_path):
+        state_plain = re.sub(r"[`*]", "", state_text)
+        m_l = re.search(r"\|\s*局部判断\s*\|\s*(\d+)\s*条\s*L", state_plain)
+        if not m_l:
+            warnings.append("meta/status/state.md has no parseable 局部判断 L count")
+        elif int(m_l.group(1)) != len(defined_l):
+            errors.append(f"meta/state L count {m_l.group(1)} != actual {len(defined_l)}")
+
+        def count_probation(paths_iter):
+            n = 0
+            for p in paths_iter:
+                if os.path.exists(p):
+                    fm, _ = parse_frontmatter(open(p, encoding="utf-8").read())
+                    if fm and scalar(fm, "admission") == "admitted (probation)":
+                        n += 1
+            return n
+
+        actual_p_prob = count_probation(os.path.join(papers_dir, d, "card.md") for d in paper_dirs)
+        actual_o_prob = count_probation(os.path.join(oss_dir, d, "card.md") for d in oss_projects)
+        actual_w_prob = count_probation(
+            os.path.join(dp, fn)
+            for dp, _, fns in os.walk(web_dir)
+            for fn in fns if fn.endswith(".card.md")
+        )
+        for label, pat, actual in (
+            ("paper probation", r"\|\s*论文\s*\|[^\n]*?\+\s*(\d+)\s*admitted \(probation\)", actual_p_prob),
+            ("oss probation", r"\|\s*开源\s*\|[^\n]*?\+\s*(\d+)\s*admitted \(probation\)", actual_o_prob),
+            ("web probation", r"\|\s*材料卡\s*\|[^\n]*?\+\s*(\d+)\s*admitted \(probation\)", actual_w_prob),
+        ):
+            m_pr = re.search(pat, state_plain)
+            if not m_pr:
+                warnings.append(f"meta/status/state.md has no parseable {label} count")
+            elif int(m_pr.group(1)) != actual:
+                errors.append(f"meta/state {label} count {m_pr.group(1)} != actual {actual}")
+
+        # 01/02 A/B/C/gap agreement with 01-chapters/01-overview.md
+        for dcode, dname in (("01", "01-capability-status"), ("02", "02-engineering-playbook")):
+            ov_path = os.path.join(ROOT, "deliverables", dname, "01-chapters/01-overview.md")
+            if os.path.exists(ov_path):
+                ov_plain = re.sub(r"[`*]", "", open(ov_path, encoding="utf-8").read())
+                m_st = re.search(
+                    rf"{re.escape(dname)}（A=(\d+)\s*/\s*B=(\d+)\s*/\s*C=(\d+)[^）]*?gap=(\d+)）",
+                    state_plain,
+                )
+                m_ov = re.search(
+                    r"计数[：:]\s*A=(\d+)[^/\n]*/\s*B=(\d+)[^/\n]*/\s*C=(\d+)[^\n]*?gap=(\d+)",
+                    ov_plain,
+                )
+                if m_st and m_ov and m_st.groups() != m_ov.groups():
+                    errors.append(f"meta/state {dcode} counts {m_st.groups()} != overview {m_ov.groups()}")
+
+        # 10 A-class count agreement with 08-cases.md §6.1
+        cases_path = os.path.join(ROOT, "deliverables/10-production-landscape/01-chapters/08-cases.md")
+        if os.path.exists(cases_path):
+            cases_txt = open(cases_path, encoding="utf-8").read()
+            m_sec = re.search(r"## 6\.1 主台账(.*?)(?:\n### |\n## |\Z)", cases_txt, re.S)
+            if m_sec:
+                a_rows = re.findall(r"^\|\s*\d+\s*\|[^\n]*\|\s*\*\*A(?:（probation）)?\*\*\s*\|", m_sec.group(1), re.M)
+                m_10 = re.search(r"(\d+)\s*条\s*A\s*类\s*admitted/probation\s*生产证据", state_plain)
+                if m_10 and int(m_10.group(1)) != len(a_rows):
+                    errors.append(f"meta/state 10 A-class count {m_10.group(1)} != actual {len(a_rows)}")
+
+    # 13. Patchwork-banner rot, cross-deliverable Wave sync & retired tag residue
+    wave2_ids = {"E-37", "E-38", "E-39", "E-40", "E-41"}
+    wave2_hits = {"START": 0, "01": 0, "02": 0, "03": 0}
+    zombie_re = re.compile(r"\binverse_edge\b|Layer A|Layer B|DESCRIBE\(iri\)|concept_card|entailed\|supported\|related\|unrelated|POLAR 用|T1–T5 类型化逆关系")
+    retired_tag_re = re.compile(r"09-appendix|支撑 04|支撑 05|和 04 的区别|R9（设计）")
+
+    for path, text in texts.items():
+        name = rel(path)
+        if name == "deliverables/START.md":
+            wave2_hits["START"] += sum(text.count(eid) for eid in wave2_ids)
+        elif name.startswith("deliverables/01-capability-status/"):
+            wave2_hits["01"] += sum(text.count(eid) for eid in wave2_ids)
+        elif name.startswith("deliverables/02-engineering-playbook/"):
+            wave2_hits["02"] += sum(text.count(eid) for eid in wave2_ids)
+        elif name.startswith("deliverables/03-mechanism-reference/"):
+            wave2_hits["03"] += sum(text.count(eid) for eid in wave2_ids)
+
+        # Retired tags hard guard
+        if (name == "topics/conclusions.md" or name.startswith("deliverables/")) and "/_workpapers/" not in name:
+            for lineno, line in enumerate(text.splitlines(), 1):
+                m_ret = retired_tag_re.search(line)
+                if m_ret and not re.search(r"ADR 0015|原 04 已退役|已改名", line):
+                    errors.append(f"retired deliverable tag {m_ret.group(0)!r}: {name}:{lineno}")
+
+        # Patchwork-banner rot check on core body chapters
+        is_core_chapter = (
+            name == "deliverables/01-capability-status/01-chapters/04-capabilities.md"
+            or (name.startswith("deliverables/02-engineering-playbook/02-recipes/") and not name.endswith("README.md"))
+            or (name.startswith("deliverables/03-mechanism-reference/02-positions/") and not name.endswith("README.md"))
+        )
+        if is_core_chapter and any(eid in text for eid in ("E-34", "E-37", "E-38", "E-39", "E-40")):
+            in_hist = False
+            rot_lines = []
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if re.match(r"^#{2,4}\s+", line):
+                    in_hist = bool(re.search(r"历史|撤回|W-0|可抄锚点", line))
+                    continue
+                if in_hist or caveat_re.search(line):
+                    continue
+                if zombie_re.search(line):
+                    rot_lines.append(lineno)
+            if rot_lines:
+                warnings.append(
+                    f"patchwork-banner rot (withdrawn spec markers in upgraded chapter): {name} lines {rot_lines[:5]}"
+                )
+
+    if wave2_hits["01"] > 0 and wave2_hits["02"] > 0:
+        for bucket in ("START", "03"):
+            if wave2_hits[bucket] == 0:
+                warnings.append(f"cross-deliverable Wave-2 drift: {bucket} has 0 hits for E-37..E-41 while 01/02 cite them")
+
+    # 14. Deliverable content hygiene (warn-only: top banner, calendar boxes, prose inline-code density)
+    calendar_re = re.compile(r"\bWeek\s*\d+|90\s*天试点|2\s*周内|2\s*周\s*shadow|3[–-]5\s*天|2[–-]4\s*周")
+    code_density_re = re.compile(r"\b(?:E-\d{2}|O-[A-Z]\d{2}|Q-\d{2}|C-\d{2}|W-\d{2}|K[0-4]x?|R\d{1,2}|P[1-3][ab]|M[1-5]|X[1-9]|0[1-6]-L\d+)\b")
+    exempt_hygiene = {
+        "SCOPE.md", "README.md",
+        "deliverables/01-capability-status/02-reference/01-glossary.md",
+        "deliverables/01-capability-status/02-reference/02-canonical.md",
+        "deliverables/02-engineering-playbook/04-appendices/02-traceability.md",
+        "deliverables/02-engineering-playbook/04-appendices/05-glossary.md",
+        "deliverables/02-engineering-playbook/04-appendices/06-canonical.md",
+        "deliverables/03-mechanism-reference/04-evidence/01-ledger.md",
+        "deliverables/03-mechanism-reference/05-reference/01-constraint-spectrum.md",
+        "deliverables/03-mechanism-reference/05-reference/02-glossary.md",
+        "deliverables/10-production-landscape/01-chapters/11-sources.md",
+    }
+    density_stats = {k: [0, 0] for k in ("01", "02", "03", "10")}
+    main_density_stats = {k: [0, 0] for k in ("01", "02", "03", "10")}
+    top_banner_warns = 0
+    calendar_warns = 0
+    for path, text in texts.items():
+        name = rel(path)
+        if not name.startswith("deliverables/") or "/_workpapers/" in name or "/03-data/" in name:
+            continue
+        bname = os.path.basename(name)
+        m_grp = re.match(r"^deliverables/(\d{2})-", name)
+        if m_grp and bname != "SCOPE.md":
+            grp = m_grp.group(1)
+            if grp in density_stats:
+                body_only = re.sub(r"^---.*?---\n", "", text, flags=re.S)
+                body_only = strip_code(body_only)
+                prose_lines = [l for l in body_only.splitlines() if not l.lstrip().startswith(("|", "#", ">", "<"))]
+                prose_clean = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", "\n".join(prose_lines))
+                c_len = len(re.sub(r"\s+", "", prose_clean))
+                c_hits = len(code_density_re.findall(prose_clean))
+                density_stats[grp][0] += c_len
+                density_stats[grp][1] += c_hits
+                if not any(seg in name for seg in ("/02-reference/", "/05-reference/", "/04-appendices/", "/04-evidence/")) and bname != "README.md":
+                    main_density_stats[grp][0] += c_len
+                    main_density_stats[grp][1] += c_hits
+        if bname in exempt_hygiene or name in exempt_hygiene:
+            continue
+        lines = text.splitlines()
+        h1 = next((i for i, l in enumerate(lines) if l.startswith("# ")), None)
+        if h1 is not None:
+            h2 = next((i for i, l in enumerate(lines[h1 + 1:], h1 + 1) if re.match(r"^#{2,3}\s", l)), len(lines))
+            seg = lines[h1 + 1:h2]
+            q_lines = [l for l in seg if l.startswith(">")]
+            blocks = 0
+            in_b = False
+            for l in seg:
+                if l.startswith(">"):
+                    if not in_b:
+                        blocks += 1
+                        in_b = True
+                else:
+                    in_b = False
+            if len(q_lines) > 3 or blocks >= 2:
+                top_banner_warns += 1
+        for lineno, line in enumerate(strip_code(text).splitlines(), 1):
+            if calendar_re.search(line):
+                calendar_warns += 1
+                break
+    if top_banner_warns:
+        warnings.append(f"content hygiene (top banner >3L or >=2 blocks): {top_banner_warns} deliverable prose pages")
+    if calendar_warns:
+        warnings.append(f"content hygiene (subjective calendar schedule box): {calendar_warns} deliverable prose pages")
+
+    # 15. Deliverable directory & file numbering continuity (ADR 0017: zero-gap 01..N)
+    for dname in ("01-capability-status", "02-engineering-playbook", "03-mechanism-reference", "10-production-landscape"):
+        droot = os.path.join(deliv_root, dname)
+        if not os.path.isdir(droot):
+            continue
+        subdirs = sorted(e for e in os.listdir(droot) if os.path.isdir(os.path.join(droot, e)) and not e.startswith("_"))
+        sub_nums = []
+        for sd in subdirs:
+            m = re.match(r"^(\d{2})-", sd)
+            if not m:
+                errors.append(f"deliverable subdir missing 2-digit prefix: deliverables/{dname}/{sd}")
+            else:
+                sub_nums.append(int(m.group(1)))
+            if sd == "03-data":
+                continue
+            sd_path = os.path.join(droot, sd)
+            md_entries = sorted(e for e in os.listdir(sd_path) if e.endswith(".md") and e != "README.md")
+            fnums = []
+            for fe in md_entries:
+                fm = re.match(r"^(\d{2})-", fe)
+                if not fm:
+                    errors.append(f"deliverable file missing 2-digit prefix: deliverables/{dname}/{sd}/{fe}")
+                else:
+                    fnums.append(int(fm.group(1)))
+            if fnums and fnums != list(range(1, len(fnums) + 1)):
+                errors.append(f"non-contiguous file numbering in deliverables/{dname}/{sd}: {fnums}")
+        if sub_nums and sub_nums != list(range(1, len(sub_nums) + 1)):
+            errors.append(f"non-contiguous subdir numbering in deliverables/{dname}: {sub_nums}")
+
     # 8. summary
     print(f"md files: {len(files)}  papers: {len(paper_dirs)}  open-source: {len(oss_projects)}")
     print(f"defined: E={len(defined_e)} Q={len(defined_q)} C={len(defined_c)} L={len(defined_l)}")
@@ -667,6 +922,16 @@ def main() -> int:
     if object_ids:
         print(f"objects: {len(object_ids)} (H3 {object_counts.get('H3', 0)} / H2 {object_counts.get('H2', 0)} / H1 {object_counts.get('H1', 0)})")
     print(f"execution_form: {dict(form_counts)}")
+    main_density_str = "  ".join(
+        f"{k}={((v[1] / (v[0] / 1000)) if v[0] else 0):.2f}/1k"
+        for k, v in main_density_stats.items()
+    )
+    density_str = "  ".join(
+        f"{k}={((v[1] / (v[0] / 1000)) if v[0] else 0):.2f}/1k"
+        for k, v in density_stats.items()
+    )
+    print(f"prose inline-code density (main chapters): {main_density_str}")
+    print(f"prose inline-code density (all files):     {density_str}")
     if warnings:
         print(f"\nWARNINGS ({len(warnings)})")
         for w in warnings:

@@ -1,58 +1,48 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-12
+updated: 2026-11-28
 target: 架构师 / 研究者
-basis: 有效主力 E-01, E-05, E-07–E-09, E-12, E-14, E-15, E-17–E-25, C-03/C-04（W 表见 05-evidence/01-ledger）；topics/README 四轴
+basis: E-01, E-05, E-07–E-09, E-12, E-14, E-15, E-17–E-25, E-33–E-41, C-03, C-04（撤回清单见 04-evidence/01-ledger.md）
 ---
 
 # 03 · 机制参考：六个位置、三根分类轴与证据边界
 
-> **读者**：架构师 / 研究者 ｜ **回答**：为什么是这些位置/形态、证据边界在哪 ｜ **不回答**：具体怎么做（去 02）、今天能做成什么（去 01）。
+> **读者**：架构师 / 研究者 ｜ **回答**：为什么是这些位置与执行形态、证据边界在哪 ｜ **不回答**：具体怎么做（去 [02](../02-engineering-playbook/README.md)）、今天能做成什么（去 [01](../01-capability-status/README.md)）。
 >
-> **状态**：`draft` ｜ **证据状态**：E-02/E-03/E-04/E-06/E-10/E-11/E-13/E-16/E-26 撤回；受影响的位置卡保留机制、不保留效应量（W 表见 [05-evidence/01-ledger](05-evidence/01-ledger.md#w-table)）。
->
-> **本页只做索引**。正文从 [00-overview](02-sections/00-overview.md) 开始；位置卡从 [03-positions](03-positions/README.md) 开始。**改/建前必读 [SCOPE.md](./SCOPE.md)**（初心/定性/边界/红线/发挥空间）。
+> **状态**：`draft` ｜ **证据基座**：已同步 Wave-1/Wave-2（`E-33..E-41`），撤回清单 W 表见 [04-evidence/01-ledger](04-evidence/01-ledger.md#w-table) ｜ **定性与红线**：[SCOPE.md](./SCOPE.md)。
 
 ## 30 秒结论
 
-1. **强度不是好坏，是更窄**：强端能改变的失效类别更少；查矩阵，不查直线。详见 [overview §0.3](02-sections/00-overview.md#sec-0-3)。
-2. **今天能确认的是「看见」与「离线判」**：可见性过滤、离线/CI 校验、跨轮记忆、OBDA；阻断等新源。详见 [overview §0.2](02-sections/00-overview.md#02-今天能确认什么机制行为不是效应验证)。
-3. **承重墙是 M1/M2**：没有同本体跨位置对照，也没有覆盖率测量；这份参考给分类与边界，不给效应量。详见 [overview §0.3](02-sections/00-overview.md#sec-0-3)。
+1. **约束强度不是好坏，是适用面更窄**：越靠近动作与提交端的硬机制，能改变的失效类别越窄，但可核查性越强；定位必须查覆盖率矩阵，不查单轴直线。详见 [01-overview](01-chapters/01-overview.md#sec-0-3)。
+2. **六个位置均已有 2026 活跃代码或实证锚点，但各自都有硬失效面**：动作端外部策略引擎防不了跨模态越权与同进程绕过；校验端两套独立 SHACL 引擎同存空目标默认放行；提交端 OS/HTTP 延迟提交闸在并发持有时实用率骤降；跨运行确定性仍无法靠参数锁死。详见 [01-overview](01-chapters/01-overview.md#02-今天能确认什么机制行为不是效应验证)。
+3. **尚待关闭的承重缺口是同本体跨位置对照与覆盖率实测（M1/M2）**：本份提供分类、因果机理与失效边界，不把架构推导包装成同题对照效应量。详见 [01-overview](01-chapters/01-overview.md#sec-0-3)。
 
-## 目录
+## 目录（全层级 `01..N` 连续编号）
 
-> 编号规则：目录号（`02-sections`）= 书里的第几块；文件号（`02-map`）= 第几章/第几页；同号不同层正常。若预览器不解析相对链接，按「路径」列在文件树里打开（目录行给出目录）。
-
-| 用途 | 读 | 路径 |
-|---|---|---|
-| 机制摘要、claim 读法、能确认什么 | [00-overview](02-sections/00-overview.md) | `deliverables/03-mechanism-reference/02-sections/00-overview.md` |
-| 怎么读、按什么顺序 | [01-GUIDE](02-sections/01-GUIDE.md) | `deliverables/03-mechanism-reference/02-sections/01-GUIDE.md` |
-| 主张类型、四轴、六位置、矩阵 | [02-map](02-sections/02-map.md) | `deliverables/03-mechanism-reference/02-sections/02-map.md` |
-| 六张位置卡 + 索引 | [03-positions](03-positions/README.md) | `deliverables/03-mechanism-reference/03-positions/README.md` |
-| 覆盖率矩阵、形态、测量 | [04-across-positions](04-across-positions/) | `deliverables/03-mechanism-reference/04-across-positions/` |
-| 边界、反例、可证伪 | [04-boundaries](02-sections/04-boundaries.md) | `deliverables/03-mechanism-reference/02-sections/04-boundaries.md` |
-| 验收、M1–M5、缺口 | [05-acceptance](02-sections/05-acceptance.md) | `deliverables/03-mechanism-reference/02-sections/05-acceptance.md` |
-| 证据台账、边界、缺口 | [05-evidence](05-evidence/) | `deliverables/03-mechanism-reference/05-evidence/` |
-| 术语与内码 | [90-glossary](02-sections/90-glossary.md) | `deliverables/03-mechanism-reference/02-sections/90-glossary.md` |
-| Placement 五步 | [91-placement](02-sections/91-placement.md) | `deliverables/03-mechanism-reference/02-sections/91-placement.md` |
-| 读者检查 | [92-reader-checks](02-sections/92-reader-checks.md) | `deliverables/03-mechanism-reference/02-sections/92-reader-checks.md` |
-| 空表模板 | [93-templates](02-sections/93-templates.md) | `deliverables/03-mechanism-reference/02-sections/93-templates.md` |
-| 关系与维护 | [94-relations](02-sections/94-relations.md) | `deliverables/03-mechanism-reference/02-sections/94-relations.md` |
-| claim 走查 | [95-claim-walkthrough](02-sections/95-claim-walkthrough.md) | `deliverables/03-mechanism-reference/02-sections/95-claim-walkthrough.md` |
-| 长版论证（历史） | [09-appendix](05-appendix-constraint-spectrum.md) | `deliverables/03-mechanism-reference/05-appendix-constraint-spectrum.md` |
+| 板块 | 用途 | 入口 | 路径 |
+|---|---|---|---|
+| **主线章节** | 机制摘要、主张读法与能确认什么 | [01-overview](01-chapters/01-overview.md) | `deliverables/03-mechanism-reference/01-chapters/01-overview.md` |
+| | 阅读导览与时间路径 | [02-guide](01-chapters/02-guide.md) | `deliverables/03-mechanism-reference/01-chapters/02-guide.md` |
+| | 主张类型、四轴、六位置与覆盖矩阵 | [03-map](01-chapters/03-map.md) | `deliverables/03-mechanism-reference/01-chapters/03-map.md` |
+| | 边界、反例与可证伪条件 | [04-boundaries](01-chapters/04-boundaries.md) | `deliverables/03-mechanism-reference/01-chapters/04-boundaries.md` |
+| | 验收、五条测量缺口（M1–M5）与数据需求 | [05-acceptance](01-chapters/05-acceptance.md) | `deliverables/03-mechanism-reference/01-chapters/05-acceptance.md` |
+| | 与 01/02/10 的关系与维护约定 | [06-relations](01-chapters/06-relations.md) | `deliverables/03-mechanism-reference/01-chapters/06-relations.md` |
+| **六个位置** | 位置卡总览与 01 上下文 → 06 提交 → 07 谱外 | [02-positions/](02-positions/README.md) · [01](02-positions/01-context.md) · [02](02-positions/02-memory.md) · [03](02-positions/03-evidence.md) · [04](02-positions/04-checker.md) · [05](02-positions/05-action.md) · [06](02-positions/06-commit.md) · [07](02-positions/07-outside.md) | `deliverables/03-mechanism-reference/02-positions/` |
+| **横切分析** | 覆盖率矩阵 · 执行形态 · 测量标尺 | [01-coverage](03-across-positions/01-coverage.md) · [02-execution-forms](03-across-positions/02-execution-forms.md) · [03-measurement](03-across-positions/03-measurement.md) | `deliverables/03-mechanism-reference/03-across-positions/` |
+| **证据台账** | 结论与 W 表 · 证据边界 · 证据缺口 | [01-ledger](04-evidence/01-ledger.md) · [02-boundaries](04-evidence/02-boundaries.md) · [03-gaps](04-evidence/03-gaps.md) | `deliverables/03-mechanism-reference/04-evidence/` |
+| **查阅与长文** | 长版约束强度谱 · 术语 · Placement 五步 · 读者检查 · 模板 · Claim 走查 | [01-constraint-spectrum](05-reference/01-constraint-spectrum.md) · [02-glossary](05-reference/02-glossary.md) · [03-placement](05-reference/03-placement.md) · [04-reader-checks](05-reference/04-reader-checks.md) · [05-templates](05-reference/05-templates.md) · [06-claim-walkthrough](05-reference/06-claim-walkthrough.md) | `deliverables/03-mechanism-reference/05-reference/` |
 
 ## 阅读顺序
 
 | 时间 | 读什么 |
 |---|---|
-| 10 分钟 | 本页 → [overview §0.1–§0.4](02-sections/00-overview.md) → [placement 五步](02-sections/91-placement.md) |
-| 30 分钟 | [01-GUIDE](02-sections/01-GUIDE.md) 的五页路径：overview → map §2.3 → claim 走查 → boundaries 前五条 → 证据台账 |
-| 评审/深读 | 位置卡（按 01→07）→ 04-across-positions → 05-evidence → 09-appendix |
+| 10 分钟 | 本页 → [01-overview](01-chapters/01-overview.md) → [03-placement](05-reference/03-placement.md) |
+| 30 分钟 | [02-guide](01-chapters/02-guide.md) → [03-map](01-chapters/03-map.md) → [06-claim-walkthrough](05-reference/06-claim-walkthrough.md) → [04-boundaries](01-chapters/04-boundaries.md) → [01-ledger](04-evidence/01-ledger.md) |
+| 评审/深读 | 位置卡（`01→07`）→ `03-across-positions/` → `04-evidence/` → [01-constraint-spectrum](05-reference/01-constraint-spectrum.md) |
 
 ## 维护
 
-- **计数、W 表、证据状态以 [05-evidence/01-ledger](05-evidence/01-ledger.md) 为准**；本页不重复。
-- 改判断：先改 `topics/`，再回改位置卡与台账；03 不新增 E/L。
-- 术语来源：`N:` / `local` 读法见 [90-glossary §0](02-sections/90-glossary.md#term-sources)。
+- 计数、撤回清单与证据状态以 [04-evidence/01-ledger](04-evidence/01-ledger.md) 为准；改判断先改 `topics/`，再回写位置卡与台账。
+- 术语来源读法见 [02-glossary](05-reference/02-glossary.md#term-sources)。
 - 本页只做索引；不新增判断，不复制正文。

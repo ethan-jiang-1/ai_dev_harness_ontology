@@ -1,60 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 540" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
   <defs>
-    <linearGradient id="g" x1="0" x2="1">
-      <stop offset="0" stop-color="#eef5ff"/>
-      <stop offset="1" stop-color="#fdeeee"/>
+    <linearGradient id="str-grad" x1="0" x2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="50%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fee2e2"/>
     </linearGradient>
   </defs>
-  <rect width="1000" height="440" fill="#fbfbf9"/>
-  <text x="40" y="42" font-size="22" font-weight="600" fill="#111">03 六个位置：问的问题不同，不是六个都该做</text>
-  <text x="40" y="68" font-size="13" fill="#666">越往后越硬、越窄；但位置是专门化的，不能排成一条可排序的强度线</text>
 
-  <g font-size="12">
-    <rect x="40" y="110" width="140" height="96" rx="9" fill="#eef5ff" stroke="#3b6ea5"/>
-    <text x="56" y="138" font-size="15" font-weight="700" fill="#1d3f5e">context</text>
-    <text x="56" y="162">模型看到什么</text>
-    <text x="56" y="182">供给 / 投影 / 编译</text>
-    <text x="56" y="198" fill="#777">不阻断</text>
+  <rect width="1180" height="540" fill="#f8fafc"/>
 
-    <rect x="196" y="110" width="140" height="96" rx="9" fill="#eef5ff" stroke="#3b6ea5"/>
-    <text x="212" y="138" font-size="15" font-weight="700" fill="#1d3f5e">memory</text>
-    <text x="212" y="162">下一轮记得什么</text>
-    <text x="212" y="182">registry / 状态</text>
-    <text x="212" y="198" fill="#777">只改状态</text>
+  <!-- Header -->
+  <text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">03 六个位置与谱外总图（2026 Wave-2 现役锚点）</text>
+  <text x="36" y="66" font-size="13" fill="#475569">六个位置问的是不同问题，不是六个都要上；动作闸与进程外提交闸已进入受控试点（B），但条条带明示硬边界</text>
 
-    <rect x="352" y="110" width="140" height="96" rx="9" fill="#f2f2ef" stroke="#888"/>
-    <text x="368" y="138" font-size="15" font-weight="700">evidence</text>
-    <text x="368" y="162">产出带什么依据</text>
-    <text x="368" y="182">grounding 等级</text>
-    <text x="368" y="198" fill="#777">只约束格式</text>
+  <!-- 6 position cards -->
+  <!-- 1 context -->
+  <rect x="36" y="92" width="176" height="202" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="36" y="92" width="176" height="32" rx="10" fill="#dbeafe"/>
+  <rect x="36" y="112" width="176" height="12" fill="#dbeafe"/>
+  <text x="48" y="114" font-size="14" font-weight="700" fill="#1e3a8a">01 context · 供给</text>
+  <text x="48" y="144" font-size="12.5" font-weight="600" fill="#0f172a">模型这一轮看到什么</text>
+  <text x="48" y="168" font-size="11.5" fill="#334155">• 薄点位语义 +54.6pp</text>
+  <text x="48" y="186" font-size="11.5" fill="#334155">• 投影再 +19.8pp</text>
+  <text x="48" y="204" font-size="11.5" fill="#334155">• 导航编译按命中盈亏</text>
+  <text x="48" y="232" font-size="11" font-weight="600" fill="#b91c1c">边界：强模型硬塞反停查</text>
+  <text x="48" y="248" font-size="11" fill="#991b1b">68%→31% · 费 1.86×</text>
+  <text x="48" y="278" font-size="11" fill="#1d4ed8">不阻断 ｜ A/B（E-12/36）</text>
 
-    <rect x="508" y="110" width="140" height="96" rx="9" fill="#fff8e8" stroke="#a8791f"/>
-    <text x="524" y="138" font-size="15" font-weight="700" fill="#5e4410">checker</text>
-    <text x="524" y="162">产出对不对</text>
-    <text x="524" y="182">pass / flag / unknown</text>
-    <text x="524" y="198" fill="#777">能 flag</text>
+  <!-- 2 memory -->
+  <rect x="222" y="92" width="176" height="202" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="222" y="92" width="176" height="32" rx="10" fill="#dbeafe"/>
+  <rect x="222" y="112" width="176" height="12" fill="#dbeafe"/>
+  <text x="234" y="114" font-size="14" font-weight="700" fill="#1e3a8a">02 memory · 状态</text>
+  <text x="234" y="144" font-size="12.5" font-weight="600" fill="#0f172a">下一轮记得什么</text>
+  <text x="234" y="168" font-size="11.5" fill="#334155">• 注册表对齐 +7.8–12pp</text>
+  <text x="234" y="186" font-size="11.5" fill="#334155">• 关系态 / 推理态分离</text>
+  <text x="234" y="204" font-size="11.5" fill="#334155">• 压缩外锁契约降死循环</text>
+  <text x="234" y="232" font-size="11" font-weight="600" fill="#b91c1c">边界：cognee strict</text>
+  <text x="234" y="248" font-size="11" fill="#991b1b">不验边与公理、不拦脏块</text>
+  <text x="234" y="278" font-size="11" fill="#1d4ed8">只改状态 ｜ B（E-05/17/36）</text>
 
-    <rect x="664" y="110" width="140" height="96" rx="9" fill="#fdeeee" stroke="#a33b3b"/>
-    <text x="680" y="138" font-size="15" font-weight="700" fill="#5e2020">action</text>
-    <text x="680" y="162">动作能不能做</text>
-    <text x="680" y="182">可逆性 / 审批</text>
-    <text x="680" y="198" fill="#777">能阻断</text>
+  <!-- 3 evidence -->
+  <rect x="408" y="92" width="176" height="202" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <rect x="408" y="92" width="176" height="32" rx="10" fill="#fef08a"/>
+  <rect x="408" y="112" width="176" height="12" fill="#fef08a"/>
+  <text x="420" y="114" font-size="14" font-weight="700" fill="#854d0e">03 evidence · 依据</text>
+  <text x="420" y="144" font-size="12.5" font-weight="600" fill="#0f172a">产出带什么可核依据</text>
+  <text x="420" y="168" font-size="11.5" fill="#334155">• VeriGraph 类型化 DAG</text>
+  <text x="420" y="186" font-size="11.5" fill="#334155">  GR 87.61%（轨迹 SFT）</text>
+  <text x="420" y="204" font-size="11.5" fill="#334155">• GraphRail 旁路核查</text>
+  <text x="420" y="232" font-size="11" font-weight="600" fill="#b91c1c">边界：禁直连在线重生成</text>
+  <text x="420" y="248" font-size="11" fill="#991b1b">直连反降准 -3.0pp</text>
+  <text x="420" y="278" font-size="11" fill="#a16207">不阻断 ｜ B（E-37）</text>
 
-    <rect x="820" y="110" width="140" height="96" rx="9" fill="#fdeeee" stroke="#a33b3b"/>
-    <text x="836" y="138" font-size="15" font-weight="700" fill="#5e2020">commit</text>
-    <text x="836" y="162">证据够不够授权</text>
-    <text x="836" y="182">promotion / verdict</text>
-    <text x="836" y="198" fill="#777">设计，无实现</text>
-  </g>
+  <!-- 4 checker -->
+  <rect x="594" y="92" width="176" height="202" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="594" y="92" width="176" height="32" rx="10" fill="#fed7aa"/>
+  <rect x="594" y="112" width="176" height="12" fill="#fed7aa"/>
+  <text x="606" y="114" font-size="14" font-weight="700" fill="#9a3412">04 checker · 校验</text>
+  <text x="606" y="144" font-size="12.5" font-weight="600" fill="#0f172a">产出是否满足约束</text>
+  <text x="606" y="168" font-size="11.5" fill="#334155">• 双 SHACL 引擎三态核</text>
+  <text x="606" y="186" font-size="11.5" fill="#334155">• 强绑 targeted &gt; 0 + 负控</text>
+  <text x="606" y="204" font-size="11.5" fill="#334155">• HRKG-HD 旁路长依赖</text>
+  <text x="606" y="232" font-size="11" font-weight="600" fill="#b91c1c">边界：双引擎空靶默过</text>
+  <text x="606" y="248" font-size="11" fill="#991b1b">盲于语义偷换、单裁判漂移</text>
+  <text x="606" y="278" font-size="11" fill="#c2410c">可发拦截信号 ｜ B（E-20/38）</text>
 
-  <rect x="40" y="236" width="920" height="26" rx="13" fill="url(#g)" stroke="#ccc"/>
-  <text x="40" y="284" font-size="13" fill="#1d3f5e">弱 / 广</text>
-  <text x="840" y="284" font-size="13" fill="#5e2020">强 / 窄</text>
-  <text x="430" y="284" font-size="12" fill="#777">约束强度 →</text>
+  <!-- 5 action -->
+  <rect x="780" y="92" width="176" height="202" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <rect x="780" y="92" width="176" height="32" rx="10" fill="#fecaca"/>
+  <rect x="780" y="112" width="176" height="12" fill="#fecaca"/>
+  <text x="792" y="114" font-size="14" font-weight="700" fill="#991b1b">05 action · 动作闸</text>
+  <text x="792" y="144" font-size="12.5" font-weight="600" fill="#0f172a">这次调用能不能发出</text>
+  <text x="792" y="168" font-size="11.5" fill="#334155">• Cedar 默认拒绝网关</text>
+  <text x="792" y="186" font-size="11.5" fill="#334155">• MFOTL 因果绑定 0% 逃逸</text>
+  <text x="792" y="204" font-size="11.5" fill="#334155">• StepSafe 仅作前置预警</text>
+  <text x="792" y="232" font-size="11" font-weight="600" fill="#b91c1c">边界：内容欺诈仅覆 23.6%</text>
+  <text x="792" y="248" font-size="11" fill="#991b1b">StepSafe 漏检 10.9%</text>
+  <text x="792" y="278" font-size="11" font-weight="600" fill="#b91c1c">能阻断（受限）｜ B（E-34/35/40）</text>
 
-  <rect x="40" y="312" width="920" height="96" rx="10" fill="#f7f7f4" stroke="#bbb"/>
-  <text x="60" y="338" font-size="13" font-weight="700">怎么读这张图</text>
-  <text x="60" y="362" font-size="12" fill="#444">1. 先问「我要防的错在哪个时刻」：动作前 → action；输出后 → checker；落盘前 → commit；跨轮 → memory。</text>
-  <text x="60" y="382" font-size="12" fill="#444">2. 再问「机器拿本体做了什么」：求值 / 编译 / 注入；有引擎 ≠ 会拦 ≠ 有授权（E-20）。</text>
-  <text x="60" y="402" font-size="12" fill="#777">3. 强度–覆盖率反向是 H（组织假设）；矩阵是 D（操作定义）。查 coverage，不查直线。</text>
+  <!-- 6 commit -->
+  <rect x="966" y="92" width="178" height="202" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <rect x="966" y="92" width="178" height="32" rx="10" fill="#fecaca"/>
+  <rect x="966" y="112" width="178" height="12" fill="#fecaca"/>
+  <text x="978" y="114" font-size="14" font-weight="700" fill="#991b1b">06 commit · 提交闸</text>
+  <text x="978" y="144" font-size="12.5" font-weight="600" fill="#0f172a">凭证够不够授权落盘</text>
+  <text x="978" y="168" font-size="11.5" fill="#334155">• KAIROS OS/代理写闸</text>
+  <text x="978" y="186" font-size="11.5" fill="#334155">  ASR 47.0%→2.7%</text>
+  <text x="978" y="204" font-size="11.5" fill="#334155">• 摘要收据 + Oxigraph ACID</text>
+  <text x="978" y="232" font-size="11" font-weight="600" fill="#b91c1c">边界：并发挂起 ≥2 效用跌</text>
+  <text x="978" y="248" font-size="11" fill="#991b1b">90%→62% · 盲于混淆外传</text>
+  <text x="978" y="278" font-size="11" font-weight="600" fill="#b91c1c">能阻断（受限）｜ B（E-39）</text>
+
+  <!-- Gradient bar -->
+  <rect x="36" y="314" width="1108" height="24" rx="12" fill="url(#str-grad)" stroke="#cbd5e1"/>
+  <text x="52" y="330" font-size="12" font-weight="600" fill="#1e3a8a">弱阻断 / 覆盖面广 / 成本低</text>
+  <text x="480" y="330" font-size="12" fill="#475569">约束强度方向（组织假设 H，定位查覆盖矩阵）→</text>
+  <text x="945" y="330" font-size="12" font-weight="600" fill="#991b1b">强阻断 / 适用面窄 / 需硬前提</text>
+
+  <!-- Outside 5 positions bar -->
+  <rect x="36" y="356" width="1108" height="152" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="54" y="382" font-size="14" font-weight="700" fill="#0f172a">07 谱外五类位置（不在单次执行强度谱内，按边界单列）</text>
+
+  <rect x="54" y="396" width="206" height="94" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="66" y="418" font-size="12.5" font-weight="700" fill="#1e293b">跨运行确定性（C 设计）</text>
+  <text x="66" y="438" font-size="11" fill="#475569">快照 + 和解原语已齐（E-41）</text>
+  <text x="66" y="456" font-size="11" fill="#475569">缺端到端多轮重放实证</text>
+  <text x="66" y="476" font-size="11" fill="#64748b">SLB 证仅锁终态保不住重放</text>
+
+  <rect x="272" y="396" width="206" height="94" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="284" y="418" font-size="12.5" font-weight="700" fill="#1e293b">读路径拦截（B 受限）</text>
+  <text x="284" y="438" font-size="11" fill="#475569">VoID 词表 + GGC（E-21）</text>
+  <text x="284" y="456" font-size="11" fill="#475569">trustgraph 单侧主语过滤</text>
+  <text x="284" y="476" font-size="11" fill="#b91c1c">异常 fail-open · 缺第二实现</text>
+
+  <rect x="490" y="396" width="206" height="94" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="502" y="418" font-size="12.5" font-weight="700" fill="#1e293b">查询编译供给（A 成熟）</text>
+  <text x="502" y="438" font-size="11" fill="#475569">ontop OWL 2 QL 重写 SQL</text>
+  <text x="502" y="456" font-size="11" fill="#475569">只读数据访问层（E-20）</text>
+  <text x="502" y="476" font-size="11" fill="#64748b">不是闸门 · 不验输出与写权</text>
+
+  <rect x="708" y="396" width="206" height="94" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="720" y="418" font-size="12.5" font-weight="700" fill="#1e293b">推理期条件验证（gap）</text>
+  <text x="720" y="438" font-size="11" fill="#475569">原 OntoAct 已撤回（W-04）</text>
+  <text x="720" y="456" font-size="11" fill="#475569">与动作闸分工未稳定</text>
+  <text x="720" y="476" font-size="11" fill="#64748b">当前无过门活跃实证</text>
+
+  <rect x="926" y="396" width="202" height="94" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="938" y="418" font-size="12.5" font-weight="700" fill="#1e293b">离线训练与归因旁路</text>
+  <text x="938" y="438" font-size="11" fill="#475569">VeriGraph 过程轨迹 SFT</text>
+  <text x="938" y="456" font-size="11" fill="#475569">AgentDebugX 19 类长轨归因</text>
+  <text x="938" y="476" font-size="11" fill="#64748b">不在在线阻断热路径（E-33）</text>
 </svg>

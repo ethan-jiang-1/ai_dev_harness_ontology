@@ -59,8 +59,8 @@ provenance_type: standard-body
 ## 喂到哪个主题
 
 - `topics/01-constraint/commit-gate/read-path.md`（fail-open 的标准边界）
-- `deliverables/02-engineering-playbook/03-recipes/06-constraint.md` R8
-- `deliverables/03-mechanism-reference/02-sections/95-claim-walkthrough.md`
+- `deliverables/02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md` R8
+- `deliverables/03-mechanism-reference/05-reference/06-claim-walkthrough.md`
 
 ## 原文摘录
 

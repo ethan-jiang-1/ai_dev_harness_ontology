@@ -1,12 +1,22 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 状态日志（历史）
 
 > 本页是 [meta/state](./state.md) 的历史日志：逐次改动与**当时的**计数。
 > **这里的数字是快照，不是现行计数**；现行状态只看 [state](./state.md)。
+
+## 2026-11-28 Phase 0–3 交付物全仓提质、零跳号连续编号（Checks 11–15 / ADR 0017）与 v1.3 复评收口
+
+- **Phase 0（止血与真相归位）**：修正 3 处无上游来源的 `84.4% vs 48.6%` 错数，回写为 `E-36` / `2610.20959/digest.md:50` 实测（`+S+C` 将 `>100` 步死循环由 `9pp→6pp`、调用 `4.1×→3.0×`、掉接地分 `-6pp→<1pp`）；归档 [Wave-2 计划](../archive/2026-11/plans/2026-11-14-wave2-evidence-commit-determinism-plan.md)；修正 `state.md` 7 处漂移；同步上游 [coverage.md](../../topics/06-measure/metrics/coverage.md) 与 [objects.md](../../topics/objects.md)（+27 硬对象至 `121`）；清零 `topics/conclusions.md` 旧 `04/05` 标注与同页矛盾。
+- **Phase 1（治理口径、评分卡、只读机检与 ADR 0017 零跳号编号）**：`meta/rules/conventions.md` 增补「交付物内容品控五条」；`meta/deliverables/quality.md` 升 `v1.3`（minor）；`meta/tools/check_repo.py` 扩展只读 **Checks 11–15**；落地 [ADR 0017](../../adr/0017-deliverable-structural-slimming.md)（删 7 个空壳微 README、消解单文件套娃，并将 `01/02/03/10` 全层级目录与文件重构为严格 `01..N` 连续编号，同步 114 份 md 链接）。
+- **Phase 2 & 3（全仓顺流换血、11 张 SVG 更新与 v1.3 复评归档）**：重写 `02` 约束/判定/知识/状态/运维/接口/案例/契约包并关闭债务 **D4**（R3 extractor 契约）；重写 `03` 全部 7 张位置卡、横切页与台账补齐 `E-37..E-41`；重写 `01` 全部主章拆清 16 块 `>` 墙与 §3.6 僵尸正文；轻度打磨 `10`（保 100% 实证纯度，3 张图同步至 8 条 A 类与五类价 + 两条农商行投入，补 OKF SPEC v0.2 格式示范与去 90 天日历框）；新增 5 张高密度机制 SVG（含 `constraint-spectrum-matrix.svg`）+ 重绘 6 张总览/实证图；主章散文内码全线压至 `< 2.0/1k`（`01=0.53 / 02=1.74 / 03=0.74 / 10=0.55`）；归档 [2026-11-28-deliverable-elevation-plan](../archive/2026-11/plans/2026-11-28-deliverable-elevation-plan.md)（`plan_status: completed`）并落盘 [2026-11-28-quality-review.md](../../deliverables/_workpapers/2026-11-28-quality-review.md)（G1–G5 全过，12 项 D2 全核；`01=86.4 / 02=87.8 / 03=84.8`，`10=91.0` 单表）。`check_repo.py`（Checks 1–15）`0 errors / 0 warnings`（628 md）。
+
+## 2026-11-14 Wave-2 补强收口（WP1–WP4 于 `3aad885` 完成，WP5 于 2026-11-28 归档）
+
+- 新增 6 篇 arXiv 论文（`VeriGraph` / `GraphRail` / `KAIROS` / `Guarded Commits` / `Controlled Variation Space` / `StepSafe`）+ 1 张 ACL 2026 Findings 论文卡（`HRKG-HD`）+ 4 个开源代码审计（`openfga` / `TopQuadrant-shacl` / `oxigraph` / `altk-evolve`）；新增 `E-37..E-41`（`E=41`, `L=113`），将 `01`/`02` 的 R4/R5/R9 推入受控 `B 可试点`。
 
 ## 2026-11-14 内容补强计划执行完毕并归档
 
@@ -38,7 +48,7 @@ updated: 2026-11-14
 
 ## 2026-11-12 交付物重排（ADR 0015）
 
-- **结构调整**：04 合成走查退役——判据打捞到 [policy F4](../../topics/01-constraint/policy/findings.md)、[output-validation §2.5](../../topics/02-judgment/checker/output-validation.md)、[02 附录 D §10](../../deliverables/02-engineering-playbook/05-appendices/04-artifact-pack.md)，fixture 与 35 个文件删除；05 改名 **10-production-landscape**（与 01–03 分架，不再排成一条阅读链），路径/份号/索引表/图名同步。交付物 = 01/02/03/10 四份。
+- **结构调整**：04 合成走查退役——判据打捞到 [policy F4](../../topics/01-constraint/policy/findings.md)、[output-validation §2.5](../../topics/02-judgment/checker/output-validation.md)、[02 附录 D §10](../../deliverables/02-engineering-playbook/04-appendices/04-artifact-pack.md)，fixture 与 35 个文件删除；05 改名 **10-production-landscape**（与 01–03 分架，不再排成一条阅读链），路径/份号/索引表/图名同步。交付物 = 01/02/03/10 四份。
 
 ## 2026-11-12 05 收口：会场扫、压缩与一致性
 
@@ -200,7 +210,7 @@ updated: 2026-11-14
 - **归档**：checklist §7 与 src/README §5.1(7) 改指 conventions 长度目标 + digest 模板，不再把 archive/digest-audit 当现行标准。
 - **小节**：src/README §0 重号修正；topics/README 八→九；loading ADR 0001–0010；`.tmp-venv/` 入 `.gitignore`。
 - **自检**：`check_repo` 通过（531 个 md；E=27，Q=3，C=4，L=79；28 论文 / 8 开源 / 12 材料卡）。
-- **内容合并（2026-11-11）**：01 六个能力页 → [capabilities/README](../../deliverables/01-capability-status/03-capabilities/README.md)（-6）；04 example 3→1（-2）；01–04 110→102，<600 字页 47→38；B3 首屏加内码映射。详见 [review §9](../../deliverables/_workpapers/2026-11-11-quality-review.md#9-c2b3-合并2026-11-11)。
+- **内容合并（2026-11-11）**：01 六个能力页 → [capabilities/README](../../deliverables/01-capability-status/01-chapters/04-capabilities.md)（-6）；04 example 3→1（-2）；01–04 110→102，<600 字页 47→38；B3 首屏加内码映射。详见 [review §9](../../deliverables/_workpapers/2026-11-11-quality-review.md#9-c2b3-合并2026-11-11)。
 
 ## 2026-11-11 EXP-001 read-path 三执行点复查
 
@@ -215,11 +225,11 @@ updated: 2026-11-14
 ## 2026-11-11 01/02/03 整改（02→01→03）
 
 - **依据**：[差距评估报告](../../deliverables/_workpapers/2026-11-10-gap-assessment-report.md)（27 格：1 L2 / 2 L1+ / 0 fixture）+ [整改计划](../archive/2026-11/plans/2026-11-11-remediation-plan.md)。
-- **02**：新增 [artifact-pack](../../deliverables/02-engineering-playbook/05-appendices/04-artifact-pack.md)、[glossary](../../deliverables/02-engineering-playbook/02-sections/90-glossary.md)、[canonical](../../deliverables/02-engineering-playbook/02-sections/91-canonical.md)、5 组读者检查；对账 false-veto / R1 / 162（补 13 plant elements）。冷读 partial：卡点是 citation 正确性等真 gap；顺手修了 9.7k total vs 5,000 generated 的口径。
-- **01**：A/B/C/D 改为有序规则（含 undetermined）；新增 [decision-record](../../deliverables/01-capability-status/02-sections/09-decision-record.md)（K1→A、读路径→B、离线 SHACL→A）、[glossary](../../deliverables/01-capability-status/02-sections/90-glossary.md)、[canonical](../../deliverables/01-capability-status/02-sections/91-canonical.md)；9 条期待补「没过怎么办」；C 桶统一 3；#12 标非本体。冷读第二轮 `yes`。
-- **03**：新增 [claim-walkthrough](../../deliverables/03-mechanism-reference/02-sections/95-claim-walkthrough.md)、[reader-checks](../../deliverables/03-mechanism-reference/02-sections/92-reader-checks.md)、[glossary](../../deliverables/03-mechanism-reference/02-sections/90-glossary.md)；修 coverage「只有 G 没有 ●」→ C/E/F/G、覆盖率定义、E-22 台账、30%→31%、M1–M5 去重。冷读 partial：强读法需实测，属真 gap。
+- **02**：新增 [artifact-pack](../../deliverables/02-engineering-playbook/04-appendices/04-artifact-pack.md)、[glossary](../../deliverables/02-engineering-playbook/04-appendices/05-glossary.md)、[canonical](../../deliverables/02-engineering-playbook/04-appendices/06-canonical.md)、5 组读者检查；对账 false-veto / R1 / 162（补 13 plant elements）。冷读 partial：卡点是 citation 正确性等真 gap；顺手修了 9.7k total vs 5,000 generated 的口径。
+- **01**：A/B/C/D 改为有序规则（含 undetermined）；新增 [decision-record](../../deliverables/01-capability-status/01-chapters/07-decision-record.md)（K1→A、读路径→B、离线 SHACL→A）、[glossary](../../deliverables/01-capability-status/02-reference/01-glossary.md)、[canonical](../../deliverables/01-capability-status/02-reference/02-canonical.md)；9 条期待补「没过怎么办」；C 桶统一 3；#12 标非本体。冷读第二轮 `yes`。
+- **03**：新增 [claim-walkthrough](../../deliverables/03-mechanism-reference/05-reference/06-claim-walkthrough.md)、[reader-checks](../../deliverables/03-mechanism-reference/05-reference/04-reader-checks.md)、[glossary](../../deliverables/03-mechanism-reference/05-reference/02-glossary.md)；修 coverage「只有 G 没有 ●」→ C/E/F/G、覆盖率定义、E-22 台账、30%→31%、M1–M5 去重。冷读 partial：强读法需实测，属真 gap。
 - **第二轮收口（2026-11-11）**：01 模板 + 第四记录（落盘→C）+ 逐数等级；02 分诊优先级 + 第二个 worked example（R1）+ citation 协议；03 placement + claim 模板 + D2 清理 + alias 规范；EXP-003 alias 前置。外部来源：新增 [ALCE](../audits/2026-11-11-source-purge.md#src-web-alce)、[OWL 2 Profiles](../../src/web/w3c-owl2-profiles/w3c-owl2-profiles.card.md)、[SHACL-AF](../../src/web/w3c-shacl-af/w3c-shacl-af.card.md) 三张卡（摘要级/待核，不升 E）。复评见 [gap report §10.7](../../deliverables/_workpapers/2026-11-10-gap-assessment-report.md#107-第二轮收口2026-11-11外部来源--文档层)。
-- **证据层（2026-11-11）**：EXP-004 引文审计（20 对，κ=1.0；E 行 strict S=5/20；E+锚 11–13/20）；EXP-005 alias 前置在真实 sparql-guard 上 leak 1→0、false-block 0；EXP-006 holosdb 20/20 单测复跑通过；M1 因无干净被试标 `未测`（见 [03 gaps](../../deliverables/03-mechanism-reference/05-evidence/03-gaps.md)）。
+- **证据层（2026-11-11）**：EXP-004 引文审计（20 对，κ=1.0；E 行 strict S=5/20；E+锚 11–13/20）；EXP-005 alias 前置在真实 sparql-guard 上 leak 1→0、false-block 0；EXP-006 holosdb 20/20 单测复跑通过；M1 因无干净被试标 `未测`（见 [03 gaps](../../deliverables/03-mechanism-reference/04-evidence/03-gaps.md)）。
 - **未做**：不改 04；不新增 E/L；M1/M2 仍 gap；citation 仍无标签；不做外部读者。
 - **自检**：529 文件；`check_repo` 通过（2026-11-11）。
 
@@ -275,15 +285,15 @@ updated: 2026-11-14
 ## 2026-11-10 两个剩余缺口收口
 
 - **E-03/E-12 的 H3**：[O-F14](../../topics/objects.md)（E-12 边际分解 54.6+19.8=74.4pp，薄层 73.4%）、O-F15（E-03 token 效率 12.7×，派生）；对象 **94**（H3 36 / H2 58），**E 级 H3 10/10**。两者均 `derived`，不改变单源事实。
-- **C-03 的 2×2**：[06-L16](../../topics/06-measure/claims.md) + [O-M04](../../topics/objects.md) + [03 measurement §2.5](../../deliverables/03-mechanism-reference/04-across-positions/03-measurement.md#25-机制类型与尺子分派)；逐格已核，方向翻转仍是跨来源综合（无同数据集两把尺子对照）。
+- **C-03 的 2×2**：[06-L16](../../topics/06-measure/claims.md) + [O-M04](../../topics/objects.md) + [03 measurement §2.5](../../deliverables/03-mechanism-reference/03-across-positions/03-measurement.md#25-机制类型与尺子分派)；逐格已核，方向翻转仍是跨来源综合（无同数据集两把尺子对照）。
 - **阶段盘点**：[stage-review](../../deliverables/_workpapers/2026-11-10-stage-review.md)：四层水位、三个闭合、三个仍开。
 
 ## 2026-11-10 交付物接线（M/R/X）
 
 - **ADR**：[0009](../../adr/0009-object-layer.md) 状态改为**接受（方案 A）**；[checklist](../workflow/checklist.md) §3、[loading](../workflow/loading.md) 规则 1、[objects](../../topics/objects.md) 头部三处同步：O 可作地址，主句仍落 E。
-- **M**：[02 §5.1](../../deliverables/02-engineering-playbook/02-sections/05-acceptance.md#51-验收与-stop按机制选尺) 13 行 × 7 列；13/13 有出处，11 行挂 E/公式，2 行 `工程建议/gap`（R0、commit）。
-- **R**：[03 boundaries §0](../../deliverables/03-mechanism-reference/05-evidence/02-boundaries.md#0-反例集r-table) 12 条反例，带数/条件/`O-Rxx`；B1–B15 原表保留。
-- **X**：[03 execution-forms §3](../../deliverables/03-mechanism-reference/04-across-positions/02-execution-forms.md) 5 行加 `O` 列，补 OPA；Qlever 标「无代码锚」。
+- **M**：[02 §5.1](../../deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺) 13 行 × 7 列；13/13 有出处，11 行挂 E/公式，2 行 `工程建议/gap`（R0、commit）。
+- **R**：[03 boundaries §0](../../deliverables/03-mechanism-reference/04-evidence/02-boundaries.md#0-反例集r-table) 12 条反例，带数/条件/`O-Rxx`；B1–B15 原表保留。
+- **X**：[03 execution-forms §3](../../deliverables/03-mechanism-reference/03-across-positions/02-execution-forms.md) 5 行加 `O` 列，补 OPA；Qlever 标「无代码锚」。
 - **冷读**：3 条路径（编译/checker/read-path）均 2–3 跳到 digest 锚；0 断链，0 交付物 L 引用；1 个误读风险（O 是地址不是结论）已在 M-table 脚注写明。
 - **计划**：[wiring-plan](../archive/2026-11/plans/2026-11-10-wiring-plan.md) 全部验收勾选；check_repo 通过（467 文件；objects 91 / H3 33 / H2 58）。
 
@@ -305,8 +315,8 @@ updated: 2026-11-14
 
 ## 2026-11-09 D1 第一轮证据回抽
 
-- **数据表**：[e3](../../deliverables/01-capability-status/09-data/e3-compilation.md) / [e4](../../deliverables/01-capability-status/09-data/e4-checker.md) / [e5](../../deliverables/01-capability-status/09-data/e5-false-veto.md) / [e6](../../deliverables/01-capability-status/09-data/e6-memory.md) / [e7-e8](../../deliverables/01-capability-status/09-data/e7-e8-code.md) / [P0 扫描](../../deliverables/01-capability-status/09-data/p0-source-scan.md)。
-- **D1 verdict**：5 条 `supported（限定）`、1 条 `conditional`、3 条 `unknown`；见 [01 §2.4](../../deliverables/01-capability-status/02-sections/02-map.md#24-e1e9-verdict2026-11-09-第一轮) 与 [§9](../../deliverables/01-capability-status/02-sections/05-acceptance.md#52-期待与数据需求验收规格)。
+- **数据表**：[e3](../../deliverables/01-capability-status/03-data/e3-compilation.md) / [e4](../../deliverables/01-capability-status/03-data/e4-checker.md) / [e5](../../deliverables/01-capability-status/03-data/e5-false-veto.md) / [e6](../../deliverables/01-capability-status/03-data/e6-memory.md) / [e7-e8](../../deliverables/01-capability-status/03-data/e7-e8-code.md) / [P0 扫描](../../deliverables/01-capability-status/03-data/p0-source-scan.md)。
+- **D1 verdict**：5 条 `supported（限定）`、1 条 `conditional`、3 条 `unknown`；见 [01 §2.4](../../deliverables/01-capability-status/01-chapters/03-map.md#24-e1e9-verdict2026-11-09-第一轮) 与 [§9](../../deliverables/01-capability-status/01-chapters/06-acceptance.md#52-期待与数据需求验收规格)。
 - **关键结论**：E5 false-veto 仍 `unknown`（1,745 blocked 无标签）；E8 无写授权实现；E4 的 data-derived 在 UniProt 真实答案上过 +5pp/FA≤15%，curated FA 16.8% 超线；E6 只有部分设置过 +10pp/90%。
 - **P0 候选**：2610.16838（授权 benchmark，go）、2607.22868（false-block/miss 前沿，go）；尚无 commit gate 实现。
 - **topics 回写**：[02/checker F9](../../topics/02-judgment/checker/findings.md#f9--用-d1-的5pp--fa15阈值套-e-02) 已落账（data-derived 在 UniProt 真实答案上过 +5pp/FA≤15%；curated FA 超线）；其他数据表结论仍留在 deliverables 工作底稿，待第二轮决定是否升。
@@ -324,7 +334,7 @@ updated: 2026-11-14
 ## 2026-11-09 交付物重构
 
 - **三个子目录 = 三种交付物**：新增 [01 现状](../../deliverables/01-capability-status/README.md)（能力矩阵：A 可先落地 / B 可试点 / C 只能设计 / D 反向；可当工作前提/不能当工作前提；距离表）、[02 工程实施](../../deliverables/02-engineering-playbook/README.md)（五步法、R1–R9、4 个开源参考、论文/开源指示分级、参考架构、最小落地路线、验收表）、[03 机制参考](../../deliverables/03-mechanism-reference/README.md)（三层分工、三条轴、六位置一页表、15 条边界）。
-- **没有独立 handbook**：原 7 章、4–6 万字书稿计划废弃；唯一保留的是原第三章，现为 [03 的长版附录](../../deliverables/03-mechanism-reference/05-appendix-constraint-spectrum.md)。原 outline / planning-notes / handbook README 已删除，git 历史保留。理由：书稿无独立角色、后四章缺证据、主线过强。
+- **没有独立 handbook**：原 7 章、4–6 万字书稿计划废弃；唯一保留的是原第三章，现为 [03 的长版附录](../../deliverables/03-mechanism-reference/05-reference/01-constraint-spectrum.md)。原 outline / planning-notes / handbook README 已删除，git 历史保留。理由：书稿无独立角色、后四章缺证据、主线过强。
 - **E-16 数字口径修正**：conclusions、ch03、01-constraint/sources、01-constraint/claims 的注记原来写成 `Tacit-FLE 64.3/66.7/65.0% vs IfR 64.3–65.0%`，与 OntoAct digest（Table 1）不符；改为 `78.6/83.3/90.0% vs IfR 64.3/66.7/65.0%`。这是转写错误，不是新判断；01-L11 原本就是对的。
 - **交付物 README**：清单改为三个子目录（01 判断 / 02 操作 / 03 依据）+ 03 的附录；新增「handbook 的去留」与待做（图/Deck/案例页）。
 - **01 证据计划**：新增 [plan.md](../archive/2026-11/plans/01-capability-status.md)：E1–E9 的覆盖审计、现有 digest 回抽（H1–H6）、新 `src/` 来源（P0/P1/P2）、WBS、排期、DoD 与停止规则。定位是工作计划，不是结论。
@@ -336,7 +346,7 @@ updated: 2026-11-14
 
 ## 2026-11-09 手册第三章初稿
 
-- 原第三章现为 [03 的长版附录](../../deliverables/03-mechanism-reference/05-appendix-constraint-spectrum.md)：9 节、约 0.97 万中文字符；12 条 E + C-03；强度/覆盖率反向标组织假设；六个位置逐节；E-20 放 3.3。
+- 原第三章现为 [03 的长版附录](../../deliverables/03-mechanism-reference/05-reference/01-constraint-spectrum.md)：9 节、约 0.97 万中文字符；12 条 E + C-03；强度/覆盖率反向标组织假设；六个位置逐节；E-20 放 3.3。
 - 原 planning-notes / outline 已删除（git 历史保留）；第三章证据行、图法与「准确率说法集中在弱端」的收窄记录不再有文件指针。
 - 更新 [deliverables/README.md](../../deliverables/README.md) 清单。
 - 写作检验：topics 够用；六位置逐节未出现必须回写的判断缺口；已知缺口仍是 commit 写路径无实现、false-veto 未测、E-20 非效应量。
@@ -422,7 +432,7 @@ updated: 2026-11-14
 
 ## 2026-11-11 K0–K4 来源核查
 
-- 新增 [K0–K4 来源说明](../../deliverables/01-capability-status/02-sections/92-k-ladder.md) 与 [核查笔记](../../deliverables/_workpapers/2026-11-11-k-ladder-provenance.md)。
+- 新增 [K0–K4 来源说明](../../deliverables/01-capability-status/02-reference/03-k-ladder.md) 与 [核查笔记](../../deliverables/_workpapers/2026-11-11-k-ladder-provenance.md)。
 - 结论：K0–K4 是 N&D 论文（arXiv:2610.11768）的五个累积实验条件，**不是行业标准，也不是成熟度模型**；OpenAlex 2026-11-11 快照为 preprint、0 引用；另一篇 2026 preprint 用 K0–K6 表示知识操作，记号已撞车。
 - 定义修正：K0 = PLC 地址 + 原始整数（不再叫「地址级标签」）；K1 = tag 名/单位/质量码，别名/槽位是工程扩展；K2 = 塔投影文本（不含推导量），固定分节是工程建议。
 - 01/02/03/04 的定义锚点与首用处改用「原始点位 / 点位语义 / 知识投影文本」；K 只作回查标签。

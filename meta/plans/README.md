@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # plans：推进计划（现行唯一）
@@ -27,6 +27,6 @@ updated: 2026-11-14
 
 | 计划 | 状态 | 范围 | 说明 |
 |---|---|---|---|
-| [Wave-2 高影响补强计划](./2026-11-14-wave2-evidence-commit-determinism-plan.md) | `active` | evidence / checker / commit-gate / policy / determinism + 4 开源 | 弥补剩余 A 轨空洞并顺流回写 `topics` 与 `01/02/03` |
+| *（暂无 `active` 推进计划）* | — | — | `2026-11-28-deliverable-elevation-plan.md` 已完成 Phase 0–3 并归档；下一优先级看 [state.md](../status/state.md#当前目标下一步做什么) |
 
-> 2026-11-09 至 2026-11-14 已完成的 24 份历史计划（含已收口的 IA 整改与内容补强计划）已归档至 [archive/2026-11/plans/](../archive/2026-11/README.md#2026-11-已归档计划)。
+> 2026-11-09 至 2026-11-28 已完成的 26 份历史计划（含已收口的 IA 整改、内容补强、Wave-2 与交付物提质计划）已归档至 [archive/2026-11/plans/](../archive/2026-11/README.md#2026-11-已归档计划)。

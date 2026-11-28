@@ -63,7 +63,7 @@ updated: 2026-11-11
 3. 效应量只能指 I；I 的限定必须一起写。
 4. S 只能进 `frontier.md`；不得出现在 `claims.md`、派 README、交付物。
 
-> 例子：K0–K4 是一篇论文的五个实验条件，**不是“知识层级”**；本仓库只在 [K 页](../deliverables/01-capability-status/02-sections/92-k-ladder.md) 作来源说明，不拿它当术语。专业术语如“顶层本体/约束/策略/数据分级”才去 ISO 21838、SHACL、ODRL、GB/T 找 N。
+> 例子：K0–K4 是一篇论文的五个实验条件，**不是“知识层级”**；本仓库只在 [K 页](../deliverables/01-capability-status/02-reference/03-k-ladder.md) 作来源说明，不拿它当术语。专业术语如“顶层本体/约束/策略/数据分级”才去 ISO 21838、SHACL、ODRL、GB/T 找 N。
 
 ## 4. 现在的主干缺口
 
@@ -82,7 +82,7 @@ updated: 2026-11-11
 
 ## 5. 接到哪里
 
-- 术语表：[meta/status/term-baseline.md](../meta/status/term-baseline.md) v0（10 词）+ v1（29 词 + 06 试点 1 词）与本页对齐；K 行见 [K 页](../deliverables/01-capability-status/02-sections/92-k-ladder.md)。
+- 术语表：[meta/status/term-baseline.md](../meta/status/term-baseline.md) v0（10 词）+ v1（29 词 + 06 试点 1 词）与本页对齐；K 行见 [K 页](../deliverables/01-capability-status/02-reference/03-k-ladder.md)。
 - 各派来源：`topics/<派>/sources.md` 顶部加「N/I/S 三层读法」，N 指本页，I/S 在各自表里。
 - 交付物：01/02/03/10 的定义段与边界，只引 N；效应引 I；S 不出现（原 04 已退役，见 [ADR 0015](../adr/0015-retire-04-and-renumber-05-to-10.md)）。
 - 维护：新增标准卡必须 `admission: admitted` + `standing: normative`；厂商页、社区成熟度模型、单机构白皮书不进主干。
@@ -93,16 +93,16 @@ updated: 2026-11-11
 
 | 标准 | 实际接到哪（页面级） |
 |---|---|
-| ISO/IEC 21838-1/-2 | [START](../deliverables/START.md) 三词表；[01 术语](../deliverables/01-capability-status/02-sections/90-glossary.md#term-sources)；[01 README](../deliverables/01-capability-status/README.md)；[03 术语](../deliverables/03-mechanism-reference/02-sections/90-glossary.md#term-sources) |
-| OMG Commons 1.3 | [03 术语](../deliverables/03-mechanism-reference/02-sections/90-glossary.md#term-sources)；[02 术语](../deliverables/02-engineering-playbook/02-sections/90-glossary.md#term-sources) |
-| W3C SHACL | [01 术语](../deliverables/01-capability-status/02-sections/90-glossary.md#term-sources)、[01 map §2.2](../deliverables/01-capability-status/02-sections/02-map.md#22-一张表)、[01 capabilities §3.8](../deliverables/01-capability-status/03-capabilities/README.md#read-path)；[02 术语](../deliverables/02-engineering-playbook/02-sections/90-glossary.md#term-sources)、[R10/R11](../deliverables/02-engineering-playbook/03-recipes/10-offline-and-obda.md)、[R4/R5](../deliverables/02-engineering-playbook/03-recipes/04-judgment.md)；[03 checker](../deliverables/03-mechanism-reference/03-positions/04-checker.md) |
-| W3C SHACL-AF | [01 capabilities §3.8](../deliverables/01-capability-status/03-capabilities/README.md#read-path)；[02 R10/R11](../deliverables/02-engineering-playbook/03-recipes/10-offline-and-obda.md)、[R8](../deliverables/02-engineering-playbook/03-recipes/06-constraint.md#r8--读路径过滤只做可见性不要当授权)；[03 checker](../deliverables/03-mechanism-reference/03-positions/04-checker.md) |
-| W3C OWL 2 Profiles | [01 map §2.2](../deliverables/01-capability-status/02-sections/02-map.md#22-一张表)、[01 capabilities §3.8](../deliverables/01-capability-status/03-capabilities/README.md#read-path)；[02 R10/R11](../deliverables/02-engineering-playbook/03-recipes/10-offline-and-obda.md)；[03 术语](../deliverables/03-mechanism-reference/02-sections/90-glossary.md#term-sources) |
-| W3C ODRL 2.2 | [01 README 词源](../deliverables/01-capability-status/README.md)、[decision-record](../deliverables/01-capability-status/02-sections/09-decision-record.md)；[02 术语](../deliverables/02-engineering-playbook/02-sections/90-glossary.md#term-sources)、[R6/R8/R9](../deliverables/02-engineering-playbook/03-recipes/06-constraint.md)；[03 action](../deliverables/03-mechanism-reference/03-positions/05-action.md)、[03 commit](../deliverables/03-mechanism-reference/03-positions/06-commit.md) |
+| ISO/IEC 21838-1/-2 | [START](../deliverables/START.md) 三词表；[01 术语](../deliverables/01-capability-status/02-reference/01-glossary.md#term-sources)；[01 README](../deliverables/01-capability-status/README.md)；[03 术语](../deliverables/03-mechanism-reference/05-reference/02-glossary.md#term-sources) |
+| OMG Commons 1.3 | [03 术语](../deliverables/03-mechanism-reference/05-reference/02-glossary.md#term-sources)；[02 术语](../deliverables/02-engineering-playbook/04-appendices/05-glossary.md#term-sources) |
+| W3C SHACL | [01 术语](../deliverables/01-capability-status/02-reference/01-glossary.md#term-sources)、[01 map §2.2](../deliverables/01-capability-status/01-chapters/03-map.md#22-一张表)、[01 capabilities §3.8](../deliverables/01-capability-status/01-chapters/04-capabilities.md#read-path)；[02 术语](../deliverables/02-engineering-playbook/04-appendices/05-glossary.md#term-sources)、[R10/R11](../deliverables/02-engineering-playbook/02-recipes/06-offline-obda-r10-r11.md)、[R4/R5](../deliverables/02-engineering-playbook/02-recipes/03-judgment-r04-r05.md)；[03 checker](../deliverables/03-mechanism-reference/02-positions/04-checker.md) |
+| W3C SHACL-AF | [01 capabilities §3.8](../deliverables/01-capability-status/01-chapters/04-capabilities.md#read-path)；[02 R10/R11](../deliverables/02-engineering-playbook/02-recipes/06-offline-obda-r10-r11.md)、[R8](../deliverables/02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md#r8--读路径过滤只做可见性不要当授权)；[03 checker](../deliverables/03-mechanism-reference/02-positions/04-checker.md) |
+| W3C OWL 2 Profiles | [01 map §2.2](../deliverables/01-capability-status/01-chapters/03-map.md#22-一张表)、[01 capabilities §3.8](../deliverables/01-capability-status/01-chapters/04-capabilities.md#read-path)；[02 R10/R11](../deliverables/02-engineering-playbook/02-recipes/06-offline-obda-r10-r11.md)；[03 术语](../deliverables/03-mechanism-reference/05-reference/02-glossary.md#term-sources) |
+| W3C ODRL 2.2 | [01 README 词源](../deliverables/01-capability-status/README.md)、[decision-record](../deliverables/01-capability-status/01-chapters/07-decision-record.md)；[02 术语](../deliverables/02-engineering-playbook/04-appendices/05-glossary.md#term-sources)、[R6/R8/R9](../deliverables/02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md)；[03 action](../deliverables/03-mechanism-reference/02-positions/05-action.md)、[03 commit](../deliverables/03-mechanism-reference/02-positions/06-commit.md) |
 | OASIS XACML 3.0 | 同 ODRL 的页面（成对出现，表达 vs 判定架构） |
-| GB/T 43697-2024 | [01 术语](../deliverables/01-capability-status/02-sections/90-glossary.md#term-sources)；[02 术语](../deliverables/02-engineering-playbook/02-sections/90-glossary.md#term-sources) |
+| GB/T 43697-2024 | [01 术语](../deliverables/01-capability-status/02-reference/01-glossary.md#term-sources)；[02 术语](../deliverables/02-engineering-playbook/04-appendices/05-glossary.md#term-sources) |
 | GB/T 35273-2020 | 同 GB/T 43697 的页面 |
-| ODCS v3.1.0 | [02 术语](../deliverables/02-engineering-playbook/02-sections/90-glossary.md#term-sources)、[02 接口附录](../deliverables/02-engineering-playbook/05-appendices/01-interfaces.md) |
+| ODCS v3.1.0 | [02 术语](../deliverables/02-engineering-playbook/04-appendices/05-glossary.md#term-sources)、[02 接口附录](../deliverables/02-engineering-playbook/04-appendices/01-interfaces.md) |
 
 > **接线口径**：`N:` 只出现在「定义/合格性」句；效应句仍引 E-xx。`local` 词（动作闸、commit gate、接地、记忆、读路径、六位置、执行形态等）一律首现解释，不借标准抬高。完整记录与验收命令见 [接线报告](../deliverables/_workpapers/2026-11-11-trunk-wiring.md)。
 

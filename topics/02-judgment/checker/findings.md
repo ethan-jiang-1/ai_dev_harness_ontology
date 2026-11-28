@@ -90,7 +90,7 @@
 - **等级**：`推测`（历史口径演示：原 E-02 已于 2026-11-11 撤回 + D1 工程阈值）。
 - **边界**：单图（UniProt）；语义错 0%（changes of meaning 结构检查抓不到）；部署故障分布未知；阈值是工程选择，不是论文的显著性判断。
 - **含义**：E4 的 verdict 应写成「data-derived 在 UniProt 真实答案上过线；curated 高 catch 但 FA 超线；masked LLM 增量不足」；不能写成「checker 有效」或「curated 更好」。
-- **来源**：原 E-02（已撤回，历史对照）；[e4 数据表](../../../deliverables/01-capability-status/09-data/e4-checker.md)。
+- **来源**：原 E-02（已撤回，历史对照）；[e4 数据表](../../../deliverables/01-capability-status/03-data/e4-checker.md)。
 
 ## F10 · 双 SHACL 引擎的同构假 pass 与 `DASH.FailureResult` 静默失真
 

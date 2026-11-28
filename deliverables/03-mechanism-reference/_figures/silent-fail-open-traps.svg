@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" role="img" aria-labelledby="title desc">
+  <title id="title">为什么「有引擎 / 开 strict / conforms=true」不等于安全</title>
+  <desc id="desc">五个主流开源项目的pin commit源码级剖面并排示众：pySHACL与TopQuadrant/shacl的空靶默过与DASH.FailureResult不反转conforms；cognee strict只验节点词表不验边与放行chunk；trustgraph异常fail-open与只删subject；openfga v2Check静默降级v1Check；altk-evolve同进程_authorize可绕且全局插件管理器会被重置。底栏给出逐一对应的硬防线。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef4fa"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="640" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="40" y="42" font-size="22" font-weight="700" fill="#0f172a">为什么「有引擎 / 开 strict / conforms=true」不等于安全</text>
+    <text x="40" y="67" font-size="13" fill="#475569">五大开源项目 pin commit 逐行源码审计（E-20 / E-23 / E-24 / E-36 / E-38 / E-39）：不包外层契约，引擎自身就会静默放行。</text>
+  </g>
+
+  <!-- 5 Columns: x=40, 263, 486, 709, 932; width=208, gap=15 -->
+  <!-- Col 1: pySHACL & TopQuadrant -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="94" width="208" height="414" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="40" y="94" width="208" height="50" rx="10" fill="#fee2e2" stroke="#f87171"/>
+    <text x="144" y="115" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">pySHACL &amp; TopQuadrant</text>
+    <text x="144" y="133" font-size="9.5" fill="#b91c1c" text-anchor="middle">checker · df57bd4 / 6687b48</text>
+
+    <text x="52" y="166" font-size="10.5" font-weight="700" fill="#0f172a">源码暗坑</text>
+    <text x="52" y="185" font-size="9.5" fill="#334155">1. 空靶默过：focusNodes</text>
+    <text x="52" y="200" font-size="9.5" fill="#334155">   为空直接跳过约束，两套</text>
+    <text x="52" y="215" font-size="9.5" font-weight="700" fill="#b91c1c">   引擎齐返 conforms=true</text>
+    <text x="52" y="236" font-size="9.5" fill="#334155">2. TopQuadrant 异常生成</text>
+    <text x="52" y="251" font-size="9.5" font-weight="700" fill="#b91c1c">   DASH.FailureResult</text>
+    <text x="52" y="266" font-size="9.5" fill="#334155">   不进 updateConforms()，</text>
+    <text x="52" y="281" font-size="9.5" fill="#334155">   把崩溃伪装成合规通过！</text>
+    <text x="52" y="302" font-size="9.5" fill="#334155">3. 伪 sh: 词表未过元校验</text>
+    <text x="52" y="317" font-size="9.5" fill="#334155">   直接静默跳过。</text>
+    <text x="52" y="336" font-size="8.5" fill="#64748b">ValidationEngine.java:430,556</text>
+
+    <rect x="52" y="352" width="184" height="142" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="62" y="372" font-size="10.5" font-weight="700" fill="#065f46">必须补上的外层硬防线</text>
+    <text x="62" y="392" font-size="9.5" fill="#064e3b">· 先跑 shacl-shacl 元校验</text>
+    <text x="62" y="408" font-size="9.5" fill="#064e3b">· 强制 targeted_nodes &gt; 0</text>
+    <text x="62" y="424" font-size="9.5" fill="#064e3b">· 显式扫描 DASH.FailureResult</text>
+    <text x="62" y="440" font-size="9.5" fill="#064e3b">· 每条 shape 配负控制坏样本</text>
+    <text x="62" y="458" font-size="9.5" font-weight="700" fill="#047857">· 严禁折成单一布尔/退出码</text>
+    <text x="62" y="482" font-size="8.5" fill="#065f46">锚点：O-C17 / O-C18 / O-T16</text>
+  </g>
+
+  <!-- Col 2: cognee strict -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="263" y="94" width="208" height="414" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="263" y="94" width="208" height="50" rx="10" fill="#fef3c7" stroke="#fbbf24"/>
+    <text x="367" y="115" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">cognee strict 模式</text>
+    <text x="367" y="133" font-size="9.5" fill="#b45309" text-anchor="middle">memory · pin 4053f6c</text>
+
+    <text x="275" y="166" font-size="10.5" font-weight="700" fill="#0f172a">源码暗坑</text>
+    <text x="275" y="185" font-size="9.5" fill="#334155">1. ONTOLOGY_MODE=strict</text>
+    <text x="275" y="200" font-size="9.5" fill="#334155">   只做「类 OR 实例」节点</text>
+    <text x="275" y="215" font-size="9.5" font-weight="700" fill="#b45309">   词表名称归一化锚定。</text>
+    <text x="275" y="236" font-size="9.5" fill="#334155">2. 完全不校验关系边谓词、</text>
+    <text x="275" y="251" font-size="9.5" fill="#334155">   domain/range、基数或</text>
+    <text x="275" y="266" font-size="9.5" fill="#334155">   disjointWith 公理。</text>
+    <text x="275" y="287" font-size="9.5" font-weight="700" fill="#b91c1c">3. 原生文本 chunk 照常写入</text>
+    <text x="275" y="302" font-size="9.5" font-weight="700" fill="#b91c1c">   向量检索库，毫不拦截！</text>
+    <text x="275" y="336" font-size="8.5" fill="#64748b">RDFLibOntologyResolver.py</text>
+
+    <rect x="275" y="352" width="184" height="142" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="285" y="372" font-size="10.5" font-weight="700" fill="#065f46">必须补上的外层硬防线</text>
+    <text x="285" y="392" font-size="9.5" fill="#064e3b">· 只拿它当实体 ID 词表对齐</text>
+    <text x="285" y="408" font-size="9.5" fill="#064e3b">· 写库前外接 SHACL 门控</text>
+    <text x="285" y="424" font-size="9.5" fill="#064e3b">· 隔离未验 chunk 进关键回答</text>
+    <text x="285" y="440" font-size="9.5" fill="#064e3b">· 升级本体后重跑实体对齐</text>
+    <text x="285" y="458" font-size="9.5" font-weight="700" fill="#047857">· 词表过滤 ≠ 公理校验</text>
+    <text x="285" y="482" font-size="8.5" fill="#065f46">锚点：O-C20 / E-36</text>
+  </g>
+
+  <!-- Col 3: trustgraph -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="486" y="94" width="208" height="414" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="486" y="94" width="208" height="50" rx="10" fill="#ffedd5" stroke="#fb923c"/>
+    <text x="590" y="115" font-size="11.5" font-weight="700" fill="#9a3412" text-anchor="middle">trustgraph PolicyFilter</text>
+    <text x="590" y="133" font-size="9.5" fill="#c2410c" text-anchor="middle">read-path · pin 184f622</text>
+
+    <text x="498" y="166" font-size="10.5" font-weight="700" fill="#0f172a">源码暗坑</text>
+    <text x="498" y="185" font-size="9.5" font-weight="700" fill="#b91c1c">1. 异常 fail-open：</text>
+    <text x="498" y="200" font-size="9.5" fill="#334155">   target/rule 抛错当不命中放行</text>
+    <text x="498" y="215" font-size="9.5" fill="#334155">   无策略直接全量直通。</text>
+    <text x="498" y="236" font-size="9.5" font-weight="700" fill="#b91c1c">2. 只删主语侧（triple.s）：</text>
+    <text x="498" y="251" font-size="9.5" fill="#334155">   敏感节点落在 ?o 位置照返。</text>
+    <text x="498" y="272" font-size="9.5" fill="#334155">3. 60s 判定缓存不含策略版，</text>
+    <text x="498" y="287" font-size="9.5" fill="#334155">   且未类型化 alias 绕过 shape。</text>
+    <text x="498" y="336" font-size="8.5" fill="#64748b">policy/policy_filter.py</text>
+
+    <rect x="498" y="352" width="184" height="142" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="508" y="372" font-size="10.5" font-weight="700" fill="#065f46">必须补上的外层硬防线</text>
+    <text x="508" y="392" font-size="9.5" fill="#064e3b">· 仅定性为 best-effort 可见性</text>
+    <text x="508" y="408" font-size="9.5" fill="#064e3b">· alias 规范展开前置到过滤前</text>
+    <text x="508" y="424" font-size="9.5" fill="#064e3b">· 策略变更强制清缓存</text>
+    <text x="508" y="440" font-size="9.5" fill="#064e3b">· 补宾语侧与异常注入测试</text>
+    <text x="508" y="458" font-size="9.5" font-weight="700" fill="#047857">· 读路径过滤 ≠ 写授权</text>
+    <text x="508" y="482" font-size="8.5" fill="#065f46">锚点：O-C01–C03 / E-23</text>
+  </g>
+
+  <!-- Col 4: openfga -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="709" y="94" width="208" height="414" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="709" y="94" width="208" height="50" rx="10" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="813" y="115" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">openfga ResolveCheck</text>
+    <text x="813" y="133" font-size="9.5" fill="#1d4ed8" text-anchor="middle">policy ReBAC · pin 8e4909c</text>
+
+    <text x="721" y="166" font-size="10.5" font-weight="700" fill="#0f172a">源码暗坑</text>
+    <text x="721" y="185" font-size="9.5" fill="#334155">1. 不消费 OWL / SHACL：</text>
+    <text x="721" y="200" font-size="9.5" fill="#334155">   只认自带 Schema 1.1/1.2，</text>
+    <text x="721" y="215" font-size="9.5" fill="#334155">   KG 变更需外建同步编译。</text>
+    <text x="721" y="236" font-size="9.5" font-weight="700" fill="#b91c1c">2. 静默降级（check.go:78）：</text>
+    <text x="721" y="251" font-size="9.5" fill="#334155">   v2Check 遇非超时兼容错</text>
+    <text x="721" y="266" font-size="9.5" font-weight="700" fill="#b91c1c">   静默退回 v1Check 执行。</text>
+    <text x="721" y="287" font-size="9.5" fill="#334155">3. 忽略 err!=nil 会混淆</text>
+    <text x="721" y="302" font-size="9.5" fill="#334155">   超深/限流错与明确拒绝。</text>
+    <text x="721" y="336" font-size="8.5" fill="#64748b">pkg/server/check.go:78-84</text>
+
+    <rect x="721" y="352" width="184" height="142" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="731" y="372" font-size="10.5" font-weight="700" fill="#065f46">必须补上的外层硬防线</text>
+    <text x="731" y="392" font-size="9.5" fill="#064e3b">· 必 pin authorization_model_id</text>
+    <text x="731" y="408" font-size="9.5" fill="#064e3b">· 高危写前传 HIGHER_CONSISTENCY</text>
+    <text x="731" y="424" font-size="9.5" fill="#064e3b">· 监控/禁闭静默回退路径</text>
+    <text x="731" y="440" font-size="9.5" fill="#064e3b">· 三态解包 Allowed/Cycle/err</text>
+    <text x="731" y="458" font-size="9.5" font-weight="700" fill="#047857">· 领域映射仍须自己写死</text>
+    <text x="731" y="482" font-size="8.5" fill="#065f46">锚点：O-C23 / E-24</text>
+  </g>
+
+  <!-- Col 5: altk-evolve -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="932" y="94" width="208" height="414" rx="10" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="932" y="94" width="208" height="50" rx="10" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="1036" y="115" font-size="11.5" font-weight="700" fill="#4c1d95" text-anchor="middle">altk-evolve 收据与钩子</text>
+    <text x="1036" y="133" font-size="9.5" fill="#6d28d9" text-anchor="middle">commit · 2c28547 (probation)</text>
+
+    <text x="944" y="166" font-size="10.5" font-weight="700" fill="#0f172a">源码暗坑</text>
+    <text x="944" y="185" font-size="9.5" font-weight="700" fill="#b91c1c">1. 同进程防君子不防恶意：</text>
+    <text x="944" y="200" font-size="9.5" fill="#334155">   PreparedWrites 的私有</text>
+    <text x="944" y="215" font-size="9.5" fill="#334155">   _authorize 在同 Python</text>
+    <text x="944" y="230" font-size="9.5" fill="#334155">   进程内可直接绕过。</text>
+    <text x="944" y="251" font-size="9.5" font-weight="700" fill="#b91c1c">2. 全局插件单例重置漏洞：</text>
+    <text x="944" y="266" font-size="9.5" fill="#334155">   构造第二 EvolveClient 会</text>
+    <text x="944" y="281" font-size="9.5" fill="#334155">   调 PluginManager.reset()</text>
+    <text x="944" y="296" font-size="9.5" font-weight="700" fill="#b91c1c">   直接清空先挂合规插件！</text>
+    <text x="944" y="336" font-size="8.5" fill="#64748b">writes.py:24 · hooks/manager:34</text>
+
+    <rect x="944" y="352" width="184" height="142" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="954" y="372" font-size="10.5" font-weight="700" fill="#065f46">必须补上的外层硬防线</text>
+    <text x="954" y="392" font-size="9.5" fill="#064e3b">· 写凭证剥离到进程外适配器</text>
+    <text x="954" y="408" font-size="9.5" fill="#064e3b">· 保留 SHA-256 摘要与和解</text>
+    <text x="954" y="424" font-size="9.5" fill="#064e3b">· 禁多客户端共享可变全局钩子</text>
+    <text x="954" y="440" font-size="9.5" fill="#064e3b">· 事务窗内保持 0 次 LLM</text>
+    <text x="954" y="458" font-size="9.5" font-weight="700" fill="#047857">· 进程内约定 ≠ 安全边界</text>
+    <text x="954" y="482" font-size="8.5" fill="#065f46">锚点：O-C24 / E-39 / E-41</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="528" width="1100" height="76" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+    <text x="62" y="556" font-size="15.5" font-weight="700" fill="#f8fafc">全仓统一警示：选型先查「失败时引擎默许了什么」，绝不把单一布尔值或 strict 开关当安全保证</text>
+    <text x="62" y="579" font-size="11" fill="#cbd5e1">五项结论均逐行核自 pin commit 源码（已核·代码）；仓内均未跑本地压测/单测，生产上线前须配各自负控制用例与进程外边界隔离。</text>
+  </g>
+</svg>

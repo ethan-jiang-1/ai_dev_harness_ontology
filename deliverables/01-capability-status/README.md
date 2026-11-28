@@ -1,57 +1,52 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 target: 决策者 / 工程负责人
-basis: E-01, E-05, E-07–E-09, E-12, E-14, E-15, E-17–E-25, E-27, E-33–E-41, C-01–C-04（E-02–04/06/10–11/13/16/26 已撤回，W 表见 91-canonical）
+basis: E-01, E-05, E-07–E-09, E-12, E-14, E-15, E-17–E-25, E-27, E-33–E-41, C-01–C-04（撤回清单 W 表见 02-reference/02-canonical.md）
 ---
 
 # 01 · 现状：本体接进 harness，今天能完成什么
 
-> **读者**：决策者 / 工程负责人 ｜ **回答**：今天能做成什么、不能承诺什么 ｜ **不回答**：具体怎么做（去 02）、为什么是这些位置（去 03）。
+> **读者**：决策者 / 工程负责人 ｜ **回答**：今天能做成什么、不能承诺什么 ｜ **不回答**：具体怎么做（去 [02](../02-engineering-playbook/README.md)）、为什么是这些位置（去 [03](../03-mechanism-reference/README.md)）。
 >
-> **状态**：`draft` ｜ **计数**：A=3 / B=8 / C=1 / 非本体=1 / gap=1 ｜ **证据重置与补证**：W 表见 [canonical §5](02-sections/91-canonical.md#5-撤回与历史w-表)；2026-11-14 Wave-2 补入 E-21/E-33–E-41，闭环证据契约（#4→B）、checker（#5→B）与进程外边界延迟提交闸（#13→B）。
->
-> **本页只做索引**。正文从 [00-overview](02-sections/00-overview.md) 开始；判定规则在 [02-map §2.1](02-sections/02-map.md#21-判定口径)。**改/建前必读 [SCOPE.md](./SCOPE.md)**（初心/定性/边界/红线/发挥空间）。
+> **状态**：`draft` ｜ **计数**：A=3 / B=8 / C=1 / 非本体=1 / gap=1（详见 [口径总表](02-reference/02-canonical.md)） ｜ **定性与红线**：[SCOPE.md](./SCOPE.md)。
 
 ## 30 秒结论
 
-1. 最确定的角色是「可求值的约束/查询对象」，不是「更懂业务的提示词」；有引擎或开 `strict` ≠ 会拦 ≠ 校验公理 ≠ 有授权（E-20、E-36），且双独立 SHACL 引擎同存「空靶默认 `conforms=True`」陷阱（E-38）。详见 [overview §0.2](02-sections/00-overview.md#sec-0-2)。
-2. 最大知识增益来自薄语义层：点位语义 +54.6pp，投影只再加 +19.8pp（E-12；单工厂/9 任务）；对强推理模型乱塞大段汇总式语义层反会诱发停查工具（`68%→31%`，E-36）。详见 [overview §0.1](02-sections/00-overview.md#01-案例一个工厂的-9-个任务)。
-3. 动作闸、证据契约、结构 checker 与进程外延迟提交闸均已达 `B 可试点`（受控边界）：外部 Cedar/MFOTL 动作闸不可被神经步级守卫替代（`StepSafe` 仍漏检 `10.9%` 危害轨迹，E-34/E-35/E-40）；`VeriGraph` 证据 DAG 与双 SHACL 引擎补上 `#4/#5`（仅旁路/离线边界），`KAIROS`/`oxigraph`/`altk-evolve` 补上进程外 OS/proxy 写闸 `#13`（仍受并发 hold`≥2` 实用率降至 `62%` 与混淆载荷盲区所限，E-39）；`#14` 跨运行确定性（E-41）保留 `C`、`#11` 推理期（`W-05`）保留 `gap`。详见 [overview §0.2](02-sections/00-overview.md#sec-0-2)。
+1. **最确定的角色是「可求值的约束与查询对象」，不是「更懂业务的提示词」**：有引擎或开严格模式不等于会拦、不等于校验公理、更不等于有授权；两套独立 SHACL 引擎还同存「空目标默认放行」陷阱。详见 [01-overview](01-chapters/01-overview.md#sec-0-2)。
+2. **最大知识增益来自薄语义层**：点位语义单层带来 +54.6pp，投影只再加 +19.8pp（单工厂 9 任务）；而对强推理模型硬塞汇总式语义层反会诱发停查工具（`68%→31%`）。详见 [01-overview](01-chapters/01-overview.md#01-案例一个工厂的-9-个任务)。
+3. **动作闸、证据图、结构校验器与进程外延迟提交闸均已进入可试点边界（B）**：外部动作授权不可被神经步级守卫替代（仍漏检 `10.9%` 危害轨迹）；证据 DAG 与 SHACL 补上旁路/离线判定；进程外 OS/HTTP 写闸补上延迟提交（受并发 `≥2` 实用率降至 `62%` 与混淆载荷所限）；跨运行确定性仍停留在设计级（C），推理期无活跃实证仍为 gap。详见 [01-overview](01-chapters/01-overview.md#sec-0-2)。
 
-> 如果只做一件事：先对齐点位语义（tag 名/单位/质量码），再建账本；见 [overview §0.4](02-sections/00-overview.md#sec-0-4)。
+> **如果只做一件事**：先对齐点位语义（名称、单位、质量码），再建账本；见 [01-overview](01-chapters/01-overview.md#sec-0-4)。
 
-## 目录
+## 目录（全层级 `01..N` 连续编号）
 
-> 编号规则：目录号（`02-sections`）= 书里的第几块；文件号（`02-map`）= 第几章/第几页；同号不同层正常。若预览器不解析相对链接，按「路径」列在文件树里打开（目录行给出目录）。
-
-| 用途 | 读 | 路径 |
-|---|---|---|
-| 现状摘要、案例、三条判断、A/B/C/D 表 | [00-overview](02-sections/00-overview.md) | `deliverables/01-capability-status/02-sections/00-overview.md` |
-| 怎么读、按什么顺序 | [01-GUIDE](02-sections/01-GUIDE.md) | `deliverables/01-capability-status/02-sections/01-GUIDE.md` |
-| 能力矩阵、判定口径、X1–X9 verdict | [02-map](02-sections/02-map.md) | `deliverables/01-capability-status/02-sections/02-map.md` |
-| 六组能力条目 | [03-capabilities](03-capabilities/README.md) | `deliverables/01-capability-status/03-capabilities/README.md` |
-| 边界、反例、证据边界 | [04-boundaries](02-sections/04-boundaries.md) | `deliverables/01-capability-status/02-sections/04-boundaries.md` |
-| 验收、期待与数据需求 | [05-acceptance](02-sections/05-acceptance.md) | `deliverables/01-capability-status/02-sections/05-acceptance.md` |
-| 决策记录（把 A/B/C/D 走一遍） | [09-decision-record](02-sections/09-decision-record.md) | `deliverables/01-capability-status/02-sections/09-decision-record.md` |
-| 术语与内码 | [90-glossary](02-sections/90-glossary.md) | `deliverables/01-capability-status/02-sections/90-glossary.md` |
-| 计数、阈值、W 表 | [91-canonical](02-sections/91-canonical.md) | `deliverables/01-capability-status/02-sections/91-canonical.md` |
-| K0–K4 来源 | [92-k-ladder](02-sections/92-k-ladder.md) | `deliverables/01-capability-status/02-sections/92-k-ladder.md` |
-| 空表模板 | [93-templates](02-sections/93-templates.md) | `deliverables/01-capability-status/02-sections/93-templates.md` |
-| 数据表（工作底稿） | [09-data/](09-data/) | `deliverables/01-capability-status/09-data/` |
+| 板块 | 用途 | 入口 | 路径 |
+|---|---|---|---|
+| **主线章节** | 一页摘要、案例、三条判断与计数 | [01-overview](01-chapters/01-overview.md) | `deliverables/01-capability-status/01-chapters/01-overview.md` |
+| | 阅读导览与时间路径 | [02-guide](01-chapters/02-guide.md) | `deliverables/01-capability-status/01-chapters/02-guide.md` |
+| | 能力矩阵、判定口径与九条核心判断 | [03-map](01-chapters/03-map.md) | `deliverables/01-capability-status/01-chapters/03-map.md` |
+| | 六组能力条目详解 | [04-capabilities](01-chapters/04-capabilities.md) | `deliverables/01-capability-status/01-chapters/04-capabilities.md` |
+| | 边界、反例与证据天花板 | [05-boundaries](01-chapters/05-boundaries.md) | `deliverables/01-capability-status/01-chapters/05-boundaries.md` |
+| | 验收规格、期待与数据缺口 | [06-acceptance](01-chapters/06-acceptance.md) | `deliverables/01-capability-status/01-chapters/06-acceptance.md` |
+| | 完整走一遍 A/B/C/D 决策记录 | [07-decision-record](01-chapters/07-decision-record.md) | `deliverables/01-capability-status/01-chapters/07-decision-record.md` |
+| **查阅参考** | 术语与内码速查 | [01-glossary](02-reference/01-glossary.md) | `deliverables/01-capability-status/02-reference/01-glossary.md` |
+| | 计数、阈值与撤回清单（W 表） | [02-canonical](02-reference/02-canonical.md) | `deliverables/01-capability-status/02-reference/02-canonical.md` |
+| | 知识层级阶梯（K0–K4）来源与边界 | [03-k-ladder](02-reference/03-k-ladder.md) | `deliverables/01-capability-status/02-reference/03-k-ladder.md` |
+| | 空表模板（决策/能力/期待） | [04-templates](02-reference/04-templates.md) | `deliverables/01-capability-status/02-reference/04-templates.md` |
+| **数据底稿** | 8 张支撑数据与扫描底稿 | [03-data/](03-data/README.md) | `deliverables/01-capability-status/03-data/` |
 
 ## 阅读顺序
 
 | 时间 | 读什么 |
 |---|---|
-| 10 分钟 | 本页 → [overview §0.2–§0.4](02-sections/00-overview.md) |
-| 30 分钟 | [01-GUIDE](02-sections/01-GUIDE.md) 的五页路径：overview → map §2.1 → decision-record → boundaries §4.3 → acceptance §5.2 |
-| 评审/深读 | 04-boundaries → 05-acceptance → 91-canonical → 90-glossary |
+| 10 分钟 | 本页 → [01-overview](01-chapters/01-overview.md) |
+| 30 分钟 | [02-guide](01-chapters/02-guide.md) → [03-map](01-chapters/03-map.md) → [07-decision-record](01-chapters/07-decision-record.md) → [05-boundaries](01-chapters/05-boundaries.md) → [06-acceptance](01-chapters/06-acceptance.md) |
+| 评审/深读 | [04-capabilities](01-chapters/04-capabilities.md) → [02-canonical](02-reference/02-canonical.md) → [01-glossary](02-reference/01-glossary.md) |
 
 ## 维护
 
-- **计数以 [91-canonical](02-sections/91-canonical.md) 为准**；本页不重复计数细节。
-- 改判定：先改 [02-map §2.1](02-sections/02-map.md#21-判定口径)，再改 canonical 与 overview。
-- 术语来源：`N:` / `local` 的读法与标准清单见 [90-glossary §0](02-sections/90-glossary.md#term-sources) 与 [规范主干](../../topics/trunk.md)。
+- 计数与撤回口径以 [02-canonical](02-reference/02-canonical.md) 为准；改判定先改 [03-map §2.1](01-chapters/03-map.md#21-判定口径)。
+- 术语来源读法见 [01-glossary](02-reference/01-glossary.md#term-sources) 与 [规范主干](../../topics/trunk.md)。
 - 本页只做索引；不新增判断，不复制正文。
