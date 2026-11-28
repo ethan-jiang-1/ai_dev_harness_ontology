@@ -126,7 +126,7 @@
     <rect x="721" y="352" width="184" height="142" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
     <text x="731" y="372" font-size="10.5" font-weight="700" fill="#065f46">必须补上的外层硬防线</text>
     <text x="731" y="392" font-size="9.5" fill="#064e3b">· 必 pin authorization_model_id</text>
-    <text x="731" y="408" font-size="9.5" fill="#064e3b">· 高危写前传 HIGHER_CONSISTENCY</text>
+    <text x="731" y="408" font-size="9" fill="#064e3b">· 写前设 HIGHER_CONSISTENCY</text>
     <text x="731" y="424" font-size="9.5" fill="#064e3b">· 监控/禁闭静默回退路径</text>
     <text x="731" y="440" font-size="9.5" fill="#064e3b">· 三态解包 Allowed/Cycle/err</text>
     <text x="731" y="458" font-size="9.5" font-weight="700" fill="#047857">· 领域映射仍须自己写死</text>

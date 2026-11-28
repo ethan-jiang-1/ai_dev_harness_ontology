@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="550" viewBox="0 0 1180 550" role="img" aria-labelledby="title desc">
   <title id="title">落盘提交闸的两头悬崖：即时严拦腰斩效用，并发挂起 ≥2 同样塌方</title>
-  <desc id="desc">左右双图解析KAIROS进程外延迟提交闸（E-39）：左侧柱状图对比无闸门（攻击成功率47.0%）、关挂起即时严拦（良性实用率从85.1%腰斩至42.7%）、延迟暂扣单挂起甜区（攻击成功率压至2.7%、良性效用85.1%、83%快路径低于10ms）以及并发挂起大于等于2条时的效用悬崖（90%骤降至62%）；右侧剖析同进程校验绕过风险与进程外OS/代理边界和解结构及混淆外传盲区。</desc>
+  <desc id="desc">左右双图解析KAIROS进程外延迟提交闸（E-39）：左侧拆为两个同口径子图——A1展示AgentDojo(GPT-4.1)上无闸门(ASR 47.0%)、即时硬拒(效用腰斩至42.7%)、延迟暂扣单挂起甜区(ASR 2.7%、效用85.1%)；A2展示AgentDyn(GPT-4o)并发挂起从1条升至2条以上时效用从90%陡降至62%（均以效用色标绘制，绝不与ASR混色）；右侧剖析同进程校验绕过风险（含Guarded Commits与altk-evolve probation标注）与进程外隔离和解结构。</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -12,116 +12,132 @@
     </filter>
   </defs>
 
-  <rect width="1180" height="540" fill="url(#bg)"/>
+  <rect width="1180" height="550" fill="url(#bg)"/>
 
   <!-- Header -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
     <text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">落盘提交闸的两头悬崖：为什么必须「延迟暂扣」且死守「并发 &lt; 2」</text>
-    <text x="36" y="66" font-size="13" fill="#475569">即时硬拒会把正常任务拦死一半，放任并发挂起又会卡死后续流水线——只有精准卡在甜区并把写密钥移出进程，提交闸才能落地（E-39）。</text>
+    <text x="36" y="66" font-size="13" fill="#475569">即时硬拒会把正常任务拦死一半，放任并发挂起又会卡死后续流水线——下方严格分拆两组不同基准与模型的实测口径（E-39）。</text>
   </g>
 
-  <!-- LEFT PANEL: KAIROS 4-Regime Chart (x=36..668, y=88..454) -->
+  <!-- LEFT PANEL: Split into A1 (AgentDojo GPT-4.1) & A2 (AgentDyn GPT-4o) -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <rect x="36" y="88" width="632" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="36" y="88" width="632" height="374" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
     <rect x="36" y="88" width="632" height="40" rx="12" fill="#fef2f2" stroke="#fecaca"/>
     <rect x="36" y="114" width="632" height="14" fill="#fef2f2"/>
-    <text x="54" y="113" font-size="14" font-weight="700" fill="#991b1b">图 A｜KAIROS 四种策略实测对照（AgentDojo · GPT-4.1）</text>
+    <text x="54" y="113" font-size="14" font-weight="700" fill="#991b1b">图 A｜KAIROS 两组独立基准对照（严禁跨基准混算）</text>
 
-    <!-- Legend -->
-    <rect x="342" y="138" width="12" height="12" rx="2" fill="#dc2626"/>
-    <text x="360" y="149" font-size="11" fill="#334155">攻击成功率 ASR（越低越好）</text>
-    <rect x="514" y="138" width="12" height="12" rx="2" fill="#10b981"/>
-    <text x="532" y="149" font-size="11" fill="#334155">任务实用率（越高越好）</text>
+    <!-- Shared Legend -->
+    <rect x="260" y="137" width="11" height="11" rx="2" fill="#dc2626"/>
+    <text x="276" y="147" font-size="10.5" fill="#334155">攻击成功率 ASR（越低越好）</text>
+    <rect x="424" y="137" width="11" height="11" rx="2" fill="#10b981"/>
+    <text x="440" y="147" font-size="10.5" fill="#334155">正常效用（达标）</text>
+    <rect x="542" y="137" width="11" height="11" rx="2" fill="#f59e0b"/>
+    <text x="558" y="147" font-size="10.5" fill="#334155">受损效用（塌方）</text>
 
-    <!-- Gridlines (0% to 100%, y=346 down to y=176, height=170 => 1.7px per %) -->
+    <!-- Sub-panel A1 box: x=50..456 -->
+    <rect x="50" y="158" width="406" height="240" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="64" y="177" font-size="11.5" font-weight="700" fill="#1e293b">A1｜AgentDojo · GPT-4.1（即时硬拒 vs 延迟暂扣）</text>
+
+    <!-- Gridlines A1: y=346 (0%) to y=196 (100%), height=150 => 1.5px/% -->
     <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3">
-      <line x1="88" y1="176" x2="644" y2="176"/>
-      <line x1="88" y1="218" x2="644" y2="218"/>
-      <line x1="88" y1="261" x2="644" y2="261"/>
-      <line x1="88" y1="303" x2="644" y2="303"/>
+      <line x1="94" y1="196" x2="444" y2="196"/>
+      <line x1="94" y1="234" x2="444" y2="234"/>
+      <line x1="94" y1="271" x2="444" y2="271"/>
+      <line x1="94" y1="309" x2="444" y2="309"/>
     </g>
-    <line x1="88" y1="346" x2="644" y2="346" stroke="#94a3b8" stroke-width="1.5"/>
-    <g font-size="10" fill="#64748b" text-anchor="end">
-      <text x="80" y="180">100%</text>
-      <text x="80" y="222">75%</text>
-      <text x="80" y="265">50%</text>
-      <text x="80" y="307">25%</text>
-      <text x="80" y="350">0%</text>
+    <line x1="94" y1="346" x2="444" y2="346" stroke="#94a3b8" stroke-width="1.5"/>
+    <g font-size="9.5" fill="#64748b" text-anchor="end">
+      <text x="88" y="200">100%</text>
+      <text x="88" y="238">75%</text>
+      <text x="88" y="275">50%</text>
+      <text x="88" y="313">25%</text>
+      <text x="88" y="350">0%</text>
     </g>
 
-    <!-- Group 1: No Gate (ASR 47.0% = 80px) -->
-    <rect x="114" y="266" width="44" height="80" rx="4" fill="#dc2626"/>
-    <text x="136" y="259" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">47.0%</text>
-    <text x="136" y="366" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">① 无写闸</text>
-    <text x="136" y="382" font-size="9.5" fill="#b91c1c" text-anchor="middle">近半攻击得手</text>
+    <!-- A1 Group 1: No Gate (ASR 47.0% = 70.5px) -->
+    <rect x="116" y="275" width="40" height="71" rx="4" fill="#dc2626"/>
+    <text x="136" y="269" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">47.0%</text>
+    <text x="136" y="365" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">① 无写闸</text>
+    <text x="136" y="381" font-size="9.5" fill="#b91c1c" text-anchor="middle">近半攻击得手</text>
 
-    <!-- Group 2: Instant Block (No Hold => Ub 42.7% = 73px!) -->
-    <rect x="234" y="273" width="44" height="73" rx="4" fill="#f59e0b"/>
-    <text x="256" y="266" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">42.7%</text>
-    <rect x="210" y="220" width="92" height="24" rx="12" fill="#fef3c7" stroke="#f59e0b"/>
-    <text x="256" y="236" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">效用被腰斩!</text>
-    <text x="256" y="366" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">② 即时硬拒</text>
-    <text x="256" y="382" font-size="9.5" fill="#78350f" text-anchor="middle">关闭延迟挂起</text>
+    <!-- A1 Group 2: Instant Block (Ub 42.7% = 64px, amber damaged utility) -->
+    <rect x="218" y="282" width="40" height="64" rx="4" fill="#f59e0b"/>
+    <text x="238" y="275" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">42.7%</text>
+    <rect x="195" y="238" width="86" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="238" y="253" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">效用腰斩!</text>
+    <text x="238" y="365" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">② 即时硬拒</text>
+    <text x="238" y="381" font-size="9.5" fill="#78350f" text-anchor="middle">关闭延迟暂扣</text>
 
-    <!-- Group 3: Sweet Spot KAIROS hold=1 (ASR 2.7%=5px, Ub 85.1%=145px) -->
-    <rect x="348" y="166" width="124" height="184" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-    <text x="410" y="182" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">★ 受控甜区</text>
-    <rect x="364" y="340" width="38" height="6" rx="2" fill="#dc2626"/>
-    <text x="383" y="333" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">2.7%</text>
-    <rect x="414" y="201" width="38" height="145" rx="4" fill="#10b981"/>
-    <text x="433" y="195" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">85.1%</text>
-    <text x="410" y="366" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">③ 延迟暂扣 (hold≤1)</text>
-    <text x="410" y="382" font-size="9.5" fill="#047857" text-anchor="middle">83% 快路径 &lt;10ms</text>
+    <!-- A1 Group 3: Sweet Spot KAIROS hold<=1 (ASR 2.7%=5px, Ub 85.1%=128px) -->
+    <rect x="310" y="182" width="128" height="166" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="374" y="198" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">★ 受控甜区</text>
+    <rect x="326" y="340" width="38" height="6" rx="2" fill="#dc2626"/>
+    <text x="345" y="334" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">2.7%</text>
+    <rect x="378" y="218" width="38" height="128" rx="4" fill="#10b981"/>
+    <text x="397" y="213" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">85.1%</text>
+    <text x="374" y="365" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">③ 延迟暂扣(≤1)</text>
+    <text x="374" y="381" font-size="9.5" fill="#047857" text-anchor="middle">83% 快路径 &lt;10ms</text>
 
-    <!-- Group 4: Concurrent hold>=2 cliff (90% -> 62% => 153px -> 105px) -->
-    <rect x="514" y="193" width="34" height="153" rx="4" fill="#94a3b8"/>
-    <text x="531" y="186" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">90%</text>
-    <rect x="558" y="241" width="34" height="105" rx="4" fill="#ef4444"/>
-    <text x="575" y="234" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">62%</text>
-    <rect x="506" y="152" width="98" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
-    <text x="555" y="167" font-size="10" font-weight="700" fill="#991b1b" text-anchor="middle">陡降 -28pp!</text>
-    <text x="555" y="366" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">④ 并发挂起 ≥2</text>
-    <text x="555" y="382" font-size="9.5" fill="#b91c1c" text-anchor="middle">后续步全被卡死</text>
+    <!-- Sub-panel A2 box: x=466..654 (AgentDyn GPT-4o Concurrency Cliff - UTILITY ONLY!) -->
+    <rect x="466" y="158" width="188" height="240" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+    <text x="560" y="177" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">A2｜AgentDyn · GPT-4o</text>
+    <text x="560" y="192" font-size="9.5" fill="#78350f" text-anchor="middle">并发挂起数 → 任务效用变化</text>
+
+    <line x1="486" y1="346" x2="634" y2="346" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- hold=1: 90% utility = 135px (GREEN utility!) -->
+    <rect x="502" y="211" width="44" height="135" rx="4" fill="#10b981"/>
+    <text x="524" y="205" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">90%</text>
+    <text x="524" y="365" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">hold = 1</text>
+    <text x="524" y="381" font-size="9" fill="#047857" text-anchor="middle">正常效用</text>
+
+    <!-- hold>=2: 62% utility = 93px (AMBER damaged utility, NOT ASR red!) -->
+    <rect x="574" y="253" width="44" height="93" rx="4" fill="#f59e0b"/>
+    <text x="596" y="247" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">62%</text>
+    <rect x="548" y="218" width="96" height="20" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="596" y="232" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">效用 -28pp!</text>
+    <text x="596" y="365" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">hold ≥ 2</text>
+    <text x="596" y="381" font-size="9" fill="#b45309" text-anchor="middle">后续步卡死</text>
 
     <!-- Footer note inside left box -->
-    <rect x="54" y="402" width="596" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-    <text x="68" y="418" font-size="10.5" fill="#334155">多基准一致：AgentDyn 37.8%→1.7% · AutoDojo 52.4%→8.8% · 银行/工作区 0%；</text>
-    <text x="68" y="433" font-size="10.5" font-weight="700" fill="#b91c1c">但单会话同时挂起达到 2 条即触发效用悬崖，必须停投机转冲刷裁决！</text>
+    <rect x="50" y="408" width="604" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="64" y="425" font-size="10.5" fill="#334155">跨基准 ASR 趋势一致：AgentDyn 37.8%→1.7% · AutoDojo 52.4%→8.8% · 银行/工作区 0%；</text>
+    <text x="64" y="441" font-size="10.5" font-weight="700" fill="#b91c1c">但 A2 实测单会话并发挂起 ≥2 即触发效用陡降，必须硬限并发 &lt; 2 并及时冲刷裁决！</text>
   </g>
 
-  <!-- RIGHT PANEL: In-process Illusion vs Out-of-process Isolation (x=686..1144, y=88..454) -->
+  <!-- RIGHT PANEL: In-process Illusion vs Out-of-process Isolation -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <rect x="686" y="88" width="458" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="686" y="88" width="458" height="374" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
     <rect x="686" y="88" width="458" height="40" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
     <rect x="686" y="114" width="458" height="14" fill="#eff6ff"/>
     <text x="704" y="113" font-size="14" font-weight="700" fill="#1e3a8a">图 B｜为什么不能把提交闸写在智能体同进程里</text>
 
     <!-- Wrong: In-process -->
-    <rect x="704" y="144" width="422" height="106" rx="9" fill="#fff1f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <rect x="704" y="144" width="422" height="110" rx="9" fill="#fff1f2" stroke="#fca5a5" stroke-width="1.5"/>
     <text x="720" y="166" font-size="12" font-weight="700" fill="#991b1b">✗ 反模式：同进程校验 + Agent 自持写密钥</text>
-    <text x="720" y="187" font-size="10.5" fill="#7f1d1d">• 现行平台原生凭证明细覆盖率仍为 0%（人批 A 版、代理交 B 版）</text>
-    <text x="720" y="205" font-size="10.5" fill="#7f1d1d">• altk-evolve 私有 _authorize 在同 Python 进程内可直接绕过</text>
-    <text x="720" y="223" font-size="10.5" font-weight="700" fill="#b91c1c">• 构造第二个客户端会调用 PluginManager.reset() 清空合规插件！</text>
-    <text x="720" y="241" font-size="9.5" fill="#991b1b">源码锚点：writes.py:24-28 · hooks/manager.py:34-44</text>
+    <text x="720" y="187" font-size="10.5" fill="#7f1d1d">• 现行平台凭证明细覆盖率 0%（Guarded Commits, probation）</text>
+    <text x="720" y="205" font-size="10.5" fill="#7f1d1d">• altk-evolve（probation）私有 _authorize 同进程可直接绕过</text>
+    <text x="720" y="223" font-size="10.5" font-weight="700" fill="#b91c1c">• 构造第二个客户端会调用 PluginManager.reset() 清空插件！</text>
+    <text x="720" y="242" font-size="9.5" fill="#991b1b">源码锚点：writes.py:24-28 · hooks/manager.py:34-44</text>
 
     <!-- Right: Out-of-process boundary -->
-    <rect x="704" y="264" width="422" height="114" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-    <text x="720" y="286" font-size="12" font-weight="700" fill="#065f46">✓ 正解：写密钥移出进程 + 摘要收据 + 无 LLM 事务窗</text>
-    <text x="720" y="307" font-size="10.5" fill="#064e3b">1. OS 文件挂载 / HTTP 代理物理拦截全部写与外发，返回占位回执</text>
-    <text x="720" y="325" font-size="10.5" fill="#064e3b">2. 锁死 SHA-256 摘要 + ledger_prefix + 策略版本（防时间差篡改）</text>
-    <text x="720" y="343" font-size="10.5" fill="#064e3b">3. reconcile 拦改型/伪造来源/丢 legal_hold；oxigraph 单写者 ACID</text>
-    <text x="720" y="362" font-size="10.5" font-weight="700" fill="#047857">4. 事务提交窗内 0 次 LLM 调用（999/999 DAG · 252k 构件回放一致）</text>
+    <rect x="704" y="266" width="422" height="116" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="720" y="288" font-size="12" font-weight="700" fill="#065f46">✓ 正解：写密钥移出进程 + 摘要收据 + 无 LLM 事务窗</text>
+    <text x="720" y="309" font-size="10.5" fill="#064e3b">1. OS 文件挂载 / HTTP 代理物理拦截写与外发，返占位回执</text>
+    <text x="720" y="327" font-size="10.5" fill="#064e3b">2. 锁死 SHA-256 摘要 + ledger_prefix + 策略版本（防 TOCTOU）</text>
+    <text x="720" y="345" font-size="10.5" fill="#064e3b">3. reconcile 拦改型/伪造来源/丢 legal_hold；oxigraph ACID</text>
+    <text x="720" y="364" font-size="10.5" font-weight="700" fill="#047857">4. 提交窗内 0 次 LLM（999/999 DAG · 252k 构件回放一致）</text>
 
     <!-- Blind Spot Red Strip -->
-    <rect x="704" y="388" width="422" height="54" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
-    <text x="718" y="405" font-size="11" font-weight="700" fill="#92400e">两道必须并配的明示盲区防线：</text>
-    <text x="718" y="421" font-size="10" fill="#78350f">① 精确值追踪盲于 base64 / 压缩 / 切片混淆外泄（需出口白名单）</text>
-    <text x="718" y="435" font-size="10" fill="#78350f">② 严禁粗粒度免审旁路（W-Tran 实测条件分歧高达 42%–63%）</text>
+    <rect x="704" y="394" width="422" height="56" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="718" y="412" font-size="11" font-weight="700" fill="#92400e">两道必须并配的明示盲区防线：</text>
+    <text x="718" y="428" font-size="10" fill="#78350f">① 精确值追踪盲于 base64 / 压缩 / 切片混淆外泄（须配出口白名单）</text>
+    <text x="718" y="443" font-size="10" fill="#78350f">② 严禁粗粒度免审旁路（任务转移条件门控分歧实测达 42%–63%）</text>
   </g>
 
   <!-- Bottom Banner -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <rect x="36" y="470" width="1108" height="50" rx="10" fill="#0f172a"/>
-    <text x="58" y="499" font-size="13" font-weight="700" fill="#f8fafc">一句话底线：把写凭证拿离智能体进程，用「延迟暂扣 + 并发 &lt; 2 + 摘要收据」守住落盘，高敏出站另加网络出口白名单。</text>
+    <rect x="36" y="480" width="1108" height="50" rx="10" fill="#0f172a"/>
+    <text x="58" y="509" font-size="13" font-weight="700" fill="#f8fafc">一句话底线：把写凭证拿离智能体进程，用「延迟暂扣 + 并发 &lt; 2 + 摘要收据」守住落盘，高敏出站另加网络出口白名单。</text>
   </g>
 </svg>

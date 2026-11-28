@@ -19,7 +19,7 @@
   <rect x="36" y="88" width="1088" height="34" rx="12" fill="#e2e8f0"/>
   <rect x="36" y="108" width="1088" height="14" fill="#e2e8f0"/>
   <text x="54" y="110" font-size="13" font-weight="700" fill="#1e293b">视角 A｜谈你的项目（三层顺流：判断 → 操作 → 依据）</text>
-  <text x="820" y="110" font-size="12" fill="#475569">原 04 合成走查已退役（ADR 0015）</text>
+  <text x="860" y="110" font-size="12" fill="#475569">原合成示例份已退役</text>
 
   <!-- 01 -->
   <rect x="56" y="138" width="316" height="162" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
@@ -37,8 +37,8 @@
   <text x="442" y="166" font-size="17" font-weight="700" fill="#065f46">02 工程 · 操作层</text>
   <text x="442" y="186" font-size="12" fill="#047857">02-engineering-playbook</text>
   <text x="442" y="210" font-size="13" fill="#1e293b">回答：拿本体做某件事，具体怎么做</text>
-  <text x="442" y="232" font-size="12" fill="#334155">• 13 条配方：A=3 / B=8 / C=0 / gap=1（不含 R0）</text>
-  <text x="442" y="252" font-size="11.3" fill="#334155">• 目录：01-chapters · 02-recipes · 03-ops · 04-app</text>
+  <text x="442" y="232" font-size="12" fill="#334155">• 12 条配方：A=3 / B=8 / C=0 / gap=1（另配 R0）</text>
+  <text x="442" y="252" font-size="11.2" fill="#334155">• 目录：01-chapters · 02-recipes · 03-operations</text>
   <text x="442" y="278" font-size="11.5" font-weight="600" fill="#065f46">读者：工程负责人 / 架构师（配正式规格示例）</text>
 
   <line x1="744" y1="218" x2="786" y2="218" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-dark)"/>
@@ -57,10 +57,10 @@
   <text x="56" y="368" font-size="16" font-weight="700" fill="#115e59">视角 B｜10 落地现状 · 实证层（10-production-landscape，与 01–03 分架，不排成第 4 步）</text>
   <text x="56" y="394" font-size="13" fill="#134e4a">回答：真实业界谁在生产里跑本体/语义层、做到多薄、成本花在哪、哪些厂商宣传没有外部实证（纯实证，不混研究论文与开源库）</text>
   <text x="56" y="418" font-size="12" fill="#0f766e">• 证据基座：8 条 A 类 admitted/probation 生产实证（中泰×2 / Snowflake / Sigma / Netflix / Apple Glyph / 百度 CoeusBI / 联通 UniDataAgent）+ 五类价目 + 两条客户投入</text>
-  <text x="56" y="438" font-size="12" fill="#0f766e">• 目录：01-chapters（01-overview → 11-sources 连续 11 章单线性问题链）+ 6 张专用实证图</text>
+  <text x="56" y="438" font-size="12" fill="#0f766e">• 目录：01-chapters（01-overview → 11-sources 连续 11 章单线性问题链）+ 8 张专用实证图</text>
 
-  <!-- Footer bar: reading order & ADR 0017 rule -->
+  <!-- Footer bar: reading order & contiguous numbering -->
   <rect x="36" y="472" width="1088" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="54" y="492" font-size="12.5" font-weight="700" fill="#1e293b">统一目录契约（ADR 0017 · Check 15 机检守门）</text>
+  <text x="54" y="492" font-size="12.5" font-weight="700" fill="#1e293b">统一目录契约（全层级 01..N 连续编号 · 主线与参考分离）</text>
   <text x="54" y="510" font-size="12" fill="#475569">README 只做索引 ｜ 每份内部从 01- 起全层级严格连续编号（01-chapters 放主线，reference / appendices 独立成夹）｜ 10 分钟速览：START.md → 01-overview + 03-map</text>
 </svg>

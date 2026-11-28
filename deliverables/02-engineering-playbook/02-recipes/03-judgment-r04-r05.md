@@ -173,17 +173,17 @@ ex:NegCtrlBadOrder01 a ex:TransferOrder ;
 
 ```json
 {
-  "_meta": "示例/未测 — R5 三态输出校验报告契约（封堵空靶默过与 DASH.FailureResult 盲区）",
+  "_meta": "示例/未测 — R5 三态输出校验报告契约（封堵空靶默过与 DASH.FailureResult 盲区，字段对齐 04-artifact-pack）",
   "engine": "TopQuadrant/shacl@6687b48 + RDFLib/pySHACL@df57bd4",
   "meta_shacl_valid": true,
-  "negative_control_caught": true,
+  "negative_control_violations": 3,
   "targeted_shape_count": 1,
   "targeted_focus_nodes": 12,
-  "raw_sh_conforms": true,
+  "raw_engine_conforms": true,
   "dash_failure_results": [],
   "violations": [],
   "verdict_three_state": "PASS",
-  "downgrade_rule": "IF targeted_focus_nodes == 0 OR len(dash_failure_results) > 0 OR NOT meta_shacl_valid THEN verdict = UNDETERMINED_OR_FAIL (NEVER PASS)"
+  "fail_closed_invariant": "IF NOT meta_shacl_valid OR negative_control_violations == 0 OR targeted_focus_nodes == 0 OR len(dash_failure_results) > 0 THEN verdict_three_state = UNDETERMINED (NEVER PASS)"
 }
 ```
 
@@ -196,8 +196,8 @@ ex:NegCtrlBadOrder01 a ex:TransferOrder ;
 
 | 验收维度 | 通过条件 | 停线（Stop Line） |
 |---|---|---|
-| 防空转四件套 | `meta_shacl_valid=true`、`negative_control_caught=true`、`targeted_focus_nodes>0`、`dash_failure_results=[]` | 任一项不满足却仍判 `PASS` → **停**，按 `UNDETERMINED/FAIL` 阻断 |
-| 三态完整上报 | `pass / flag / undetermined` 三态分列入账 | 折叠成二元布尔或单一 shell 退出码 → **停** |
+| 防空转四件套 | `meta_shacl_valid=true`、`negative_control_violations>0`、`targeted_focus_nodes>0`、`dash_failure_results=[]` | 任一项不满足却仍判 `PASS` → **停**，按 `UNDETERMINED` 阻断 |
+| 三态完整上报 | `PASS / FLAG / UNDETERMINED` 三态分列入账 | 折叠成二元布尔或单一 shell 退出码 → **停** |
 | 语义裁判放水基线 | 50–100 条强模型伪精致错例上测异构面板 `FPR` 与净修复（`fixed − corrupted > 0`） | 净修复 `≤ 0`、同模型自审、或单裁判 `FPR > 0.35` → **停自动裁判**，退回确定性规则 + 人工抽审 |
 | 长依赖校验时延隔离 | `HRKG-HD` 类多采样校验仅跑离线或异步高价值通道 | 强塞进低延迟在线交互主链 → **停** |
 

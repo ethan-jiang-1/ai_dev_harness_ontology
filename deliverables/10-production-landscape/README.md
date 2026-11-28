@@ -10,7 +10,7 @@ basis: E-28/E-29/E-30/E-31/E-32；8 条 admitted/probation 生产证据（含 Ap
 
 > **读者**：要判断「现在要不要上本体、怎么选底座、怎么不被厂商案例忽悠」的决策者、架构师与研究者 ｜ **回答**：谁在生产里跑、什么形态、到什么规模、成本收益与证据边界 ｜ **不回答**：怎么建（去 [02](../02-engineering-playbook/README.md)）、凭什么（去 [03](../03-mechanism-reference/README.md)）、值不值得投（去 [01](../01-capability-status/README.md)）。
 >
-> **定性：现状（描述·实证）**，完整红线见 [SCOPE](./SCOPE.md)。8 条生产证据中，严格对象本体只有 **1 条**（Netflix），语义层/标签层 **6 条**，业务本体试点 1 条——本份回答的是「本体在生产里以什么薄形态存在」，不是「本体塔普及了吗」。
+> **定性：现状（描述·实证）**，完整红线见 [SCOPE](./SCOPE.md)。8 条生产证据（覆盖 7 家组织）中，严格对象本体只有 **1 条**（Netflix），业务本体试点叠加治理语义层 **1 条**（中泰 CCSA），其余 **6 条**为语义层/标签层（中泰 QCon、Snowflake、Sigma、Apple Glyph、百度 CoeusBI、中国联通 UniDataAgent），企业级通用本体在生产且有 A 类证据的是 **0 条**——本份回答的是「本体在生产里以什么薄形态存在」，不是「本体塔普及了吗」。
 
 ## 先看一个真实问题
 
@@ -31,7 +31,7 @@ basis: E-28/E-29/E-30/E-31/E-32；8 条 admitted/probation 生产证据（含 Ap
 | 章节 | 回答什么 | 路径 |
 |---|---|---|
 | [01-overview](./01-chapters/01-overview.md) | 4 条判断、证据天花板与一页地图 | `deliverables/10-production-landscape/01-chapters/01-overview.md` |
-| [02-guide](./01-chapters/02-guide.md) | 10 分钟 / 1 小时 / 深读路径与 6 张图总目 | `deliverables/10-production-landscape/01-chapters/02-guide.md` |
+| [02-guide](./01-chapters/02-guide.md) | 10 分钟 / 1 小时 / 深读路径与 8 张图总目 | `deliverables/10-production-landscape/01-chapters/02-guide.md` |
 | [03-map](./01-chapters/03-map.md) | 底座→本体→应用分层、重→轻谱系与中美对照 | `deliverables/10-production-landscape/01-chapters/03-map.md` |
 | [04-us](./01-chapters/04-us.md) | 美国现状：Palantir / Snowflake / Sigma / Netflix / Apple Glyph 等 | `deliverables/10-production-landscape/01-chapters/04-us.md` |
 | [05-china](./01-chapters/05-china.md) | 中国现状：五家大厂平台、中泰证券、农商行与垂直系统 | `deliverables/10-production-landscape/01-chapters/05-china.md` |
@@ -54,5 +54,5 @@ basis: E-28/E-29/E-30/E-31/E-32；8 条 admitted/probation 生产证据（含 Ap
 ## 维护
 
 - 正文只从 admitted/probation 证据抽取；C/signal 线索不撑结论。
-- 6 张图在 [`_figures/`](./_figures/)，索引在 [02-guide §1.5](./01-chapters/02-guide.md#15-本份的图快速解读用)；改正文数字时必须同步改图。
+- 8 张图在 [`_figures/`](./_figures/)，索引在 [02-guide §2.5](./01-chapters/02-guide.md#25-本份的图快速解读用)；改正文数字时必须同步改图。
 - 新证据先回 `topics/06-measure/feasibility/mechanism.md` 与 `src/web/` 卡，再改本份；上游结论编号详见 [conclusions](../../topics/conclusions.md)（可选）。

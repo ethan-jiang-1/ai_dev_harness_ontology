@@ -20,8 +20,8 @@ basis: compilation 机制三（原电网锚 Grid 已移出；当前 gap）
 ## 2. 架构铁三角与最小契约（示例/未测）
 
 ```json
-// 示例/未测：受监管工作流三件套（引用、求解重放与具名签核）
 {
+  "_meta": "示例/未测 — 受监管工作流三件套（引用、求解重放与具名签核）",
   "citation": {
     "doc_id": "REG-GRID-2026", "version": "v2.1",
     "clause_id": "§4.3.2", "page": 18, "verbatim_span": "..."
@@ -30,13 +30,13 @@ basis: compilation 机制三（原电网锚 Grid 已移出；当前 gap）
     "task_id": "STUDY-042",
     "network_state_hash": "sha256:4a9b...11e0",
     "solver_version": "powerflow-8.4.2",
-    "replay_verdict": "pass | fail"
+    "replay_verdict": "PASS"
   },
   "human_signoff": {
     "decision_id": "DEC-042",
     "signer_role": "Chief_Grid_Engineer",
     "signed_at": "2026-11-28T09:30:00Z",
-    "status": "approved | rejected | returned"
+    "status": "APPROVED"
   }
 }
 ```

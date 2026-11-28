@@ -31,8 +31,8 @@ basis: E-05/E-17/E-36/E-41；identity & memory mechanism
 位于**跨轮状态位置 / 编译与引擎混合形态**。
 
 ```json
-// 示例/未测：跨轮身份注册表、两层状态与压缩豁免槽契约
 {
+  "_meta": "示例/未测 — 跨轮身份注册表、两层状态与压缩豁免槽契约",
   "entity_registry_entry": {
     "canonical_id": "CUST-00482",
     "entity_type": "EnterpriseAccount",
@@ -45,7 +45,7 @@ basis: E-05/E-17/E-36/E-41；identity & memory mechanism
     "head_id": "CUST-00482",
     "target_id": "LIMIT-500W",
     "relation": "credit_limit",
-    "lifecycle_state": "STABLE | FADING | REACTIVATED",
+    "lifecycle_state": "STABLE",
     "supersedes": ["EDG-704"],
     "conflicts_with": []
   },
@@ -70,10 +70,10 @@ basis: E-05/E-17/E-36/E-41；identity & memory mechanism
 
 ## 关键证据与数值边界
 
-<img src="../_figures/context-vs-compaction-tension.svg" alt="静态语义层对强弱模型的分化效应与压缩区外锁契约" width="100%">
+> 压缩区外锁契约与静态语义张力对照图见 [R1–R3 知识供给](02-knowledge-r01-r03.md) 开篇图。
 
 - **压缩区外锁定契约（Same Context，1,514 题，probation）**：将结构化契约置于压缩重写区外，把超百步死循环从 **9 个百分点压至 6 个百分点**、工具调用膨胀从 **4.1 倍压至 3.0 倍**、掉接地分从 **-6 个百分点收窄至小于 1 个百分点**。
-- **注册表与别名复用（FIRME）**：跨三期专有数据测试显示，末期对齐率提升 **+7.8 至 +12.1 个百分点**、人工审计重连召回提升 **+22.5 至 +29.0 个百分点**、语义匹配 token 下降 **40.3%**；但合并精度在 85.6%–97.5% 之间波动，部分场景已低于 90%，错合长期污染幅度未测。
+- **注册表与别名复用（FIRME）**：跨三期专有数据测试显示，相对仍保留规范 ID 与语义回退的 `no-alias` 基线，加别名复用把末期对齐率（CMR）提升 **+7.8 至 +12.1 个百分点**、人工审计 CMR 提升 **+9.0 至 +16.5 个百分点**（重连召回提升 **+22.5 至 +29.0 个百分点**）、语义匹配 token 下降 **40.3%**；但合并精度在 85.6%–97.5% 之间波动，部分场景已低于 90%，错合长期污染幅度未测。
 - **两层状态分离（EvoMemState）**：完整检索率与最优基线持平（85.6%），但完整检索下的答对率跃升 **+11.5 与 +31.2 个百分点**；去掉关系态、推理态或评分训练信号分别掉点 6.4–16.4 个百分点（纯文本、无评分器时勿硬上强化学习推理态）。
 
 ## 成本、验收与停线

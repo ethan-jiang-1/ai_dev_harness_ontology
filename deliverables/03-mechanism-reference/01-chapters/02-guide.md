@@ -20,7 +20,7 @@ parent: ../README.md
 
 1. [01-overview](01-overview.md#0-一页结论)：六位置能确认什么与两条承重缺口。
 2. [03-map](03-map.md#23-六个位置一页表)：主张类型、三根分类轴与覆盖矩阵。
-3. [06-claim-walkthrough](../05-reference/06-claim-walkthrough.md)：看「读路径过滤能否防泄漏」如何拆成三句可核判词。
+3. [05-claim-walkthrough](../05-reference/05-claim-walkthrough.md)：看「读路径过滤能否防泄漏」如何拆成三句可核判词。
 4. [04-boundaries](04-boundaries.md)：评审中最常被越过的五条红线。
 5. [01-ledger](../04-evidence/01-ledger.md)：核对每条结论的「绝对不能证明什么」列。
 
@@ -36,5 +36,5 @@ parent: ../README.md
 
 ## 不要先读
 
-- 不要一上来啃长版历史附录 [01-constraint-spectrum](../05-reference/01-constraint-spectrum.md)：现役细节一律以 `02-positions/` 位置卡为准。
+- 不要先背一条「越靠右越高级」的单轴口号再挑工具：先查 [03-map](03-map.md) 的七类失效覆盖矩阵，再看对应位置卡与执行链断裂图。
 - 不要把六个位置当成「六个都要上」的施工清单：它们回答的是不同问题。

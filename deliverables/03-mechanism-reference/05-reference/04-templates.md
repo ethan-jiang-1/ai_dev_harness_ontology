@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-28
 parent: ../README.md
 ---
 
@@ -8,18 +8,18 @@ parent: ../README.md
 
 > 把一条 claim 填成可判的走查。填不出就写「不知道」或 `undetermined`；不要用「行业通常」补。
 >
-> 例子见 [claim-walkthrough](06-claim-walkthrough.md)（读路径）。
+> 例子见 [claim-walkthrough](05-claim-walkthrough.md)（读路径）。
 
 ## T1 claim 模板
 
 | 项 | 填什么 | 判据 |
 |---|---|---|
 | claim | 一句话，能判真假 | 有主语、有 Predicate |
-| 位置 | 六时刻 / 轴外 | 走 [placement](03-placement.md) 五步 |
+| 位置 | 六时刻 / 轴外 | 走 [placement](02-placement.md) 五步 |
 | 粒度 | node / predicate / graph / triple | 实现实际能表达的最细粒度 |
 | 形态 | engine / compiled / context / label / none | 机器拿本体做了什么 |
 | 证据 | E-xx / O-xx / 代码锚 | 至少一条；没有就写 `gap` |
-| 边界 | B/R 编号 + 条件 | 「什么条件下不成立」 |
+| 边界 | B/N 编号 + 条件 | 「什么条件下不成立」 |
 | 成立到 | 一句 | 不是「有用/没用」 |
 | 不成立 | 列 3–4 条 | 每条可指认 |
 | 判据/指标 | 量什么、怎么量 | 没有就写 `gap` |
@@ -59,7 +59,7 @@ claim: <一句话>
 
 ## 怎么用
 
-1. **先填「位置/粒度/形态」**：填不出，回 [placement](03-placement.md)；不要先写结论。
-2. **再填「证据/边界」**：每条证据能指到台账；每条边界能指到 B/R。
+1. **先填「位置/粒度/形态」**：填不出，回 [placement](02-placement.md)；不要先写结论。
+2. **再填「证据/边界」**：每条证据能指到台账；每条边界能指到 B/N。
 3. **最后填「判据/缺什么」**：判据量不出，就写 `gap`，不要写「有效」。
 4. 改判断：先改 `topics/`，再改模板实例；**不要在模板里改 E**。

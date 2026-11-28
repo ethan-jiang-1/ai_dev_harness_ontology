@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+  <title id="title">R0 开工前 4+1 准入体检与分诊路由</title>
+  <desc id="desc">开工前准入体检流程图：依次检验四道必过硬门（命名与单位、属性声明覆盖、术语与口径归口、执行落点清晰）加一道模型与检索强弱分流门，并据此把项目分诊为三条路线：绿道进入单一配方旁路试点、黄道先停在点位表或OKF建档、红道就地停工补前置。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="540" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">R0 开工前 4+1 准入体检与分诊路由：先验地基，再决定上不上本体</text>
+    <text x="36" y="66" font-size="13" fill="#475569">地基未清零就买本体平台或堆复杂规则，90% 的返工都会爆在源表失锚与口径打架上；先过四道硬门 + 一道模型分流。</text>
+  </g>
+
+  <!-- Top Band: 4+1 Gates (5 boxes across: x=36, 260, 484, 708, 932; w=208, gap=16) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <!-- Gate 1 -->
+    <rect x="36" y="92" width="208" height="196" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="36" y="92" width="208" height="38" rx="11" fill="#dbeafe"/>
+    <rect x="36" y="116" width="208" height="14" fill="#dbeafe"/>
+    <text x="140" y="116" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">硬门 1｜命名与单位</text>
+    <text x="50" y="152" font-size="11" font-weight="700" fill="#0f172a">检查什么：</text>
+    <text x="50" y="170" font-size="10.5" fill="#334155">关键字段/点位是否具备</text>
+    <text x="50" y="186" font-size="10.5" fill="#334155">规范名、物理单位、质量码</text>
+    <rect x="48" y="202" width="184" height="32" rx="6" fill="#eff6ff"/>
+    <text x="140" y="222" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">达标线：核心域覆盖 ≥ 90%</text>
+    <text x="50" y="256" font-size="10" fill="#b91c1c" font-weight="700">不过则停：先补 R1 薄点位表</text>
+    <text x="50" y="272" font-size="9.5" fill="#64748b">（先拿最便宜的 +54.6pp 地基）</text>
+
+    <line x1="244" y1="190" x2="258" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Gate 2 -->
+    <rect x="260" y="92" width="208" height="196" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="260" y="92" width="208" height="38" rx="11" fill="#dbeafe"/>
+    <rect x="260" y="116" width="208" height="14" fill="#dbeafe"/>
+    <text x="364" y="116" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">硬门 2｜属性与主键声明</text>
+    <text x="274" y="152" font-size="11" font-weight="700" fill="#0f172a">检查什么：</text>
+    <text x="274" y="170" font-size="10.5" fill="#334155">实体主键、必填属性与</text>
+    <text x="274" y="186" font-size="10.5" fill="#334155">别名映射表是否已显式定型</text>
+    <rect x="272" y="202" width="184" height="32" rx="6" fill="#eff6ff"/>
+    <text x="364" y="222" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">达标线：无影子表 / 主键唯一</text>
+    <text x="274" y="256" font-size="10" fill="#b91c1c" font-weight="700">不过则停：先建 R7 主注册表</text>
+    <text x="274" y="272" font-size="9.5" fill="#64748b">（禁一键表转实体自动映射）</text>
+
+    <line x1="468" y1="190" x2="482" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Gate 3 -->
+    <rect x="484" y="92" width="208" height="196" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="484" y="92" width="208" height="38" rx="11" fill="#dbeafe"/>
+    <rect x="484" y="116" width="208" height="14" fill="#dbeafe"/>
+    <text x="588" y="116" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">硬门 3｜口径与归口人</text>
+    <text x="498" y="152" font-size="11" font-weight="700" fill="#0f172a">检查什么：</text>
+    <text x="498" y="170" font-size="10.5" fill="#334155">同一业务词有无两个官方版，</text>
+    <text x="498" y="186" font-size="10.5" fill="#334155">是否有能签字拍板的 owner</text>
+    <rect x="496" y="202" width="184" height="32" rx="6" fill="#eff6ff"/>
+    <text x="588" y="222" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">达标线：单权威口径 + 具名 owner</text>
+    <text x="498" y="256" font-size="10" fill="#b91c1c" font-weight="700">不过则停：先用 OKF/Wiki 统词</text>
+    <text x="498" y="272" font-size="9.5" fill="#64748b">（口径打架时模型只会放大乱）</text>
+
+    <line x1="692" y1="190" x2="706" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Gate 4 -->
+    <rect x="708" y="92" width="208" height="196" rx="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" filter="url(#sh)"/>
+    <rect x="708" y="92" width="208" height="38" rx="11" fill="#fee2e2"/>
+    <rect x="708" y="116" width="208" height="14" fill="#fee2e2"/>
+    <text x="812" y="116" font-size="13" font-weight="700" fill="#991b1b" text-anchor="middle">硬门 4｜执行落点与隔离</text>
+    <text x="722" y="152" font-size="11" font-weight="700" fill="#0f172a">检查什么：</text>
+    <text x="722" y="170" font-size="10.5" fill="#334155">究竟要供给、后校验还是写硬闸？</text>
+    <text x="722" y="186" font-size="10.5" fill="#334155">不可逆写密钥是否已移出进程？</text>
+    <rect x="720" y="202" width="184" height="32" rx="6" fill="#fef2f2"/>
+    <text x="812" y="222" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">达标线：说清位置 + 写钥离进程</text>
+    <text x="722" y="256" font-size="10" fill="#b91c1c" font-weight="700">不过则停：禁把本体塞进 prompt</text>
+    <text x="722" y="272" font-size="9.5" fill="#64748b">（提示词拦不住工具越权调用）</text>
+
+    <line x1="916" y1="190" x2="930" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- +1 Gate: Model & Retrieval Triage -->
+    <rect x="932" y="92" width="212" height="196" rx="11" fill="#ffffff" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3" filter="url(#sh)"/>
+    <rect x="932" y="92" width="212" height="38" rx="11" fill="#fef3c7"/>
+    <rect x="932" y="116" width="212" height="14" fill="#fef3c7"/>
+    <text x="1038" y="116" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">+1 分流｜模型画像与检索强弱</text>
+    <text x="946" y="152" font-size="11" font-weight="700" fill="#0f172a">防反向买单（E-36 / E-01）：</text>
+    <text x="946" y="172" font-size="10.5" fill="#334155">• 强调查者模型：给按需查表，</text>
+    <text x="946" y="188" font-size="10.5" font-weight="700" fill="#b91c1c">  严禁硬塞静态长手册（防停查）</text>
+    <text x="946" y="210" font-size="10.5" fill="#334155">• 易弃弱模型：可试 R2 薄投影</text>
+    <text x="946" y="232" font-size="10.5" fill="#334155">• 强检索已够用：不为提准买 R3</text>
+    <text x="946" y="256" font-size="10" fill="#92400e" font-weight="700">先定基线与双账本，再进下轨</text>
+    <text x="946" y="272" font-size="9.5" fill="#64748b">（每组配置至少 5 轮防 54% 噪声）</text>
+  </g>
+
+  <!-- Vertical connectors down to 3 Triage Lanes -->
+  <g stroke="#64748b" stroke-width="1.8" fill="none">
+    <path d="M 590 288 L 590 314"/>
+    <path d="M 212 314 L 968 314"/>
+    <path d="M 212 314 L 212 330" marker-end="url(#arr)"/>
+    <path d="M 590 314 L 590 330" marker-end="url(#arr)"/>
+    <path d="M 968 314 L 968 330" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Bottom 3 Outcome Cards (w=352, gap=26, x=36, 414, 792) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <!-- Green Lane -->
+    <rect x="36" y="336" width="352" height="132" rx="11" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="56" y="364" font-size="14.5" font-weight="700" fill="#065f46">绿道｜4+1 全通过 → 选单条配方开旁路</text>
+    <text x="56" y="388" font-size="11.5" fill="#064e3b">• 首选 A 级地基：R1 点位对齐 / R10 CI 门 / R11 OBDA</text>
+    <text x="56" y="408" font-size="11.5" fill="#064e3b">• 涉不可逆动作/落盘：直接上外部硬闸 R6 + 延迟提交 R9</text>
+    <text x="56" y="428" font-size="11.5" fill="#064e3b">• 按双账本跑 shadow → advisory → enforce 灰度</text>
+    <text x="56" y="452" font-size="10.5" font-weight="700" fill="#047857">一次只上一条接缝，不打包全套改造</text>
+
+    <!-- Amber Lane -->
+    <rect x="414" y="336" width="352" height="132" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="434" y="364" font-size="14.5" font-weight="700" fill="#92400e">黄道｜仅缺词表或文档散 → 先做薄层</text>
+    <text x="434" y="388" font-size="11.5" fill="#78350f">• 缺字段名/单位：先交付 R1 点位词表，够用即停</text>
+    <text x="434" y="408" font-size="11.5" fill="#78350f">• 知识散在文档：先用 Wiki/OKF 统一概念与 owner</text>
+    <text x="434" y="428" font-size="11.5" fill="#78350f">• 已有数仓/BI：先做语义层版本化 + CI，暂不建 OWL 塔</text>
+    <text x="434" y="452" font-size="10.5" font-weight="700" fill="#b45309">没出现跨页查询/硬约束信号前，停在薄层完全合理</text>
+
+    <!-- Red Lane -->
+    <rect x="792" y="336" width="352" height="132" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="812" y="364" font-size="14.5" font-weight="700" fill="#991b1b">红道｜无 owner 或未离进程 → 就地停工</text>
+    <text x="812" y="388" font-size="11.5" fill="#7f1d1d">• 没人能裁决指标冲突：先定组织归口，停平台选型</text>
+    <text x="812" y="408" font-size="11.5" fill="#7f1d1d">• Agent 同进程自持生产写密钥：先做 OS/代理物理隔离</text>
+    <text x="812" y="428" font-size="11.5" fill="#7f1d1d">• 无法收集开工基线与双账本：禁止宣称上线收益</text>
+    <text x="812" y="452" font-size="10.5" font-weight="700" fill="#b91c1c">红灯未清零不签采购合同、不接生产写权限</text>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="484" width="1108" height="40" rx="8" fill="#0f172a"/>
+    <text x="58" y="509" font-size="12.5" font-weight="700" fill="#f8fafc">核心铁律：R0 不是形式表格，而是省掉 80% 沉没成本的防火墙；填不出来的硬门，就是上线后最先炸掉的地方。</text>
+  </g>
+</svg>

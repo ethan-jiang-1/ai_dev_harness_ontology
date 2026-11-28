@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-28
 parent: ../README.md
 ---
 
@@ -55,7 +55,7 @@ parent: ../README.md
 ```text
 claim: <一句话>
 位置: <context/memory/.../轴外>
-依据: E-xx（台账行）+ B/R
+依据: E-xx（台账行）+ B/N
 成立到: <条件>
 不成立: <条件>
 缺: <数据/实现>

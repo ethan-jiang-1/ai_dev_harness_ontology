@@ -14,7 +14,7 @@ parent: ../README.md
 
 **成立到**：在**正常路径**、**有 policy**、**只读检索**、**只删 subject 侧**的条件下，它能把被 `tg-pol:blocks` 命中的 subject 侧三元组从结果里删掉。`已核（代码）`（E-20）
 
-**不成立到**：不能据此说「防止敏感数据泄漏」，更不能说「访问控制/授权」。四条硬边界：**异常 fail-open、object 方向未测、只有 1 个实现、不拦写/落盘**。`已核（代码）`（E-20）/ `已核`（E-22）
+**不成立到**：不能据此说「防止敏感数据泄漏」，更不能说「访问控制/授权」。四条硬边界：**异常 fail-open、源码已核不删 object 方向（E-23）、post-filter 只有 1 个入库实现、不拦写/落盘**。`已核（代码）`（E-20 / E-23）/ `已核`（E-22）
 
 > 一句话：**它是 best-effort 可见性过滤，不是闸，不是授权。**
 
@@ -48,7 +48,7 @@ parent: ../README.md
 | 只读检索、结果集返回前 | 是 | 机制的触发点 |
 | 有 `urn:graph:policy` 且 shape 命中 | 是 | 没 policy 就无从删 |
 | 只删 subject 侧 | 是 | 这是它的设计，不是缺陷；但意味着 object 方向不管 |
-| object 方向也不泄漏 | **未测** | 没有 object 用例；不能假设 |
+| object 方向也不泄漏 | **否（代码已核）** | E-23 源码核实 `_triple_blocked` 只查 `triple.s`，敏感节点落在 object 位置时不删；生产泄漏率未测 |
 | 异常时 fail-closed | **否** | 异常 fail-open（E-20）；出错时可能放行 |
 | 有第二个独立实现 | **仅跨子路径有** | post-filter 仍只有 trustgraph；`sparql-llm`（E-21）是 VoID schema 路由的第二 read-path 代码实现，跨路线无效应排序 |
 | 能当写授权/落盘授权 | **否** | 读路径 ≠ 写授权（E-22） |
@@ -58,8 +58,8 @@ parent: ../README.md
 
 ## 4. 四条不成立条件（缺一条就不能当闸）
 
-1. **异常 fail-open**：解析/执行出错时放行，而不是拒绝。Kirrane 2020 的形式化对照指出 FILTER 式重写在否定/子查询/聚合下不正确；结果过滤与「像不存在」不是同一语义（[卡](../../../meta/audits/2026-11-11-source-purge.md#src-web-kirrane-2020-qbac)）。SHACL-AF 对不支持的 custom target 只写「behavior undefined」+ SHOULD warn，不要求拒绝；fail-open 是实现选择，不是标准要求（[SHACL-AF 卡](../../../src/web/w3c-shacl-af/w3c-shacl-af.card.md)）。
-2. **只删 subject 侧**：object 方向可能泄漏；没有 object 用例。
+1. **异常 fail-open**：解析或规则执行出错时放行，而不是拒绝。W3C SHACL-AF 对不支持的 custom target 仅记「behavior undefined」并建议告警，不要求强制拒绝——因此 fail-open 是实现选择而非标准必然（[SHACL-AF 卡](../../../src/web/w3c-shacl-af/w3c-shacl-af.card.md)），且结果集事后删行与「查询时对象不可见」在否定/聚合语义上不等价。
+2. **只删 subject 侧**：源码已核 `_triple_blocked` 仅检查 `triple.s`（E-23），敏感节点出现在 object 方向时原样返回。
 3. **不拦写/落盘**：它不改变写路径；不能替代 commit gate。
 4. **post-filter 仍为单实现**：就结果集过滤机制本身，已入库 pin commit 只有 trustgraph（`sparql-llm` 属 VoID schema 路由，不替代结果过滤的阻断/object 测试）。
 

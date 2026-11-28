@@ -2,7 +2,7 @@
 status: draft
 updated: 2026-11-28
 parent: ../README.md
-basis: E-08/E-12/E-14/E-36；projection, compilation & 05-L13 mechanism
+basis: E-08/E-12/E-14/E-36；projection & compilation mechanism
 ---
 
 # R1–R3 · 知识供给：先薄语义层，再按模型画像与命中线决定投影或编译
@@ -41,8 +41,8 @@ basis: E-08/E-12/E-14/E-36；projection, compilation & 05-L13 mechanism
 位于**供给层 / 上下文形态**，不承担阻断逻辑。
 
 ```json
-// 示例/未测：点位薄语义与评测运行记录契约（基于 N&D 工程扩展）
 {
+  "_meta": "示例/未测 — 点位薄语义与评测运行记录契约（基于 N&D 工程扩展）",
   "tag_registry": {
     "canonical_id": "P-101.OUTLET_PRESSURE",
     "label": "101 号泵出口压力",
@@ -53,7 +53,8 @@ basis: E-08/E-12/E-14/E-36；projection, compilation & 05-L13 mechanism
   },
   "run_record": {
     "task_id": "T-01",
-    "arm": "baseline_raw | thin_semantic",
+    "arm": "thin_semantic",
+    "repeat_idx": 1,
     "model": "fixed-model-id",
     "rubric_version": "v1.0-frozen",
     "primary_trap_hit": false,
@@ -73,9 +74,9 @@ basis: E-08/E-12/E-14/E-36；projection, compilation & 05-L13 mechanism
 
 ### 证据、成本与停线
 
-- **核心证据**：工业单工厂 9 任务实测显示，薄点位语义单层带来 **+54.6 个百分点** 避坑率提升；跨模型与跨工厂必须在本域重测。
+- **核心证据**：工业单工厂 9 任务实测（`probation`）显示，薄点位语义单层带来 **+54.6 个百分点** 避坑率提升；跨模型与跨工厂必须在本域重测。
 - **典型成本（推测）**：任务标注 1–2 人日、字段与单位审计 2–5 人日、对照回放 1–2 人日、月维护约 0.5 人日。
-- **硬停线**：任一任务 95% 置信下界低于 0.90 且错误仍源自治理不清 → 退回修薄层；跨两模型方向相反 → 暂停推广；单位冲突未清零 → 严禁开工。
+- **硬停线**：采用预注册二选一门槛（绝对避坑率 95% 置信下界 `≥ 0.90` **或** 相对裸基线增益 `≥ +10pp`，见 [06-canonical](../04-appendices/06-canonical.md)）；未达标且错误仍源自治理不清 → 退回修薄层；跨两模型方向相反 → 暂停推广；单位冲突未清零 → 严禁开工。
 
 ---
 
@@ -99,8 +100,8 @@ basis: E-08/E-12/E-14/E-36；projection, compilation & 05-L13 mechanism
 ### 最小契约与固定分节规范
 
 ```json
-// 示例/未测：受控知识投影头与陈述溯源映射
 {
+  "_meta": "示例/未测 — 受控知识投影头与陈述溯源映射",
   "projection_header": {
     "system_id": "cooling-loop-a",
     "tower_version": "2026.11.0",
@@ -139,13 +140,13 @@ basis: E-08/E-12/E-14/E-36；projection, compilation & 05-L13 mechanism
 以往仅写「抽 claim + span、对不上就丢」过于粗略，工程落地必须落死抽取器输入输出、逐字偏移核验与回退四条硬规则：
 
 ```json
-// 示例/未测：R3 证据编译抽取器（Extractor）输入/输出与偏移硬校验契约
 {
+  "_meta": "示例/未测 — R3 证据编译抽取器（Extractor）输入/输出与偏移硬校验契约",
   "extractor_input": {
     "chunk_id": "DOC-SOP-09#C04",
     "source_version": "sha256:8f2e...9a1c",
     "acl_scope": ["ops_read", "plant_a"],
-    "raw_text_utf8": "当101号泵出口压力持续高于 1.2 MPa 超过 30 秒时，禁止远程升频。",
+    "raw_text": "当101号泵出口压力持续高于 1.2 MPa 超过 30 秒时，禁止远程升频。",
     "offset_unit": "unicode_codepoint"
   },
   "extractor_output_record": {
@@ -153,14 +154,14 @@ basis: E-08/E-12/E-14/E-36；projection, compilation & 05-L13 mechanism
     "claim_text": "101号泵出口压力持续超过 1.2 MPa 满 30 秒后禁止远程升频",
     "verbatim_span": "当101号泵出口压力持续高于 1.2 MPa 超过 30 秒时，禁止远程升频。",
     "span_start": 0,
-    "span_end": 35,
+    "span_end": 39,
     "chunk_id": "DOC-SOP-09#C04",
     "source_version": "sha256:8f2e...9a1c",
     "extractor_version": "claim-ext-v1.0",
-    "verification_status": "VERIFIED | DROPPED_OFFSET_MISMATCH | DROPPED_UNVERIFIABLE"
+    "verification_status": "VERIFIED"
   },
   "deterministic_verification_rules": [
-    "1. 精确切片核验：raw_text_utf8[span_start:span_end] 必须与 verbatim_span 逐字符完全一致（零模糊匹配、零空格宽容）。",
+    "1. 精确切片核验：按 unicode_codepoint 切片 raw_text[span_start:span_end] 必须与 verbatim_span 逐字符完全一致（零模糊匹配、零空格宽容；本例 len(raw_text)=39）。",
     "2. 禁止模型二次修补：切片失配或起止越界一律标记 DROPPED_OFFSET_MISMATCH 并整条丢弃，严禁回喂大模型猜测偏移。",
     "3. 覆盖率止损：单文档可核验偏移覆盖率 < 50%（如扫描件、复杂合并表格）时，整篇标记跳过编译，禁止入索引。",
     "4. 运行期回退规则：查询命中已丢弃/未编译分片、或编译叶节点证据不足时，必须按原词法/向量检索器无损回退到 raw_chunk，并把该次查询记入 miss 分母。"

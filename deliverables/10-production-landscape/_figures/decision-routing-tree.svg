@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" role="img" aria-labelledby="title desc">
+  <title id="title">本体/语义层选型路由与小流量试点停线决策图</title>
+  <desc id="desc">左右双栏决策图：左半部为立项前三步路由——先盘点已有底座载体、用五问拆穿厂商C类logo墙、确认开工三前置（基线、owner、出资人）；右半部为单业务域小流量旁路试点闭环——盯紧首次答对时间、跨界面一致性、人工修比例、每周维护人时四个验收数，以及命中即停的五条红线信号。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="560" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">选型路由与试点停线决策图：先盘底座、五问验真、再跑单域四数试点</text>
+    <text x="36" y="64" font-size="13" fill="#475569">目标是在一个有限旁路试点周期内靠实测判断值不值得扩面，而不是在没有基线时签下三年重型平台合同。</text>
+  </g>
+
+  <!-- LEFT HALF: Pre-pilot Triage & 5-Question Filter (x=36..576, y=88..490) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="540" height="402" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="36" y="88" width="540" height="38" rx="12" fill="#dbeafe"/>
+    <rect x="36" y="112" width="540" height="14" fill="#dbeafe"/>
+    <text x="54" y="112" font-size="14" font-weight="700" fill="#1e3a8a">阶段一｜立项前三道筛子（不从零建塔 · 不被 Logo 墙带偏）</text>
+
+    <!-- Step 1: Pick Carrier -->
+    <rect x="54" y="140" width="504" height="106" rx="9" fill="#f8fafc" stroke="#93c5fd"/>
+    <text x="68" y="162" font-size="12.5" font-weight="700" fill="#1e3a8a">① 盘点已有底座（五选一可叠加，无底座先补底座）</text>
+    <rect x="68" y="172" width="114" height="62" rx="6" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="125" y="191" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">已有数仓 / BI</text>
+    <text x="125" y="208" font-size="9.5" fill="#334155" text-anchor="middle">先做轻语义层</text>
+    <text x="125" y="223" font-size="9" fill="#047857" text-anchor="middle">版本/CI/物化</text>
+
+    <rect x="190" y="172" width="114" height="62" rx="6" fill="#f0f9ff" stroke="#38bdf8"/>
+    <text x="247" y="191" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">文档散乱缺词</text>
+    <text x="247" y="208" font-size="9.5" fill="#334155" text-anchor="middle">先 OKF / Wiki</text>
+    <text x="247" y="223" font-size="9" fill="#0369a1" text-anchor="middle">统概念与 owner</text>
+
+    <rect x="312" y="172" width="114" height="62" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+    <text x="369" y="191" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">已有图库/云库</text>
+    <text x="369" y="208" font-size="9.5" fill="#334155" text-anchor="middle">补 schema+权限</text>
+    <text x="369" y="223" font-size="9" fill="#065f46" text-anchor="middle">守薄本体上限</text>
+
+    <rect x="434" y="172" width="112" height="62" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+    <text x="490" y="191" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">跨系统高价值</text>
+    <text x="490" y="208" font-size="9.5" fill="#334155" text-anchor="middle">慎评重型平台</text>
+    <text x="490" y="223" font-size="9" fill="#b45309" text-anchor="middle">严防锁死/高年费</text>
+
+    <line x1="306" y1="246" x2="306" y2="262" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+    <!-- Step 2: 5 Vendor Questions -->
+    <rect x="54" y="266" width="504" height="114" rx="9" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="68" y="288" font-size="12.5" font-weight="700" fill="#92400e">② 选底座前必问五题（答不出两题以上默认归 C 类线索）</text>
+    <text x="68" y="310" font-size="10.8" fill="#334155">1. 机器到底执行什么语义？（查/校/策略/权，严禁只塞 prompt）</text>
+    <text x="68" y="328" font-size="10.8" fill="#334155">2. 作用域与上限多少？（知识库级 ≤100 类 ≠ 企业级本体）</text>
+    <text x="68" y="346" font-size="10.8" fill="#334155">3. 版本、来源证据、权限计算与退役怎么做？</text>
+    <text x="68" y="364" font-size="10.8" fill="#334155">4. 有无具名生产参考（规模 + 失败）？  5. 退出与开放导出怎么走？</text>
+
+    <line x1="306" y1="380" x2="306" y2="396" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+    <!-- Step 3: 3 Prerequisites -->
+    <rect x="54" y="400" width="504" height="74" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="68" y="422" font-size="12.5" font-weight="700" fill="#065f46">③ 试点开跑三前置（缺一个就不开工）</text>
+    <text x="68" y="443" font-size="11" fill="#064e3b">• 开工第 1 天记下现状基线（谁查、耗时、返工几次）</text>
+    <text x="68" y="462" font-size="11" fill="#064e3b">• 明确 1 位能签字的口径 owner + 1 位能喊停的出资人</text>
+  </g>
+
+  <!-- Arrow Left -> Right -->
+  <line x1="576" y1="290" x2="600" y2="290" stroke="#475569" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+
+  <!-- RIGHT HALF: Shadow Pilot 4 Metrics + 5 Stop Lines (x=604..1144, y=88..490) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="604" y="88" width="540" height="402" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+    <rect x="604" y="88" width="540" height="38" rx="12" fill="#d1fae5"/>
+    <rect x="604" y="112" width="540" height="14" fill="#d1fae5"/>
+    <text x="622" y="112" font-size="14" font-weight="700" fill="#065f46">阶段二｜单域小流量旁路试点：只盯 4 个数，触红线即停</text>
+
+    <!-- 4 KPI Grid (2x2) -->
+    <rect x="622" y="140" width="246" height="66" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
+    <text x="636" y="162" font-size="12" font-weight="700" fill="#065f46">数 1｜首次答对中位时间</text>
+    <text x="636" y="181" font-size="10.2" fill="#334155">从提问到业务方认可耗时（人工计时）</text>
+    <text x="636" y="197" font-size="9.5" fill="#047857">验：有没有真的比现状更快</text>
+
+    <rect x="880" y="140" width="246" height="66" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
+    <text x="894" y="162" font-size="12" font-weight="700" fill="#065f46">数 2｜同问跨界面一致性</text>
+    <text x="894" y="181" font-size="10.2" fill="#334155">BI / 报表 / Agent 是否同值同义</text>
+    <text x="894" y="197" font-size="9.5" fill="#047857">验：语义层有没有真统一口径</text>
+
+    <rect x="622" y="216" width="246" height="66" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
+    <text x="636" y="238" font-size="12" font-weight="700" fill="#065f46">数 3｜需人工修的比例</text>
+    <text x="636" y="257" font-size="10.2" fill="#334155">100 个真实问题里人改 SQL/补口径数</text>
+    <text x="636" y="273" font-size="9.5" fill="#047857">验：纠错与返工负担是否可控</text>
+
+    <rect x="880" y="216" width="246" height="66" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
+    <text x="894" y="238" font-size="12" font-weight="700" fill="#065f46">数 4｜每周维护人时</text>
+    <text x="894" y="257" font-size="10.2" fill="#334155">口径/同义词/权限/版本实际工时</text>
+    <text x="894" y="273" font-size="9.5" fill="#047857">验：是不是长期「养得起」</text>
+
+    <!-- Go / Shrink Rule -->
+    <rect x="622" y="294" width="504" height="44" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="636" y="313" font-size="11.5" font-weight="700" fill="#1e3a8a">Go / No-Go 判据（四数并列读，严禁加权揉成一个总分）：</text>
+    <text x="636" y="330" font-size="10.5" fill="#1e40af">≥ 2 项明显优于开工基线 且 维护人时在预算内 → 扩下一个域；否则限流高频题或回退</text>
+
+    <!-- 5 Red Stop Lines -->
+    <rect x="622" y="350" width="504" height="124" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="636" y="372" font-size="12.5" font-weight="700" fill="#991b1b">五条硬停线（触任一条立即止损，不靠「战略重要」硬撑）</text>
+    <text x="636" y="393" font-size="10.5" fill="#7f1d1d">① 出现影子实体（自动表转实体，源表一变全错） → 停自动映射</text>
+    <text x="636" y="411" font-size="10.5" fill="#7f1d1d">② 口径无 owner 或同一指标双「官方版本」 → 停扩展先治口径</text>
+    <text x="636" y="429" font-size="10.5" fill="#7f1d1d">③ 权限按人特批或小桶聚合能定位个人 → 停上线补权限即计算</text>
+    <text x="636" y="447" font-size="10.5" fill="#7f1d1d">④ 每周维护人时 &gt; 省下的返工/事故价值 → 缩回单域或退薄层</text>
+    <text x="636" y="465" font-size="10.5" fill="#7f1d1d">⑤ 试点结束拿不出上面四个数 → 不判成功，补测量不靠感觉</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="506" width="1108" height="38" rx="8" fill="#0f172a"/>
+    <text x="58" y="530" font-size="12.5" font-weight="700" fill="#f8fafc">预算分两笔：一笔买/租可退出的底座，一笔养语义资产（owner/版本/权限/退役）；另可对照 01 §6.3「01 × 10 首期试点闭环清单」。</text>
+  </g>
+</svg>

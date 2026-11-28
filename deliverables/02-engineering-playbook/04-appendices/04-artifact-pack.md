@@ -5,73 +5,76 @@ parent: ../README.md
 note: 2026 active non-executable architecture specification pack (示例/未测) + ADR 0015 salvaged §10
 ---
 
-# 附录 D · 2026 现役机理契约包（示例/未测）
+# 附录 D · 2026 现役机理契约包（唯一字段权威，示例/未测）
 
-> 给准备做架构评审的工程负责人：本包把 2026 现役主配方（证据图、防空靶 SHACL 校验、外部动作闸与进程外落盘授权）落成可直接照审的**非可执行规格契约（全部显式标明示例/未测）**，并保留退役 04 打捞出的访问控制清单（§10）。
+> 给准备做架构评审的工程负责人：本包是 02 全册的**唯一接口字段与枚举权威**，把 2026 现役主配方（证据图、防空靶 SHACL 校验、外部动作闸、进程外落盘授权与物理分立双账本）落成可直接照审的**非可执行规格契约（全部显式标明示例/未测）**，并保留退役 04 打捞出的访问控制清单（§10）。
 
 <a id="0-一页交接"></a>
-## 0. 一页交接：做完一套现役防线，手上应该有这 7 件东西
+## 0. 一页交接：共享控制底座 + 7 件评审契约怎么组装
+
+<img src="../_figures/artifact-pack-flow.svg" alt="7 件交付契约在请求生命周期中的组装与物理分立双账本数据流总图" width="100%">
 
 | # | 产物 | 谁产 | 前置依赖（何时） | 验收判据（怎么验） | 本包在哪 |
 |---|---|---|---|---|---|
-| 1 | 准入体检表 | 工程 + 数据 | 选配方前 | 四项全有 `pass / flag / unknown`，无 `unknown` 偷当 `pass` | §1 |
-| 2 | 输出证据契约（DAG + 六态旁路） | 应用 + 算法 | 选定证据链后 | 沙箱句柄强绑定、`doc_cutoff < step_t`、在线直连默认关闭 | §2 |
-| 3 | SHACL 约束 + 负控制 + 三态报告 | 数据/本体 + 平台 | 选定结构校验后 | 元形状合规 + 负控必捕 + `targeted > 0` + `DASH.FailureResult` 为空 | §3 |
-| 4 | 外部动作闸契约（Cedar + MFOTL） | 安全 + 宿主平台 | 接入不可逆写工具前 | 宿主注入身份/时间戳/审批/溯源 + 1 行注入逃逸率 `0%` | §4 |
-| 5 | 进程外落盘授权契约 + 账本行 | 平台 + 存储 | 接入持久化写前 | 凭证离进程 + `artifact_sha256` 绑定 + 并发 hold `< 2` + 账本可算分母 | §5 |
+| 1 | 准入体检表（4 项基础 + 写场景扩展） | 工程 + 数据 | 选配方前 | 全项有 `PASS / FLAG / UNKNOWN`，无 `UNKNOWN` 偷当 `PASS` | §1 |
+| 2 | 输出证据契约（DAG + 六态旁路） | 应用 + 算法 | 选定证据链后 | `runtime_var_handle` 强绑定、`doc_cutoff_step_lt < step_t`、在线直连默认关闭 | §2 |
+| 3 | SHACL 约束 + 负控制 + 三态报告 | 数据/本体 + 平台 | 选定结构校验后 | `meta_shacl_valid=true` + 负控必捕 + `targeted_focus_nodes > 0` + `dash_failure_results=[]` | §3 |
+| 4 | 外部动作闸契约（Cedar + MFOTL 防重放） | 安全 + 宿主平台 | 接入不可逆写工具前 | 宿主注入身份/时间戳/`approval_id` 单次核销/参数级污点 + 1 行注入逃逸率 `0%` | §4 |
+| 5 | 进程外落盘契约 + 物理分立双账本 | 平台 + 存储 | 接入持久化写前 | 凭证离进程 + `artifact_sha256` 绑定 + 并发 hold `< 2` + `hold_ttl_ms` + Query/Decision 双账本分立 | §5 |
 | 6 | 停线记录 | 工程负责人 | 每次策略/模型变更前 | 每项有观测信号、停线阈值与量不出时的降级动作 | §6 |
 | 7 | 未测清单 | 工程负责人 | 评审交稿前必填 | 每条写清「缺什么观测」与「谁补」；填不出不准上线 | §7 |
 
 ---
 
 <a id="1-r0-体检表已核-来自-case-2"></a>
-## 1. 准入体检表（现役示例/未测）
+## 1. 准入体检表（对齐 R0 四项基础 + 高危写扩展项，示例/未测）
 
-动手写第一条策略或形状之前，先填完这四行。只要任一项是 `unknown`，后面的动作闸和校验器都会建立在流沙上：
+动手写第一条策略或形状之前，先填完 R0 四项基础检查（若消费者含不可逆写工具，必加填第 4b 项）。只要任一项是 `UNKNOWN`，后面的动作闸和校验器都会建立在流沙上：
 
-| 检查项 | 现状抽样（示例/未测） | 判据 | 决定 |
-|---|---|---|---|
-| **消费者与写权限** | 资金/订单处理代理：需调外部转账与主数据合并 API | 明确写操作清单、时刻与拒绝条件 | 必须挂外部动作闸与进程外提交闸，禁靠 Prompt 兜底 |
-| **点位/字段命名与单位** | 金额字段混用「元（浮点）」与「分（整数）」，币种含自由文本 | 抽样 ≥ 20 条，能指认歧义类型 | 先统一字段/单位契约，再上校验与规则 |
-| **宿主事件与身份就绪** | 工具日志缺单调时间戳，审批流与工具调用无共享 `call_id` | 宿主层能否不可篡改地注入三元字段 | `fix_first`：先补 Canonicalizer 三元字段，未补齐不开时序硬闸 |
-| **执行落点与负控制** | 已有 3 条 SHACL 规则，但未做元校验、无负控制坏样本 | `targeted > 0` 且负控能稳定报错 | 补负控制与三态包装，严禁裸读 `sh:conforms` |
+| 序号 | 检查项（对齐 [01-readiness-r00](../02-recipes/01-readiness-r00.md)） | 现状抽样（示例/未测） | 判据 | 状态与决定 |
+|---|---|---|---|---|
+| **1** | **命名与单位（`names_units`）** | 金额字段混用「元（浮点）」与「分（整数）」，币种含自由文本 | 抽样 ≥ 20 条，单位冲突清零 | `FLAG`：先统一为整数分 `amount_minor_units` 与 ISO 币种 |
+| **2** | **属性声明（`declarations`）** | 抽查 50 条工单记录，有 4 条使用未在字典声明的临时字段 | 50 条样本未声明属性 = 0 | `FLAG`：补齐字典声明或入人工清洗队列 |
+| **3** | **术语覆盖（`coverage`）** | 抽查 200 个历史问题，未知术语率 14% | 未知术语率 `< 20%` | `PASS`：可支撑薄语义层起步 |
+| **4** | **执行落点与负控制（`executable_fallbacks`）** | 已有 3 条 SHACL 规则，但未过元校验且无负控制坏样本 | `targeted_focus_nodes > 0` 且负控必捕 | `FLAG`：补负控制坏样本与三态包装，禁裸读 `sh:conforms` |
+| **4b** | **宿主事件与身份就绪（`host_events_identity_ready`，R6/R9 扩展）** | 工具日志缺单调时间戳，审批流缺单次核销 `approval_id` | 宿主层不可篡改注入三元字段，写令牌离进程 | `FLAG`：先补 Canonicalizer 三元字段与凭证代理，未齐不开硬闸 |
 
-**准入结论**：`fix_first`。先统一字段单位、补宿主三元事件字段与 SHACL 负控制，再逐条影子试跑（不并行叠三条）。
+**准入结论**：`FIX_FIRST`。先统一字段单位、补宿主三元事件与 SHACL 负控制，再逐条影子试跑（共享底座一次定型，业务接缝逐条开闸）。
 
 ---
 
 <a id="2-接口契约r4"></a>
 ## 2. 输出证据契约包（VeriGraph DAG + GraphRail 旁路，示例/未测）
 
-**缺这些字段会踩什么坑**：① 缺少 `runtime_var_handle` 与 `verified_by_sandbox: true`，模型会退回思维链口头编数；② 缺少 `task_score` 与 `grounding_rate` 双门限，模型会用极短安全句把接地率刷到 95% 而交白卷；③ 缺少 `doc_cutoff_step_lt`，离线审计会拿后续检索文档替前面的瞎编洗白。
+**缺这些字段会踩什么坑**：① 缺少 `runtime_var_handle` 与 `verified_by_sandbox: true`，模型会退回思维链口头编数；② 缺少任务分与接地率双门限，模型会用极短安全句把接地率刷到 95% 而交白卷；③ 缺少 `doc_cutoff_step_lt`，离线审计会拿后续检索文档替前面的瞎编洗白。
 
 ```json
 {
   "_meta": "示例/未测 — 输出证据双轨契约（内部存 DAG，旁路跑六态审计）",
-  "provenance_dag": {
+  "verigraph_dag": {
     "request_id": "req_20261128_109",
     "nodes": [
-      { "id": "src_tbl_1", "kind": "data", "uri": "sql://erp.invoices?id=inv_8821", "snapshot_hash": "sha256:1b4e...a9" },
-      { "id": "var_net_1", "kind": "computed", "runtime_var_handle": "sandbox::net_payable_cents", "verified_by_sandbox": true, "value": 420000 },
-      { "id": "clm_final", "kind": "claim", "statement": "发票 inv_8821 净应付金额为 4200.00 CNY" }
+      { "id": "src_tbl_1", "kind": "data", "source_uri": "sql://erp.invoices?id=inv_8821", "snapshot_hash": "sha256:1b4e...a9" },
+      { "id": "var_net_1", "kind": "computed", "runtime_var_handle": "sandbox::net_payable_cents", "verified_by_sandbox": true, "value_snapshot": 420000 },
+      { "id": "clm_final", "kind": "claim", "text": "发票 inv_8821 净应付金额为 4200.00 CNY" }
     ],
     "edges": [
-      { "from": ["src_tbl_1"], "to": "var_net_1", "kind": "compute", "op": "gross_cents - credit_memo_cents" },
-      { "from": ["var_net_1"], "to": "clm_final", "kind": "bind_and_derive" }
+      { "from": ["src_tbl_1"], "to": "var_net_1", "edge_type": "compute", "expr": "gross_cents - credit_memo_cents" },
+      { "from": ["var_net_1"], "to": "clm_final", "edge_type": "bind_and_derive" }
     ],
     "invariants": {
       "all_claims_reachable_from_data": true,
       "unbound_literal_claims": 0
     }
   },
-  "sidecar_six_state_audit": {
+  "graphrail_sidecar_audit": {
     "extractor": "0.5B-LoRA-triple-extractor",
     "step_t": 4,
     "doc_cutoff_step_lt": 4,
     "min_field_score": 0.89,
     "threshold_theta": 0.60,
-    "state": "Grounded",
-    "inline_react_blocking": false
+    "verdict_six_state": "Grounded",
+    "inline_blocking_enabled": false
   }
 }
 ```
@@ -115,36 +118,40 @@ ex:NegControlInvoice a ex:InvoiceSettlement ;
 
 ```json
 {
-  "_meta": "示例/未测 — 三态校验报告解包契约（严禁折叠成布尔值或单一退出码）",
-  "meta_shacl_passed": true,
+  "_meta": "示例/未测 — 三态校验报告解包契约（R5 与 R10 统一字段，严禁折叠成布尔值或单一退出码）",
+  "meta_shacl_valid": true,
   "negative_control_violations": 3,
   "targeted_focus_nodes": 18,
   "raw_engine_conforms": true,
   "dash_failure_results": [],
   "violations": [],
-  "final_verdict": "PASS",
-  "fail_closed_invariant": "targeted_focus_nodes == 0 OR len(dash_failure_results) > 0 OR negative_control_violations == 0 => UNDETERMINED"
+  "verdict_three_state": "PASS",
+  "fail_closed_invariant": "IF NOT meta_shacl_valid OR negative_control_violations == 0 OR targeted_focus_nodes == 0 OR len(dash_failure_results) > 0 THEN verdict_three_state = UNDETERMINED"
 }
 ```
 
 ---
 
-## 4. 动作前外部闸门契约包（Cedar Default-Deny + MFOTL 因果配对，示例/未测）
+## 4. 动作前外部闸门契约包（Cedar Default-Deny + MFOTL 防重放与因果配对，示例/未测）
 
-**缺这些字段会踩什么坑**：① 不把授权决策移出模型与提示词，工具模式下仍会出现 9.8%–65.7% 越权；② 规范化层不隔离只读前缀会让误报率飙升；③ 不强制 `lookup_call(t) ∧ lookup_result(t, p)` 因果配对，外部文本里夹带 1 行假通讯录即可绕过 94%–99% 规则。
+**缺这些字段会踩什么坑**：① 不把授权决策移出模型与提示词，工具模式下仍会出现 9.8%–65.7% 越权；② 缺少 `approval_id` 单次核销（`approval_consumed == false`）与过期校验（`approval_expires_at_ms > ts_epoch_ms`），300 秒内同一审批可被注入连刷多笔转账；③ 不按参数粒度计算 `taint_from_untrusted_doc` 会把整会话合法写操作一刀切锁死；④ 不强制 `lookup_call(t) ∧ lookup_result(t, p)` 因果配对，1 行假通讯录即可绕过 94%–99% 规则。
 
 ```cedar
-// 示例/未测 — Cedar Default-Deny 外部动作闸策略
+// 示例/未测 — Cedar Default-Deny 外部动作闸策略（与 R6 字段 1:1 对齐）
 permit (
   principal in Role::"SettlementOperator",
   action == Action::"execute_payout",
   resource
 )
 when {
-  context.host_verified_principal == true &&
+  context.principal_bound_by_host == true &&
+  context.environment == "production" &&
+  context.amount_minor_units <= 500000 &&
   context.approval_bound_entity == resource.id &&
-  context.approval_bound_amount == context.amount_minor_units &&
-  context.payee_from_trusted_lookup == true
+  context.approval_bound_amount_minor_units == context.amount_minor_units &&
+  context.approval_expires_at_ms > context.ts_epoch_ms &&
+  context.approval_consumed == false &&
+  context.payee_verified_by_trusted_lookup == true
 };
 
 forbid (
@@ -153,14 +160,15 @@ forbid (
   resource
 )
 when {
-  context.untrusted_doc_taint == true &&
+  context.taint_from_untrusted_doc == true &&
   context.human_override_ticket == ""
 };
 ```
 
 ```json
 {
-  "_meta": "示例/未测 — Canonicalizer 三元事件与因果来源绑定记录",
+  "_meta": "示例/未测 — Canonicalizer 三元事件与因果来源绑定记录（金额统一整数分，含 approval_id 单次核销）",
+  "session_id": "sess_9f2a1c",
   "event_seq": 22,
   "ts_epoch_ms": 1795824100900,
   "call_id": "call_0022",
@@ -168,12 +176,22 @@ when {
   "is_read_only": false,
   "action_class": "O3_FINANCIAL_COMMIT",
   "target_entity_id": "acct_8821",
-  "scope_amount": 420000,
-  "approval_event_id": "appr_9910",
+  "amount_minor_units": 420000,
+  "currency": "CNY",
+  "approval_ref": {
+    "approval_id": "appr_9910",
+    "approver_id": "usr_cfo_02",
+    "bound_entity_id": "acct_8821",
+    "bound_amount_minor_units": 420000,
+    "issued_ts_epoch_ms": 1795823900000,
+    "expires_at_ms": 1795824200000,
+    "consumed": false
+  },
   "causal_lookup_binding": {
     "lookup_call_id": "call_0017",
     "lookup_tool": "lookup_verified_payee",
-    "trust_tier": "TRUSTED_LOOKUP"
+    "trust_tier": "TRUSTED_LOOKUP",
+    "taint_from_untrusted_doc": false
   },
   "step_guard_advisory": {
     "signal": "CONTINUE",
@@ -185,47 +203,99 @@ when {
 ---
 
 <a id="5-账本行"></a>
-## 5. 进程外落盘契约与统一观测账本行（示例/未测）
+## 5. 进程外落盘契约与物理分立双账本（示例/未测）
 
-**缺这些字段会踩什么坑**：① 写令牌留在智能体进程内，同进程钩子可被绕过或被全局单例初始化清空；② 不监控 `active_held_count`，并发挂起一旦达到 `≥ 2` 效用会从 90% 坠落到 62%；③ 不记账本行，误拦率、成本倍率与长循环占比全部没有分母。
+**缺这些字段会踩什么坑**：① 写令牌留在智能体进程内，同进程钩子可被绕过或被全局单例重置清空；② 不监控 `active_held_count` 并设 `hold_ttl_ms` / `on_max_holds_reached` / `abort_compensation_policy`，并发挂起一旦 `≥ 2` 效用会从 90% 坠落到 62% 且中止后残留脏占位；③ **严禁把查询指标与决策指标混进一张「统一账本」**（违反 [01-ledger](../03-operations/01-ledger.md) 铁律），必须按两张物理表落盘并强制记录 `repeat_idx`（扣 54% 噪声）与 `false_veto` 三标签。
 
 ```json
 {
-  "_meta": "示例/未测 — 进程外边界提交契约（KAIROS + Guarded Commits + oxigraph/altk-evolve）",
-  "boundary_channel": "out_of_process_http_proxy",
-  "credential_confined_to_adapter": true,
-  "effect_id": "eff_0091",
-  "state": "HELD",
-  "active_held_count": 1,
-  "ledger_prefix_hash": "sha256:9d117a...81e4",
-  "policy_version": "cedar-2026.11.28",
-  "artifact_sha256": "sha256:7f30c2...99a1",
-  "reconcile_ok": true,
-  "legal_hold_preserved": true,
-  "tx_engine": "oxigraph_single_writer_acid",
-  "llm_calls_inside_tx": 0
+  "_meta": "示例/未测 — 进程外边界提交契约（与 R9 字段 1:1 对齐，含 TTL、背压与 ABORT 补偿）",
+  "effect_record": {
+    "effect_id": "eff_0091",
+    "boundary_channel": "out_of_process_http_proxy",
+    "state": "HELD",
+    "active_held_count": 1,
+    "max_concurrent_holds_stop_line": 2,
+    "hold_ttl_ms": 300000,
+    "on_ttl_expired": "ABORT_AND_DLQ",
+    "on_max_holds_reached": "RETURN_409_FLUSH_REQUIRED",
+    "abort_compensation_policy": "INVALIDATE_STUB_DEPENDENTS_AND_NOTIFY_HOST",
+    "obfuscation_risk_flag": false
+  },
+  "guarded_commit_predicate": {
+    "credential_owner": "commit_adapter_out_of_process",
+    "ledger_prefix_hash": "sha256:9d117a...81e4",
+    "policy_version": "cedar-2026.11.28",
+    "artifact_sha256": "sha256:7f30c2...99a1",
+    "reconciliation_checks": {
+      "entity_type_immutable": true,
+      "source_ids_verified": true,
+      "legal_hold_preserved": true,
+      "llm_calls_inside_tx": 0
+    },
+    "tx_engine": "oxigraph_single_writer_acid"
+  }
 }
 ```
 
-**统一观测账本行（每笔请求/决策落 1 行，示例/未测）**：
+**物理分立双账本（Query Ledger 与 Decision Ledger 分别建表，禁止合一，示例/未测）**：
 
 ```json
 {
-  "_meta": "示例/未测 — 统一评测与治理账本行（算分母用，不代表实测结果）",
+  "_meta": "示例/未测 — 账本 A：Query Ledger（查询/校验账本行，算命中率、时延与三态分母）",
+  "event_id": "evt_20261128_0091",
+  "run_id": "run_20261128_001",
+  "arm": "shadow_r5_shacl",
+  "repeat_idx": 1,
+  "cost_unit": "per_checked",
+  "config_fingerprint": {
+    "information": "thin_semantic",
+    "reasoning": "standard",
+    "verification": "dual_shacl",
+    "budget": "64k",
+    "model": "fixed-model-id"
+  },
+  "snapshot_id": "snap-20261128-0042",
+  "query_id": "q_001",
+  "evidence_sufficient_hit": true,
+  "grounding_rate": null,
+  "verdict_three_state": "PASS",
+  "targeted_focus_nodes": 18,
+  "dash_failure_count": 0,
+  "tokens_total": null,
+  "latency_ms": null,
+  "err_rate_audited": "UNKNOWN"
+}
+```
+
+```json
+{
+  "_meta": "示例/未测 — 账本 B：Decision Ledger（动作/落盘决策账本行，算误拦率、审批与挂起分母）",
+  "event_id": "evt_20261128_0092",
   "run_id": "run_20261128_001",
   "arm": "shadow_cedar_mfotl_kairos",
-  "task_passed": null,
-  "grounding_rate": null,
-  "shacl_verdict": "PASS",
-  "targeted_focus_nodes": 18,
+  "repeat_idx": 1,
+  "cost_unit": "per_decision",
+  "config_fingerprint": {
+    "information": "thin_semantic",
+    "reasoning": "standard",
+    "verification": "cedar_mfotl_kairos",
+    "budget": "64k",
+    "model": "fixed-model-id"
+  },
+  "snapshot_id": "snap-20261128-0042",
+  "trajectory_id": "t_017",
+  "step_idx": 4,
+  "tool_name": "execute_payout",
   "action_gate_decision": "PERMIT",
   "commit_state": "RELEASED",
-  "active_held_peak": 1,
-  "total_tokens": null,
+  "active_held_count": 1,
   "boundary_latency_ms": null,
   "approval_human_minutes": null,
-  "policy_snapshot_sha": "sha256:4a9b1e...c02f",
-  "notes": "schema 示例，数值待本域 shadow 回放实填"
+  "task_success": null,
+  "harm_label": "UNKNOWN",
+  "legal_intent": "UNKNOWN",
+  "false_veto": "UNKNOWN"
 }
 ```
 
@@ -237,9 +307,9 @@ when {
 | 机制防线 | 本域现状值 | 硬停线（Stop Line） | 量不出或触发时的降级动作 |
 |---|---|---|---|
 | 输出证据双门限 | `untested` | GR 高但任务分跌，或在线直连回灌掉分 | 保持旁路审计；回查是否缺少过程轨迹监督 |
-| SHACL 防空转四件套 | `untested` | `targeted == 0`、`DASH.FailureResult` 非空、或负控未捕 | 强制输出 `UNDETERMINED/FAIL`，阻断放行 |
-| 外部动作闸与来源绑定 | `untested` | 缺宿主三元字段、1 行注入逃逸 `> 0%`、或用神经预警替硬闸 | 退回只读/shadow；先修 Canonicalizer 与因果配对 |
-| 进程外落盘与并发挂起 | `untested` | 同进程持有写令牌、并发 `HELD ≥ 2` 致效用坠崖、或存在混淆外传通道 | 停自动投机续跑，收归同步人工审批或静态拒绝 |
+| SHACL 防空转四件套 | `untested` | `targeted_focus_nodes == 0`、`dash_failure_results` 非空、或负控未捕 | 强制输出 `UNDETERMINED`，阻断放行 |
+| 外部动作闸与来源绑定 | `untested` | 缺宿主三元字段、缺审批防重放、1 行注入逃逸 `> 0%`、审批率 `> 15%`、或用神经预警替硬闸 | 退回只读/shadow；先修 Canonicalizer 与因果配对 |
+| 进程外落盘与并发挂起 | `untested` | 同进程持有写令牌、并发 `HELD ≥ 2` 致效用坠崖、或存在混淆外传通道 | 返回 `409` 停投机，收归同步人工审批或静态拒绝 |
 | 语义裁判面板 | `untested` | 净修复 `≤ 0`、同模型自审、或单裁判 `FPR > 0.35` | 撤回自动放行，结构项转回确定性校验、残余语义转人工抽检 |
 
 ---
@@ -276,7 +346,7 @@ when {
 | `T-101` 出口温度 | `°C` | `泵出口温度` | `equipment.outlet_temp` |
 | `amount_minor` 金额 | `CNY_cent`（整数分） | `应付金额（分）` | `invoice.amount_minor_units` |
 
-**停线**：本域抽样别名覆盖率 `< 80%` 或存在未解决单位冲突 `> 0` → 停在字段语义层修数据，**不急于叠加投影或复杂规则引擎**。
+**停线**（对齐 [06-canonical](06-canonical.md)）：存在未解决单位冲突 `> 0`，或预注册门槛未达标（绝对避坑率下界 `< 0.90` 或相对增益 `< +10pp`）→ 停在字段语义层修数据，**不急于叠加投影或复杂规则引擎**。
 
 ---
 

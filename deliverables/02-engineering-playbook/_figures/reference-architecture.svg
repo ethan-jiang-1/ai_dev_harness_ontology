@@ -35,7 +35,7 @@
     <rect x="50" y="95" width="116" height="32" rx="6" fill="#2563eb"/>
     <text x="108" y="116" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">前置门禁 R0</text>
     <text x="182" y="108" font-size="12.5" font-weight="700" fill="#f8fafc">开工前四项准入体检：命名与单位 · 属性声明 · 术语覆盖 · 执行落点（未清零不动工）</text>
-    <text x="182" y="128" font-size="11" fill="#94a3b8">配套全链按次账本（03-ops/01-ledger）：固定记录 token、时延、拦截、审批、并发挂起数与版本快照，否则算不出真实误拦与成本</text>
+    <text x="182" y="128" font-size="11" fill="#94a3b8">配套全链按次账本（03-operations/01-ledger）：固定记录 token、时延、拦截、审批、并发挂起数与版本快照，否则算不出真实误拦与成本</text>
   </g>
 
   <!-- Band 1: Real-time Execution Lane Container -->
@@ -51,7 +51,7 @@
     <text x="146" y="242" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">R1 / R2 / R3（只供不拦）</text>
     <text x="66" y="264" font-size="10.5" fill="#334155">• R1 点位名+单位+质量码 (A)</text>
     <text x="66" y="282" font-size="10.5" fill="#334155">• R2 弱模型受控投影 (B)</text>
-    <text x="66" y="300" font-size="10.5" fill="#334155">• R3 声称+偏移编译 (B)</text>
+    <text x="66" y="300" font-size="10.5" fill="#334155">• R3 声明+偏移编译 (B)</text>
     <text x="66" y="322" font-size="9.5" font-weight="700" fill="#b91c1c">强模型禁硬塞长汇总说明</text>
 
     <line x1="238" y1="268" x2="262" y2="268" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
@@ -112,7 +112,7 @@
 
     <!-- Feedback arrows -->
     <line x1="146" y1="352" x2="146" y2="338" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
-    <path d="M 1030 308 L 1030 438 L 396 438 L 396 410" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-blue)" fill="none"/>
+    <path d="M 1030 308 L 1030 440 L 408 440 L 408 404 L 394 404" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-blue)" fill="none"/>
   </g>
 
   <!-- Band 2: Offline & Read-only Side Tracks -->

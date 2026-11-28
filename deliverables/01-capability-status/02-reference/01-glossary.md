@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-28
 parent: ../README.md
 ---
 
@@ -29,7 +29,7 @@ parent: ../README.md
 | 码 | 是什么 | 例子 | 不是 |
 |---|---|---|---|
 | **X1–X9** | 01 的 **9 条期待**（要量什么） | X1「点位语义相对原始点位 ≥+10pp（论文 K1 vs K0）」 | 不是证据编号 |
-| **E-01–E-20** | 仓库的 **跨派结论**（已经形成的判断） | E-12「点位语义 +54.6pp（论文 K1）」 | 不是期待 |
+| **E-01–E-41** | 仓库的 **跨派结论**（已经形成的判断，其中 9 条已撤回见 W 表） | E-12「点位语义 +54.6pp（论文 K1）」 | 不是期待 |
 
 > **X 是期待，E 是证据。** 2026-11-11 起期待改用 `X` 前缀，不再与 `E-xx` 共用字母。01 覆盖主力 E 与 `C-01–C-04`（E-02/03/04/13/16 已撤回，现役总计数见 [state.md](../../../meta/status/state.md) 与 [canonical](02-canonical.md#5-撤回与历史w-表)）。
 >
@@ -78,7 +78,8 @@ parent: ../README.md
 | **false-defer** | 本可直接执行、却被转人工/审批的比例 | 与 false-veto 不同：一个是拖，一个是拦 |
 | **curated** | 人工整理的本体/schema | 相对 data-derived / masked LLM；不是「权威」 |
 | **SHACL-AF / OWL 2 QL** | SHACL 高级特性（规则/目标）/ OBDA 支持的轻量 OWL profile | 前者不是「会拦」，后者不是「完整 OWL」 |
-| **CMR** | 跨期匹配率：同一实体跨会话能否对上 | 与 `Acc@complete` 不是一回事 |
+| **CMR** | 跨期匹配率（Cross-period Matching Rate）：同一实体跨会话能否对上 | 与 `Acc@complete` 不是一回事 |
+| **Acc@complete** | 完整检索下答对率：检索已全部命中所需事实时，模型最终答对的比例 | 衡量「查全之后会不会用」，不是检索召回率 |
 | **pp** | 百分点（percentage point） | +54.6pp ≠ +54.6% |
 
 ### 4.1 K0–K4 的来源与边界
@@ -103,12 +104,10 @@ parent: ../README.md
 
 | 码 | 含义 | 在哪 |
 |---|---|---|
-| **T1–T5** | 动作本体里的类型化逆关系（T1 最强） | [constraint](../01-chapters/04-capabilities.md#constraint) |
-| **Q-01** | 「本体越完备效果越好」的存疑条目 | [conclusions](../../../topics/conclusions.md) |
-| **C-03** | 尺子跟机制走的冲突条目 | [conclusions](../../../topics/conclusions.md) |
-| **D1** | 01 的工作底稿编号（不是判定 D，也不是深度层） | [01 §数据表](../03-data/) |
-| **L1/L2/L0** | 01 的深度分层：机制箱 / 一句 why / 只有范围注 | [canonical §4](02-canonical.md#4-深度分层l1l2l0) |
-| **换词检查** | 早期统计「换成任意结构化上下文后仍成立」的比例；计数停用（W-08） | [boundaries §4.4](../01-chapters/05-boundaries.md)、[canonical §5](02-canonical.md#5-撤回与历史w-表) |
-| **τ / φ / γ_m** | 阈值 / 可逆性分数 / 残余失败比例（动作闸） | [03 action](../../03-mechanism-reference/02-positions/05-action.md) |
+| **Q-01–Q-03** | 存疑条目（如「本体越完备效果越好」「护栏必然提升任务表现」） | [conclusions](../../../topics/conclusions.md) |
+| **C-01–C-04** | 跨来源冲突条目（如 C-03 尺子跟机制走） | [conclusions](../../../topics/conclusions.md) |
+| **W-01–W-08** | 历史撤回与接替清单（全仓统一编号；原 POLAR 符号 `T1–T5 / τ / φ / γ_m` 已随 W-03 撤回停用） | [canonical §4](02-canonical.md#5-撤回与历史w-表) |
+| **D1** | 01 的工作底稿编号（不是判定 D） | [01 §数据表](../03-data/) |
+| **换词检查** | 早期统计「换成任意结构化上下文后仍成立」的比例；计数停用（W-08） | [boundaries §5.4](../01-chapters/05-boundaries.md)、[canonical §4](02-canonical.md#5-撤回与历史w-表) |
 
-> `D1` 这个代号只出现在 `data/` 的工作底稿里，指「第一轮证据回抽」；与判定 **D 反向**、深度层 **L1** 都无关。
+> `D1` 这个代号只出现在 `03-data/` 的工作底稿里，指「第一轮证据回抽」；与判定 **D 反向** 无关。

@@ -14,8 +14,8 @@
 
   <rect width="1180" height="840" fill="url(#bg)"/>
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <text x="40" y="42" font-size="23" font-weight="700" fill="#0f172a">五类价与两条客户投入都有锚点，但仍没有一本全周期账</text>
-    <text x="40" y="68" font-size="13" fill="#475569">平台/服务、建设、维护、运行与客户自述投入；币种、含税与买方不同，绝不能直接相加成 TCO。</text>
+    <text x="40" y="42" font-size="22.5" font-weight="700" fill="#0f172a">A–E 五类价格与投入锚点都有数，但仍没有一本全周期账</text>
+    <text x="40" y="68" font-size="13" fill="#475569">与正文 §7.5 表 A–E 逐一对应：平台/建设/维护/运行与客户自述投入；币种、含税与买方不同，绝不能直接相加成 TCO。</text>
   </g>
 
   <!-- shelf A -->
@@ -55,9 +55,10 @@
   <rect x="40" y="244" width="1100" height="132" rx="12" fill="#f0fdf4"/>
   <rect x="40" y="244" width="140" height="132" rx="12" fill="#dcfce7"/>
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <text x="54" y="274" font-size="12.5" font-weight="700" fill="#166534">B 项目建设</text>
-    <text x="54" y="296" font-size="9.5" fill="#15803d">¥ · signal</text>
-    <text x="54" y="314" font-size="9.5" fill="#15803d">公开采购合同</text>
+    <text x="54" y="274" font-size="12" font-weight="700" fill="#166534">B 企业建设</text>
+    <text x="54" y="295" font-size="9.5" fill="#15803d">¥49.4–190 万</text>
+    <text x="54" y="313" font-size="9" fill="#15803d">公开合同 · signal</text>
+    <text x="54" y="331" font-size="8.5" fill="#64748b">高校80万/年见表B</text>
 
     <rect x="196" y="258" width="172" height="104" rx="9" fill="#ffffff" stroke="#86efac" filter="url(#shadow)"/>
     <text x="208" y="280" font-size="9.5" fill="#166534">联通软研院</text>
@@ -83,11 +84,11 @@
     <text x="754" y="324" font-size="9" fill="#475569">知识图谱通用框架</text>
     <text x="754" y="346" font-size="8.5" fill="#b45309">不含实施建模</text>
 
-    <rect x="924" y="258" width="180" height="104" rx="9" fill="#ffffff" stroke="#86efac" filter="url(#shadow)"/>
-    <text x="936" y="280" font-size="9.5" fill="#166534">河北博物院</text>
-    <text x="936" y="304" font-size="13" font-weight="700" fill="#15803d">275.69 万</text>
+    <rect x="924" y="258" width="180" height="104" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 2" filter="url(#shadow)"/>
+    <text x="936" y="280" font-size="9.5" fill="#475569">对比 · 河北博物院</text>
+    <text x="936" y="304" font-size="13" font-weight="700" fill="#334155">275.69 万</text>
     <text x="936" y="324" font-size="9" fill="#475569">古籍数字化 + KG 展示</text>
-    <text x="936" y="346" font-size="8.5" fill="#b45309">文博上限，非企业级</text>
+    <text x="936" y="346" font-size="8.5" fill="#b45309">文博上限 · 不并入企业区间</text>
   </g>
 
   <!-- shelf C -->
@@ -111,9 +112,9 @@
   <rect x="40" y="488" width="1100" height="92" rx="12" fill="#f5f3ff"/>
   <rect x="40" y="488" width="140" height="92" rx="12" fill="#ede9fe"/>
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <text x="54" y="516" font-size="12.5" font-weight="700" fill="#5b21b6">D 运行 / 价目</text>
-    <text x="54" y="538" font-size="9.5" fill="#6d28d9">$ · C / signal</text>
-    <text x="54" y="556" font-size="9.5" fill="#6d28d9">非全额生产账单</text>
+    <text x="54" y="516" font-size="12" font-weight="700" fill="#5b21b6">D 价目 / 运行</text>
+    <text x="54" y="536" font-size="9.5" fill="#6d28d9">$ / € · C / signal</text>
+    <text x="54" y="554" font-size="8.8" fill="#6d28d9">含欧招 €264k(表D)</text>
 
     <rect x="196" y="501" width="286" height="66" rx="9" fill="#ffffff" stroke="#c4b5fd" filter="url(#shadow)"/>
     <text x="210" y="523" font-size="9.5" fill="#5b21b6">AWS 语义层 POC</text>

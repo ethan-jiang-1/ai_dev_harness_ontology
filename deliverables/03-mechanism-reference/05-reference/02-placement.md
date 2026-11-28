@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-28
 parent: ../README.md
 ---
 
@@ -8,7 +8,7 @@ parent: ../README.md
 
 > 这一步回答「它属于哪个位置」；不是「它有没有用」。五步，判不了就写 `undetermined`。
 >
-> **词源**：「位置 / 时刻 / 粒度 / gate / filter / 形态」是 `local` 工作词（无标准锚）；「约束 / 校验」有 `N: W3C SHACL`，「策略表达 / 判定架构」有 `N: W3C ODRL 2.2` / `N: OASIS XACML 3.0`，但都不定义「gate」。逐词见 [术语 §0](02-glossary.md#term-sources)。
+> **词源**：「位置 / 时刻 / 粒度 / gate / filter / 形态」是 `local` 工作词（无标准锚）；「约束 / 校验」有 `N: W3C SHACL`，「策略表达 / 判定架构」有 `N: W3C ODRL 2.2` / `N: OASIS XACML 3.0`，但都不定义「gate」。逐词见 [术语 §0](01-glossary.md#term-sources)。
 
 ## 0. 五步
 
@@ -28,7 +28,7 @@ parent: ../README.md
 - **context**：把知识**组织/格式化**进上下文（投影、分节、摘要）。它改变「怎么给」，不删行。
 - **判据**：如果实现里有「删除/拒绝」的动作，是 read-path；如果只是「选择/格式化」，是 context。
 - **反例**：把「检索前过滤」叫 context，会把「越权可见」误判成「供给问题」。
-- **例**：read-path 有 3 个执行点、1 个已入库实现（E-20）；context 不删行。
+- **例**：read-path 已有 2 个入库实现（`trustgraph` post-filter 与 `sparql-llm` VoID 路由，但权限过滤仍为单实现，E-20/E-21/E-23）；context 不删行。
 
 ### 1.2 determinism vs memory
 
@@ -55,16 +55,16 @@ claim: <一句话>
 判不了: <缺哪个测试>
 ```
 
-**填好的例子（不是新判断，事实见 [claim 走查](06-claim-walkthrough.md)）**：
+**填好的例子（不是新判断，事实见 [claim 走查](05-claim-walkthrough.md)）**：
 
 ```text
 claim: 读路径过滤能防止敏感数据泄漏吗？
 位置: read-path（轴外，不在六位置强度谱）
 时刻: 检索返回前
-粒度: node / subject 侧（trustgraph 只删 subject）
+粒度: node / subject 侧（trustgraph 源码已核只删 subject，不删 object）
 形态: engine（SHACL-AF 求值）
 异常: fail-open
-判不了: object 方向、第二实现、写授权未测 → 成立到「best-effort 可见性过滤」，不是授权
+判不了: 真实泄漏率、第二 post-filter 实现、写授权未测 → 成立到「best-effort 可见性过滤」，不是授权
 ```
 
 ## 3. 边界

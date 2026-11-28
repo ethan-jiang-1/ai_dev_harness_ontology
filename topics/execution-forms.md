@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 rq: [RQ1, RQ2, RQ5]
 ---
 
@@ -64,8 +64,8 @@ rq: [RQ1, RQ2, RQ5]
 | AgentDebugX 论文 (2607.18754) | `context` | `AgentTrajectory` + 19 类分类表结构化引导 `DeepDebug` | `06` 归因基准与修复提示 |
 | AgentDebugX 代码 | `context` | `taxonomy.py` + `core/rules.py` + `DiagnosePipeline` | `06` 开源实现（含局部启发规则） |
 | Glyph | `label` | 列描述 + 敏感本体打标；不产策略判定 | 标签/治理 |
-| SafeMCP (2606.01991) | `none` | 无本体执行变量，测跨工具链恶意行为边界 | 安全威胁边界基准 |
-| Trust LLM Judges (2609.12002) | `none` | 测 LLM 裁判在扰动下的非线性脆弱 | `02-judgment`（`probation`）边界证据 |
+| SafeMCP (2606.01991) | `none` | `Qwen3-8B` 学习型世界模型动态工具裁剪（非符号本体契约） | 仿真安全对照基线 |
+| Trust LLM Judges (2609.12002) | `none` | 测 LLM 裁判对强模型错案的能力依赖性放水（`r=0.83–0.98`）与 12 周漂移 | `02-judgment`（`probation`）边界证据 |
 | Refusal Transfer (2610.28982) | `none` | 测文本拒答向工具模式迁移的系统失败 | `01-constraint` 存在论证标尺 |
 | StepSafe (2610.20960) | `none` | RL 训练的 `4B/8B` 神经前缀风险分类器（无外部形式规则求值） | `01/action-gate` 时机补位；`10.9%` 危害轨迹全程漏检 |
 | Controlled Variation Space (2610.06255) | `none` | Deterministic Envelope `s_i^- → B_i → G_i → s_i^+` 概念分解 | `04/determinism`（`probation`）；纯理论 `0` 实验 |
@@ -130,7 +130,7 @@ rq: [RQ1, RQ2, RQ5]
 | 求值 evaluate | 本体算出了什么？ | 蕴含/违反/查询结果/重写查询 | ontop 的 TBox 饱和 + 查询重写；semantica 的 `to_shacl` + pyshacl；trustgraph 的 SHACL-AF；open-ontologies 的 SHACL→SPARQL | 求值错、`inference="none"` 不展开、skip、fail-open |
 | 决策 decide | 通过/违反/未检查完？放行/拒绝/升级？ | pass / flag / unknown；approve / veto / escalate | trustgraph 的 `tg-pol:blocks`；open-ontologies 的 verified 三态 | 第三态被折叠、策略缺失、unknown 并进 pass |
 | 执行 enforce | 真的改变走向了吗？ | 删/拦/拒/放；CI 失败 | trustgraph 从查询结果删除 subject 侧三元组；open-ontologies 的 `enforce` CI 规则门 | 只删 subject、fail-open、只做报告 |
-| 授权 authorize | 谁有权推动写？证据够不够？ | PASS / BREACH / UNKNOWN_EVIDENCE；promotion | 无（commit-gate 是概念架构） | 无实现、false-defer、批准越界复用 |
+| 授权 authorize | 谁有权推动写？证据够不够？ | PASS / BREACH / UNKNOWN_EVIDENCE；promotion / hold | 受控试点锚点已现（`KAIROS` 进程外延迟提交 + `Guarded Commits` / `altk-evolve` 收据和解，E-39）；通用生产授权仍薄 | 并发 hold 退化、同进程 `_authorize` 可绕过、false-defer、批准越界复用 |
 | 审计 audit | 为什么允许/拒绝？能重放吗？ | 影响报告、JSON 三态、promotion 记录 | open-ontologies 的 `closure_diff`；JSON 保留第三态 | 日志不可追、shell 退出码丢第三态 |
 
 三条读法（`推测`，框架不是 E）：

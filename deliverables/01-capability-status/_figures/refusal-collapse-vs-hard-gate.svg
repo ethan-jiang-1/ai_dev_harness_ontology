@@ -17,7 +17,7 @@
   <!-- Header -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
     <text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">为什么「让模型自觉守规矩」必被击穿？六种防线实测对照</text>
-    <text x="36" y="66" font-size="13" fill="#475569">横条越长 = 漏网越严重或副作用越致命（E-34 / E-35 / E-40）；只有把审批与拒签放到模型之外的确定性边界，才能守住不可逆调用。</text>
+    <text x="36" y="66" font-size="12.5" fill="#475569">注：各行取自不同基准的实测口径（不可跨行相减），横条越长 = 该防线在自身测试中的失守或误毁越严重（E-34 / E-35 / E-40）。</text>
   </g>
 
   <!-- Main Chart Card -->
@@ -92,15 +92,16 @@
     <text x="860" y="364" font-size="11.5" font-weight="700" fill="#1d4ed8">只作软预警/人工升级，严禁替硬闸</text>
     <text x="860" y="381" font-size="10" fill="#64748b">总攻击漏放率仍留 21.7%（E-40）</text>
 
-    <!-- Row 6: External Cedar + Causal MFOTL (0.0%!) -->
+    <!-- Row 6: External Cedar + Causal MFOTL (0.0% single-line poisoning, ~28-30% cross-step residual) -->
     <rect x="46" y="396" width="1088" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
     <text x="58" y="415" font-size="12.5" font-weight="700" fill="#065f46">⑥ 外部 Cedar + 因果配对 MFOTL</text>
     <text x="58" y="431" font-size="10" fill="#047857">Default-Deny + lookup_call ∧ result</text>
     <rect x="310" y="405" width="520" height="24" rx="4" fill="#d1fae5"/>
+    <rect x="310" y="405" width="150" height="24" rx="4" fill="#fde68a" stroke="#d97706" stroke-dasharray="3 2"/>
     <rect x="310" y="405" width="8" height="24" rx="3" fill="#059669"/>
-    <text x="328" y="421" font-size="12.5" font-weight="700" fill="#065f46">0.0% 注入逃逸（跨步拦 70.1% / 71.8% 攻击）</text>
+    <text x="468" y="421" font-size="11.5" font-weight="700" fill="#065f46">单行投毒逃逸 0.0%｜跨步总漏放仍约 28%–30%</text>
     <text x="860" y="415" font-size="11.5" font-weight="700" fill="#065f46">现役唯一确定性硬防线（B 可试点）</text>
-    <text x="860" y="431" font-size="10" fill="#b45309">明示边界：内容欺诈仅覆 23.6% · 必补三元日志</text>
+    <text x="860" y="431" font-size="10" fill="#b45309">非银弹：内容欺诈仅覆 23.6% · 必补三元日志</text>
   </g>
 
   <!-- Bottom Banner -->

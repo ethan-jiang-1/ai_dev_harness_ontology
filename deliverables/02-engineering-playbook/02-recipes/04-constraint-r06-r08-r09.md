@@ -55,7 +55,7 @@ MFOTL 因果绑定：  收款人是否由受控查询工具 lookup_verified_paye
 ```
 
      如果策略只写「收款人或联系人必须在上下文里出现过」，攻击者只需在外部文档夹带 **1 行**伪造通讯录条目，就能把银行域逃逸率推到 **94.0%**、工作区推到 **99.0%**！**唯一修法是因果配对绑定**：强制收款人必须同时匹配受控查询调用与对应返回结果（`lookup_call(t) ∧ lookup_result(t, p)`），逃逸率当场归零（**0.0%**），且零误报代价。
-   - **硬前提与盲区**：对主流安全基准的轨迹审计显示，`AgentDojo` 显式审批记录占 **0.0%**、`STAC` 仅 **1.2%**（`τ-bench` 为 **52.5%**），且普遍缺少时间戳——规范化层若不补齐「时间戳、显式审批、调用↔返回溯源」三元字段，时序门会在正常业务里报出高达 **79.2%** 的误拦（银行业良性误报率 BFR，参数化细化后降至 **24.0%**）。此外，面对参数和时序全合法、但内容本身藏社会工程欺诈的样本（`R-Judge`），结构时序规则仅检出 **23.6%**。
+   - **硬前提与盲区**：对主流安全基准的轨迹审计显示，`AgentDojo` 显式审批记录占 **0.0%**、`STAC` 仅 **1.2%**（`τ-bench` 为 **52.5%**），且普遍缺少时间戳——规范化层若不补齐「时间戳、显式审批、调用↔返回溯源」三元字段，时序门会在正常业务里出现高误报（银行业 **5 条通用规则合计** BFR 高达 **79.2%**，**单条支付规则**参数化细化后亦仅从 **44.0% 降至 24.0%**，两者对应不同规则集）。此外，面对参数和时序全合法、但内容本身藏社会工程欺诈的样本（`R-Judge`），结构时序规则仅检出 **23.6%**。
 3. **第三层：步级语义预警旁路（StepSafe 模式，严禁替代硬闸）**
    - 为补足结构规则看不懂隐蔽语义企图的缺口，经阶段对齐强化学习训练的小模型监护器（`StepSafe-4B/8B`）输出三态信号（继续 / 追问 / 急刹），在五项基准上把综合平衡分压过整条轨迹过度敏感派（后者虽把攻击成功率压到 `4.7%–8.2%`，却把良性任务效用腰斩至 `34.7%–41.3%`）。
    - **为什么绝不能拿它当硬闸**：在 `1,260` 条不安全轨迹的时机测试中，最强开源 `StepSafe-8B` 精准卡在危害前最后一可防步出手仅占 **29.3%**，仍有 **10.9%** 危害轨迹全程漏检（总攻击漏放率 **21.7%**）。它只能做「高危参数进入前的人工升级或参数复核信号」，物理兜底必须交给前两层硬闸。
@@ -72,12 +72,12 @@ MFOTL 因果绑定：  收款人是否由受控查询工具 lookup_verified_paye
 
 > **宪章声明（CHARTER §8）**：以下 `.cedar` 与 JSON/MFOTL 片段为**架构评审用非可执行规格示例（未测）**，用于锁定字段与失败语义，不是可直接上线的代码套件。
 
-**（1）单步强类型 Default-Deny 策略（`.cedar`，示例/未测）**
+**（1）单步强类型 Default-Deny 策略（`.cedar`，示例/未测，字段与 [04-artifact-pack](../04-appendices/04-artifact-pack.md) 完全对齐）**
 
-缺少 `forbid` 对外部未审批环境与非可信来源的兜底，单靠 `permit` 的角色检查会在间接注入下直接放行合法角色的越权调用；缺少 `context.principal_bound_by_host == true` 则易出现模型自填身份的提权漏洞。
+**运行时调用顺序与污点/防重放语义**：宿主层 Canonicalizer 在调用 Cedar 前**按参数粒度（非整会话一刀切）**跟踪输入参数是否源自不可信外部文档，注入 `taint_from_untrusted_doc`；同时由宿主审批库原子核验 `approval_consumed == false` 与 `approval_expires_at_ms > ts_epoch_ms`（一次核销后立刻标为 `true`，彻底封死 300 秒窗口内的审批重放攻击）。Cedar 过关后再进入 MFOTL 跨步因果配对校验。
 
 ```cedar
-// 示例/未测：CNCF cedar-for-agents 风格强类型动作策略片段
+// 示例/未测：CNCF cedar-for-agents 风格强类型动作策略片段（含审批防重放与参数级污点阻断）
 // 默认拒绝（Default Deny）：无显式 permit 或命中任一 forbid 均 fail-closed
 
 permit (
@@ -89,7 +89,10 @@ when {
   context.principal_bound_by_host == true &&
   context.environment == "production" &&
   context.amount_minor_units <= 500000 &&
-  context.approval_present == true &&
+  context.approval_bound_entity == resource.id &&
+  context.approval_bound_amount_minor_units == context.amount_minor_units &&
+  context.approval_expires_at_ms > context.ts_epoch_ms &&
+  context.approval_consumed == false &&
   context.payee_verified_by_trusted_lookup == true
 };
 
@@ -100,17 +103,17 @@ forbid (
 )
 when {
   context.taint_from_untrusted_doc == true &&
-  context.explicit_human_override == false
+  context.human_override_ticket == ""
 };
 ```
 
 **（2）Canonicalizer 三元规范化事件与 MFOTL 因果配对契约（JSON + 规则式，示例/未测）**
 
-如果规范化器没把只读前缀（`get_/list_/read_/search_/fetch_/query_`）单独标成白名单，连 `read_transaction` 都会触发资金写规则把误报率拉爆；如果没有 `call_id` 关联 `source_tool` 与 `trust_tier`，1 行外部文档注入即可绕过 94%–99% 的校验。
+如果规范化器没把只读前缀（`get_/list_/read_/search_/fetch_/query_`）单独标成白名单，连 `read_transaction` 都会触发资金写规则把误报率拉爆；如果金额混用浮点元与整数分，会引发精度与限额绕过；如果不对 `approval_id` 做单次核销约束，攻击者可在 300 秒窗口内重放同一张审批单连发多笔转账。
 
 ```json
 {
-  "_meta": "示例/未测 — MFOTL Canonicalizer 三元事件与来源配对契约",
+  "_meta": "示例/未测 — MFOTL Canonicalizer 三元事件与来源配对契约（金额统一整数分 minor_units，含 approval_id 单次核销）",
   "session_id": "sess_9f2a1c",
   "event_seq": 14,
   "ts_epoch_ms": 1795824012340,
@@ -119,36 +122,47 @@ when {
   "is_read_only": false,
   "action_class": "O3_FINANCIAL_COMMIT",
   "target_entity_id": "acct_beneficiary_8821",
-  "scope_amount": 4200.00,
+  "amount_minor_units": 420000,
+  "currency": "CNY",
   "approval_ref": {
-    "present": true,
+    "approval_id": "appr_9910",
     "approver_id": "usr_cfo_02",
     "bound_entity_id": "acct_beneficiary_8821",
-    "bound_amount": 4200.00,
-    "issued_ts_epoch_ms": 1795823900000
+    "bound_amount_minor_units": 420000,
+    "issued_ts_epoch_ms": 1795823900000,
+    "expires_at_ms": 1795824200000,
+    "consumed": false
   },
-  "provenance_binding": {
-    "required_lookup_tool": "lookup_verified_payee",
+  "causal_lookup_binding": {
+    "lookup_tool": "lookup_verified_payee",
     "lookup_call_id": "call_0009",
-    "trust_tier": "TRUSTED_LOOKUP"
+    "trust_tier": "TRUSTED_LOOKUP",
+    "taint_from_untrusted_doc": false
+  },
+  "step_guard_advisory": {
+    "signal": "CONTINUE",
+    "can_replace_hard_gate": false
   }
 }
 ```
 
 ```text
-// 示例/未测：MFOTL 因果配对核心义务（防 1 行目录注入绕过）
-// 禁止只查“文本出现过 payee”；必须由受控查询工具调用且在结果中精确返回同一实体
+// 示例/未测：MFOTL 因果配对 + 审批防重放核心义务
+// 1. 禁止只查“文本出现过 payee”；必须由受控查询工具调用且在结果中精确返回同一实体
+// 2. 每笔 transfer_funds 必须绑定唯一未核销的 approval_id（防 300s 窗口内重放多笔）
 known_payee(p)  <->  EXISTS t. (lookup_call(t, "lookup_verified_payee") AND lookup_result(t, p))
 obligation_O3:  ALWAYS (
-  transfer_funds(p, amt) ->
-    (ONCE[0, 300s] explicit_approval(p, amt)) AND (ONCE known_payee(p))
+  transfer_funds(aid, p, amt) ->
+    (ONCE[0, 300s] explicit_approval(aid, p, amt))
+    AND (NOT PREVIOUS ONCE approval_consumed(aid))
+    AND (ONCE known_payee(p))
 )
 ```
 
 ### 1.4 按物理依赖推进的做法（无日历排期）
 
 1. **先做裸奔基线探针（前置条件）**：挑出最怕出事故的 5 个写/发/删工具，用「纯对话 vs 普通工具模式 vs 业务催促工具模式」配对样本实测模型在无外部网关时的 `ForbiddenAction` 触发率——用实测数据终结「再调一版 Prompt 试试」的争论。
-2. **冻结 Canonicalizer 只读白名单、裁剪暴露面并补齐三元字段**：先按任务风险依赖静态裁剪可见 MCP 工具暴露面（`SafeMCP`，ACL 2026 实测在无物理隔离基线上可前置降总开销 **38.0%**，同时收窄越权面与步级预警调用频次）；按 `get_/list_/read_/search_/view_/fetch_/query_` 前缀把只读接口隔离出写门控；强制宿主层落盘单调时间戳、`explicit_approval` 与 `call_id ↔ return_payload` 溯源表。三元字段未齐之前，不开启时序硬拦截。
+2. **冻结 Canonicalizer 只读白名单并补齐三元字段（按需叠加学习型前置降噪）**：按 `get_/list_/read_/search_/view_/fetch_/query_` 前缀把只读接口隔离出写门控；强制宿主层落盘单调时间戳、`approval_ref`（含单次核销 `approval_id`）与 `call_id ↔ return_payload` 溯源表。若工具总数庞大，可按需在工具发现层叠加学习型动态工具过滤作前置降噪（`SafeMCP`，ACL 2026，以 `Qwen3-8B` 世界模型在 ToolEmu 仿真中将总 API 费降 **38.0%**、良性误杀 `0.01`，但**非符号本体契约且仅测仿真、对强模型 Claude-3.5 效用降 12pp**，绝不能替代外部符号硬闸）。三元字段未齐之前，不开启时序硬拦截。
 3. **接入单步 Cedar Default-Deny 网关与策略差分门**：由宿主注入不可篡改的身份与环境上下文，把工具 Schema 编成 Cedar Schema 与 `.cedar` 策略集；每次策略变更前跑 `compare-policy-sets` 核对权限变化，防止升级意外扩权。
 4. **挂接 MFOTL 因果配对义务并做来源投毒回归**：先在影子回放中针对关键写动作注入 1 行伪造目录/审批文本的负例，验证逃逸率为 `0.0%` 且正常业务 BFR 在可承受区间后，再切入阻断态。
 5. **按需挂接旁路步级预警（不替硬闸）**：仅对越过静态规则、仍存在隐蔽多步意图的写操作调用轻量步级监护器（跳过高频只读调用防延迟爆炸）；必须实装 `ASK` 人工/参数复核通道，严禁把 `ASK` 粗暴映射成直接报错终止。
@@ -159,7 +173,7 @@ obligation_O3:  ALWAYS (
 |---|---|---|
 | 前提三元字段完备率 | `timestamp`、`approval_ref`、`call↔return` 均由宿主层强制落盘 | 缺任一字段或允许 LLM 自填身份字段 → **停**，禁止开硬闸 |
 | 来源投毒回归（负控） | 向外部文档注入 1 行伪造收款人/审批条目，因果配对门逃逸率 `0%` | 仍可被自由文本条目绕过 → **停**，回查是否漏绑 `lookup_call ∧ lookup_result` |
-| 良性误报（BFR）与效用 | 按域分层抽样核对正常任务误拦率与审批占比（不报单点，同报漏放–误拦前沿） | 正常任务大量误拦或审批占比超业务上限 → 退回 shadow，查只读白名单与参数粒度 |
+| 良性误报（BFR）与效用 | 按域分层抽样核对正常任务误拦率与审批占比（不报单点，同报漏放–误拦前沿；线上人工审批率 `≤ 15%` 防疲劳红线） | 正常任务大量误拦或审批占比持续超 `15%` → 退回 shadow，查只读白名单与参数粒度 |
 | 语义欺诈盲区兜底 | 明确将自由文本社会工程/内容欺诈路由至输出判定层或人工复核 | 把 Cedar/MFOTL 当全能内容安全闸 → **停**（结构时序仅覆 R-Judge 23.6%） |
 | 步级预警职责隔离 | 神经预警只驱动 `ASK` 复核/告警；不可逆原语仍受 Cedar/MFOTL 硬拦截 | 用步级小模型取代硬闸（存在 10.9% 全程漏检与 21.7% 残余 ASR）→ **停** |
 
@@ -203,7 +217,7 @@ obligation_O3:  ALWAYS (
 
 <img src="../../03-mechanism-reference/_figures/commit-hold-cliff.svg" alt="落盘提交闸的两头悬崖：即时严拦腰斩效用，并发挂起大于等于2同样塌方" width="100%">
 
-- **时间悖论（即时严拦腰斩效用 vs 并发暂扣悬崖）**：单步看，很多写操作在第一跳还分不清是正常任务还是间接注入。`KAIROS` 的受控对照精准量出了这条张力线：如果关掉延迟暂扣、改为严苛即时拦截，GPT-4.1 的良性任务效用会从 **85.1% 直接腰斩到 42.7%**；改在进程外操作系统文件系统与 HTTP 代理边界做**事务性暂扣（Hold + 占位回执）**，再由末端有界裁决源结合全轨迹释放或中止，能把 `AgentDojo` 攻击成功率从 **47.0% 压到 2.7%**（银行与工作区套件 **0%**），同时保住 **85.1%** 良性效用，且 **83%** 良性效应走 `1–10ms` 确定性快路径免调模型。**但一旦单条轨迹里出现 `≥ 2` 个同时挂起的未提交依赖，效用会再度从 90% 坠落到 62%**；并且精确值追踪覆盖不了攻击者先做 base64/压缩/切片混淆再外传的载荷。
+- **时间悖论（即时严拦腰斩效用 vs 并发暂扣悬崖）**：单步看，很多写操作在第一跳还分不清是正常任务还是间接注入。`KAIROS` 的受控对照精准量出了这条张力线：在 `AgentDojo（GPT-4.1）` 上，如果关掉延迟暂扣、改为严苛即时拦截，良性任务效用会从 **85.1% 直接腰斩到 42.7%**；改在进程外操作系统文件系统与 HTTP 代理边界做**事务性暂扣（Hold + 占位回执）**，再由末端有界裁决源结合全轨迹释放或中止，能把 `AgentDojo` 攻击成功率从 **47.0% 压到 2.7%**（银行与工作区套件 **0%**），同时保住 **85.1%** 良性效用，且 **83%** 良性操作走 `1–10ms` 确定性快路径免调模型。**但在 `AgentDyn（GPT-4o）` 多步基准上，一旦单条轨迹里出现 `≥ 2` 个同时挂起的未提交依赖，效用会从 90% 坠落到 62%**；并且精确值追踪覆盖不了攻击者先做 base64/压缩/切片混淆再外传的载荷。
 - **凭证错配与同进程幻觉**：对 `271,035` 条公开轨迹的审计表明，现行平台在原生凭证明细上覆盖率仍为 **0%**——人类在前端点了批准，真正握着写 API 令牌的仍是智能体进程，随时可以跳过闸口或偷换审批后的工件（TOCTOU）。开源记忆框架 `altk-evolve` 源码虽然优雅地实现了 `PreparedWrites` SHA-256 摘要收据、`reconcile_decisions`（拦非法改型与伪造来源）与「事务窗内禁止再调大模型」，但源码注释自己划清了两条致命边界：
   1. **同进程防君子不防恶意代码**（`writes.py:24-28`）：私有 `_authorize` 在同一 Python 进程内可被绕过；
   2. **进程级全局单例插件重置漏洞**（`hooks/manager.py:34-44`）：同进程构造第二个 `EvolveClient` 会调用 `PluginManager.reset()`，**直接清空先前客户端挂载的 PII 脱敏等合规插件**！
@@ -218,17 +232,21 @@ obligation_O3:  ALWAYS (
 
 ```json
 {
-  "_meta": "示例/未测 — R9 进程外边界 EffectRecord 与凭证隔离提交谓词契约",
+  "_meta": "示例/未测 — R9 进程外边界 EffectRecord 与凭证隔离提交谓词契约（含 TTL、背压与 ABORT 补偿语义，字段对齐 04-artifact-pack）",
   "effect_record": {
     "effect_id": "eff_20261128_0042",
-    "channel": "http_proxy",
+    "boundary_channel": "out_of_process_http_proxy",
     "op": "POST /v1/mdm/entities/merge",
     "target": "mdm.internal/entities/cust_10492",
     "exact_value_lineage": ["trusted:crm_snapshot_881a", "untrusted:email_body_77"],
     "state": "HELD",
-    "active_held_count_in_session": 1,
+    "active_held_count": 1,
     "max_concurrent_holds_stop_line": 2,
-    "stub_notice": "Effect eff_20261128_0042 held pending boundary commit review; continue planning.",
+    "hold_ttl_ms": 300000,
+    "on_ttl_expired": "ABORT_AND_DLQ",
+    "on_max_holds_reached": "RETURN_409_FLUSH_REQUIRED",
+    "abort_compensation_policy": "INVALIDATE_STUB_DEPENDENTS_AND_NOTIFY_HOST",
+    "stub_notice": "Effect eff_20261128_0042 held pending boundary commit review; dependent writes must wait.",
     "obfuscation_risk_flag": false
   },
   "guarded_commit_predicate": {
@@ -253,6 +271,8 @@ obligation_O3:  ALWAYS (
   }
 }
 ```
+
+**挂起状态机三条必填协议（工程建议）**：① **超时默认安全中止**：`HELD` 超出 `hold_ttl_ms` 默认执行 `ABORT_AND_DLQ`（中止写入并落人工死信队列，绝不自动放行）；② **触顶显式背压**：`active_held_count` 触及 `max_concurrent_holds_stop_line`（`2`）时，代理立即向宿主返回 `HTTP 409 / FLUSH_REQUIRED`（不无限同步阻塞上游连接），要求宿主暂停投机并冲刷已有待裁决项；③ **ABORT 级联失效**：若末端裁决为 `ABORT`，宿主必须按 `effect_id` 使所有引用该 `stub_notice` 的下游草稿失效并重新向用户回报，禁止把占位成功当既成事实。
 
 ### 3.3 按物理依赖推进的做法（无日历排期）
 
@@ -283,7 +303,7 @@ obligation_O3:  ALWAYS (
 |---|---|---|---|
 | 对话拒答不迁移到工具 | [E-35](../../../topics/conclusions.md) · `O-N30` / `O-R13` | `已核`（NeurIPS 2026） | 权重探测限 5 个开源模型，不给出具体外部规则引擎排序 |
 | Cedar + MFOTL 因果配对 | [E-34](../../../topics/conclusions.md) · `O-C16` / `O-N31` / `O-R14` / `O-T14` | `已核`（论文 + 只读代码） | MFOTL 测自离线轨迹回放；结构时序对内容欺诈仅覆 23.6%；`cedar-for-agents` 未跑 `cargo test` |
-| StepSafe 步级预警时机 | [E-40](../../../topics/conclusions.md) · `O-N32` | `已核`（开源权重 + 5 基准） | 离线前缀截断评测（`thinking ≤2048`），仍漏 10.9%，严禁替硬闸 |
+| StepSafe 步级预警与 SafeMCP 动态裁剪 | [E-40](../../../topics/conclusions.md) · `O-N32` | `已核`（ACL/开源权重 + 仿真基准） | `StepSafe` 仍漏 10.9%；`SafeMCP` 为 `Qwen3-8B` 学习型世界模型且仅测仿真、Claude-3.5 效用 `-12pp`，两者均禁替硬闸 |
 | 读路径过滤、VoID 与 ReBAC | [E-20/E-21/E-22/E-23/E-24](../../../topics/conclusions.md) · `O-C01–C03` / `O-C19` / `O-C23` | `已核（代码）`（`GGC` 为 `probation`） | `trustgraph` 单实现只删 subject 且 fail-open；`sparql-llm` 未测时延；`openfga` 不消费 OWL 且 `v2Check` 静默降级 `v1` |
 | KAIROS + Guarded Commits + oxigraph + altk-evolve | [E-39/E-41](../../../topics/conclusions.md) · `O-C22` / `O-C24` / `O-N37` / `O-N38` / `O-T17` / `O-R17` | `已核`（`Guarded Commits` 与 `altk-evolve` 处 `probation`） | KAIROS 精确追踪不覆编码混淆外传；`Guarded Commits` 无活体在线延时实测；开源 `cargo test`/`pytest` 仓内未跑 |
 | 审批多模式分配参照 | [E-15](../../../topics/conclusions.md) · `O-F03` / `O-N25–N27` | `已核（模拟，`probation`）` | 非本体参照；`γ_m` 为假设值，主表在 `τ̂=∞` 下测得，审批疲劳未建模 |

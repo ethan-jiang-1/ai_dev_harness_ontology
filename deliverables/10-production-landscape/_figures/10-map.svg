@@ -85,11 +85,11 @@
     <text x="762" y="127" font-size="13" font-weight="700" fill="#78350f">钱花在哪</text>
     <g font-size="11.5" fill="#1e293b">
       <text x="734" y="172">平台 ≈ £2.0M/年</text>
-      <text x="734" y="196">建设 ¥49–276 万</text>
+      <text x="734" y="196">企业建设 ¥49–190 万</text>
       <text x="734" y="220">维护 ¥178.8 万/年*</text>
       <text x="734" y="244">运行 $37–175/月</text>
       <text x="734" y="268">农商行：&lt;50万 / 36人月</text>
-      <text x="734" y="292" font-size="10" fill="#92400e">*超窗背景；有价无配对账</text>
+      <text x="734" y="292" font-size="9.5" fill="#92400e">*超窗；文博276万单列</text>
     </g>
     <rect x="734" y="326" width="168" height="26" rx="13" fill="#f1f5f9" stroke="#e2e8f0"/>
     <text x="818" y="343" font-size="9.5" fill="#475569" text-anchor="middle">五类价 + 两条客户投入</text>

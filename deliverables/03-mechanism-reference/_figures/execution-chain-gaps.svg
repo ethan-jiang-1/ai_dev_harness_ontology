@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="630" viewBox="0 0 1180 630" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="670" viewBox="0 0 1180 670" role="img" aria-labelledby="title desc">
   <title id="title">五层执行链断裂图：为什么「装了引擎」不等于「会拦」更不等于「有写授权」</title>
-  <desc id="desc">五列执行链矩阵（求值、决策、执行、授权、审计），逐行映射十二个经固定commit只读源码核验的代表项目，用绿色实点表示已实装、橙色半实点表示存在源码暗坑或半截实现、灰色空点表示缺失，并在最右栏注明每个项目的精确断裂点。</desc>
+  <desc id="desc">五列执行链矩阵（求值、决策、执行、授权、审计），逐行映射十二个经pin commit只读源码核验的代表开源项目及底部单独区分的一条论文机制参照（KAIROS），以绿实心圆、橙半实心圆与灰空心圆清晰标出各层实现情况与源码断裂点。</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -10,119 +10,135 @@
     <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
     </filter>
+    <!-- Reusable true half-filled circle glyph centered at (0,0), r=7 -->
+    <g id="dot-full">
+      <circle cx="0" cy="0" r="7" fill="#059669"/>
+    </g>
+    <g id="dot-half">
+      <circle cx="0" cy="0" r="7" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+      <path d="M 0 -7 A 7 7 0 0 0 0 7 Z" fill="#f59e0b"/>
+    </g>
+    <g id="dot-empty">
+      <circle cx="0" cy="0" r="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
+    </g>
   </defs>
 
-  <rect width="1180" height="630" fill="url(#bg)"/>
+  <rect width="1180" height="670" fill="url(#bg)"/>
 
   <!-- Header -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
     <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">五层执行链断裂图：装了引擎 ≠ 会拦 ≠ 有写授权</text>
-    <text x="36" y="64" font-size="13" fill="#475569">十二项活跃开源与代表机制逐层剖面（pin commit 只读核对）：几乎没有单个开源库走通全部五层，选型必须看它断在哪一层。</text>
+    <text x="36" y="64" font-size="13" fill="#475569">十二项 pin commit 开源逐行审计 + 一项论文机制参照（底行虚线单列）：几乎没有单库走通全五层，选型须看清它断在哪。</text>
 
     <!-- Legend -->
     <rect x="36" y="78" width="1108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-    <circle cx="62" cy="95" r="7" fill="#059669"/>
-    <text x="76" y="99" font-size="12" font-weight="700" fill="#065f46">● 源码已实装该层</text>
-    <circle cx="242" cy="95" r="7" fill="#f59e0b"/>
-    <text x="256" y="99" font-size="12" font-weight="700" fill="#92400e">◐ 半截实现 / 存在源码级暗坑（须外包防线）</text>
-    <circle cx="576" cy="95" r="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
-    <text x="590" y="99" font-size="12" fill="#475569">○ 不包含该层职责</text>
+    <use href="#dot-full" x="62" y="95"/>
+    <text x="78" y="99" font-size="12" font-weight="700" fill="#065f46">源码已实装该层</text>
+    <use href="#dot-half" x="230" y="95"/>
+    <text x="246" y="99" font-size="12" font-weight="700" fill="#92400e">半截实现 / 仅局部日志 / 存在源码暗坑</text>
+    <use href="#dot-empty" x="530" y="95"/>
+    <text x="546" y="99" font-size="12" fill="#475569">不包含该层职责</text>
   </g>
 
   <!-- Table Container -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <rect x="36" y="124" width="1108" height="440" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#sh)"/>
+    <rect x="36" y="124" width="1108" height="476" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#sh)"/>
 
     <!-- Column headers -->
     <rect x="36" y="124" width="1108" height="40" rx="10" fill="#1e293b"/>
     <rect x="36" y="150" width="1108" height="14" fill="#1e293b"/>
     <text x="54" y="149" font-size="12.5" font-weight="700" fill="#ffffff">代表开源 / 机制（位置）</text>
     <g font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">
-      <text x="310" y="149">1. 求值</text>
-      <text x="405" y="149">2. 决策</text>
+      <text x="316" y="149">1. 求值</text>
+      <text x="408" y="149">2. 决策</text>
       <text x="500" y="149">3. 执行</text>
-      <text x="595" y="149">4. 授权</text>
-      <text x="690" y="149">5. 审计</text>
+      <text x="592" y="149">4. 授权</text>
+      <text x="684" y="149">5. 审计</text>
     </g>
-    <text x="752" y="149" font-size="12.5" font-weight="700" fill="#ffffff">这一行到底断在哪？（源码核实要点）</text>
+    <text x="742" y="149" font-size="12.5" font-weight="700" fill="#ffffff">这一行到底断在哪？（源码核实要点）</text>
 
-    <!-- Rows (12 rows x 33px = 396px, y=164..560) -->
     <!-- Row 1: ontop -->
     <rect x="37" y="164" width="1106" height="33" fill="#ffffff"/>
     <text x="54" y="185" font-size="11.5" font-weight="700" fill="#0f172a">ontop（supply · engine）</text>
-    <circle cx="310" cy="180" r="7" fill="#059669"/><circle cx="405" cy="180" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="500" cy="180" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="595" cy="180" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="690" cy="180" r="7" fill="#e2e8f0" stroke="#94a3b8"/>
-    <text x="752" y="185" font-size="11" fill="#334155">只做到 SQL 重写求值；纯只读数据访问层，不拦也不写</text>
+    <use href="#dot-full" x="316" y="180"/><use href="#dot-empty" x="408" y="180"/><use href="#dot-empty" x="500" y="180"/><use href="#dot-empty" x="592" y="180"/><use href="#dot-empty" x="684" y="180"/>
+    <text x="742" y="185" font-size="11" fill="#334155">只做到 SQL 重写求值；纯只读数据访问层，不拦也不写</text>
 
     <!-- Row 2: pySHACL -->
     <rect x="37" y="197" width="1106" height="33" fill="#f8fafc"/>
     <text x="54" y="218" font-size="11.5" font-weight="700" fill="#0f172a">pySHACL（checker · engine）</text>
-    <circle cx="310" cy="213" r="7" fill="#f59e0b"/><circle cx="405" cy="213" r="7" fill="#f59e0b"/><circle cx="500" cy="213" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="595" cy="213" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="690" cy="213" r="7" fill="#059669"/>
-    <text x="752" y="218" font-size="11" fill="#b91c1c">目标为空默过（conforms=True）；默认关推理，不含执行</text>
+    <use href="#dot-half" x="316" y="213"/><use href="#dot-half" x="408" y="213"/><use href="#dot-empty" x="500" y="213"/><use href="#dot-empty" x="592" y="213"/><use href="#dot-half" x="684" y="213"/>
+    <text x="742" y="218" font-size="11" fill="#b91c1c">目标为空默过（conforms=True）；仅返校验报告，不含执行</text>
 
     <!-- Row 3: TopQuadrant -->
     <rect x="37" y="230" width="1106" height="33" fill="#ffffff"/>
     <text x="54" y="251" font-size="11.5" font-weight="700" fill="#0f172a">TopQuadrant/shacl（checker）</text>
-    <circle cx="310" cy="246" r="7" fill="#f59e0b"/><circle cx="405" cy="246" r="7" fill="#f59e0b"/><circle cx="500" cy="246" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="595" cy="246" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="690" cy="246" r="7" fill="#059669"/>
-    <text x="752" y="251" font-size="11" fill="#b91c1c">空靶跳过 + DASH.FailureResult 不翻 conforms，崩溃报合规</text>
+    <use href="#dot-half" x="316" y="246"/><use href="#dot-half" x="408" y="246"/><use href="#dot-empty" x="500" y="246"/><use href="#dot-empty" x="592" y="246"/><use href="#dot-half" x="684" y="246"/>
+    <text x="742" y="251" font-size="11" fill="#b91c1c">空靶跳过 + DASH.FailureResult 不翻 conforms，崩溃报合规</text>
 
     <!-- Row 4: open-ontologies -->
     <rect x="37" y="263" width="1106" height="33" fill="#f8fafc"/>
     <text x="54" y="284" font-size="11.5" font-weight="700" fill="#0f172a">open-ontologies（CI 门）</text>
-    <circle cx="310" cy="279" r="7" fill="#059669"/><circle cx="405" cy="279" r="7" fill="#f59e0b"/><circle cx="500" cy="279" r="7" fill="#f59e0b"/><circle cx="595" cy="279" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="690" cy="279" r="7" fill="#059669"/>
-    <text x="752" y="284" font-size="11" fill="#92400e">JSON 有三态，但外壳把未判定折叠成 exit 2；仅 CI 非单写授权</text>
+    <use href="#dot-full" x="316" y="279"/><use href="#dot-half" x="408" y="279"/><use href="#dot-half" x="500" y="279"/><use href="#dot-empty" x="592" y="279"/><use href="#dot-full" x="684" y="279"/>
+    <text x="742" y="284" font-size="11" fill="#92400e">JSON 有三态，但外壳把未判定折叠成 exit 2；仅 CI 非单写授权</text>
 
     <!-- Row 5: sparql-llm -->
     <rect x="37" y="296" width="1106" height="33" fill="#ffffff"/>
     <text x="54" y="317" font-size="11.5" font-weight="700" fill="#0f172a">sparql-llm（read-path）</text>
-    <circle cx="310" cy="312" r="7" fill="#059669"/><circle cx="405" cy="312" r="7" fill="#059669"/><circle cx="500" cy="312" r="7" fill="#f59e0b"/><circle cx="595" cy="312" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="690" cy="312" r="7" fill="#e2e8f0" stroke="#94a3b8"/>
-    <text x="752" y="317" font-size="11" fill="#334155">VoID 拦幻觉前缀/谓词；不查语义方向写反，不含权限控制</text>
+    <use href="#dot-full" x="316" y="312"/><use href="#dot-full" x="408" y="312"/><use href="#dot-half" x="500" y="312"/><use href="#dot-empty" x="592" y="312"/><use href="#dot-empty" x="684" y="312"/>
+    <text x="742" y="317" font-size="11" fill="#334155">VoID 拦幻觉前缀/谓词；不查语义方向写反，不含权限控制</text>
 
     <!-- Row 6: trustgraph -->
     <rect x="37" y="329" width="1106" height="33" fill="#f8fafc"/>
     <text x="54" y="350" font-size="11.5" font-weight="700" fill="#0f172a">trustgraph（read-path）</text>
-    <circle cx="310" cy="345" r="7" fill="#f59e0b"/><circle cx="405" cy="345" r="7" fill="#f59e0b"/><circle cx="500" cy="345" r="7" fill="#f59e0b"/><circle cx="595" cy="345" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="690" cy="345" r="7" fill="#e2e8f0" stroke="#94a3b8"/>
-    <text x="752" y="350" font-size="11" fill="#b91c1c">只删主语侧（宾语照泄）+ 异常 fail-open + 60s 无版本缓存</text>
+    <use href="#dot-half" x="316" y="345"/><use href="#dot-half" x="408" y="345"/><use href="#dot-half" x="500" y="345"/><use href="#dot-empty" x="592" y="345"/><use href="#dot-empty" x="684" y="345"/>
+    <text x="742" y="350" font-size="11" fill="#b91c1c">只删主语侧（宾语照泄）+ 异常 fail-open + 60s 无版本缓存</text>
 
     <!-- Row 7: cognee -->
     <rect x="37" y="362" width="1106" height="33" fill="#ffffff"/>
     <text x="54" y="383" font-size="11.5" font-weight="700" fill="#0f172a">cognee strict（memory）</text>
-    <circle cx="310" cy="378" r="7" fill="#f59e0b"/><circle cx="405" cy="378" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="500" cy="378" r="7" fill="#f59e0b"/><circle cx="595" cy="378" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="690" cy="378" r="7" fill="#e2e8f0" stroke="#94a3b8"/>
-    <text x="752" y="383" font-size="11" fill="#b91c1c">strict 只滤实体词表，不验关系边/公理、不拦原文进向量库</text>
+    <use href="#dot-half" x="316" y="378"/><use href="#dot-empty" x="408" y="378"/><use href="#dot-half" x="500" y="378"/><use href="#dot-empty" x="592" y="378"/><use href="#dot-empty" x="684" y="378"/>
+    <text x="742" y="383" font-size="11" fill="#b91c1c">strict 只滤实体词表，不验关系边/公理、不拦原文进向量库</text>
 
     <!-- Row 8: openfga -->
     <rect x="37" y="395" width="1106" height="33" fill="#f8fafc"/>
     <text x="54" y="416" font-size="11.5" font-weight="700" fill="#0f172a">openfga（policy ReBAC）</text>
-    <circle cx="310" cy="411" r="7" fill="#059669"/><circle cx="405" cy="411" r="7" fill="#f59e0b"/><circle cx="500" cy="411" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="595" cy="411" r="7" fill="#f59e0b"/><circle cx="690" cy="411" r="7" fill="#059669"/>
-    <text x="752" y="416" font-size="11" fill="#92400e">不消费 OWL/SHACL；v2Check 遇错静默退回 v1Check 执行</text>
+    <use href="#dot-full" x="316" y="411"/><use href="#dot-half" x="408" y="411"/><use href="#dot-empty" x="500" y="411"/><use href="#dot-half" x="592" y="411"/><use href="#dot-half" x="684" y="411"/>
+    <text x="742" y="416" font-size="11" fill="#92400e">不消费 OWL/SHACL；v2Check 遇错静默退回 v1Check 执行</text>
 
     <!-- Row 9: cedar-for-agents -->
     <rect x="37" y="428" width="1106" height="33" fill="#ffffff"/>
     <text x="54" y="449" font-size="11.5" font-weight="700" fill="#0f172a">cedar-for-agents（action）</text>
-    <circle cx="310" cy="444" r="7" fill="#059669"/><circle cx="405" cy="444" r="7" fill="#059669"/><circle cx="500" cy="444" r="7" fill="#059669"/><circle cx="595" cy="444" r="7" fill="#f59e0b"/><circle cx="690" cy="444" r="7" fill="#059669"/>
-    <text x="752" y="449" font-size="11" fill="#065f46">单步默认拒绝已实装；不管跨步污点，须串联 MFOTL 因果监控</text>
+    <use href="#dot-full" x="316" y="444"/><use href="#dot-full" x="408" y="444"/><use href="#dot-full" x="500" y="444"/><use href="#dot-half" x="592" y="444"/><use href="#dot-half" x="684" y="444"/>
+    <text x="742" y="449" font-size="11" fill="#065f46">单步默认拒绝实装；仅打单步决策日志，跨步污点须串 MFOTL</text>
 
     <!-- Row 10: oxigraph -->
     <rect x="37" y="461" width="1106" height="33" fill="#f8fafc"/>
     <text x="54" y="482" font-size="11.5" font-weight="700" fill="#0f172a">oxigraph（storage ACID）</text>
-    <circle cx="310" cy="477" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="405" cy="477" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="500" cy="477" r="7" fill="#059669"/><circle cx="595" cy="477" r="7" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="690" cy="477" r="7" fill="#059669"/>
-    <text x="752" y="482" font-size="11" fill="#334155">只保底层单写者 ACID 与无锁读快照，不含业务授权或推理</text>
+    <use href="#dot-empty" x="316" y="477"/><use href="#dot-empty" x="408" y="477"/><use href="#dot-full" x="500" y="477"/><use href="#dot-empty" x="592" y="477"/><use href="#dot-empty" x="684" y="477"/>
+    <text x="742" y="482" font-size="11" fill="#334155">只保底层单写者 ACID 与无锁读快照，不含业务授权或审计</text>
 
-    <!-- Row 11: altk-evolve -->
+    <!-- Row 11: altk-evolve (probation) -->
     <rect x="37" y="494" width="1106" height="33" fill="#ffffff"/>
-    <text x="54" y="515" font-size="11.5" font-weight="700" fill="#0f172a">altk-evolve（commit 收据）</text>
-    <circle cx="310" cy="510" r="7" fill="#059669"/><circle cx="405" cy="510" r="7" fill="#059669"/><circle cx="500" cy="510" r="7" fill="#f59e0b"/><circle cx="595" cy="510" r="7" fill="#f59e0b"/><circle cx="690" cy="510" r="7" fill="#059669"/>
-    <text x="752" y="515" font-size="11" fill="#b91c1c">有 SHA-256 收据与和解；但 _authorize 同进程可绕 + 全局 reset</text>
+    <text x="54" y="515" font-size="11.2" font-weight="700" fill="#0f172a">altk-evolve（commit · probation）</text>
+    <use href="#dot-full" x="316" y="510"/><use href="#dot-full" x="408" y="510"/><use href="#dot-half" x="500" y="510"/><use href="#dot-half" x="592" y="510"/><use href="#dot-full" x="684" y="510"/>
+    <text x="742" y="515" font-size="11" fill="#b91c1c">有 SHA-256 收据与和解；但 _authorize 同进程可绕 + 全局 reset</text>
 
-    <!-- Row 12: KAIROS + AgentDebugX -->
-    <rect x="37" y="527" width="1106" height="36" fill="#ecfdf5"/>
-    <text x="54" y="549" font-size="11.5" font-weight="700" fill="#065f46">KAIROS + AgentDebugX 组合</text>
-    <circle cx="310" cy="544" r="7" fill="#059669"/><circle cx="405" cy="544" r="7" fill="#059669"/><circle cx="500" cy="544" r="7" fill="#059669"/><circle cx="595" cy="544" r="7" fill="#f59e0b"/><circle cx="690" cy="544" r="7" fill="#059669"/>
-    <text x="752" y="549" font-size="11" font-weight="700" fill="#065f46">最接近全链闭环：OS/代理隔离写闸 + 19 类离线归因（守 hold&lt;2）</text>
+    <!-- Row 12: AgentDebugX (offline attribution OSS) -->
+    <rect x="37" y="527" width="1106" height="33" fill="#f8fafc"/>
+    <text x="54" y="548" font-size="11.5" font-weight="700" fill="#0f172a">AgentDebugX（离线归因 · OSS）</text>
+    <use href="#dot-full" x="316" y="543"/><use href="#dot-half" x="408" y="543"/><use href="#dot-empty" x="500" y="543"/><use href="#dot-empty" x="592" y="543"/><use href="#dot-full" x="684" y="543"/>
+    <text x="742" y="548" font-size="11" fill="#334155">仅事后做 &gt;40 步静默失败 19 类归因；不在线拦截也不授权</text>
+
+    <!-- Row 13: KAIROS (Paper Mechanism Reference, separated visually!) -->
+    <rect x="44" y="563" width="1092" height="32" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="54" y="583" font-size="11.2" font-weight="700" fill="#065f46">KAIROS [论文参照 · 非仓内 OSS]</text>
+    <use href="#dot-full" x="316" y="579"/><use href="#dot-full" x="408" y="579"/><use href="#dot-full" x="500" y="579"/><use href="#dot-half" x="592" y="579"/><use href="#dot-full" x="684" y="579"/>
+    <text x="742" y="583" font-size="11" font-weight="700" fill="#065f46">E-39 论文机制：OS/代理隔离延迟暂扣（须守 hold&lt;2 · 盲混淆）</text>
   </g>
 
   <!-- Bottom Banner -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <rect x="36" y="576" width="1108" height="40" rx="8" fill="#0f172a"/>
-    <text x="58" y="600" font-size="12.5" font-weight="700" fill="#f8fafc">选型黄金三问：机器算出了什么（求值）？遇空/异常怎么判（决策）？凭据有没有物理离进程（执行与授权）？</text>
+    <rect x="36" y="614" width="1108" height="40" rx="8" fill="#0f172a"/>
+    <text x="58" y="638" font-size="12.5" font-weight="700" fill="#f8fafc">选型黄金三问：机器算出了什么（求值）？遇空/异常怎么判（决策）？凭据有没有物理离进程（执行与授权）？</text>
   </g>
 </svg>

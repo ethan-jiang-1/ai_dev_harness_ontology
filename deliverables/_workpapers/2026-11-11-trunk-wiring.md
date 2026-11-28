@@ -43,7 +43,7 @@ scope: 核心计划第 7 步（01→02→03→04 定义段接规范主干）
 | [02 R10/R11](../02-engineering-playbook/02-recipes/06-offline-obda-r10-r11.md) | 顶部加词源 | SHACL/SHACL-AF、OWL 2 Profiles 有 N；效应回 E-20 |
 | [02 接口附录](../02-engineering-playbook/04-appendices/01-interfaces.md) | 加数据契约词源 | 数据契约 `N: ODCS v3.1.0`；字段名是 `local` 工程配方 |
 | [03 README](../03-mechanism-reference/README.md) | 顶部加词源 | 六位置/接缝/强度/覆盖率/形态 `local` |
-| [03 术语 §0](../03-mechanism-reference/05-reference/02-glossary.md#term-sources) | 新增 13 行来源表 | 含 OMG Commons、XACML、SHACL-AF |
+| [03 术语 §0](../03-mechanism-reference/05-reference/01-glossary.md#term-sources) | 新增 13 行来源表 | 含 OMG Commons、XACML、SHACL-AF |
 | [03 checker](../03-mechanism-reference/02-positions/04-checker.md) | 顶部加词源 | SHACL/SHACL-AF 有 N；checker/catch/FA/接地 `local`；E-02 仍 withdrawn |
 | [03 action](../03-mechanism-reference/02-positions/05-action.md) | 顶部加词源 | ODRL/XACML 只到表达/架构；可逆性、min φ、τ `local`；E-04/13/16 仍 withdrawn |
 | [03 commit](../03-mechanism-reference/02-positions/06-commit.md) | 顶部加词源 | XACML/ODRL 只到判定架构；commit gate/三段式 `local`（概念架构） |

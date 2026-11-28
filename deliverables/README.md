@@ -38,8 +38,7 @@ updated: 2026-11-28
 |---|---|---|---|---|
 | [01-capability-status](./01-capability-status/README.md) | 哪些能落地、哪些能试点、哪些只能设计；距离多远 | 判断 + 能力矩阵（A=3/B=8/C=1/非本体=1/gap=1） | draft | E-01–E-41、C-01–C-04 |
 | [02-engineering-playbook](./02-engineering-playbook/README.md) | 选位置/形态、R0 准入 + 12 条配方（R1–R12）、契约包、运维与停线 | 步骤 + 接口 + 验收（A=3/B=8/C=0/gap=1，不含 R0） | draft | E-01–E-41 + 各派 mechanism |
-| [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 七张位置卡 + 三张横切页 + 证据台账 | draft | E-01–E-41 + [topics/README](../topics/README.md) |
-| └ [附录：约束强度谱](03-mechanism-reference/05-reference/01-constraint-spectrum.md) | 03 的长版论证（约 0.97 万字）；位置细节以位置卡为准 | Markdown 长文 | draft | E-01–E-05、E-12–E-17、E-20、C-03 |
+| [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 七张位置卡 + 三张横切页 + 证据台账（旧长版已迁入 `meta/archive/2026-11/`） | draft | E-01–E-41 + [topics/README](../topics/README.md) |
 | [10-production-landscape](./10-production-landscape/README.md) | 业界真实落地现状、成本收益、靠谱与否有无证据 | 实证现状（**8 条 A 类 admitted/probation 生产证据 + 15+ 条 C/signal 线索；五类价 + 两条客户自述投入；五平台外部采用、失败率、TCO 配对仍缺**） | draft | 真实生产/业界证据（CHARTER §4.4）+ Google OKF 格式卡 |
 
 > **实证与合成分界**：10 只收真实生产证据（CHARTER §4），缺证据标 gap；合成示例已退役（ADR 0015），仓库内不再有「照着建一遍」的样例。`_workpapers/` 是[工作底稿](./_workpapers/README.md)，推进计划在 [meta/plans/](../meta/plans/README.md)。定位详见 [meta/deliverable-scope](../meta/deliverables/scope.md)。
@@ -99,7 +98,7 @@ updated: 2026-11-28
 | 条目主体 | `01-chapters/04-capabilities.md` | `02-recipes/`（`01..07`） | `02-positions/`（`01..07`） |
 | 运维/横切支撑 | — | `03-operations/`（`01..05`） | `03-across-positions/`（`01..03`） |
 | 证据/工作底稿 | `03-data/` | `04-appendices/02-traceability.md` | `04-evidence/`（`01..03`） |
-| 附录与查阅 | `02-reference/`（`01..04`） | `04-appendices/`（`01..06`） | `05-reference/`（`01..06`） |
+| 附录与查阅 | `02-reference/`（`01..04`） | `04-appendices/`（`01..06`） | `05-reference/`（`01..05`） |
 
 **10 的契约**：`01-chapters/` 连续 11 章（`01..11`）+ 本份 `_figures/`，不设主体/支撑子目录——它是一条线性实证问题链。
 
@@ -119,7 +118,7 @@ updated: 2026-11-28
 - 新判断先回 `topics/` 的 claims/E，再改交付物；交付物不新增判断。结构性修改后跑 `python3 meta/tools/check_repo.py`。
 - 01：A/B/C/D 是交付层排序，不是 E；`03-data/` 与 `_workpapers/` 是工作底稿，不构成稳定判断。
 - 02：先改 `02-recipes/`，再回 README 与 `04-approach.md` 索引；02 不新增 E。
-- 03：canonical 在 `02-positions/` 与 `03-across-positions/`；`05-reference/01-constraint-spectrum.md` 是长版论证；`H`/`D` 必须始终带标记。
+- 03：canonical 在 `02-positions/` 与 `03-across-positions/`；旧长版约束强度谱已归档至 `meta/archive/2026-11/03-constraint-spectrum-legacy.md`；`H`/`D` 必须始终带标记。
 - 10：只收 admitted 生产证据（CHARTER §4）；C/signal 只进 `01-chapters/11-sources.md` 与案例台账的「线索」列，不撑结论。
 
 **规则**：README 只做索引；全层级目录与文件实行零跳号 `01..N` 连续编号（见 [ADR 0017](../adr/0017-deliverable-structural-slimming.md)）。图件按归属存放在共享 [`_figures/`](./_figures/README.md) 或各份交付物自己的 `_figures/` 下，统一用 SVG；鼓励在 `START.md` 与各份核心正文/配方/位置卡直接嵌入高可读性机制图与数据对照图（禁止孤儿图、禁文字溢出，由 `check_repo.py` Check 11 守门）。
@@ -140,7 +139,7 @@ updated: 2026-11-28
 - 第四章缺一手失败复盘、第六章缺按机制分派的度量方案、第七章是案例不是对照；按仓库规则，写不动的地方是研究没做完，不应在交付物里绕过去。
 - 主线「价值不在知道更多，而在让不该发生的事不发生」接近 P1a，但 E-01 的 ontology 是 `not measured`、原 E-04 已撤回（其结构贡献本就未隔离）；附录已把它收窄为「强端不是更好，是更窄」。
 
-唯一保留的是**论证资产**：原第三章成为 [03 的长版附录](03-mechanism-reference/05-reference/01-constraint-spectrum.md)。原大纲与规划已删除，git 历史保留；不再有第四个 `handbook/` 目录。
+原第三章曾短暂保留为长版附录，现已随 03 位置卡全面升级迁入 [历史归档](../meta/archive/2026-11/03-constraint-spectrum-legacy.md)。原大纲与规划已删除，git 历史保留；不再有第四个 `handbook/` 目录。
 
 ## 质量评估（维护者用）
 

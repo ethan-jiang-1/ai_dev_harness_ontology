@@ -2,217 +2,144 @@
 status: draft
 updated: 2026-11-28
 parent: ../README.md
-basis: E-20/E-38；execution-forms 代码核对；semantica / open-ontologies / ontop / pySHACL digest
+basis: E-20/E-38；execution-forms 代码核对
 ---
 
 # R10–R11 · 离线校验与 OBDA：不在实时控制回路里的成熟执行（A 可先落地）
 
-> 这两条配方均位于实时控制回路之外，属于少数可先落地的成熟能力：离线校验管数据与规则入库质检，OBDA 管关系库查询重写，两者均不替代在线动作与提交闸门。
+> 这两条配方都运行在实时代理回路之外，是少数可先落地的成熟工程能力：离线校验守住数据与规则入库质检，OBDA 负责关系库查询重写，两者**均不承担在线阻断或写授权**。完整源码对比见文末深入区。
 
-## 0. 先选哪一条
+## 0. 先看两个最容易搞混的现场（15 秒分清界限）
+
+```text
+[示意 · 为什么离线质检和查询重写都不能当成在线安全闸？]
+现场 A（CI 假绿灯）：构建流水线跑完 SHACL 校验返回 exit 0，大家以为数据全合规 →
+        翻开报告才发现 targetClass 拼错命中 0 个节点，或者外层脚本把「未检查完」吞成了通过！
+现场 B（OBDA 误当写闸）：团队用 ontop 把 SPARQL 重写成 SQL 查出报表，就宣称「本体已上线护航」 →
+        它只把本体公理编译进只读 SELECT 查询，既不验 Agent 回答对不对，也管不住任何 UPDATE/DELETE！
+```
+
+### 按问题选哪一条
 
 | 你的问题 | 选 | 不要选 |
 |---|---|---|
-| 数据入库/发布前要查 SHACL，CI 要有通过/违反/没检查完 | R10 | R5 的 in-loop checker |
-| 本体 + 关系库 + 映射，想用 SPARQL 查关系库 | R11 | R10 的 shapes 校验 |
-| 需要「本体一变，查询结果就变」 | R11 | R10 只校验数据 |
-| 需要「为什么允许写」 | 都不行 | 走 R9（进程外延迟提交与收据和解） |
+| 数据入库、发布或 CI 合入前要查结构约束，且必须分清「通过 / 违反 / 未判定」 | **离线/CI SHACL（R10）** | 在线输出校验（R5） |
+| 已有 OWL 2 QL 本体、稳定关系库与 R2RML 映射，想让 SPARQL 实时重写成 SQL | **OBDA 查询重写（R11）** | R10 只验数据不查库 |
+| 需要拦截 Agent 越权写盘或主数据合并 | **两者都不行** | 走 R6 动作闸 + R9 进程外提交闸 |
 
 ---
 
-## R10 · 离线/CI SHACL：把「没检查完」做成第三态
+<a id="r10--离线ci-shacl把没检查完做成第三态"></a>
+## 一、R10 · 离线/CI SHACL：把「没检查完」做成显式第三态（A 可先落地）
 
-### 目标
+### 1.1 目标、适用边界与接缝形态
 
-在数据入库、发布、CI 合入前，用本体派生的 SHACL 检查数据；把「通过/违反/没检查完」显式化，避免把「没查」算成「查过且通过」。
+在数据发布、ETL 或规则变更合入 CI 前，用 SHACL 形状做确定性结构质检；**核心工程纪律是把「没查到 / 没检查完（`UNDETERMINED`）」显式独立出来，绝不允许空转或折叠成通过**。位于离线/CI `checker` 位置，执行形态为 `compiled` 或 `engine`。
 
-
-> **为什么是 A**：三态（0/2/3）可报，边界（负例/干净误报/targetClass）能写成验收；派生 shapes 的质量未测，所以不承诺覆盖。
-### 适用 / 不适用
-
-| 适用 | 不适用 |
+| 适用场景 | 不适用场景 |
 |---|---|
-| 数据发布/ETL/CI 门 | agent 输出后的自动拒收（R5） |
-| 有本体 + 能派生/手写 SHACL | 需要 OWL 推理/子类展开 |
-| 能接受 CLI/批处理时延 | 需要单次写授权（R9） |
-| 需要变更影响报告 | 需要「对象方向可见性」（R8） |
+| 数据发布、ETL 批处理与本体/规则仓库 CI 门禁 | 代理在线生成后的自动拒收与重试（去 R5） |
+| 已有 RDF/OWL 数据及手写或派生 SHACL 形状 | 需要完整 OWL DL 推理或子类自动展开 |
+| 可接受批处理时延、需要本体变更影响报告 | 需要单次写授权（去 R9）或宾语侧读权限过滤（去 R8） |
 
-### 前提
+### 1.2 正式非可执行规格契约（示例/未测，字段对齐 [04-artifact-pack](../04-appendices/04-artifact-pack.md)）
 
-- RDF/OWL 数据 + SHACL shapes（手写或从本体派生）。
-- 能跑 pyshacl/Oxigraph 或等价求值器。
-- 有负例集：已知违反、干净数据、未覆盖约束。
-- 能记录 checked/passed/undetermined。
+与 R5 在线校验共享同一份防空转三态解包契约——**漏掉 `targeted_focus_nodes`、`negative_control_violations` 或 `dash_failure_results` 照样会掉进双引擎空靶静默放行陷阱**：
 
-### 接缝 / 形态
-
-`checker` / `compiled` 或 `engine`；位置是**离线/CI**，不是 in-loop。semantica 是 CLI 校验；open-ontologies 是工具面/CI 规则门。
-
-### 最小数据契约
-
-**派生**：
-
-```text
-to_shacl(ontology, quality_tier?, target_namespace?) → shapes
-```
-
-**校验**：
-
-```text
-validate_graph(data, shacl) → {
-  conforms: true|false|null,
-  violations: [{focus_node, path, constraint, severity, message, source}],
-  checked: n, passed: n, undetermined: n
+```json
+{
+  "_meta": "示例/未测 — R10 离线/CI 三态 SHACL 校验与变更影响报告契约",
+  "shacl_ci_report": {
+    "shapes_source": "derived_or_handwritten_v2",
+    "meta_shacl_valid": true,
+    "vocab_whitelist_passed": true,
+    "negative_control_violations": 3,
+    "targeted_focus_nodes": 1240,
+    "raw_engine_conforms": true,
+    "dash_failure_results": [],
+    "violations": [],
+    "checked_constraints": 42,
+    "passed_constraints": 42,
+    "undetermined_constraints": 0,
+    "verdict_three_state": "PASS",
+    "fail_closed_invariant": "IF NOT meta_shacl_valid OR NOT vocab_whitelist_passed OR negative_control_violations == 0 OR targeted_focus_nodes == 0 OR len(dash_failure_results) > 0 OR undetermined_constraints > 0 THEN verdict_three_state = UNDETERMINED"
+  },
+  "closure_diff_report": {
+    "entailments_lost": 0,
+    "monotonicity_violations": 0,
+    "skipped_axioms": [],
+    "exit_code": 0
+  }
 }
 ```
 
-**变更影响**（open-ontologies）：
+### 1.3 按依赖推进的做法与验收停线
 
-```text
-closure_diff → {entailments_lost, lost_by_warrant,
-                monotonicity_violations, skipped, exit_code}
-```
+1. **先建正反双例盘**：每条 SHACL 规则配已知违规坏样本（负控制）、干净样本与不支持约束样本；无负控制的规则不得进入 CI。
+2. **严审派生与大模型草拟的 shapes**：可借 `semantica` 从本体派生初稿，或用大模型草拟规则，但据 `NL2SHACL-Bench`（probation，6 域 234 条）实证，前沿模型虽语法合格率达 86.8%–100%，仍普遍自造 `sh:condition/sh:if/sh:then` 非标词表、吞掉逆路径并写偏 `sh:targetClass`——所有形状入库前必须连过 **RDF 解析 → `SHACL-SHACL` 元校验 → `sh:` 词表白名单 → 负控必捕**四道门。
+3. **保留原始 JSON 三态，绝不裸读 shell 退出码**：`open-ontologies` 内部验证路径（`--verified`）明确返回 `exit 3 = undetermined`，但外层脚本会把它与解析失败一同压成 `exit 2`；CI 必须直接解析结构化 JSON 报告，且 `UNDETERMINED` 与 `FLAG` 同等阻断发布。
+4. **变更前跑蕴含差异影响报告**：本体或形状更新时跑 `closure_diff`，把丢失的蕴含与跳过的约束一并写入 PR 评审单。
 
-### 做法
-
-1. **先写负例**：已知违反、干净数据、未覆盖约束各一组；没有负例的 shape 不算验收。
-2. **派生或手写 shapes**：semantica 的 `OntologyEngine.to_shacl` 可把本体转成 shapes；若借助大模型从自然语言规则草拟 shapes，必须警觉 `NL2SHACL-Bench`（probation）揭示的六类语义失效（自造非标谓词、路径截断、空靶假阳性等），所有派生/生成结果一律过 `shacl-shacl` 元校验、负控制坏样本与人工审阅。
-3. **跑两条路径**（若用 open-ontologies）：
-   - 默认 SHACL：支持 `sh:sparql`，但会 skip 不支持的约束。
-   - verified：覆盖 SHACL Core，拒绝 `sh:sparql`/自定义组件（120 条里 22 条）。
-4. **三态输出**：`conforms:true` / `false` / `null` + `undetermined`；不要只看 shell exit code（外层会把 `null` 映射成 exit 2，与解析失败同码）。
-5. **CI 门**：`conforms:false` 或 `undetermined` 按策略阻断；`undetermined` 不能当 pass。
-6. **变更影响**：本体/shapes 变更时跑 `closure_diff`，把 entailment loss/跳过项写进报告。
-
-### 证据
-
-- semantica `to_shacl`：小本体派生 **1,729 字符 / 54ms**；`validate_graph` 能返回结构化 violation；`inference="none"`，不展开子类（E-20；semantica digest）。
-- open-ontologies：默认 `ShaclValidator` 把 SHACL 编译成 SPARQL 交 Oxigraph；`--verified` 走 `oo-shacl`，exit 3 = undetermined；但**本次未跑通**（网络/工具链阻塞；quality C）。
-- 三态在 JSON 保留（`conforms:null` + `undetermined`），在 shell 退出码被折叠（execution-forms 代码核对）。
-- **不能证明**：派生 shapes 正确；catch/FA 未测；CLI 不在 agent 回路；不能替代手写 shapes；不能当写授权。
-
-### 成本
-
-| 项 | 量级 | 等级 |
+| 验收维度 | 通过线 | 硬停线 |
 |---|---|---|
-| 本体→shapes 派生 | 小本体 54ms；大本体未测 | 已核（小样本） |
-| pyshacl 校验 | 随图规模；未测 | 未知 |
-| 依赖 | numpy/scipy/pydantic；不适合轻量工具 | 已核（代码） |
-| CI 集成 | 按流水线；未测 | 未知 |
-
-### 验收 / 停
-
-| 指标 | 通过线 | 停 |
-|---|---|---|
-| 负例 | 已知违反全标红；干净数据误报 ≤5%（工程建议） | 负例不过 → 不发布 |
-| 三态 | checked/passed/undetermined 都报 | 只报 pass/fail → 不可比 |
-| 覆盖 | 明确哪些约束被 skip/拒绝 | 不说明覆盖 → 不能当保证 |
-| 用途 | 离线/CI | 需要 in-loop 自动拒收 → 用 R5 |
-| 语义 | 只查结构/声明/模式 | 需要语义正确 → 用 R5 judge/人工 |
-
-### 失效模式
-
-- **把 SHACL 通过当语义正确。** 结构检查抓不到 changes of meaning；`inference=none` 不展开子类。
-- **派生 shapes 过度/不足。** 派生错误会静默变成「检查通过」。
-- **只看 `conforms`。** 默认路径会 skip；verified 路径会 undetermined；两者都要求调用方正确解释。
-- **把 CLI 当 in-loop。** 没有输出后自动校验/拒绝/重试策略；要自己接。
-- **把影响报告当授权。** `closure_diff` 只报告影响，不做单次写授权。
-
-### 可抄锚点
-
-- [semantica digest](../../../src/open-source/semantica-agi-semantica/digest.md) 的 `to_shacl`/`validate_graph`、`inference="none"`、依赖成本。
-- [open-ontologies digest](../../../src/open-source/fabio-rovai-open-ontologies/digest.md) 的三态、verified/Core 边界、`closure_diff`。
-- 不要抄「verified 覆盖全量 SHACL」；它拒绝 `sh:sparql`（22/120）。
+| **防空转与负例** | 已知坏样本 100% 触发违规、`targeted_focus_nodes > 0`、`dash_failure_results = []`；干净样本误报 ≤ 5%（工程建议） | 负例未捕或空靶仍判 `PASS` → **阻断发布** |
+| **三态与覆盖透明** | 明确上报 `PASS / FLAG / UNDETERMINED` 与被跳过约束（如严格分支拒绝 `sh:sparql`） | 折叠成二元布尔或隐瞒跳过项 → **停** |
+| **职责边界** | 仅作离线/CI 质检门禁 | 拿 CI 报告充当在线自动拒收或单次写授权 → **停** |
 
 ---
 
-## R11 · OBDA 查询重写：本体在查询编译时被执行
+<a id="r11--obda-查询重写本体在查询编译时被执行"></a>
+## 二、R11 · OBDA 查询重写：本体在查询编译时被执行（A 可先落地）
 
-> **为什么是 A**：OWL 2 QL 是范围，不是闸；查询重写把本体编译成 SQL，边界可判；需要 DL/事务写入就停。
+### 2.1 目标、适用边界与接缝形态
 
-### 目标
+把 OWL 2 QL 本体、R2RML 映射与既有关系数据库绑定，在查询编译期将 SPARQL 自动展开重写为原生 SQL 执行。位于轴外 `supply`（数据访问层），执行形态为 `engine`——**它只改变「怎么查出数据」，不校验输出，也不承担写授权**。
 
-把本体 + R2RML 映射 + 关系库编译成 SQL；让 SPARQL 查询在本体层写，执行落在关系库。本体在这里的角色是**查询编译的一部分**，不是判定器。
-
-### 适用 / 不适用
-
-| 适用 | 不适用 |
+| 适用场景 | 不适用场景 |
 |---|---|
-| OWL 2 QL 本体 + 稳定关系库 schema | 需要 DL 推理/一致性检查 |
-| 有 R2RML 映射，能维护 | 没有稳定 schema；映射频繁变 |
-| 查询多、想复用关系库 | 需要事务写入 |
-| 能接受查询重写时延 | 需要「本体独立贡献」的效应量 |
+| OWL 2 QL 表达力内的概念查询 + 稳定关系库 Schema | 需要完整 OWL DL 推理或复杂一致性证明 |
+| 能持续维护 R2RML 映射并复用既有关系库 | 关系表结构频繁变动、映射无人维护 |
+| 需对只读分析查询提供统一语义视图 | 需要事务写入、主数据合并或安全写闸 |
 
-### 前提
+### 2.2 最小契约与封装边界（示例/未测）
 
-- 关系库 + R2RML 映射 + OWL 2 QL 本体。
-- 能跑 ontop CLI 或嵌入式 API。
-- 能保存生成的 SQL/查询计划（debug 日志）。
-- 有「去掉本体公理」的对照计划（否则无法归因）。
-
-### 接缝 / 形态
-
-`supply`（轴外）/ `engine`。ontop 构造时 `rewriter.setTBox(saturatedTBox)`，`reformulateIntoNativeQuery` 做 rewrite → unfold → SQL；`QuestStatement` 执行。它不是 gate，不校验输出。
-
-### 最小数据契约
-
-```text
-ontology.ttl   # OWL 2 QL
-mapping.ttl    # R2RML
-query.rq       # SPARQL
-db.properties  # JDBC
-
-CLI: ontop query -m mapping.ttl -t ontology.ttl -q query.rq -p db.properties
-     ontop validate -m mapping.ttl -t ontology.ttl -p db.properties
+```json
+{
+  "_meta": "示例/未测 — R11 OBDA 只读查询编译与工具封装契约",
+  "obda_bundle": {
+    "ontology_ttl": "ontology-owl2ql-v3.ttl",
+    "mapping_r2rml": "mapping-erp-v3.ttl",
+    "db_properties": "jdbc-readonly.properties",
+    "mapping_validated": true
+  },
+  "agent_readonly_tool_contract": {
+    "tool_name": "obda_sparql_readonly_query",
+    "is_read_only": true,
+    "timeout_ms": 5000,
+    "max_rows": 500,
+    "log_generated_sql": true,
+    "ablation_mode": "with_tbox_axioms"
+  }
+}
 ```
 
-**对 agent 的接口**：包成 `sparql_query(query)` 工具；输入 SPARQL，输出 bindings；错误要可读（映射/QL 超界/连接失败）。
+### 2.3 做法、消融对照与停线
 
-### 做法
+1. **先做映射一致性预检**：每次本体、映射或库表变更先跑 `validate`，把结构与映射漂移拦在查询之前。
+2. **保留生成的原生 SQL 与查询计划**：上线前打开 SQL 调试日志，核对重写后的 SQL 与手写基线结果一致、无笛卡尔积爆炸。
+3. **强制做「去本体公理」消融对照**：同一批查询分别跑「映射 + 本体公理」与「仅映射无公理」——如果仅靠映射就能查出完全相同的结果，**严禁宣称本体产生了独立贡献**。
+4. **停线**：映射校验失败、与手写 SQL 结果不一致、查询重写超时、或业务提出 DL 推理 / 事务写入需求 → 立刻停用 OBDA 路线，改走原生存储与独立写闸。
 
-1. **先 validate**：映射与本体一致性；能抓一部分映射错误。
-2. **跑最小查询**：确认 rewrite → SQL → 结果；打开 debug 日志保存一条生成的 SQL。
-3. **包成工具**：给 agent 一个 SPARQL 工具；限制 query 复杂度/超时；记录 SQL/行数/时延。
-4. **做消融**：同一查询，去掉本体公理/只靠映射，比较结果/时延；没有消融，不能声称「本体贡献」。
-5. **版本化**：本体/映射/DB schema 变更 → 重跑 validate + 回归查询。
+---
 
-### 证据
+## 三、深入：开源源码边界与不能证明什么（架构评审区）
 
-- ontop `QuestQueryProcessor` 构造时 `rewriter.setTBox(saturatedTBox)`；`reformulateIntoNativeQuery` 做 rewrite → unfold → SQL；`QuestStatement` 执行（E-20；ontop digest）。
-- 最小示例跑通：H2 `PERSON(ID, NAME)` + `ontology.ttl` + `mapping.ttl` + `query.rq`，`ontop query` 返回两行；`ontop validate` 通过。
-- **不能证明**：本体有独立贡献（只靠映射也能查出 `:Person`/`:name`，无消融）；适合 agent 回路（无 in-loop/延迟/并发）；支持完整 OWL（只 OWL 2 QL）；查询重写正确（没看 SQL）；解决知识过期（本体/映射版本管理不在它这里）。
-
-### 成本
-
-| 项 | 量级 | 等级 |
+| 开源实现 | 源码核实行为（固定 commit 静态审计） | 硬边界与不能证明什么 |
 |---|---|---|
-| 关系库 + R2RML 映射 + 本体维护 | 在用户侧；未测 | 未知 |
-| 查询重写 + SQL 执行 | 小示例秒级；大规模未测 | 已核（小样本） |
-| agent 集成 | 未测 | 未知 |
+| **`semantica`** | `OntologyEngine.to_shacl` 可从本体派生形状（小本体 1,729 字符 / 54ms），`validate_graph` 调 `pySHACL` 返回违规列表 | 默认 `inference="none"` 不展开子类；依赖较重（numpy/scipy/pydantic）；纯离线 CLI 非在线回路；派生形状质量与漏检/误报未测 |
+| **`open-ontologies`** | 默认 `ShaclValidator` 将 SHACL 编译成 SPARQL 交 Oxigraph 求值；`--verified` 走 `oo-shacl` 输出 JSON 三态（exit 3 = undetermined）及 `closure_diff` | 仅作离线/CI 规则门，**非单次写授权**；严格验证分支拒绝含 `sh:sparql` 的扩展约束（120 条中拒 22 条）；外层包装将 `conforms:null` 压成 exit 2；仓内为只读静态审计，本地未联网执行单测 |
+| **`ontop`** | `QuestQueryProcessor` 构造期做 `saturatedTBox` 饱和，`reformulateIntoNativeQuery` 执行 `rewrite → unfold → SQL` 并由 `QuestStatement` 只读执行（最小 H2 示例已通） | 仅限 OWL 2 QL 只读查询；无法证明本体独立于映射的贡献（缺消融）；大规模生产并发延迟与代理集成吞吐未测 |
 
-### 验收 / 停
-
-| 指标 | 通过线 | 停 |
-|---|---|---|
-| validate | 通过；映射/本体一致 | 失败 → 先修映射/本体 |
-| 查询结果 | 与手写 SQL/基线一致 | 不一致 → 先查重写 |
-| 时延 | 业务可接受 | 超预算 → 不包成在线工具 |
-| 消融 | 有/无本体公理的差异可解释 | 没有 → 不声称本体贡献 |
-| 用途 | 查询回答 | 需要判定/授权/事务写入 → 停 |
-
-### 失效模式
-
-- **映射与本体不一致。** `validate` 能抓一部分；抓不到的会在查询时错。
-- **超出 QL 的公理被忽略/拒绝。** 只支持 OWL 2 QL；DL 推理不是它的职责。
-- **SQL 生成不优。** 复杂映射/子类/等价类边界未测。
-- **把 OBDA 当闸/判定器。** 它只改变「能查到什么」。
-- **没有消融就归因。** 只靠映射也能查出同样结果；不能把「能查」当「本体有效」。
-
-### 可抄锚点
-
-- [ontop digest](../../../src/open-source/ontop-ontop/digest.md) 的调用链、CLI、工程含义、不能证明什么。
-- 只抄「TBox 饱和 + 查询重写」的接口与边界；不要抄「本体有效果」。
-
-**出处**：[execution-forms 代码核对](../../../topics/execution-forms.md#代码级核对2026-11-09) · [semantica digest](../../../src/open-source/semantica-agi-semantica/digest.md) · [open-ontologies digest](../../../src/open-source/fabio-rovai-open-ontologies/digest.md) · [ontop digest](../../../src/open-source/ontop-ontop/digest.md)
+**出处（可选上游）**：[execution-forms 代码核对](../../../topics/execution-forms.md#代码级核对2026-11-09) · [结论总表](../../../topics/conclusions.md)（E-20 / E-38） · [04-artifact-pack](../04-appendices/04-artifact-pack.md)
 
 > 回 [recipes 索引](README.md) ｜ 回 [02 目录](../README.md)

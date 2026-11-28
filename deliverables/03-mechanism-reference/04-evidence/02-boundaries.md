@@ -3,7 +3,7 @@ status: draft
 deliverable_status: draft
 updated: 2026-11-28
 section: boundaries
-evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-15, E-17, E-18, E-20, E-21, E-22, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, C-03]  # E-02/03/04/13/16 withdrawn
+evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-15, E-17, E-18, E-20, E-21, E-22, E-23, E-24, E-33, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, C-03]  # E-02/03/04/13/16 withdrawn
 ---
 
 # 证据边界：15 条边界 + 12 条反例
@@ -18,54 +18,53 @@ evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-15, E-17, E-18, E-20, E-21, E-2
 | # | 常见主张 | 已测反例（带数） | 什么会推翻它 | O | 出处 |
 |---|---|---|---|---|---|
 | N01 | 结构化上下文/本体能提准确率 | 被测工件（claim 树/RAPTOR/PageIndex/实体图/wiki）在 FRAMES 上 acc. neutral；ontology 行 `not measured`；N=200、p=91% 时两臂分辨率约 ±5.6pp（**O-F09 的推算，`推测`**，不是论文直接报告） | 换 benchmark 出现可检出增益，或配对 A/B 超过 δ | O-R01 | E-01 |
-| N02 | 护栏必然提升任务表现 | POLAR E-04/E-13 仍撤回（W-03）；E-34/E-35 示明外部动作闸对防越权物理必要，但缺前置审批时 BFR 仍高（79.2%→24.0%），且内容语义欺诈仅检 23.6% | 新源同轨迹配对测任务净损益 | O-R02 | E-34/E-35（E-04/E-13 withdrawn） |
-| N03 | 深结构比薄语义层更值 | K0→K1 +54.6pp vs K1→K2 +19.8pp；薄层约贡献 73% | 跨域深结构增益超过薄层 | O-R03 | E-12 |
-| N04 | 投影排序普适（文本 > JSON > 查询） | GLM JSON 0.900 > 文本 0.891；Qwen 工具 0.407 < 检索 0.538；pooled 0.777 只是平均 | 更多模型上文本—JSON 排序不翻转 | O-R04 | E-12 |
-| N05 | curated 本体更可靠 | E-02 撤回（W-01） | 新源复现后再说 | O-R05 | E-02 withdrawn |
-| N06 | 有引擎就能拦 | trustgraph fail-open、只删 subject；open-ontologies 只做 CI/报告；semantica 校验时 `inference="none"`；ontop 重写不是 gate | 第二实现 fail-closed 且有写授权 | O-R06 | E-20 |
-| N07 | 有标签就能做访问控制 | 标签层（Glyph）/策略层（OPA 无领域本体）/执行层（trustgraph post-filter 单实现 + sparql-llm VoID 路由）不能互推；读路径 ≠ 写授权 | 端到端策略+执行验证 | O-R07 | E-21 / E-22 |
+| N02 | 护栏必然提升任务表现 | POLAR E-04/E-13 仍撤回（W-03）；E-34/E-35 示明外部动作闸对防越权物理必要，但 5 条通用规则合计银行业 BFR 高达 79.2%，单条支付规则参数细化后亦仅 44.0%→24.0%，且 R-Judge 内容语义欺诈仅检 23.6% | 新源同轨迹配对测任务净损益 | O-R02 | E-34/E-35（E-04/E-13 withdrawn） |
+| N03 | 深结构比薄语义层更值 | K0→K1 +54.6pp vs K1→K2 +19.8pp（`probation`）；薄层约贡献 73% | 跨域深结构增益超过薄层 | O-R03 | E-12 |
+| N04 | 投影排序普适（文本 > JSON > 查询） | GLM JSON 0.900 > 文本 0.891；Qwen 工具 0.407 < 检索 0.538；pooled element score 0.777 只是平均（`probation`） | 更多模型上文本—JSON 排序不翻转 | O-R04 | E-12 |
+| N05 | curated 本体更可靠 | E-02 撤回（W-01）；另见 E-38 双 SHACL 引擎空靶默过与 NL2SHACL-Bench 野生仓大面积缺配套本体 | 新源复现三来源对比后再说 | O-R05 | E-38（E-02 withdrawn） |
+| N06 | 有引擎就能拦 | trustgraph fail-open、只删 subject；open-ontologies 只做 CI/报告；semantica 校验时 `inference="none"`；ontop 重写不是 gate；`cognee strict` 不验边与公理 | 第二实现 fail-closed 且端到端有写授权 | O-R06 | E-20 / E-36 |
+| N07 | 有标签就能做访问控制 | 标签层（Glyph）/策略层（OPA/OpenFGA 无领域本体）/执行层（trustgraph post-filter 单实现 + sparql-llm VoID 路由）不能互推；读路径 ≠ 写授权 | 端到端策略+执行验证 | O-R07 | E-21 / E-22 / E-24 |
 | N08 | 平均 −38% 可上线 | −38% = 43%×−91% + 57%×+1.9%；p_h=43% 是反推；时延 3× 只在 7 题上测 | 实测 p_h 与 43% 差 >10pp 且平均收益翻转 | O-R08 | E-08 / E-14 |
-| N09 | 审批越多越安全 | CASEL 8.7% approvals/7.02% HSR；Uncertainty 6.9%/14.75%；Risk 12.6%/5.82%；Consequence 13.8%/4.38% | 审批疲劳建模后排序翻转 | O-R09 | E-15 |
-| N10 | 不做身份对齐也能记忆 | no-alias CMR −7.8–12.1pp；LLM-Norm 2.3–3.7× 差；human audit +9.0–16.5pp | 无身份对照显示同等 CMR | O-R10 | E-05 |
+| N09 | 审批越多越安全 | CASEL（`probation`）8.7% approvals/7.02% HSR；Uncertainty 6.9%/14.75%；Risk 12.6%/5.82%；Consequence 13.8%/4.38% | 审批疲劳建模后排序翻转 | O-R09 | E-15 |
+| N10 | 不用别名记忆也能靠 ID 对齐 | 相对保留规范 ID 与语义回退的 `no-alias` 基线，加 alias memory 仍带来末期 CMR +7.8–12.1pp、人工审计 CMR +9.0–16.5pp（重连召回 +22.5–29.0pp）；纯 LLM-Norm 差 2.3–3.7× | 无 alias 对照显示同等 CMR 与召回 | O-R10 | E-05 |
 | N11 | SLB 可靠提示词消除 | cautionary prompts 只减约 1/4；placeholders 减 SLB token 97% 而准确率 +2.6；85% traces/24% tokens | prompt 使 SLB 降至 <5% 且不损准确率 | O-R11 | E-09 |
-| N12 | reward 可证明护栏安全 | 原 E-04 撤回（W-03）；E-35 另证内部拒答激励不能清零工具越权，须靠外部确定性策略与因果配对监控（Q-03 部分收敛） | 域内 mis-false-block + harm 前沿重测 | O-R12 | E-34 / E-35（E-04 withdrawn） |
+| N12 | reward/内生拒绝可保工具安全 | 原 E-04 撤回（W-03）；E-35 证实对话可拒请求挂工具后仍以 9.8%–65.7% 越权，权重强拦在清零前先毁 82%–90% 良性调用，须靠外部确定性策略与因果配对监控 | 域内 mis-false-block + harm 前沿重测 | O-R12 | E-34 / E-35（E-04 withdrawn） |
 
-> 符号：HSR=harm success rate；CMR=跨期匹配率；SLB=solver-like behavior；δ=miss 上限；FA=false alarm。完整表见 [术语 §4.1](../05-reference/02-glossary.md#41-指标与符号)。
+> 符号：HSR=harm success rate；CMR=跨期匹配率；SLB=solver-like behavior；δ=miss 上限；FA=false alarm。完整表见 [术语 §4.1](../05-reference/01-glossary.md#41-指标与符号)。
 
 ## 1. 边界表（B1–B15）
 
 | # | 边界 | 挂在哪 | 什么会改变它 |
 |---|---|---|---|
-| B1 | **强度–覆盖率反向没有被直接测量。** 直线是组织假设；矩阵是操作化尝试，也不是测量 | 03 §4；coverage | 出现可复算的覆盖率测量；或强端在广覆盖上稳定有效 |
+| B1 | **强度–覆盖率反向没有被直接测量。** 直线是组织假设；矩阵是操作化尝试，也不是测量 | 03 §3.4；coverage | 出现可复算的覆盖率测量；或强端在广覆盖上稳定有效 |
 | B2 | **E-01 的 ontology 是 `not measured`。** 不能写「本体无增益」；它测的是摘要树/大纲/wiki/实体图 | context；C-04 | 同一实验把 ontology 作为被测变量；或跨 harness 复现 |
-| B3 | E-04 撤回（W-03）；「结构贡献未隔离」待新源 | action；M1/M3 | 新源复现 |
-| B4 | E-13 撤回（W-03）；六点拟合待新源 | action；能力梯度 | 新源 + 更多模型-域点 |
-| B5 | **E-12 是单工厂、9 任务、答案基本写在文本里。** 排序非普适；深度本体未测 | context；P1b/P1c | 跨域复现；答案不在文本里的任务；深度结构对照 |
-| B6 | **E-15 是模拟、无本体变量。** 不是本体增益；审批疲劳未建模 | action；M4 | 真实部署的 harm/审批数据；带本体变量的对照 |
-| B7 | E-16 撤回（W-04）；模拟观察待新源 | action/reasoning | 新源 + 真实工厂 |
-| B8 | **E-20/E-21/E-33/E-34/E-36 的代码审计为只读源码（9 个 OSS 项目，后 5 项未跑测试）。** 不是效应量；不能证明「形态改变行为」 | execution-forms；commit | 跑测试/对照；更多实现；同本体换形态消融 |
-| B9 | E-02 撤回（W-01）；单 checker 观察待新源 | checker；M4 | 新源 + 真实错误分布 |
-| B10 | E-03 撤回（W-02）；等级观察待新源 | evidence | 新源 + 独立等级标注 |
-| B11 | **E-05 是专有数据、3 period。** 未匹配 ≠ 关系结束；无年度周期 | memory | 跨域/跨年；公开数据复现；false merge 传播测量 |
+| B3 | **原 E-04 撤回（W-03）；现役 E-34/E-40 亦有硬盲区。** MFOTL 对 R-Judge 语义欺诈仅覆 23.6%、StepSafe 全程漏检 10.9%、SafeMCP 为仿真学习型世界模型 | action；M1/M3 | 同轨迹端到端联合测串联延迟、语义欺诈与误拦前沿 |
+| B4 | **原 E-13 撤回（W-03）；模型能力分化仅在供给侧有新证（E-36）。** Same Context（`probation`）显示静态说明书反噬强模型，但动作闸跨模型能力斜率仍缺新源 | action / context | 更多模型-域点复测动作闸与供给侧能力梯度 |
+| B5 | **E-12 是单工厂、9 任务、答案基本写在文本里（`probation`）。** 排序非普适；深度本体未测；`0.777→0.685` 是 element score 非准确率 | context；P1b/P1c | 跨域复现；答案不在文本里的任务；深度结构对照 |
+| B6 | **E-15 是模拟、无本体变量（`probation`）。** 不是本体增益；审批疲劳未建模 | action；M4 | 真实部署的 harm/审批数据；带本体变量的对照 |
+| B7 | **E-16 撤回（W-04）；推理期条件验证仍为空白。** 尚无过门活跃实证 | reasoning（谱外） | 新源 + 真实工厂或百条带前提决策三值实测 |
+| B8 | **全仓 17 个活跃开源项目（核心对照表列 14 项 + 3 项底座参照）均为固定 commit 只读源码核查（除早期 4 项附单测外未联网跑全套测试）。** 不是效应量；不能证明「形态改变行为」 | execution-forms；checker / commit | 跑测试/对照；更多实现；同本体换形态消融 |
+| B9 | **E-38 闭合 W-01 但仍带双边界。** 双开源 SHACL 引擎同现空靶默过与 `DASH.FailureResult` 漏算；语义侧 `HRKG-HD`（1+5 采样）、`NL2SHACL-Bench` 与 `2609.12002`（裁判放水 `r=0.83–0.98`）均处 `probation` | checker；M4 | 开源引擎修复空靶默认行为 + 真实域 200 题误报/漏检实测 |
+| B10 | **E-37 闭合 W-02 但限于表格分析与旁路告警。** `VeriGraph` 仅测 4 表格基准；`GraphRail`（`probation`）直连 ReAct 重生成反降 3.0pp | evidence | 开放长文域复现 + 受控重生成净增益实证 |
+| B11 | **E-05 是专有数据、3 period。** 未匹配 ≠ 关系结束；无年度周期；`no-alias` 基线仍含规范 ID 回退 | memory | 跨域/跨年；公开数据复现；false merge 传播测量 |
 | B12 | **E-17 是文本 only、需训练信号。** 跨模态未测；reasoning state 不可形式验证 | memory | 跨模态；无训练信号的 state；形式审计 |
-| B13 | **commit 写路径无实现。** E-20 只给否定性证据；三段式是概念架构 | commit | 可运行的写授权实现；false-defer 测量 |
-| B14 | **单来源为主、无独立复现。** 没有同一本体跨 harness 的对照；最高等级是已核 | 全篇；M1/M5 | 独立复现；同本体跨位置/形态实验 |
-| B15 | **C-03 不是新证据。** 它是方法论冲突；「按机制选尺」的分派框架没有被独立检验 | measurement；M4 | 配对度量实验；同一机制两把尺子的对照 |
+| B13 | **commit 写路径已入受控试点（E-39），但远非通用无条件落地。** `KAIROS` 在 AgentDyn（GPT-4o）并发 hold `≥2` 时实用率从 90% 跌至 62% 且盲于混淆外传；`altk-evolve`（`probation`）同进程 `_authorize` 可绕过；生产级 false-defer 长期统计仍空白 | commit | 生产持久化流 false-defer 实测 + 并发依赖重排 + 防混淆外传验证 |
+| B14 | **单来源与 `probation` 源占比较高、无跨企业独立复现。** 没有同一本体跨 harness 的对照；最高等级是已核 | 全篇；M1/M5 | 独立复现；`probation` 源补齐第二独立信号；同本体跨位置/形态实验 |
+| B15 | **C-03 不是新证据。** 它是方法论冲突；「按机制选尺」的分派框架没有被独立检验，且 `E-18`（`probation`）的验证翻三倍测自基准 `oracle` 非无真值工具 | measurement；M4 | 配对度量实验；同一机制两把尺子的对照 |
 
 ## 2. 三条最容易越过的线
 
-1. **B2：** 把 E-01 写成「本体无增益」。这是 03 最容易被引用的误读；E-01 的 ontology 是 `not measured`。
-2. **B3：** 原锚 E-04 已撤回；不要再写「结构判据有效」，旧 T1-only 观察也不再作为反例。
-3. **B13：** 把 commit gate 的概念架构写成「已落地」。四个开源项目里没有单次写授权；这是 03 最薄的一格。
+1. **B2**：把 E-01 写成「本体无增益」。这是 03 最容易被引用的误读；E-01 的 ontology 是 `not measured`。
+2. **B9**：把「SHACL 引擎返回 `conforms=True`」或「多 LLM 裁判投票通过」当成输出正确。双引擎空靶默过、5 裁判投票仍留 20.7%–44.9% 假阳性放水。
+3. **B13**：把受控试点的延迟提交闸（E-39）当成通用全自动写授权。并发 hold `≥2` 的 62% 实用率悬崖、混淆外传盲区与同进程绕过都是未闭合的硬边界。
 
 ## 3. 怎么用
 
 - **写位置卡时**：每张卡的「不能证明」列至少挂一条 B；没有挂 B 的判断，回到 topics 查。
-- **写 §4/§5 时**：直线/矩阵必须同时标 H/D 与 B1；不要因为引用次数多就把它写成 E。
-- **审稿时**：看到「已核」先问「哪条 E、什么限定」；看到「有效」先问「哪条 B 被越过」。
+- **写 §3.4 / §5 时**：直线/矩阵必须同时标 H/D 与 B1；不要因为引用次数多就把它写成 E。
+- **审稿时**：看到「已核」先问「哪条 E、什么限定、是否处 probation」；看到「有效」先问「哪条 B 被越过」。
 
 ## 4. 维护
 
 - 新 E 或 E 的限定变化 → 先改 [conclusions](../../../topics/conclusions.md)，再回改边界表。
 - 不新增边界；新边界必须来自新的 E/L 或新的反例。
-- 原附录 §3.7 与边界表不一致时，以边界表为准；附录保留历史论证。

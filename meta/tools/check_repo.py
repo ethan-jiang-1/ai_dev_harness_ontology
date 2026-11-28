@@ -19,6 +19,7 @@ It deliberately does not judge prose or evidence quality.
 
 from __future__ import annotations
 
+import json
 import os
 import glob as glob_mod
 import re
@@ -570,12 +571,20 @@ def main() -> int:
 
     # 10. fresh-agent hygiene: blacklist re-entry, dead src/ backtick paths, uncaveated withdrawn E-xx
     excl_path = os.path.join(ROOT, "meta/rules/excluded-sources.md")
+    excl_ids: set[str] = set()
+    excl_name_res: list[tuple[str, re.Pattern[str]]] = []
     if os.path.exists(excl_path):
-        excl_ids = set(re.findall(r"^\|\s*(\d{4}\.\d{4,5})\b", open(excl_path, encoding="utf-8").read(), re.M))
+        excl_txt = open(excl_path, encoding="utf-8").read()
+        excl_ids = set(re.findall(r"^\|\s*(\d{4}\.\d{4,5})\b", excl_txt, re.M))
         for pdir in paper_dirs:
             pid = pdir.split("-", 1)[0]
             if pid in excl_ids:
                 errors.append(f"blacklisted paper dir present in src/papers/: {pdir}")
+        for raw_nm in ("Kirrane 2020", "老刘说NLP"):
+            if raw_nm in excl_txt:
+                excl_name_res.append((raw_nm, re.compile(re.escape(raw_nm))))
+        if re.search(r"^\|\s*ALCE\s*\|", excl_txt, re.M):
+            excl_name_res.append(("ALCE", re.compile(r"\bALCE\b")))
 
     for path, text in texts.items():
         name = rel(path)
@@ -635,8 +644,10 @@ def main() -> int:
         name = rel(path)
         if name in skip_e_guard or re.match(r"^topics/0[1-6]-[^/]+/(claims|sources)\.md$", name):
             continue
-        if any(s in name for s in ("/_workpapers/", "/_plans/", "/runs/", "/03-data/", "/02-reference/02-canonical.md", "/04-appendices/06-canonical.md", "/04-evidence/01-ledger.md", "/05-reference/01-constraint-spectrum.md")):
+        is_work_or_data = any(s in name for s in ("/_workpapers/", "/_plans/", "/runs/", "/03-data/"))
+        if is_work_or_data:
             continue
+        is_w_ledger = any(s in name for s in ("/02-reference/02-canonical.md", "/04-appendices/06-canonical.md", "/04-evidence/01-ledger.md"))
         is_active_scope = (
             name in {"THESIS.md", "AGENTS.md", "README.md", "meta/workflow/loading.md"}
             or name.startswith("topics/")
@@ -645,20 +656,25 @@ def main() -> int:
         if not is_active_scope:
             continue
         for lineno, line in enumerate(text.splitlines(), 1):
-            hits = sorted(set(re.findall(r"\b(E-\d+)\b", line)) & withdrawn)
-            if hits and not caveat_re.search(line):
-                errors.append(f"uncaveated withdrawn {hits} in {name}:{lineno}")
-            hits_l = sorted(set(re.findall(r"\b(0[1-6]-L\d+)\b", line)) & withdrawn_l)
-            if hits_l and not caveat_re.search(line):
-                errors.append(f"uncaveated withdrawn {hits_l} in {name}:{lineno}")
-            if name.startswith("deliverables/") and withdrawn_o:
-                hits_o = sorted(set(re.findall(r"\b(O-[A-Z]\d{2})\b", line)) & withdrawn_o)
-                if hits_o and not caveat_re.search(line):
-                    errors.append(f"uncaveated withdrawn {hits_o} in {name}:{lineno}")
+            if not is_w_ledger:
+                hits = sorted(set(re.findall(r"\b(E-\d+)\b", line)) & withdrawn)
+                if hits and not caveat_re.search(line):
+                    errors.append(f"uncaveated withdrawn {hits} in {name}:{lineno}")
+                hits_l = sorted(set(re.findall(r"\b(0[1-6]-L\d+)\b", line)) & withdrawn_l)
+                if hits_l and not caveat_re.search(line):
+                    errors.append(f"uncaveated withdrawn {hits_l} in {name}:{lineno}")
+                if name.startswith("deliverables/") and withdrawn_o:
+                    hits_o = sorted(set(re.findall(r"\b(O-[A-Z]\d{2})\b", line)) & withdrawn_o)
+                    if hits_o and not caveat_re.search(line):
+                        errors.append(f"uncaveated withdrawn {hits_o} in {name}:{lineno}")
             if os.path.exists(excl_path):
                 bad_ids = [pid for pid in sorted(excl_ids) if pid in line]
                 if bad_ids and not caveat_re.search(line):
                     errors.append(f"uncaveated blacklisted id {bad_ids} in {name}:{lineno}")
+                if name.startswith("deliverables/"):
+                    for nm, nre in excl_name_res:
+                        if nre.search(line) and not caveat_re.search(line):
+                            errors.append(f"uncaveated blacklisted source {nm!r} in {name}:{lineno}")
 
     # 11. SVG XML validity, broken/orphan refs, and staleness (ADR 0005 read-only)
     deliv_root = os.path.join(ROOT, "deliverables")
@@ -768,11 +784,11 @@ def main() -> int:
                 elif m_st.groups() != m_ov.groups():
                     errors.append(f"meta/state {dcode} counts {m_st.groups()} != overview {m_ov.groups()}")
 
-        # 10 A-class count agreement with 08-cases.md §6.1
+        # 10 A-class count agreement with 08-cases.md 主台账
         cases_path = os.path.join(ROOT, "deliverables/10-production-landscape/01-chapters/08-cases.md")
         if os.path.exists(cases_path):
             cases_txt = open(cases_path, encoding="utf-8").read()
-            m_sec = re.search(r"## 6\.1 主台账(.*?)(?:\n### |\n## |\Z)", cases_txt, re.S)
+            m_sec = re.search(r"## (?:6|8)\.1 主台账(.*?)(?:\n### |\n## |\Z)", cases_txt, re.S)
             if m_sec:
                 a_rows = re.findall(r"^\|\s*\d+\s*\|[^\n]*\|\s*\*\*A(?:（probation）)?\*\*\s*\|", m_sec.group(1), re.M)
                 m_10 = re.search(r"(\d+)\s*条\s*A\s*类\s*admitted/probation\s*生产证据", state_plain)
@@ -783,6 +799,7 @@ def main() -> int:
     wave2_ids = {"E-37", "E-38", "E-39", "E-40", "E-41"}
     wave2_hits = {"START": 0, "01": 0, "02": 0, "03": 0}
     zombie_re = re.compile(r"\binverse_edge\b|Layer A|Layer B|DESCRIBE\(iri\)|concept_card|entailed\|supported\|related\|unrelated|POLAR 用|T1–T5 类型化逆关系")
+    deliv_leak_re = re.compile(r"\bYovole\b|DeepSeek-V4-Flash|qwen3\.8-27b|\bTimebox\b")
     retired_tag_re = re.compile(r"09-appendix|支撑 04|支撑 05|和 04 的区别|R9（设计）")
 
     for path, text in texts.items():
@@ -796,12 +813,19 @@ def main() -> int:
         elif name.startswith("deliverables/03-mechanism-reference/"):
             wave2_hits["03"] += sum(text.count(eid) for eid in wave2_ids)
 
-        # Retired tags hard guard
-        if (name == "topics/conclusions.md" or name.startswith("deliverables/")) and "/_workpapers/" not in name:
+        # Retired tags & deliverable leak hard guards
+        if (name == "topics/conclusions.md" or name.startswith("deliverables/")) and "/_workpapers/" not in name and "/03-data/" not in name:
             for lineno, line in enumerate(text.splitlines(), 1):
                 m_ret = retired_tag_re.search(line)
                 if m_ret and not re.search(r"ADR 0015|原 04 已退役|已改名", line):
                     errors.append(f"retired deliverable tag {m_ret.group(0)!r}: {name}:{lineno}")
+                if name.startswith("deliverables/"):
+                    m_lk = deliv_leak_re.search(line)
+                    if m_lk:
+                        errors.append(f"internal lab/timebox leak {m_lk.group(0)!r} in deliverable: {name}:{lineno}")
+                    local_l = re.findall(r"\b(0[1-6]-L\d+)\b", line)
+                    if local_l and not caveat_re.search(line):
+                        errors.append(f"topic-local L-id leak {sorted(set(local_l))} in deliverable: {name}:{lineno}")
 
         # Patchwork-banner rot check on core body chapters
         is_core_chapter = (
@@ -831,7 +855,7 @@ def main() -> int:
                 warnings.append(f"cross-deliverable Wave-2 drift: {bucket} has 0 hits for E-37..E-41 while 01/02 cite them")
 
     # 14. Deliverable content hygiene (warn-only: top banner, calendar boxes, prose inline-code density)
-    calendar_re = re.compile(r"\bWeek\s*\d+|90\s*天试点|2\s*周内|2\s*周\s*shadow|3[–-]5\s*天|2[–-]4\s*周")
+    calendar_re = re.compile(r"\bWeek\s*\d+|90\s*天试点|2\s*周内|2\s*周\s*shadow|3[–-]5\s*天|2[–-]4\s*周|两周\s*sprint|\bTimebox\b")
     code_density_re = re.compile(r"\b(?:E-\d{2}|O-[A-Z]\d{2}|Q-\d{2}|C-\d{2}|W-\d{2}|K[0-4]x?|R\d{1,2}|P[1-3][ab]|M[1-5]|X[1-9]|0[1-6]-L\d+)\b")
     exempt_hygiene = {
         "SCOPE.md", "README.md",
@@ -841,8 +865,7 @@ def main() -> int:
         "deliverables/02-engineering-playbook/04-appendices/05-glossary.md",
         "deliverables/02-engineering-playbook/04-appendices/06-canonical.md",
         "deliverables/03-mechanism-reference/04-evidence/01-ledger.md",
-        "deliverables/03-mechanism-reference/05-reference/01-constraint-spectrum.md",
-        "deliverables/03-mechanism-reference/05-reference/02-glossary.md",
+        "deliverables/03-mechanism-reference/05-reference/01-glossary.md",
         "deliverables/10-production-landscape/01-chapters/11-sources.md",
     }
     density_stats = {k: [0, 0] for k in ("01", "02", "03", "10")}
@@ -955,6 +978,46 @@ def main() -> int:
                 errors.append(f"non-contiguous file numbering in deliverables/{dname}/{sd}: {fnums}")
         if sub_nums and sub_nums != list(range(1, len(sub_nums) + 1)):
             errors.append(f"non-contiguous subdir numbering in deliverables/{dname}: {sub_nums}")
+
+    # 16. Pure JSON spec validity in 02-engineering-playbook & Cross-deliverable W-table consistency
+    json_fence_re = re.compile(r"```json\s*\n(.*?)```", re.S)
+    for path, text in texts.items():
+        name = rel(path)
+        if not name.startswith("deliverables/02-engineering-playbook/"):
+            continue
+        for idx, m_js in enumerate(json_fence_re.finditer(text), 1):
+            try:
+                json.loads(m_js.group(1))
+            except json.JSONDecodeError as exc:
+                lineno = text[:m_js.start()].count("\n") + 1
+                errors.append(f"invalid ```json block #{idx} in {name}:{lineno}: {exc.msg}")
+
+    w_expected = {
+        "W-01": r"E-02|Ontology Catch",
+        "W-02": r"E-03|OA-RAG",
+        "W-03": r"E-04|E-13|POLAR",
+        "W-04": r"E-16|OntoAct",
+        "W-05": r"Grid|电力|电网|R12",
+        "W-06": r"Commit Boundary|提交边界|2610\.37407",
+    }
+    for w_rel in (
+        "deliverables/01-capability-status/02-reference/02-canonical.md",
+        "deliverables/02-engineering-playbook/04-appendices/06-canonical.md",
+        "deliverables/03-mechanism-reference/04-evidence/01-ledger.md",
+    ):
+        w_abs = os.path.join(ROOT, w_rel)
+        if w_abs not in texts:
+            continue
+        w_rows = {}
+        for line in texts[w_abs].splitlines():
+            mw = re.match(r"^\|\s*(?:\*\*)?(W-0[1-6])(?:\*\*)?\s*\|(.+)", line)
+            if mw:
+                w_rows[mw.group(1)] = mw.group(2)
+        for wid, pat in w_expected.items():
+            if wid not in w_rows:
+                errors.append(f"missing {wid} row in W-table: {w_rel}")
+            elif not re.search(pat, w_rows[wid]):
+                errors.append(f"W-table drift on {wid} in {w_rel}: expected /{pat}/, got {w_rows[wid][:60]!r}")
 
     # 8. summary
     print(f"md files: {len(files)}  papers: {len(paper_dirs)}  open-source: {len(oss_projects)}")

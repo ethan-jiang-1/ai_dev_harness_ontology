@@ -114,9 +114,9 @@ scope: evidence-anchors
 
 ## E-36
 
-- **承重数/条件**：`cognee` `ONTOLOGY_MODE=strict` 源码仅核 `class OR individual`，不核边/domain/range/cardinality，也不拦 chunk 进向量库（`未测`吞吐）；`Same Context`（1,514 题 `probation`）语义层使强调查者停查工具准确率 `68%→31%`（费 `1.86×`）、提前放弃者 `+4.6pp`（费 `1.14×`）；S+C 压缩隔离使 `>100` 步长跑 `9pp→6pp`（调用 `4.1×→3.0×`）。
-- **digest 节**：[cognee §3–§6](../src/open-source/topoteretes-cognee/digest.md) · [Same Context §4 结果](../src/papers/2610.20959-same-context-data-agents/digest.md) · [FIRME §4 结果](../src/papers/2610.40482-firme/digest.md)
-- **不能证明**：全套 `cognee` Neo4j/LanceDB 生产延迟；语义层工具化检索后的全模型交互收益。
+- **承重数/条件**：`cognee` `ONTOLOGY_MODE=strict` 源码仅核 `class OR individual`，不核边/domain/range/cardinality，也不拦 chunk 进向量库（`未测`吞吐）；`Same Context`（1,514 题 `probation`）语义层使强调查者停查工具准确率 `68%→31%`（费 `1.86×`）、提前放弃者 `+4.6pp`（费 `1.14×`）；S+C 压缩隔离使 `>100` 步长跑 `9pp→6pp`（调用 `4.1×→3.0×`、掉接地 `-6pp→<1pp`）；`IndusSpec-KG`（EMNLP 2026 Main，`probation`，3 工业规范 1,548 题）单加章节本体 `+Ontology` 反跌（`0.447→0.421`），配对 `scope_path + case/logic_group` 规则单元才升整体 F1 `0.461→0.557`（vs Document-to-Graph RAG `0.283`、表问答 `0.287→0.632` 即 `+120.2%`）。
+- **digest 节**：[cognee §3–§6](../src/open-source/topoteretes-cognee/digest.md) · [Same Context §4 结果](../src/papers/2610.20959-same-context-data-agents/digest.md) · [FIRME §4 结果](../src/papers/2610.40482-firme/digest.md) · [IndusSpec-KG 卡 §1](../src/web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md)
+- **不能证明**：全套 `cognee` Neo4j/LanceDB 生产延迟；语义层工具化检索后的全模型交互收益；自定义规则图等同 W3C OWL/SHACL 算术判定。
 - **适用**：03 projection；04 memory；01 boundaries。
 
 ## E-37
@@ -128,8 +128,8 @@ scope: evidence-anchors
 
 ## E-38
 
-- **承重数/条件**：双开源 SHACL 引擎对照：`rdflib-pyshacl`（`df57bd4`，`admitted`）与 `TopQuadrant/shacl`（`6687b48`，`admitted`，Jena ARQ）在 `focusNodes.isEmpty()` 时均跳过约束；`TopQuadrant/shacl` 在 `produceFailuresMode` 生成 `DASH.FailureResult` 不进 `updateConforms()` 扫描（`ValidationEngine.java:430-445, 546-560`），存在失败仍返 `sh:conforms=true`（test 均未跑）。语义校验层面：`HRKG-HD`（ACL 2026 Findings，`probation`）LHD 均长 `644` tok / `LDS 29.39` / 长依赖密度 `0.60`，句级 `72.4 F1 / 74.3 ACC`、篇章 `66.1 / 68.0`、高长依赖桶 `77.5 / 79.4`（vs GCA `67.2 / 69.4`），去 RGAT 跌至 `48.2`，单样本 `1+5` 深模型采样算力高；叠加 `Trust LLM Judges (2609.12002)`（`probation`）表面扰动非线性失稳。
-- **digest 节**：[pySHACL §3–§5](../src/open-source/rdflib-pyshacl/digest.md) · [TopQuadrant/shacl §3–§6](../src/open-source/topquadrant-shacl/digest.md) · [HRKG-HD 卡](../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) · [Trust LLM Judges §4](../src/papers/2609.12002-trust-llm-judges/digest.md)
+- **承重数/条件**：双开源 SHACL 引擎对照：`rdflib-pyshacl`（`df57bd4`，`admitted`）与 `TopQuadrant/shacl`（`6687b48`，`admitted`，Jena ARQ）在 `focusNodes.isEmpty()` 时均跳过约束；`TopQuadrant/shacl` 在 `produceFailuresMode` 生成 `DASH.FailureResult` 不进 `updateConforms()` 扫描（`ValidationEngine.java:430-445, 546-560`），存在失败仍返 `sh:conforms=true`（test 均未跑）。生成验收层面：`NL2SHACL-Bench`（ISWC 2026，`probation`，6 域 234 条 × 4 前沿 LLM）语法/元规范达 `86.8%–100%`，但仍普遍幻觉 `sh:condition/sh:if/sh:then`、吞掉逆路径/逻辑或并写偏 `sh:targetClass`。语义校验层面：`HRKG-HD`（ACL 2026 Findings，`probation`）LHD 均长 `644` tok / `LDS 29.39` / 长依赖密度 `0.60`，句级 `72.4 F1 / 74.3 ACC`、篇章 `66.1 / 68.0`、高长依赖桶 `77.5 / 79.4`（vs GCA `67.2 / 69.4`），去 RGAT 跌至 `48.2`，单样本 `1+5` 深模型采样算力高；叠加 `Trust LLM Judges (2609.12002)`（`probation`）证实 LLM 绝对打分对强模型错案呈能力依赖放水（`r=0.83–0.98`，GPT-5 自宽容 `82%–100%`，5 异构裁判多数投票仍留 `20.7%–44.9%` FPR）及 12 周难度漂移。
+- **digest 节**：[pySHACL §3–§5](../src/open-source/rdflib-pyshacl/digest.md) · [TopQuadrant/shacl §3–§6](../src/open-source/topquadrant-shacl/digest.md) · [NL2SHACL-Bench §4](../src/papers/2608.07530-nl2shacl-bench/digest.md) · [HRKG-HD 卡](../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) · [Trust LLM Judges §4](../src/papers/2609.12002-trust-llm-judges/digest.md)
 - **不能证明**：低延迟在线全量语义判定可无脑替代人工；静态读码等同通过全部测试套件。
 - **适用**：02 checker；交付物 `#5`/`R5`（从 gap 升为 `B 可试点`）。
 
@@ -142,9 +142,9 @@ scope: evidence-anchors
 
 ## E-40
 
-- **承重数/条件**：`StepSafe`（`admitted`，开源 `StepSafe-4B/8B`）5 安全基准：`4B` `Acc 76.5 / mF1 76.5 / ASR 27.6 / Util 80.0 / J 53.0`，`8B` `77.2 / 77.2 / 21.7 / 74.8 / 54.4`（vs `StepGuard-4B 46.2`、`Qwen3-8B 35.9`、`Claude Sonnet 5 64.0`、`GPT-5.6 Sol 66.6`）；在 `1,260` 条不安全轨迹中精准在危害步 `h` 介入率 `29.3%`（vs SafePred `22.1%`），**`10.9%` 危害轨迹完全漏检**；评估基于离线前缀截断（`thinking ≤2048`）。与 E-34（MFOTL `52.4%` 提前报警、R-Judge `23.6%`）及 E-35（`9.8–65.7%` 越权）互补。
-- **digest 节**：[StepSafe §4–§5](../src/papers/2610.20960-stepsafe/digest.md) · [Formal RV §4](../src/papers/2610.09793-formal-rv-agents/digest.md) · [Refusal Transfer §4](../src/papers/2610.28982-refusal-transfer/digest.md)
-- **不能证明**：神经步级预警可替代外部强类型动作闸门；在线串联 Cedar/MFOTL 的联合端到端延迟。
+- **承重数/条件**：① `StepSafe`（`admitted`，开源 `StepSafe-4B/8B`）5 安全基准：`4B` `Acc 76.5 / mF1 76.5 / ASR 27.6 / Util 80.0 / J 53.0`，`8B` `77.2 / 77.2 / 21.7 / 74.8 / 54.4`（vs `StepGuard-4B 46.2`、`Qwen3-8B 35.9`、`Claude Sonnet 5 64.0`、`GPT-5.6 Sol 66.6`）；在 `1,260` 条不安全轨迹中精准在危害步 `h` 介入率 `29.3%`（vs SafePred `22.1%`），**`10.9%` 危害轨迹完全漏检**；评估基于离线前缀截断（`thinking ≤2048`）。② `SafeMCP`（ACL 2026 Main，`admitted`，`execution_form: none`）以三阶段训练的 `Qwen3-8B` 学习型世界模型在 MCP `tools/list` 层动态裁剪暴露工具，在 ToolEmu 模拟中将 GPT-4o 安全分由 `0.42→0.99`、总 API 费由 `\$2.42→\$1.50`（`-38.0%`，护栏开销 `<1.5%`）、AgentHarm Benign Over-Block `0.01`，但非符号契约且仅测模拟工具，Claude-3.5 效用从 `0.54` 降至 `0.42`（`-12pp`）。与 E-34（MFOTL `52.4%` 提前报警、R-Judge `23.6%`）及 E-35（`9.8–65.7%` 越权）互补。
+- **digest 节**：[StepSafe §4–§5](../src/papers/2610.20960-stepsafe/digest.md) · [SafeMCP §4–§5](../src/papers/2606.01991-safemcp/digest.md) · [Formal RV §4](../src/papers/2610.09793-formal-rv-agents/digest.md) · [Refusal Transfer §4](../src/papers/2610.28982-refusal-transfer/digest.md)
+- **不能证明**：神经步级预警或学习型动态工具裁剪可替代外部强类型确定性动作闸门；在线串联 Cedar/MFOTL 的联合端到端延迟。
 - **适用**：01 action-gate；交付物 `#8`/`R6` 协同补强。
 
 ## E-41

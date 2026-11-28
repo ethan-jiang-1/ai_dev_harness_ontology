@@ -39,7 +39,7 @@ updated: 2026-11-28
      - `02-positions/`：`README.md` + `01-context.md` → `07-outside.md`
      - `03-across-positions/`：`01-coverage.md` → `02-execution-forms.md` → `03-measurement.md`
      - `04-evidence/`：`01-ledger.md` → `02-boundaries.md` → `03-gaps.md`
-     - `05-reference/`：`01-constraint-spectrum.md` → `02-glossary.md` → `03-placement.md` → `04-reader-checks.md` → `05-templates.md` → `06-claim-walkthrough.md`
+     - `05-reference/`：`01-glossary.md` → `02-placement.md` → `03-reader-checks.md` → `04-templates.md` → `05-claim-walkthrough.md`（原历史长版 `01-constraint-spectrum.md` 已于同日三轮清查迁入 `meta/archive/2026-11/03-constraint-spectrum-legacy.md`）
    - **`10-production-landscape/`**：
      - `01-chapters/`：`01-overview.md` → `02-guide.md` → `03-map.md` → `04-us.md` → `05-china.md` → `06-okf-wiki.md` → `07-economics.md` → `08-cases.md` → `09-decision.md` → `10-boundaries.md` → `11-sources.md`
 4. **机检固化（Check 15）**：`meta/tools/check_repo.py` 新增只读 Check 15，强制校验四份交付物所有子目录与文件前缀从 `01-` 起连续递增，杜绝任何 `02-sections`、`04b`、`09-` 跳号或 `90+` 回流。

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" role="img" aria-labelledby="title desc">
+  <title id="title">Wiki/OKF 与本体的双向边界：投影丢语义，上提跨不过关系定型缝</title>
+  <desc id="desc">左右对比架构图：左侧展示Wiki/Google OKF知识容器的特征与SPEC v0.2明确边界（全文0次ontology、不执行、非ACL）；右侧展示可执行语义层/本体；中间上下两条方向箭头对比向下投影（本体到OKF机械全量但丢关系类型、公理与约束）与向上提升（OKF到本体被关系定型缝截断，只能产有损草稿并需人审定型，公开完成案例0条）；底部列出W0到W3梯度与跨入W3的三条升级触发信号。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef4fa"/>
+    </linearGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="560" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">Wiki / OKF 与本体的双向边界：不是自动升级，是两个方向、一条缝</text>
+    <text x="36" y="64" font-size="13" fill="#475569">OKF 是低成本知识容器（可长期独立使用），不是轻本体；截至 2026-11 公开渠道尚无一家组织走完「OKF → 本体」全迁移。</text>
+  </g>
+
+  <!-- LEFT CARD: Wiki / OKF (x=36..364, y=88..376) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="88" width="328" height="290" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#sh)"/>
+    <rect x="36" y="88" width="328" height="44" rx="12" fill="#e0f2fe"/>
+    <rect x="36" y="118" width="328" height="14" fill="#e0f2fe"/>
+    <text x="200" y="116" font-size="14.5" font-weight="700" fill="#075985" text-anchor="middle">Wiki / Google OKF 知识层</text>
+
+    <text x="54" y="156" font-size="12" font-weight="700" fill="#0f172a">擅长什么（极低建档成本）</text>
+    <text x="54" y="176" font-size="11" fill="#334155">• 一概念一 Markdown + YAML 头部</text>
+    <text x="54" y="195" font-size="11" fill="#334155">• git 版本化，人与 LLM 共同读写维护</text>
+    <text x="54" y="214" font-size="11" fill="#334155">• v0.2 提供 sources/verified/stale 信号</text>
+    <text x="54" y="233" font-size="11" fill="#0369a1" font-weight="700">• 实证：中泰用 OKF 承载 9,137 目录 (A)</text>
+
+    <rect x="52" y="250" width="296" height="114" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="66" y="271" font-size="11.5" font-weight="700" fill="#991b1b">Google SPEC v0.2 自划红线（已核）</text>
+    <text x="66" y="291" font-size="10.5" fill="#334155">• 全文 0 次出现 ontology / OWL / SHACL</text>
+    <text x="66" y="309" font-size="10.5" fill="#334155">• "never executes anything itself"</text>
+    <text x="66" y="327" font-size="10.5" fill="#334155">• 信任标签仅 advisory，绝非 ACL 权限</text>
+    <text x="66" y="348" font-size="10" font-weight="700" fill="#b45309">• 非 W3C 标准 · 仓内停在 v0.2(6 commits)</text>
+  </g>
+
+  <!-- RIGHT CARD: Executable Ontology / Semantic Layer (x=816..1144, y=88..376) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="816" y="88" width="328" height="290" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#sh)"/>
+    <rect x="816" y="88" width="328" height="44" rx="12" fill="#d1fae5"/>
+    <rect x="816" y="118" width="328" height="14" fill="#d1fae5"/>
+    <text x="980" y="116" font-size="14.5" font-weight="700" fill="#065f46" text-anchor="middle">可执行本体 / 治理语义层</text>
+
+    <text x="834" y="156" font-size="12" font-weight="700" fill="#0f172a">擅长什么（机器可执行契约）</text>
+    <text x="834" y="176" font-size="11" fill="#334155">• 显式关系类型、方向、基数与公理约束</text>
+    <text x="834" y="195" font-size="11" fill="#334155">• 查询重写、SHACL 校验与行列/属性权限</text>
+    <text x="834" y="214" font-size="11" fill="#334155">• 支撑跨页多跳推理与多 Agent 统一口径</text>
+    <text x="834" y="233" font-size="11" fill="#047857" font-weight="700">• 实证：Netflix OWL / Snowflake / Sigma</text>
+
+    <rect x="832" y="250" width="296" height="114" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="846" y="271" font-size="11.5" font-weight="700" fill="#065f46">代价与前提（为什么别一上来硬建）</text>
+    <text x="846" y="291" font-size="10.5" fill="#334155">• 贵在长期「养」：版本/CI/退役/权限</text>
+    <text x="846" y="309" font-size="10.5" fill="#334155">• 8 条 A 类中仅 1 条严格 OWL（领域专用）</text>
+    <text x="846" y="327" font-size="10.5" fill="#334155">• 企业级通用本体 A 类生产证据 = 0 条</text>
+    <text x="846" y="348" font-size="10" font-weight="700" fill="#047857">• 常见组合：OKF 管概念 + 语义层管执行</text>
+  </g>
+
+  <!-- CENTER BRIDGE: Two Asymmetric Directions (x=378..802, y=88..376) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <!-- Top Direction: Ontology -> OKF (Right to Left, blue) -->
+    <rect x="384" y="96" width="412" height="122" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="590" y="120" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">方向一：本体 → OKF（向下投影 · 可机械全量）</text>
+    <line x1="772" y1="138" x2="408" y2="138" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+    <text x="400" y="160" font-size="10.5" fill="#1e293b">• 三实现互证（Linked.Archi / Atlas / GMEOW，C）：导出容易</text>
+    <text x="400" y="178" font-size="10.5" font-weight="700" fill="#b91c1c">• 但丢失的正是语义：关系类型扁平为无类型链接，公理/执行全丢</text>
+    <text x="400" y="196" font-size="10" fill="#475569">• 用途：给人和 LLM 做渐进披露阅读视图，不能替代权威约束源</text>
+
+    <!-- Bottom Direction: OKF -> Ontology (Left to Right, blocked by Red Gap!) -->
+    <rect x="384" y="232" width="412" height="146" rx="10" fill="#fff1f2" stroke="#f87171" stroke-width="1.6"/>
+    <text x="590" y="255" font-size="13" font-weight="700" fill="#991b1b" text-anchor="middle">方向二：OKF → 本体（向上提升 · 不会自动长成）</text>
+    <line x1="404" y1="274" x2="508" y2="274" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+    <!-- Gap barrier box -->
+    <rect x="514" y="261" width="166" height="28" rx="6" fill="#dc2626"/>
+    <text x="597" y="279" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">关系定型缝（人审关）</text>
+    <line x1="684" y1="274" x2="776" y2="274" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+
+    <text x="400" y="308" font-size="10.5" fill="#1e293b">• Markdown 链接只说「有关联」，不说「什么关系/基数/方向」</text>
+    <text x="400" y="326" font-size="10.5" fill="#1e293b">• 只能先产有损草稿（如 unverified_sql），再靠人审定型 + 版本化</text>
+    <text x="400" y="346" font-size="10.5" font-weight="700" fill="#b91c1c">• 现实缺口：公开完成「OKF/Wiki → 本体」迁移案例 = 0 条</text>
+    <text x="400" y="364" font-size="10" fill="#7f1d1d">• 若打算后续上本体，须在 W1 起步期就锁定目标概念与关系清单</text>
+  </g>
+
+  <!-- Bottom Strip: W0->W3 Stages & 3 Upgrade Trigger Signals -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="36" y="396" width="1108" height="144" rx="12" fill="#0f172a" filter="url(#sh)"/>
+    <text x="56" y="423" font-size="13.5" font-weight="700" fill="#f8fafc">四阶段梯度与升级判据（设计判断 · 推测）：文件多不是升级理由，命中下方 ≥2 条信号再另建 W3 本体/语义层</text>
+
+    <!-- W0-W3 compact bar -->
+    <rect x="56" y="436" width="1068" height="28" rx="6" fill="#1e293b"/>
+    <text x="72" y="454" font-size="11" fill="#94a3b8">W0 零散文档  →</text>
+    <text x="192" y="454" font-size="11" font-weight="700" fill="#38bdf8">W1 规范 OKF/Wiki（概念/来源/owner）  →</text>
+    <text x="464" y="454" font-size="11" font-weight="700" fill="#7dd3fc">W2 受管目录 + IAM/过期提醒（仍无执行）  →</text>
+    <text x="760" y="454" font-size="11" font-weight="700" fill="#34d399">W3 另建可执行语义层/领域本体</text>
+
+    <!-- 3 Trigger Pills -->
+    <rect x="56" y="474" width="346" height="50" rx="8" fill="#1e293b" stroke="#34d399"/>
+    <text x="72" y="495" font-size="11.5" font-weight="700" fill="#6ee7b7">信号 ①｜必须跨页多跳关系查询</text>
+    <text x="72" y="514" font-size="10.2" fill="#cbd5e1">例：「停掉某系统会断哪些业务能力」，向量检索答不了</text>
+
+    <rect x="417" y="474" width="346" height="50" rx="8" fill="#1e293b" stroke="#34d399"/>
+    <text x="433" y="495" font-size="11.5" font-weight="700" fill="#6ee7b7">信号 ②｜约束或权限必须机器硬执行</text>
+    <text x="433" y="514" font-size="10.2" fill="#cbd5e1">违规会进对外报表，或权限需按组织任职实时计算</text>
+
+    <rect x="778" y="474" width="346" height="50" rx="8" fill="#1e293b" stroke="#34d399"/>
+    <text x="794" y="495" font-size="11.5" font-weight="700" fill="#6ee7b7">信号 ③｜≥2 个应用共用稳定 schema</text>
+    <text x="794" y="514" font-size="10.2" fill="#cbd5e1">同一概念在不同 Agent 里已出现两套「官方定义」</text>
+  </g>
+</svg>
