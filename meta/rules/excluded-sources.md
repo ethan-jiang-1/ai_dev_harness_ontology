@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-28
 type: source-blacklist
 ---
 
@@ -14,7 +14,7 @@ type: source-blacklist
 
 准入门（CHARTER §4）在**入库时**挡坏源；但 agent 做网络调研时可能**重新撞见已被剔除的源**，若不查黑名单就会再次引用、把判断带偏。黑名单是“研究/引用前”的前置闸，和准入门互补：**门管入库，黑名单管复见**。
 
-## 论文（18）
+## 论文（20）
 
 | 来源 | 判定 | 一句话理由 | 历史明细 |
 |---|---|---|---|
@@ -22,12 +22,14 @@ type: source-blacklist
 | 2607.22868 What Can Be Enforced | excluded | 单作者、无 I1–I3、无采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2607-22868) |
 | 2609.01780 KGVoyager | excluded | 单机构；匿名仓库无外部使用者 | [tombstone](../audits/2026-11-11-source-purge.md#src-2609-01780) |
 | 2609.14652 NLKGQ | excluded | 单作者；无采用/社区 | [tombstone](../audits/2026-11-11-source-purge.md#src-2609-14652) |
+| 2610.06255 Controlled Variation Space | excluded | 0 实验纯概念推演，违背 CHARTER §4.4(3) | [tombstone](../audits/2026-11-28-source-quality-audit.md#src-2610-06255) |
 | 2610.08082 POLAR | excluded | 单机构；无代码/采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-08082) |
 | 2610.16838 Same Operation | excluded | 单机构；无采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-16838) |
 | 2610.21983 OntoAct | excluded | 单机构；模拟、无采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-21983) |
 | 2610.35267 Diagnose Workflow | excluded | position paper；质量 C | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-35267) |
 | 2610.36325 Ontology multi-agent | excluded | 单机构；单域 | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-36325) |
 | 2610.36335 OA-RAG | excluded | 单机构；无代码/采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-36335) |
+| 2610.36570 CASEL | excluded | 非顶会区域会（CBASE）纯模拟、0 引用，且单腿撑 E-15 违背 §4.4(3) | [tombstone](../audits/2026-11-28-source-quality-audit.md#src-2610-36570) |
 | 2610.37123 SFE-O | excluded | 质量 C；约束未落 SHACL | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-37123) |
 | 2610.37407 Commit Boundary | excluded | 单作者；质量 C | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-37407) |
 | 2610.37809 Ontology Catch | excluded | 单机构；无代码/采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-37809) |
@@ -36,6 +38,12 @@ type: source-blacklist
 | 2610.41901 ReX-GG | excluded | L1；无采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2610-41901) |
 | 2611.01276 OntoDoc | excluded | 单机构；无采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2611-01276) |
 | 2611.03534 Power System Agentic / Grid Agents | excluded | 公司技术报告；无独立采用 | [tombstone](../audits/2026-11-11-source-purge.md#src-2611-03534) |
+
+## 开源项目（1）
+
+| 来源 | 判定 | 一句话理由 | 历史明细 |
+|---|---|---|---|
+| fabio-rovai/open-ontologies | excluded | 单人主导 + 680/1,080 提交来自 claude AI 账号、无独立外部生产采用（消除与 utopia 双标） | [tombstone](../audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies) |
 
 ## 网页 / 其它（3）
 

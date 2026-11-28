@@ -16,12 +16,12 @@ parent: ../README.md
 | A 可先落地 | 3 | #1 点位语义（K1）、#9 OBDA、#10 离线/CI SHACL |
 | B 可试点 | 8 | #2 投影、#3 编译、#4 证据契约（`VeriGraph`/`GraphRail`）、#5 checker（双 SHACL+旁路语义）、#6 外部动作闸（Cedar/MFOTL+`StepSafe`/`SafeMCP`）、#7 记忆、#8 读路径、#13 进程外延迟提交闸（`KAIROS`） |
 | C 只能设计 | 1 | #14 确定性（E-41 组件就位，缺多轮重放实验） |
-| 非本体（参照） | 1 | #12 审批/多模式分配（CASEL，`probation`） |
+| 非本体（参照） | 1 | #12 编码代理护栏成本–严苛通过率参照（E-42：MartinFowler + Stripe Evals） |
 | gap / 待新源 | 1 | #11 推理期条件验证（原锚 E-16 withdrawn，记 W-04；另 #6 可逆性支留 W-03） |
 | 期待 | 9 | X1–X9（[acceptance §6.2](../01-chapters/06-acceptance.md#52-期待与数据需求验收规格)） |
 | 知识条件 | 5 | K0–K4；01 主路径 K0–K2；**论文代号，非标准**；见 [K 页](03-k-ladder.md) |
-| 13 个非 gap 行的证据等级 | 已核 8 / 代码 4 / 模拟 1 | 不含 1 个 withdrawn→gap 行（#14 含 `oxigraph`/`SLB` 已核组件 + 端到端推测） |
-| 跨派结论 basis | 32 活跃（全表 41 条含 9 条撤回） | E-01–E-25、E-27、E-33–E-41；01 主路径只引活跃 E |
+| 13 个非 gap 行的证据等级 | 已核 9 / 代码 4 | 不含 1 个 withdrawn→gap 行（#14 含 `oxigraph`/`SLB` 已核组件 + 端到端推测；#12 为工程实测） |
+| 跨派结论 basis | 33 活跃（全表 43 条含 10 条撤回） | E-01–E-25、E-27、E-33–E-43；01 主路径只引活跃 E |
 | 反向条目（D 档） | **4** | [boundaries §5.3](../01-chapters/05-boundaries.md#43-反向在已测条件下不要做) |
 | 不能当前提 | **6** | [boundaries §5.2](../01-chapters/05-boundaries.md#42-还不能当工作前提) |
 | 证据边界声明 | **3** | [boundaries §5.4](../01-chapters/05-boundaries.md#44-证据边界) |
@@ -41,11 +41,11 @@ parent: ../README.md
 | X2 | 知识投影文本 vs 点位语义 | ≥ +5pp；≤ 60k 字符；强模型不现停查掉准 | E-12 / E-36（`probation`） | 停在点位语义 |
 | X3 | 编译 | `p_h` 的 95% CI 下界 > `p_min = 2% + c/(0.929Q)`；p95 不超预算 | E-08/E-14 | 不编译；先 shadow 量 `p_h`（smoke 100–200，判门 1,600–2,000） |
 | X4 | checker | 结构：双 SHACL + `targeted > 0` + `DASH.FailureResult` 双检（假阴 0）；长依赖语义离线旁路审计 | E-38（`pySHACL`+`TopQuadrant`+`NL2SHACL`/`HRKG-HD`/`2609.12002` `probation`） | 禁单模型裁判托底；停在结构 + 旁路抽检 |
-| X5 | 动作闸 | Cedar Default-Deny + MFOTL 因果绑定 + `approval_id` 防重放 + 审批率 ≤ 15% + `StepSafe`/`SafeMCP` 仅降噪预警（可逆性支留 W-03） | E-34/E-35/E-40；E-15（`probation`）参照 | 缺审批字段/未绑返值禁硬阻；预警禁替硬闸 |
-| X6 | 记忆 | CMR 或 `Acc@complete` 达标（R7 别名净增益 ≥ +5pp）；merge precision ≥ 90%（工程建议） | E-05/E-17/E-36 | 回滚别名表，退回精确主标识 |
-| X7 | 读路径 | object 方向 0 泄漏；异常 fail-closed | E-20/E-23 | 标单实现；不当授权 |
+| X5 | 动作闸 | Cedar Default-Deny + MFOTL 因果绑定 + `approval_id` 防重放 + 审批率 ≤ 15% + `StepSafe`/`SafeMCP` 仅降噪预警（可逆性支留 W-03；原 E-15 已撤回见 W-09） | E-34/E-35/E-40（成本–严苛通过率见 E-42） | 缺审批字段/未绑返值禁硬阻；预警禁替硬闸 |
+| X6 | 记忆 | CMR 或 `Acc@complete` 达标（R7 别名净增益 ≥ +5pp）；merge precision ≥ 90%（工程建议）；索引预算 ≤ ~200 行/25KB + 回溯整合 | E-05/E-17/E-36/E-43 | 回滚别名表，退回精确主标识 |
+| X7 | 读路径 | object 方向 0 泄漏；异常 fail-closed；端到端代理回路验证 | E-20/E-23（`trustgraph` + `fluree/db`） | 仅作尽力可见或专用账本内控；不当写授权 |
 | X8 | 写路径 | 进程外 OS/proxy 边界（`KAIROS`）+ SHA-256 收据 + 和解校验；并发 hold `< 2` 告警 | E-39（`Guarded Commits`/`altk-evolve` `probation`） | 并发 hold `≥ 2` 实用率降 `62%` 或属编码外传风险 → 只读影子 |
-| X9 | 确定性 | 组件可锁定（`Store::snapshot()` + 和解 + Envelope），缺跨 `N` 次重放通过率曲线 | E-41 | 标 C；先测多轮基线再承诺 |
+| X9 | 确定性 | 组件可锁定（`Store::snapshot()` + 和解 + SLB 基线），缺跨 `N` 次重放通过率曲线 | E-41 | 标 C；先测多轮基线再承诺 |
 
 ### 2.1 补充：#10 离线/CI SHACL（不在 X1–X9 里）
 
@@ -53,7 +53,7 @@ parent: ../README.md
 |---|---|---|---|
 | 负例检出 | 100% | E-20/E-38；[记录 3](../01-chapters/07-decision-record.md) | 不宣称三态通过 |
 | 干净样本误报 | ≤ 5% | 同上 | 标 `untested` |
-| 三态 | `PASS / FLAG / UNDETERMINED`；读 JSON，不看 exit code | E-20：open-ontologies 把 `conforms:null` 映射成 exit 2 | 只能报「未检查完」 |
+| 三态与防空靶 | `PASS / FLAG / UNDETERMINED`；读结构化报告 + `targeted > 0` + 扫描 `DASH.FailureResult`，不裸读 boolean/exit code | E-20/E-38：`pySHACL` 与 `TopQuadrant/shacl` 空目标默过且失败节点不翻总布尔值 | 只能报「未检查完」 |
 | 样本量 | **未定（gap）** | — | 先用现有负例集，记下条数 |
 
 > `≥ +10pp` 与 `≥ 0.90` 是两种门：01 的 X1 用相对增益；02 的 R1 允许开跑前预注册二选一（见 [02 canonical §1](../../02-engineering-playbook/04-appendices/06-canonical.md#1-两处已对账的口径)）。
@@ -84,6 +84,7 @@ parent: ../README.md
 | **W-06** | Commit Boundary（commit gate 概念架构） | **已由 E-39 接替进 B（原概念文档仍移出）** | promotion 七条、三段式契约的「已核」 | 进程外 OS/proxy（`KAIROS`）+ `oxigraph`/`altk-evolve` 收据和解，盯并发 hold `< 2` 与编码盲区 | [capabilities §4.9](../01-chapters/04-capabilities.md#open-gaps) |
 | **W-07** | SFE-O（02 R0 成本旧锚） | 移出（见 02 canonical） | 「表达≠执行」旧实证评级 | 成本按首个试点实录工时；表达≠执行按 R0 检查 4 自验 | [02 canonical](../../02-engineering-playbook/04-appendices/06-canonical.md#w-table) |
 | **W-08** | 换词检查（2026-11-09，26 源） | 统计源已重置 | 旧分子/分母、比例 | 抽 20 条当前 claim 核查是否依赖本体语义；报比例 + 判定人 + κ | [boundaries §5.4](../01-chapters/05-boundaries.md#44-证据边界) |
+| **W-09** | E-15 CASEL（纯合成审批模拟，2610.36570） | **2026-11-28 撤回（非本体参照已由 E-42 工程实测接替）** | 7.02% HSR、8.7% 审批率、-30% 审批对比 | 真实环境按模型层级实测护栏 token 账单、严苛全过率与人工审批率（见 E-42） | [map §3.2](../01-chapters/03-map.md#22-一张表) |
 
 ## 5. 维护规则
 

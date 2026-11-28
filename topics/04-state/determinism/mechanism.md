@@ -2,16 +2,14 @@
 
 > 只写「它怎么跑」。判断回 [README](./README.md)；实施含义与客户价值见文末。
 >
-> 证据：`E-07` / `E-09` / `E-17` / **`E-41`（2026-11-14 新增：Controlled Variation Space `probation` 概念包络 + `Oxigraph` 快照 + `altk-evolve` 写前对账，原 E-06 类比已于 2026-11-11 撤回）**；数字只在各 digest 的条件下成立，实证层面仍缺多运行跨种子端到端对比数据。
+> 证据：`E-07` / `E-09` / `E-17` / **`E-41`（2026-11-28 更新：`Oxigraph` 快照 + `altk-evolve` 写前对账 + `SLB` 过程验证；原 0 实验纯概念文 `2610.06255` 已于 2026-11-28 移出，[tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-06255)）**；数字只在各 digest 的条件下成立，实证层面仍缺多运行跨种子端到端对比数据。
 
-## 现役概念包络与读写物理分层（`E-41`，2026-11-14）
+## 现役读写物理分层组件（`E-41`，2026-11-28）
 
-1. **Deterministic Envelope (`s_i^- → B_i → G_i → s_i^+`)（[2610.06255](../../../src/papers/2610.06255-controlled-variation-space/digest.md)）**：
-   - 将受动态 batching 干扰的模型生成限制在**工作态变体空间 `B_i`**；启动前锁死输入基线 `s_i^-`（commit + 需求版本 + 策略）、流程投影 `π_i` 及对 `B_i` 内部严格只读的退出标准 `C_i`；
-   - 必须单列如 `c_7` 的「验收资产未被改写检查」，并将不可逆外部副作用推迟至过闸后（接 `Kairos`/`Guarded Commits`）；落盘审计工件 `R_i^(r) = (s_i^-, τ_{Bi}^(r), g_i^(r), s_i^+)` 支撑解释「为何准入」。
-2. **底图无锁快照（[oxigraph](../../../src/open-source/oxigraph-oxigraph/digest.md)）与写前来源对账（[altk-evolve](../../../src/open-source/agenttoolkit-altk-evolve/digest.md)）**：
+1. **底图无锁快照（[oxigraph](../../../src/open-source/oxigraph-oxigraph/digest.md)）与写前来源对账（[altk-evolve](../../../src/open-source/agenttoolkit-altk-evolve/digest.md)）**：
    - 读路径绑定同一 `Store::snapshot()`，消除后台更新造成的「同一任务前后两问读到不同图谱」噪声；
    - 写路径经 `reconcile_decisions`（阻断修改 `entity_type` 或伪造来源 ID、继承 `legal_hold`）与 `PreparedWrites` SHA-256 收据，且原子 `transaction()` 窗口内严禁再调模型或钩子（须防同进程 `PluginManager.reset()` 全局状态擦除漏洞）。
+2. **工作态隔离与只读验收门（设计约束，`推测`）**：启动前冻结输入基线、验收测试与规则目录（对工作态只读），将不可逆外部副作用推迟至过闸后（接 `KAIROS`/`Guarded Commits`，`E-39`）；多轮重放对比实验仍为空白。
 
 ## 问题
 

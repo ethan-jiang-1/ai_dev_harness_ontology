@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-08
 quality: B
+enabler: "长上下文窗口（容得下 45k 字符固定分节文本投影）与强开源 9B–750B 模型普及，使单站物理设备知识塔无需专用推理机即可直投提示并起量"
 based_on: card.md
 claims: [E-12]
 ---

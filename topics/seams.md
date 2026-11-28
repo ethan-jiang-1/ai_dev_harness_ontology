@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 rq: [RQ2, RQ3]
 ---
 
@@ -29,24 +29,24 @@ rq: [RQ2, RQ3]
 | 3 | 输出**后** | [checker](./02-judgment/checker/README.md) | 判定器：双 SHACL 引擎防空靶/错码 + 长依赖语义旁路校验 | 不合格产出被放行 | 02 / verification |
 | 4 | 持久化**前** | [commit-gate](./01-constraint/commit-gate/README.md) | OS/HTTP 边界延迟提交、摘要收据与 `entity_type`/来源和解 | 错误变更落盘 | 01 / governance |
 | 5 | 跨**轮** | [memory](./04-state/memory/README.md) | 状态结构：约束、失效、冲突 | 后续判断被污染 | 04 / memory |
-| 6 | 跨**运行** | [determinism](./04-state/determinism/README.md) | `Store::snapshot()` 读隔离 + 和解与 Deterministic Envelope | 同一输入得出不同结论 | 04 / memory |
+| 6 | 跨**运行** | [determinism](./04-state/determinism/README.md) | `Store::snapshot()` 读隔离 + 和解与确定性事务边界 | 同一输入得出不同结论 | 04 / memory |
 
 ## 轴外位置（可记录，但不是六时刻）
 
-2026-11-09 起，`seam` 字段除六时刻外还接受四个**轴外位置**。它们对中心问题重要，但不满足「六时刻」的硬闸条件，或还没有第二个独立实现：
+2026-11-09 起，`seam` 字段除六时刻外还接受四个**轴外位置**。它们对中心问题重要，但不满足「六时刻」的硬闸条件，或尚缺统一评测协议与端到端组合验证：
 
 | 值 | 位置 | 是否硬闸 | 例子 | 为什么暂不列为第七时刻 |
 |---|---|---|---|---|
-| `read-path` | 检索结果返回前、进入上下文前 | 是（可阻断，含查询与权限） | `trustgraph` SHACL-AF 策略过滤；`sib-swiss/sparql-llm` VoID 前缀/谓词校验后回馈重生成 | 已有 2 个开源实现（分别覆盖隐私授权 vs 查询合法性），**二者尚未在同一运行时组合检验**，统一接缝契约待补测后再议升轴 |
+| `read-path` | 检索结果返回前、进入上下文前 | 是（可阻断，含权限与查询） | `trustgraph` SHACL-AF 后过滤；**`fluree/db` Rust 内核级 per-flake Deny-Overrides**（`BUSL-1.1`）；`sib-swiss/sparql-llm` VoID 前缀/谓词校验 | 权限侧已有双独立开源实现（`trustgraph` 后过滤 vs `fluree/db` 内核级），叠加 `sparql-llm` 查询校验；但三者尚无跨实现同一 10 用例生产泄漏率/误拦率评测，且与写授权边界（E-39）独立，暂留轴外观察 |
 | `supply` | 供给/编译内部执行 | 否 | ontop 的查询重写、CAI 的编译 | 代码核对：ontop 做 TBox 饱和 + 查询重写，不是校验；它改变「给什么」，不直接拦模型动作 |
 | `reasoning` | 推理期、动作前 | 是（条件验证） | OntoAct（已移出，机制示例）的三值条件、reasoning-gate | 与 action-gate 的边界尚未稳定；先留在 01 派内 |
 | `training` | 训练侧 | 否 | Evontree（已移出，历史示例）的规则筛数据 | 不在推理回路内 |
 
 `none` 只表示「不是上述任何位置」，**必须在 digest 里写清是“回路外”还是“尚未判定”**；不能再把两者混成一个值。
 
-**代码级核对（2026-11-09 / 2026-11-14 Wave-2 增补）**：`trustgraph` 的 `read-path` 在异常时放行且只查 subject，`sib-swiss/sparql-llm` 补充了 `read-path` 发端点前的 VoID 前缀/词表拦截回传；`cedar-policy/cedar-for-agents` 落地了 `action-gate` 的 MCP→Cedar 强类型 Default-Deny 编译闸；`rdflib/pySHACL` 与 `TopQuadrant/shacl`（Jena ARQ）双开源引擎互证 `checker` 空靶默过且后者 `DASH.FailureResult` 不进 `sh:conforms`；`KAIROS` 与 `AgentToolkit/altk-evolve` 落地 `commit-gate` 的 OS/HTTP 边界延迟 hold 与 SHA-256 摘要事务提交，`oxigraph` 以 `Store::snapshot()` 供给 + ACID 写支撑 `determinism`；`openfga/openfga` 提供通用 ReBAC 编译图校验基准；`topoteretes/cognee` 展示 `memory` 的 `strict` 模式实为实体词表过滤而非公理检查；`open-ontologies` 做 CI 影响门，`semantica` 做 CLI 校验，`ontop` 做供给重写。详见 [execution-forms](./execution-forms.md#代码级核对2026-11-09)。
+**代码级核对（2026-11-09 / 2026-11-14 / 2026-11-28 增补）**：`trustgraph` 的 `read-path` 在异常时放行且只查 subject，**`fluree/db`（`v4.2.9`, `BUSL-1.1`）提供内核级 per-flake Deny-Overrides 且绑定 `object` 与 fail-closed 错误传播（但读路径 `is_schema_flake` 默认放行）**，`sib-swiss/sparql-llm` 补充发端点前 VoID 前缀/词表拦截；`cedar-policy/cedar-for-agents` 落地 `action-gate` 的 MCP→Cedar 强类型 Default-Deny 编译闸；`rdflib/pySHACL` 与 `TopQuadrant/shacl`（Jena ARQ）双开源引擎互证 `checker` 空靶默过且后者 `DASH.FailureResult` 不进 `sh:conforms`；`KAIROS` 与 `AgentToolkit/altk-evolve` 落地 `commit-gate` 的 OS/HTTP 边界延迟 hold 与 SHA-256 摘要事务提交，`oxigraph` 以 `Store::snapshot()` 供给 + ACID 写支撑 `determinism`；`openfga/openfga` 提供通用 ReBAC 编译图校验基准；`topoteretes/cognee` 展示 `memory` 的 `strict` 模式实为实体词表过滤而非公理检查；`semantica` 做 CLI 校验，`ontop` 做供给重写（原 `open-ontologies` 已于 2026-11-28 移出）。详见 [execution-forms](./execution-forms.md#代码级核对2026-11-09)。
 
-**扩轴规则**：轴外位置要升为第七/第八时刻，需要同时满足（1）≥2 个独立实现/论文；（2）有外部判据；（3）能阻断；（4）能指到回路的一个时刻。当前 `read-path` 虽已出现第 2 个实现（`sparql-llm`），但分别面向权限拦截与查询校验、均未在本仓实测端到端泄漏/恢复率，暂留轴外观察。
+**扩轴规则**：轴外位置要升为第七/第八时刻，需要同时满足（1）≥2 个独立实现/论文；（2）有外部判据；（3）能阻断；（4）能指到回路的一个时刻。当前 `read-path` 权限侧虽已满足双独立实现（`trustgraph` + `fluree/db`），但仍缺跨实现统一泄漏/误拦评测与线上 agent harness 实测，暂留轴外观察。
 
 ## 三层强度谱，不要混
 

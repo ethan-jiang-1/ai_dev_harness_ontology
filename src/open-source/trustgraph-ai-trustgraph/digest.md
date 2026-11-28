@@ -109,7 +109,7 @@ TriplesQueryRequest（可带 user_context）
 |---|---|---|---|
 | [Commit Boundary](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37407) | 可推理 ≠ 可授权；授权判据应显式、绑定 scope/version，落盘前校验 | **有真实实现，但在读路径**：独立的策略层 + user_context + SHACL-AF 判定，不把模型推断当授权 | 写路径的 commit gate 仍无实现（Commit Boundary 的 F4 不变）；没有 `P_auth` 的 promotion/scope 语义，也没有 false-defer 测量 |
 | [POLAR](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) | 动作执行前按可逆性剪枝 | 形态不同：先让数据返回，再按策略删节点；不剪动作 | 位置不同（读路径 vs 动作前）；没有可逆性、没有 harm 度量 |
-| [CASEL](../../../src/papers/2610.36570-casel/digest.md) | 护栏要报 harm–approval–cost 前沿 | 没有审批环节；只有可见/不可见 | 没有审批成本、没有 harm 度量，不能与 CASEL 的数字直接比 |
+| [CASEL](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)（原 E-15 已撤回） | 原纯模拟护栏前沿（已剔除） | 没有审批环节；只有可见/不可见 | 该模拟源已因非顶会纯合成实验移出 `src/`，不再作对照基准 |
 
 **一句话**：它支持「授权判据可以与推理分离」这个原则（Commit Boundary 的 L13），但把实现位置放在读路径；因此不能用来证明 commit gate 可落地。
 
@@ -129,7 +129,7 @@ TriplesQueryRequest（可带 user_context）
 
 ## 10. 下一步
 
-- **G（frontier）**：六时刻是否漏了「检索返回前」这一格？需要第二个实现（如 Semantica / Open Ontologies）对照，再决定是否改 `topics/seams.md`。
+- **G（frontier）**：六时刻是否漏了「检索返回前」这一格？2026-11-28 已引入第二个内核级读路径策略实现 [fluree/db](../fluree-db/digest.md) 对照（详见 `E-23` 与 `topics/01-constraint/commit-gate/read-path.md`）。
 - **验证 fail-open**：构造一个抛异常的 policy target，确认请求仍返回数据；这会把「错误路径安全」从 `推测` 变 `已核`（负结果）。
 - **对象方向**：构造一个 blocked 节点作为 object 的三元组，确认是否泄漏。
 - **回 topics**：`01/commit-gate` 加 F5（读路径授权有实现、写路径无）；`01-L13` 的备注收窄；`01/frontier` 的 G1 加证据。

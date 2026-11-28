@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 01 约束派 · 证据源
@@ -14,13 +14,13 @@ updated: 2026-11-14
 | [Commit Boundary digest](../../meta/audits/2026-11-11-source-purge.md#src-2610-37407) | preprint | 精读 | 01-L13 / 01-L14 | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-37407)（provenance）；概念架构，无实现；未升 E；**不要挂 E-05**（E-05 = FIRME） |
 | [OntoAct digest](../../meta/audits/2026-11-11-source-purge.md#src-2610-21983) | preprint | 精读 | 01-L3 / 01-L11 / 01-L12 / 01-L15 | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-21983)（provenance）；三值条件 + 假设 revision；Tacit-FLE 三个规模；elimination 上 IfR 匹配/超过 |
 | [多 agent 差分诊断 digest](../../meta/audits/2026-11-11-source-purge.md#src-2610-36325) | preprint | 精读 | 01-L3 / 01-L15 | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-36325)（provenance）；Q4DX 单基准；curated KG 未覆盖诊断恒 0 |
-| [CASEL digest](../../src/papers/2610.36570-casel/digest.md) | paper | 精读 | 01-L4, 01-L5, 01-L8, 01-L9, 01-L10 | [card](../../src/papers/2610.36570-casel/card.md)（provenance）；模拟；γ_m 假设；主表 `τ̂=∞`；NoRev 非单变量 |
+| [CASEL digest（已移出）](../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570) | paper（已移出） | 精读 | 原 01-L4/L5/L8/L9/L10（已撤回） | [tombstone](../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)；2026-11-28 审计因非顶会纯合成模拟且 0 引用移出 `src/` |
 | [Same Operation, Different Permission digest（已移出）](../../meta/audits/2026-11-11-source-purge.md#src-2610-16838) | preprint | 精读 | —（原 E-04 边界，已移出） | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-16838)（tombstone）；同操作/不同权限 guardrail 评测；无本体、非 commit gate；不升 E |
 | [What Can Be Enforced? digest（已移出）](../../meta/audits/2026-11-11-source-purge.md#src-2607-22868) | preprint | 精读 | —（原 E-04 边界，已移出） | [card](../../meta/audits/2026-11-11-source-purge.md#src-2607-22868)（tombstone）；false-block/miss 前沿 + conformal 校准；无本体；不升 E |
 | [trustgraph digest](../../src/open-source/trustgraph-ai-trustgraph/digest.md) | open-source | 已读代码 | 01-L13 / 01-L18 / commit-gate F5 | [card](../../src/open-source/trustgraph-ai-trustgraph/card.md)（provenance）；读路径 SHACL-AF 策略过滤，31 条单测已跑；写路径 commit gate 未定位 |
 | [Glyph digest](../../src/papers/2609.10430-glyph/digest.md) | preprint | 精读 | 01-L16 / 01-L17 | [card](../../src/papers/2609.10430-glyph/card.md)（provenance）；Apple 单企业；标签层，不产策略/不执行；NDCG/MAP 是检索指标、生产接受率对 FN 盲 |
 | [OPA digest](../../src/open-source/open-policy-agent-opa/digest.md) | open-source | 已读代码 | 01-L16（策略层候选） | [card](../../src/open-source/open-policy-agent-opa/card.md)（provenance）；Rego/decision API/bundle/logs；不解析 OWL/SHACL；不消费 Glyph 标签；未与 trustgraph 集成 |
-| [SafeMCP digest](../../src/papers/2606.01991-safemcp/digest.md) | paper | 精读 | 01-L20 | [card](../../src/papers/2606.01991-safemcp/card.md)（provenance）；ACL 2026 Long Main（admitted）；MCP 动作空间前置裁剪；-38.0% 总开销；learning-based（`execution_form: none`） |
+| [SafeMCP digest](../../src/papers/2606.01991-safemcp/digest.md) | paper | 精读 | 01-L20, E-40 | [card](../../src/papers/2606.01991-safemcp/card.md)（provenance）；ACL 2026 Long Main（admitted）；`Qwen3-8B` 学习型世界模型动态 MCP `tools/list` 裁剪；-38.0% 总开销但 Claude-3.5 效用 -12pp（`execution_form: none`） |
 | [Formal RV Agents digest](../../src/papers/2610.09793-formal-rv-agents/digest.md) | paper | 精读 | 01-L21, 01-L22, E-34 | [card](../../src/papers/2610.09793-formal-rv-agents/card.md)（provenance）；ACM CCS '26 Workshop（admitted）；时序 RV 引擎（>50% 拦截）+ 因果绑定消除 94–99% 间接注入绕过 |
 | [Refusal Transfer digest](../../src/papers/2610.28982-refusal-transfer/digest.md) | paper | 精读 | 01-L23, E-35 | [card](../../src/papers/2610.28982-refusal-transfer/card.md)（provenance）；NeurIPS 2026（admitted）；工具模式下拒答失效 9.8–65.7%，提示/表征调控毁掉 82–90% 良性调用 |
 | [cedar-for-agents digest](../../src/open-source/cedar-policy-cedar-for-agents/digest.md) | open-source | 已读代码 | 01-L24, E-34, E-35 | [card](../../src/open-source/cedar-policy-cedar-for-agents/card.md)（provenance）；CNCF Cedar MCP Schema 编译 + Default-Deny + SMT 策略对比；离线未跑 `cargo test` |
@@ -29,6 +29,7 @@ updated: 2026-11-14
 | [StepSafe digest](../../src/papers/2610.20960-stepsafe/digest.md) | preprint | 精读 | 01-L27, E-40 | [card](../../src/papers/2610.20960-stepsafe/card.md)（provenance）；`admitted`（Yale+NetApp + `carriegu0818/StepSafe`）；ASPO 三态（CONTINUE/ASK/STOP）4B/8B J=53.0/54.4、精准卡 `h` 29.3%、仍留 21.7% ASR |
 | [openfga digest](../../src/open-source/openfga-openfga/digest.md) | open-source | 已读代码 | 01-L28, policy F2 | [card](../../src/open-source/openfga-openfga/card.md)（provenance）；`admitted` CNCF ReBAC（6,142★）；TypeSystem 1.1/1.2 + `ResolveCheck` + `v2Check` 静默回退；不消费 OWL/SHACL；未跑 `go test` |
 | [oxigraph digest](../../src/open-source/oxigraph-oxigraph/digest.md) | open-source | 已读代码 | 03/01/04 参照 | [card](../../src/open-source/oxigraph-oxigraph/card.md)（provenance）；`admitted`（2,043★）；`Store::snapshot()` + ACID `start_transaction()/commit()` + HTTP `read_only`；无细粒度写前语义授权 |
+| [fluree/db digest](../../src/open-source/fluree-db/digest.md) | open-source (`BUSL-1.1`) | 已读代码 | 01-L29, E-20, E-23 | [card](../../src/open-source/fluree-db/card.md)（provenance）；`admitted`（v4.2.9, pin `9c67894264`）；Rust 内核级 per-flake Deny-Overrides（绑 subject/object/op/identity，fail-closed）+ W3C SHACL；`is_schema_flake` 读路径默认放行，未跑 `cargo test` |
 
 > **本派没有 Commit Boundary 的 E-xx**：`01-L13/L14` 只在派内使用。`conclusions` 的 E-05 是 FIRME；Commit Boundary digest 的 `claims: [E-05]` 与 §8 的 E-05 回链都是错挂，**2026-11-09 已回改**（`claims: []`，§8 改为“不挂 E-xx”）。
 >
@@ -36,14 +37,14 @@ updated: 2026-11-14
 
 ## 策略层来源（2026-11-10）
 
-> 标准已入材料卡（`src/web/`），但仍是**摘要级**：条款/API 未逐字核的标 `待核`；OSS 未建卡。**没有 digest 不算论文入库**，标准按材料卡算。
+> 标准已入材料卡（`src/standards/`），其中 W3C SHACL/SHACL-AF/OWL 2/ODRL/XACML/ODCS 已升 `精读`，GB/T 仍为摘要级（条款未逐字核标 `待核`）。**没有 digest 不算论文入库**，标准按材料卡算。
 
 | 来源 | 类型 | 支撑 | 状态 | 待核 |
 |---|---|---|---|---|
-| [GB/T 43697-2024 数据分类分级规则](../../src/web/gbt-43697/gbt-43697.card.md) | 标准（CN） | policy F3；04 C.2 level | 已入库（材料卡） | 条款号；一般数据是否再分级；级别→处置接口 |
-| [GB/T 35273-2020 个人信息安全规范](../../src/web/gbt-35273/gbt-35273.card.md) | 标准（CN） | policy F3；PII 类别 | 已入库（材料卡） | 条款；个人敏感信息清单；是否给授权判定 |
-| [W3C ODRL 2.2](../../src/web/w3c-odrl-2.2/w3c-odrl-2.2.card.md) | 标准（W3C） | policy F2；冲突/义务 | 已入库（材料卡） | §2.10 默认冲突策略；审计/decision log |
-| [OASIS XACML 3.0](../../src/web/oasis-xacml-3.0/oasis-xacml-3.0.card.md) | 标准（OASIS） | policy F2；合并算法/obligation | 已入库（材料卡） | obligation 能否挂 Deny；版本匹配 |
+| [GB/T 43697-2024 数据分类分级规则](../../src/standards/gbt-43697/gbt-43697.card.md) | 标准（CN） | policy F3；04 C.2 level | 已入库（材料卡） | 条款号；一般数据是否再分级；级别→处置接口 |
+| [GB/T 35273-2020 个人信息安全规范](../../src/standards/gbt-35273/gbt-35273.card.md) | 标准（CN） | policy F3；PII 类别 | 已入库（材料卡） | 条款；个人敏感信息清单；是否给授权判定 |
+| [W3C ODRL 2.2](../../src/standards/w3c-odrl-2.2/w3c-odrl-2.2.card.md) | 标准（W3C） | policy F2；冲突/义务 | 已入库（材料卡） | §2.10 默认冲突策略；审计/decision log |
+| [OASIS XACML 3.0](../../src/standards/oasis-xacml-3.0/oasis-xacml-3.0.card.md) | 标准（OASIS） | policy F2；合并算法/obligation | 已入库（材料卡） | obligation 能否挂 Deny；版本匹配 |
 | Apache Atlas | OSS（US） | policy F1；标签传播 | 待入库 | 分类版本；是否含 enforcement |
 | Apache Ranger | OSS（US） | policy F1/F2；tag policy/audit | 待入库 | deny/priority 默认；审计字段 |
 | [OpenFGA](../../src/open-source/openfga-openfga/digest.md) | OSS（CNCF） | policy F2 / 01-L28；ReBAC/version | 已入库（已读代码） | 延迟/QPS 与自定义映射工具（`go test` 未测） |

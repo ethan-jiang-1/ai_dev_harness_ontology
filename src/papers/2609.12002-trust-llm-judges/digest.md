@@ -19,7 +19,7 @@ claims: [02-L11, 02-L12]
 
 ## 1. 它解决什么问题
 
-此前 `topics/02-judgment/claims.md` 仅有 `open-ontologies` 与 `Great Expectations` 支撑「输出校验需确定性语义检查与三态输出」，缺少**为什么不直接拿 LLM-as-a-Judge 当 `02-judgment/checker` 主裁判**的 2026 一手定量边界依据（此前旧裁判文献被清除后留下空洞）。同时，即使必须用 LLM 检阅非形式语义输出（例如 `R-Judge` 中的文本欺诈或语义合规，单靠 MFOTL/SHACL 覆盖不到的那部分），工程上也急需知道单模型绝对判断错在哪、多模型集成怎样才不算无效叠加。
+此前 `topics/02-judgment/claims.md` 主要依赖 `pySHACL` / `TopQuadrant/shacl` 与 `Great Expectations` 支撑「输出校验需确定性语义检查与三态输出」，缺少**为什么不直接拿 LLM-as-a-Judge 当 `02-judgment/checker` 主裁判**的 2026 一手定量边界依据（此前旧裁判文献被清除后留下空洞）。同时，即使必须用 LLM 检阅非形式语义输出（例如 `R-Judge` 中的文本欺诈或语义合规，单靠 MFOTL/SHACL 覆盖不到的那部分），工程上也急需知道单模型绝对判断错在哪、多模型集成怎样才不算无效叠加。
 
 ## 2. 术语
 
@@ -53,7 +53,7 @@ claims: [02-L11, 02-L12]
 
 - **不能证明裁判集成为全能安全闸**：即使最强 WMV 在困难分布上追平理想先知，本身前提是**大多数面板裁判在多数题上能判对**（论文 p. 10 自限）。如果任务超过全部面板成员验证能力上限（例如前沿领域隐晦漏洞，连 GPT-5 写错后其余小模型都看不出），「少数服从多数」会集体合法化错误。
 - **尚未包含 Claude / Gemini 家族与长视野多步智能体轨迹评测**：测试集都是单题静态问答/代码生成（QuALITY/MBPP/GSM8K/AIME），未测智能体多步状态修改中的局部合规判定。
-- **处于 `admitted (probation)` 试用期**：仅作 `02-judgment` 对「LLM 裁判上限与校准需求」的边界依据，不可单独撑跨派结论，需配确定性检查工具（如 `pySHACL`、`open-ontologies`、`Great Expectations`）同列。
+- **处于 `admitted (probation)` 试用期**：仅作 `02-judgment` 对「LLM 裁判上限与校准需求」的边界依据，不可单独撑跨派结论，需配确定性检查工具（如 `pySHACL`、`TopQuadrant/shacl`、`Great Expectations`）同列。
 
 ## 6. 工程上怎么用（本篇主角）
 

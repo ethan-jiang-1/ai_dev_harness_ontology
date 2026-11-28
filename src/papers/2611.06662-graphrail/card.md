@@ -5,7 +5,7 @@ reading: 已消化
 provenance: 原文正文
 updated: 2026-11-14
 admission: admitted (probation)
-gate_checked: 2026-11-14
+gate_checked: 2026-11-28
 published: 2026-11-04
 liveness: "arXiv 2611.06662v1 (2026-11-04)"
 impact_evidence: "I2: 首尔大学 + 高丽大学跨机构合作; 多框架 Search-R1/ReSearch/ReAct × 三多跳基准对比实验 (<6 月暂记 probation，待补第二 I1/I3/I5 信号)"

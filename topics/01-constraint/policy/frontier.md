@@ -22,10 +22,10 @@
 
 | 候选 | 为什么重要 | 状态 | 下一步 |
 |---|---|---|---|
-| [GB/T 43697-2024](../../../src/web/gbt-43697/gbt-43697.card.md) | 中国数据分类分级规则；level/处置 | 已入库（卡） | N1 条款 |
-| [GB/T 35273-2020](../../../src/web/gbt-35273/gbt-35273.card.md) | PII 类别/处理规则 | 已入库（卡） | N1 条款 |
-| [XACML 3.0](../../../src/web/oasis-xacml-3.0/oasis-xacml-3.0.card.md) | 合并算法/obligation | 已入库（卡） | N2 条款 |
-| [ODRL 2.2](../../../src/web/w3c-odrl-2.2/w3c-odrl-2.2.card.md) | permission/prohibition/duty/conflict | 已入库（卡） | N2 条款 |
+| [GB/T 43697-2024](../../../src/standards/gbt-43697/gbt-43697.card.md) | 中国数据分类分级规则；level/处置 | 已入库（卡） | N1 条款 |
+| [GB/T 35273-2020](../../../src/standards/gbt-35273/gbt-35273.card.md) | PII 类别/处理规则 | 已入库（卡） | N1 条款 |
+| [XACML 3.0](../../../src/standards/oasis-xacml-3.0/oasis-xacml-3.0.card.md) | 合并算法/obligation | 已入库（卡） | N2 条款 |
+| [ODRL 2.2](../../../src/standards/w3c-odrl-2.2/w3c-odrl-2.2.card.md) | permission/prohibition/duty/conflict | 已入库（卡） | N2 条款 |
 | Apache Atlas | 标签/分类库 | 待入库 | N3 |
 | Apache Ranger | tag policy + audit | 待入库 | N3 |
 | [OpenFGA](../../../src/open-source/openfga-openfga/digest.md) | ReBAC 关系图求值/不可变模型版本（6,142★） | **已入库（admitted，已读代码）** | 测大规模图展开延迟并补充领域 mapping |

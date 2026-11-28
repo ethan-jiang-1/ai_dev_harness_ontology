@@ -3,7 +3,7 @@ status: draft
 deliverable_status: draft
 updated: 2026-11-28
 target: 决策者 / 工程负责人
-basis: E-01, E-05, E-07–E-09, E-12, E-14, E-15, E-17–E-25, E-27, E-33–E-41, C-01–C-04（撤回清单 W 表见 02-reference/02-canonical.md）
+basis: E-01, E-05, E-07–E-09, E-12, E-14, E-17–E-25, E-27, E-33–E-43, C-01–C-04（撤回清单 W 表见 02-reference/02-canonical.md）
 ---
 
 # 01 · 现状：本体接进 harness，今天能完成什么

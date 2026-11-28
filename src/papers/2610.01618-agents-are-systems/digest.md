@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-08
 quality: A
+enabler: "多任务标准化评测接口与低单价推理 API 支持 432 配置单元 × 5 重复（8,640 runs）全因子方差分解，首次量化同配置 run-to-run 噪声地板"
 based_on: card.md
 claims: [06-L5]
 ---

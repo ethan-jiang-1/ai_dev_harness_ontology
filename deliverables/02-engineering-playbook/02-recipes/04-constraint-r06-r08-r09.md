@@ -2,7 +2,7 @@
 status: draft
 updated: 2026-11-28
 parent: ../README.md
-basis: E-15/E-20/E-21/E-22/E-23/E-24/E-34/E-35/E-39/E-40；action-gate / policy / commit-gate / read-path mechanism（原 E-04/E-13/E-16 已撤回）
+basis: E-20/E-21/E-22/E-23/E-24/E-34/E-35/E-39/E-40/E-42；action-gate / policy / commit-gate / read-path mechanism（原 E-04/E-13/E-15/E-16 已撤回）
 ---
 
 # R6 · R8 · R9 · 约束：动作前硬闸、读路径过滤与进程外落盘授权
@@ -179,10 +179,10 @@ obligation_O3:  ALWAYS (
 
 **成本量级参考**：MFOTL 监视核为亚毫秒级确定性计算（论文实测 `8–14 MB` RSS、`0.43–0.80M` 事件/秒，零大模型调用费）；Cedar 编译与策略差分属发布期一次性工程投入（本地吞吐未测）；若叠加 `StepSafe-4B/8B` 思维链步级预警，单次思考可达 `2,048` tokens，必须用第 0 道静态白名单过滤高频只读调用。
 
-### 1.6 历史分支与重启条件（原可逆性打分分支）
+### 1.6 历史分支与重启条件（原可逆性打分与纯合成审批模拟）
 
-- **已撤回历史分支**：早期档案曾考察基于「两层本体反向搜索逆操作序列（`min φ`）」的动作剪枝路线，以及基于假设残余风险系数 `γ_m` 的六模式成本分配模拟框架（非本体参照，且主表在阈值关闭 `τ̂=∞` 下测得）。
-- **现行处置**：可逆性打分原唯一论文锚已按准入审计移出，**不再作现行动作闸主力做法**；任何团队若仍拟探索「可逆性分级路由」，须先建独立影子实现，完成 200–500 条决策回放、100 条成对合法/非法样本的独立人工误拦标注，并跑通同轨迹配对检验确认结构边际贡献显著为正（详见 Canonical 撤回清单的 `W-03` 协议）。
+- **已撤回历史分支**：早期档案曾考察基于「两层本体反向搜索逆操作序列」的动作剪枝路线，以及基于纯合成假设残余风险系数的多模式审批模拟框架（原模拟源已于 2026-11-28 清退，撤回明细见 Canonical 清单）。
+- **现行处置**：上述撤回分支**不再作现行动作闸依据**；按模型层级的真实护栏成本–严苛通过率权衡现以一线编码代理受控实测与 3,864 次集成评测作非本体参照；任何团队若仍拟探索「可逆性分级路由」，须先建独立影子实现，完成 200–500 条决策回放、100 条成对合法/非法样本的独立人工误拦标注，并跑通同轨迹配对检验确认结构边际贡献显著为正（详见 Canonical 撤回清单的 `W-03` 协议）。
 
 ---
 
@@ -195,7 +195,8 @@ obligation_O3:  ALWAYS (
 
 | 读侧路径 | 代表开源实现（pin commit） | 机器到底做了什么 | 源码核实的核心暗坑（不修就出事故） |
 |---|---|---|---|
-| **查询结果权限过滤** | `trustgraph` (`184f622`) `PolicyFilter` | 查询返回后对候选节点跑 SHACL-AF 规则，命中阻断规则即剔除三元组 | ① **只删主语侧**（`_triple_blocked` 只查 `triple.s`，敏感节点落在宾语 `?o` 位置照样泄露）；② **异常即放行**（target/rule 抛异常或无策略均 fail-open）；③ **60 秒缓存不含策略版本**；④ **别名泄露**（未类型化的 alias 逃过 shape 靶点） |
+| **查询结果权限过滤（后置）** | `trustgraph` (`184f622`) `PolicyFilter` | 查询返回后对候选节点跑 SHACL-AF 规则，命中阻断规则即剔除三元组 | ① **只删主语侧**（`_triple_blocked` 只查 `triple.s`，敏感节点落在宾语 `?o` 位置照样泄露）；② **异常即放行**（target/rule 抛异常或无策略均 fail-open）；③ **60 秒缓存不含策略版本**；④ **别名泄露**（未类型化的 alias 逃过 shape 靶点） |
+| **图内策略账本过滤（查询期）** | `fluree/db` (`9c67894264`, `v4.2.9`) `policy/enforcement` | 查询求值期基于图内策略规则与身份图视图过滤可读数据，缺策略默认拒绝（fail-closed） | ① **强绑定专用不可变账本**（`BUSL-1.1`），无法直接外挂到任意既有三元组库；② **缺代理回路端到端泄漏测试**；③ 仍是读侧可见性，不替代独立进程外写授权 |
 | **VoID 静态词表校验与选路** | `sib-swiss/sparql-llm` (`16c9f3d`) `SparqlVoidShapesLoader` | 预编译端点的 VoID 类/谓词分区字典，在 SPARQL 发往图库前自动补前缀、拦幻觉谓词并返修 | ① **不查语义方向与业务口径**（词表合法但条件写反照样放行）；② **缺 VoID 时静默缩窄覆盖**；③ **完全不包含权限控制** |
 | **通用 ReBAC 图策略参照** | `openfga/openfga` (`8e4909c`) `TypeSystem` / `ResolveCheck` | 编译关系模型做对象—关系—主体传递可达性判定（支持环检测与深度限制） | ① **不消费 OWL/SHACL 本体**（图谱变更需外建同步器）；② **隐蔽降级**：`pkg/server/check.go:78-84` 在 `v2Check` 遇非超时兼容错时**静默退回 `v1Check`**；③ 写前强一致必须显式传 `HIGHER_CONSISTENCY` 绕过缓存，且不得在 `err != nil` 时把零值 `Allowed=false` 当明确拒绝 |
 
@@ -306,9 +307,9 @@ obligation_O3:  ALWAYS (
 | 对话拒答不迁移到工具 | [E-35](../../../topics/conclusions.md) · `O-N30` / `O-R13` | `已核`（NeurIPS 2026） | 权重探测限 5 个开源模型，不给出具体外部规则引擎排序 |
 | Cedar + MFOTL 因果配对 | [E-34](../../../topics/conclusions.md) · `O-C16` / `O-N31` / `O-R14` / `O-T14` | `已核`（论文 + 只读代码） | MFOTL 测自离线轨迹回放；结构时序对内容欺诈仅覆 23.6%；`cedar-for-agents` 未跑 `cargo test` |
 | StepSafe 步级预警与 SafeMCP 动态裁剪 | [E-40](../../../topics/conclusions.md) · `O-N32` | `已核`（ACL/开源权重 + 仿真基准） | `StepSafe` 仍漏 10.9%；`SafeMCP` 为 `Qwen3-8B` 学习型世界模型且仅测仿真、Claude-3.5 效用 `-12pp`，两者均禁替硬闸 |
-| 读路径过滤、VoID 与 ReBAC | [E-20/E-21/E-22/E-23/E-24](../../../topics/conclusions.md) · `O-C01–C03` / `O-C19` / `O-C23` | `已核（代码）`（`GGC` 为 `probation`） | `trustgraph` 单实现只删 subject 且 fail-open；`sparql-llm` 未测时延；`openfga` 不消费 OWL 且 `v2Check` 静默降级 `v1` |
+| 读路径过滤、VoID 与 ReBAC | [E-20/E-21/E-22/E-23/E-24](../../../topics/conclusions.md) · `O-C01–C03` / `O-C19` / `O-C23` / `O-C25` | `已核（代码）`（`GGC` 为 `probation`） | `trustgraph` 只删 subject 且 fail-open；`fluree/db` 绑专用账本（`BUSL-1.1`）缺代理端到端压测；`sparql-llm` 未测时延；`openfga` 不消费 OWL 且 `v2Check` 静默降级 `v1` |
 | KAIROS + Guarded Commits + oxigraph + altk-evolve | [E-39/E-41](../../../topics/conclusions.md) · `O-C22` / `O-C24` / `O-N37` / `O-N38` / `O-T17` / `O-R17` | `已核`（`Guarded Commits` 与 `altk-evolve` 处 `probation`） | KAIROS 精确追踪不覆编码混淆外传；`Guarded Commits` 无活体在线延时实测；开源 `cargo test`/`pytest` 仓内未跑 |
-| 审批多模式分配参照 | [E-15](../../../topics/conclusions.md) · `O-F03` / `O-N25–N27` | `已核（模拟，`probation`）` | 非本体参照；`γ_m` 为假设值，主表在 `τ̂=∞` 下测得，审批疲劳未建模 |
+| 编码代理护栏成本–严苛通过率参照 | [E-42](../../../topics/conclusions.md) · `O-N39–N42` / `O-R18` | `已核（一线工程实测）` | 非本体参照；强模型 10.5× token 零增量 vs 弱模型 3/10→10/10，且 Stripe Evals 3,864 次运行均值 78.1% vs 严苛全过 29.4%（原 E-15 CASEL 模拟已撤回见 W-09） |
 
 ### 4.2 词源与上游机制链接
 

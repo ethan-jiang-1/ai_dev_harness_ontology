@@ -96,6 +96,10 @@ claims:
 
 - **六态契约输出**：`StepAuditResult{step_t, state∈{Conflict, Unsupported, Grounded, Unused, Open, Missing}, req_triple, doc_triple?, claim_triple?, min_field_score}`；只有全需求无 `Conflict/Unsupported/Missing` 才准许进入持久化输出。
 
-## 7. 原文与代码
+## 8. 与仓库判断的关系
+
+- 记入 `02-judgment/claims.md` 与跨派 **`E-37`**（当前处 `probation`）：为黑盒 API 场景提供轻量 `0.5B/4B` 三元组解耦核查路线，同时给出关键反例——将该核查器直连在线刚性 ReAct 重生成反令准确率降 `3.0pp`，因此只宜置离线审计或旁路告警。
+
+## 9. 原文与代码
 
 - arXiv: [2611.06662](https://arxiv.org/abs/2611.06662) · 公开代码待作者在正式版后跟进补核（目前仅原文正文 `paper.md`）。

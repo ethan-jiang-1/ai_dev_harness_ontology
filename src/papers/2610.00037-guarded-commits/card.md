@@ -5,7 +5,7 @@ reading: 已消化
 provenance: 原文正文
 updated: 2026-11-14
 admission: admitted (probation)
-gate_checked: 2026-11-14
+gate_checked: 2026-11-28
 published: 2026-09-02
 liveness: "arXiv 2610.00037v1 [cs.DB] (2026-09-02 submitted / 2026-10 announced)"
 impact_evidence: "I2: MPI-SWS + MIT CSAIL + Purdue 三机构数据库/系统学者联合出品 (<6 月、无公开代码仓或独立引用暂记 probation，待补 I1/I3/I5)"

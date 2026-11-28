@@ -4,7 +4,7 @@ updated: 2026-11-28
 
 # deliverables：交付（索引与维护规则）
 
-> **两页分工**：首次读者请走 5 分钟叙事入口 [START.md](./START.md)；本页是维护者/agent 用的**四份总索引、目录契约与抽取规则**（[CHARTER](../CHARTER.md)：交付物是文档而非软件；定位权威以各份 `SCOPE.md` 为准，见 [ADR 0014](../adr/0014-deliverable-scope-single-home.md)）。
+> **两页分工**：首次读者请走 5 分钟叙事入口 [START.md](./START.md)；Agent 改/建交付物前必先读本目录 **[deliverables/AGENTS.md](./AGENTS.md)**（只抽不增红线、品控五条实操核对单与四步收口）；本页是四份总索引与结构契约（[CHARTER](../CHARTER.md)：交付物是文档而非软件；定位权威以各份 `SCOPE.md` 为准，见 [ADR 0014](../adr/0014-deliverable-scope-single-home.md)）。
 
 流水线的第三个工位：把 `topics/` 里已站得住的判断重组为**对外可用的成品**。`01–03` 谈「你的项目」，`10` 谈「业界真实落地」（纯实证，两组分架，不排成第 4 步）；2026-11-11 撤回清单见 [清查审计](../meta/audits/2026-11-11-source-purge.md)，收口记录见 [_workpapers 索引](./_workpapers/README.md)。
 
@@ -36,9 +36,9 @@ updated: 2026-11-28
 
 | 子目录 | 回答什么 | 形态 | 状态 | 依据 |
 |---|---|---|---|---|
-| [01-capability-status](./01-capability-status/README.md) | 哪些能落地、哪些能试点、哪些只能设计；距离多远 | 判断 + 能力矩阵（A=3/B=8/C=1/非本体=1/gap=1） | draft | E-01–E-41、C-01–C-04 |
-| [02-engineering-playbook](./02-engineering-playbook/README.md) | 选位置/形态、R0 准入 + 12 条配方（R1–R12）、契约包、运维与停线 | 步骤 + 接口 + 验收（A=3/B=8/C=0/gap=1，不含 R0） | draft | E-01–E-41 + 各派 mechanism |
-| [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 七张位置卡 + 三张横切页 + 证据台账（旧长版已迁入 `meta/archive/2026-11/`） | draft | E-01–E-41 + [topics/README](../topics/README.md) |
+| [01-capability-status](./01-capability-status/README.md) | 哪些能落地、哪些能试点、哪些只能设计；距离多远 | 判断 + 能力矩阵（现行计数见 [01 概览](./01-capability-status/01-chapters/01-overview.md)） | draft | 活跃跨派结论（见 [01 canonical](./01-capability-status/02-reference/02-canonical.md)） |
+| [02-engineering-playbook](./02-engineering-playbook/README.md) | 选位置/形态、R0 准入 + 12 条配方（R1–R12）、契约包、运维与停线 | 步骤 + 接口 + 验收（现行计数见 [02 概览](./02-engineering-playbook/01-chapters/01-overview.md)） | draft | 活跃跨派结论 + 各派 mechanism（见 [02 追溯表](./02-engineering-playbook/04-appendices/02-traceability.md)） |
+| [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 七张位置卡 + 三张横切页 + 证据台账（旧长版已迁入 `meta/archive/2026-11/`） | draft | 活跃跨派结论 + [topics/README](../topics/README.md)（见 [03 台账](./03-mechanism-reference/04-evidence/01-ledger.md)） |
 | [10-production-landscape](./10-production-landscape/README.md) | 业界真实落地现状、成本收益、靠谱与否有无证据 | 实证现状（**8 条 A 类 admitted/probation 生产证据 + 15+ 条 C/signal 线索；五类价 + 两条客户自述投入；五平台外部采用、失败率、TCO 配对仍缺**） | draft | 真实生产/业界证据（CHARTER §4.4）+ Google OKF 格式卡 |
 
 > **实证与合成分界**：10 只收真实生产证据（CHARTER §4），缺证据标 gap；合成示例已退役（ADR 0015），仓库内不再有「照着建一遍」的样例。`_workpapers/` 是[工作底稿](./_workpapers/README.md)，推进计划在 [meta/plans/](../meta/plans/README.md)。定位详见 [meta/deliverable-scope](../meta/deliverables/scope.md)。

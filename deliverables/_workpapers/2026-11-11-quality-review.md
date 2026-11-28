@@ -31,7 +31,7 @@ scope: deliverables/01–04
 
 ### 红旗（必须先修，不能只写在分维里）
 
-1. **04 把 Glyph 的规模写小了约 490×/680×。** `sections/decision.md:164`、`:172`、`:264`、`example/data.md:9`、`body/consume.md:9`、`example/README.md:10`、`sections/acceptance.md:78` 七处写「200 表 / 5,000 列 = Glyph 量级参照」；E-22 与 Glyph digest 是 **~98,000 表 / ~3.4M 列**。这一列正是 04 用来讨论「规模先断在哪」的，读者会低估两个数量级。**同一个量级也出现在 `src/web/oasis-xacml-3.0` 卡:76（作为 04 的场景规模）**——修的时候要回查上游，别只改 04 一处。
+1. **04 把 Glyph 的规模写小了约 490×/680×。** `sections/decision.md:164`、`:172`、`:264`、`example/data.md:9`、`body/consume.md:9`、`example/README.md:10`、`sections/acceptance.md:78` 七处写「200 表 / 5,000 列 = Glyph 量级参照」；E-22 与 Glyph digest 是 **~98,000 表 / ~3.4M 列**。这一列正是 04 用来讨论「规模先断在哪」的，读者会低估两个数量级。**同一个量级也出现在 `src/standards/oasis-xacml-3.0` 卡:76（作为 04 的场景规模）**——修的时候要回查上游，别只改 04 一处。
 2. **03 把 E-15 的判断写反了，还标 `已核`。** `positions/action.md:40`、`appendix-constraint-spectrum.md:349`：「CASEL 少约 31% 审批…但 HSR 高 1.2pp；**不是「相近 harm」**」。E-15 的原话是「约 30% 更少审批达到**相近 harm**」。这是交付物新增判断，不是 E-15 的结论。
 3. **03 把两个分母拼进了一句。** `positions/checker.md:13`：「curated FA 16.8%、precision 57.2%」；同页 `:40` 写 57.1，`:72` 明令「precision 不能与真实答案 catch/FA 拼成一个准确率」。57.2 是 O-F08 用 FA **15.0** 复算的 PPV，13 行却把它与真实答案 FA **16.8** 并排。
 
@@ -205,7 +205,7 @@ scope: deliverables/01–04
 
 | # | 动作 | 落点 |
 |---|---|---|
-| 1 | 修 04 的 Glyph 规模：200/5,000 改为「本文假设的中型目录」，Glyph 写回 ~98k 表 / ~3.4M 列；上游 XACML 卡加「假设」 | `04/sections/decision.md`、`example/README.md`（合并后）、`body/consume.md`、`example/README.md`、`sections/acceptance.md`、`src/web/oasis-xacml-3.0` |
+| 1 | 修 04 的 Glyph 规模：200/5,000 改为「本文假设的中型目录」，Glyph 写回 ~98k 表 / ~3.4M 列；上游 XACML 卡加「假设」 | `04/sections/decision.md`、`example/README.md`（合并后）、`body/consume.md`、`example/README.md`、`sections/acceptance.md`、`src/standards/oasis-xacml-3.0` |
 | 2 | 修 03 的「不是相近 harm」：回到 E-15 的「约 30% 更少审批达到相近 harm」，1.2pp 的取舍标 `推测` | `03/positions/action.md`、`appendix-constraint-spectrum.md` |
 | 3 | 修 03 的 57.2：改为 57.1，并明说「真实答案 FA」与「25% 错答案假设下的 PPV」不是一套分母 | `03/positions/checker.md` |
 | 4 | 修一致性：04 的 4 vs 6、01/03 的 false-veto 单点、30%/31%、01 的 5/1/3 口径、02 的「十字段」10 项、N12 的过度概括 | 对应文件 |

@@ -53,5 +53,6 @@ updated: 2026-11-28
 | [2026-11-14-content-gap-closure-plan.md](./plans/2026-11-14-content-gap-closure-plan.md) | 内容补强与高价值素材获取（7 篇新论文 + 1 EMNLP 网页卡 + 5 开源真执行 + probation 复核 + 全链路回写） | 已执行 |
 | [2026-11-14-wave2-evidence-commit-determinism-plan.md](./plans/2026-11-14-wave2-evidence-commit-determinism-plan.md) | Wave-2 补强（6 arXiv + 1 ACL Findings + 4 开源审计，立 E-37..E-41 并闭环 R4/R5/R9） | 已执行 |
 | [2026-11-28-deliverable-elevation-plan.md](./plans/2026-11-28-deliverable-elevation-plan.md) | Phase 0–3 交付物提质与结构优化（止血、Checks 11–15、ADR 0017 零跳号编号、5 张机制 SVG + 6 张总图更新、关闭 D4、v1.3 复评） | 已执行 |
+| [2026-11-28-upstream-quality-and-high-signal-search-plan.md](./plans/2026-11-28-upstream-quality-and-high-signal-search-plan.md) | Phase 0–5 上游源头去噪提纯、CHARTER §4.4(4) 二维防噪门、ADR 0018 六条认知 Lane + `src/AGENTS.md`、7 个高信噪比新源（含 `E-42`/`E-43`/`fluree/db`/`E-12` 双源）与全链同步 | 已执行 |
 
 **保留原因**：这些文件记录了“当时为什么这么判”，对追溯有用；但其中的计数、链接与判断可能已被后续修复取代。

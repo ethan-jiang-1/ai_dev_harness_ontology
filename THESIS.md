@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 rq: [RQ1, RQ2, RQ3, RQ4, RQ5]
 ---
 
@@ -45,7 +45,7 @@ RQ1 与 RQ5 是同一问题的两面：前者问机制，后者问阈值。
 - **P1b**：薄语义层（命名、单位、槽位）就能带来大幅知识增益；深度本体结构（关系、推导）的边际增益更小、更条件化。
 - **P1c**：语义注入的准确率增益是任务形态的函数（答案是否在文本里、检索强度、模型容量），不是普遍常数。
 
-**已记录反例/边界**：P1a 的反面证据是强检索 harness 下结构化工件无准确率增益（[E-01](./topics/conclusions.md)），但该文的 ontology 是 `not measured`，不能直接当成「本体无增益」；P1b 的边界是 [E-12](./topics/conclusions.md) 的单工厂、9 任务、答案基本写在文本里；P1c 的冲突保留在 [C-04](./topics/conclusions.md#冲突)。
+**已记录反例/边界**：P1a 的反面证据是强检索 harness 下结构化工件无准确率增益（[E-01](./topics/conclusions.md)），但该文的 ontology 是 `not measured`，不能直接当成「本体无增益」；P1b 原仅靠单工厂 9 任务（`N&D`），现已补入数据库逻辑设计第二独立源（`2606.03145`，见 [E-12](./topics/conclusions.md)，双源均处 `probation`）；P1c 的冲突保留在 [C-04](./topics/conclusions.md#冲突) 与 [E-42/E-43](./topics/conclusions.md)。
 
 **反驳条件**：
 
@@ -96,15 +96,15 @@ RQ1 与 RQ5 是同一问题的两面：前者问机制，后者问阈值。
 
 ## 当前立场
 
-三条假设的主干方向目前保留：2026-11-11 素材重置曾撤回 E-02/E-04/E-13/E-16 等 9 条 E；**2026-11-14 补证已补入 `E-33..E-36` 及 `pySHACL` / `cedar-for-agents` / `sparql-llm` / `cognee` / `AgentDebugX` 等一手论文与源码**（`probation` 顶会论文不单撑跨派 E）。各子命题按现役一手证据定级；「已核」仍指原文/源码核对成立且满足限定条件，不代表独立闭环复现（`已证`）。
+三条假设的主干方向目前保留：2026-11-11 素材重置曾撤回 9 条 E；2026-11-14 补入 `E-33..E-41` 及多条顶会与源码锚点；**2026-11-28 源头质量审计再清出 3 条噪声源（撤回原纯模拟 `E-15`，清退 0 实验 `2610.06255` 与低外采 `open-ontologies`），同步补入 6 条高信噪比一手源，建立 `E-42`/`E-43`、将 `E-12` 升为双域互证、将 `E-23` 升为双读路径实现对照（`trustgraph` vs `fluree/db`）**。各子命题按现役一手证据定级；「已核」仍指原文/源码核对成立且满足限定条件，不代表独立闭环复现（`已证`）。
 
 | 子命题 | 当前等级 | 依据 | 主要限定 |
 |---|---|---|---|
 | P1a 价值在约束 | 已核 | E-01、E-34、E-35、E-37、E-39、E-40 | E-35 证实文本拒绝在工具模式下系统崩溃（`9.8–65.7%` 越权，steering 摧毁 `82–90%` 良性调用）；E-34/E-40 证实 MFOTL/Cedar 可确定性拦停且 `StepSafe` 仍漏检 `10.9%`；E-37/E-39 补齐运行期证据图与 OS/HTTP 边界延迟提交试点（仍受并发 hold≥2 退化与领域范围所限） |
-| P1b 薄语义层先起量 | 已核 | E-12、E-36（部分 `probation`） | N&D 单工厂 9 任务答案在文本；IndusSpec-KG（`probation`）同向示仅加目录层级无规则单元反而掉点 |
-| P1c 注入增益有条件 | 已核 | E-01、E-12、E-36、C-04 | `Same Context`（`probation`）补证静态语义总结会使强「调查者」停查工具（`68%→31%`），只救「提前放弃者」（`+4.6pp`） |
-| P2 位置/形态改变效果 | 已核 | E-01、E-12、E-17、E-18、E-20、E-36、E-37、E-38、E-41 | 同一 `engine` 在不同位置语义迥异（`cognee` 实为词表锚定、`pySHACL` & `TopQuadrant/shacl` 空靶默过且 `DASH.FailureResult` 不进 `conforms`、`cedar-for-agents` Default-Deny、`oxigraph` `Store::snapshot()` 不做推理） |
-| P3a 判定是权衡 | 已核 | E-15、E-34 | E-15 证结构判定权衡；E-34 补实证安全判定在缺审批时误拦 `79.2%→24.0%`、结构规则只覆 R-Judge `23.6%` 语义载荷（LLM Judge 非线性崩溃见 `02-L11/12` `probation`） |
+| P1b 薄语义层先起量 | 已核 | E-12、E-36（部分 `probation`） | E-12 现由 `N&D`（单厂 K1 `+54.6pp`）与 `2606.03145`（SFU+清华 BIRD/Spider-Union `+A+P+R` 最高 `+4.2pp`、零历史 `+R` 生效）双域互证（均处 `probation`）；IndusSpec-KG（`probation`）同向示仅加目录层级无规则单元反跌 |
+| P1c 注入增益有条件 | 已核 | E-01、E-12、E-36、E-42、E-43、C-04 | `Same Context` 示静态总结让强调查者停查工具（`68%→31%`）；`E-42`（`AGENTS.md` `91%` 含异味、`62%` 错把 Linter 写进文档；`SWE-Explore` 漏核心行比冗余更致命）；`E-43`（Stainless 纯 Wiki `48%` < 纯 Search `53%`，须 Wiki+Search 协同达 `61%`） |
+| P2 位置/形态改变效果 | 已核 | E-01、E-12、E-17、E-18、E-20、E-23、E-36、E-37、E-38、E-41、E-42、E-43 | 同一 `engine` 在不同位置语义迥异（`cognee` 实为词表锚定、`pySHACL` & `TopQuadrant/shacl` 空靶默过、`fluree/db` 内核级 Deny-Overrides vs `trustgraph` 后过滤 fail-open、`cedar-for-agents` Default-Deny、`oxigraph` `Store::snapshot()` 不做推理）；编码护栏在 `GPT-6 Luna` 翻盘 `3/10→10/10` 而在 `GPT-6 Sol` 零增益涨 `10.5×` token（E-42） |
+| P3a 判定是权衡 | 已核 | E-34、E-38、E-39、E-40、E-42（原 E-15 已撤回） | E-34 补实证安全判定缺审批误拦 `79.2%→24.0%`、结构规则只覆 R-Judge `23.6%`；E-38 补 LLM 绝对裁判能力依赖性放水（`r=0.83–0.98`，5 异构投票仍留 `20.7%–44.9%` FPR）；E-39/E-42 补并发 hold 效用退化与按模型层级翻转的护栏 ROI |
 | P3b 来源各有偏向 | 推测（含 `probation` 补证） | 05-L11/12/13（`probation`）；原 E-02 已撤回 | NL2SHACL-Bench 与 IndusSpec-KG 现为试用期单基准，跨来源同口径对比仍缺 |
 
 **核验过程推翻了两处预期**：

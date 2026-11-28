@@ -54,11 +54,11 @@
   <text x="56" y="474" class="font body"><tspan class="bold" style="fill:#b91c1c;">B13★</tspan> KAIROS 并发 hold ≥2 跌至 62%、</text>
   <text x="66" y="492" class="font small">盲于混淆外传；altk-evolve 同进程可绕过</text>
 
-  <!-- Group D: Metrics & Simulation -->
+  <!-- Group D: Metrics & Engineering Benchmarks -->
   <rect x="368" y="338" width="308" height="184" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
-  <text x="380" y="360" class="font bold" style="fill:#5b21b6;">④ 度量尺与模拟参照（B6 / B15）</text>
-  <text x="380" y="386" class="font body"><tspan class="bold">B6</tspan> CASEL（E-15, probation）为无本体变量</text>
-  <text x="390" y="404" class="font small">模拟参照，且未建模审批人员疲劳</text>
+  <text x="380" y="360" class="font bold" style="fill:#5b21b6;">④ 度量尺与工程参照（B6 / B15）</text>
+  <text x="380" y="386" class="font body"><tspan class="bold">B6</tspan> E-42 为非本体编码代理一线实测</text>
+  <text x="390" y="404" class="font small">揭露 78.1%→29.4% 悬崖，不含沙箱执行</text>
   <text x="380" y="432" class="font body"><tspan class="bold">B15</tspan> C-03 是方法论冲突，不是独立新实验；</text>
   <text x="390" y="450" class="font small">E-18 验证翻三倍测自基准 oracle 非无真值工具</text>
   <text x="380" y="478" class="font body">配套 12 条带数反例（N01–N12）均附可证伪</text>
@@ -114,7 +114,7 @@
   <!-- Four Open Engineering Gaps -->
   <rect x="726" y="470" width="430" height="134" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
   <text x="738" y="492" class="font bold">四项现行工程空档（未找到 ≠ 不存在）</text>
-  <text x="738" y="514" class="font body">1. <tspan class="bold">read-path 权限过滤单实现</tspan>：仅 trustgraph（只删主语、fail-open）</text>
+  <text x="738" y="514" class="font body">1. <tspan class="bold">read-path 代理回路压测</tspan>：双实现已齐，仍缺通用双向实测</text>
   <text x="738" y="536" class="font body">2. <tspan class="bold">B/C/F/G 四类无在线 ●</tspan>：中间产物传播既缺判定也缺授权</text>
   <text x="738" y="558" class="font body">3. <tspan class="bold">跨运行确定性</tspan>：快照/事务组件齐，缺多轮重放一致率曲线</text>
   <text x="738" y="580" class="font body">4. <tspan class="bold">W-03 / W-04 子支空白</tspan>：可逆性误拦前沿与推理期条件验证待补</text>

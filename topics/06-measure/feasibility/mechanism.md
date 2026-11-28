@@ -1,13 +1,13 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-28
 ---
 
 # 落地经济学 · 机制
 
 > 只写「怎么算、怎么选」。判断回 [findings](./findings.md)，边界/下一步回 [frontier](./frontier.md)。
 >
-> **2026-11-12 对账**：成本表中 **CASEL / N&D / CAI / FIRME / EvoMemState / CASTON 仍 admitted**（数字保留）；**POLAR / OntoAct / Ontology Catch / OA-RAG / OntoDoc / Grid 已撤回**——其成本/效应数字作历史示例，不作活证据（链接已指 tombstone）。五成本维度与算法框架是设计（`推测`）。
+> **2026-11-28 源头质量对账**：成本表中 **N&D / 2606.03145 / CAI / FIRME / EvoMemState / CASTON / MartinFowler Harness ROI（`E-42`）仍 admitted**；**原纯合成模拟 CASEL / E-15（2026-11-28，[tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)）与 POLAR / OntoAct / Ontology Catch / OA-RAG / OntoDoc / Grid（2026-11-11）均已撤回**——其成本/效应数字仅作历史示例，不作活证据。五成本维度与算法框架是设计（`推测`）。
 
 ## 五个成本维度
 
@@ -24,7 +24,8 @@ updated: 2026-11-12
 | 机制 | 建设 | 运行 | 维护/人审 | 盈亏平衡/边界 | 来源 |
 |---|---|---|---|---|---|
 | 01 动作闸门（POLAR） | 每域本体（T1–T5、curator 权重） | 每次候选调用反向搜索；轻量 | 阈值校准；false-veto 未测 | 收益随基线能力下降（六点描述性拟合，不是部署阈值）；T1-only ≈ blanket veto | [POLAR](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) |
-| 01 多模式分配（CASEL） | per-tool consequence 元数据；sandbox/approval | 每次 `p̂ĉ` + J(m) | 审批 8.7–13.8%（模拟，主表 τ=∞）；γ_m 假设 | harm–approval–cost 前沿；不是最低 HSR | [CASEL](../../../src/papers/2610.36570-casel/digest.md) |
+| 01 多模式分配（原 CASEL，已移出） | 历史模拟设计参考 | 历史模拟（τ=∞ 阈值关闭） | 审批 8.7–13.8%（纯模拟已撤回） | 原 E-15 已于 2026-11-28 撤回 | [CASEL（已移出）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570) |
+| **06/01 编码代理行为护栏（MartinFowler / E-42）** | OpenAPI/AsyncAPI 契约 + Specmatic mock/传感器（先期工时未计入） | `GPT-6 Sol` token `10.5×` / 耗时 `2.9×` / 成本 `6.6×`（`\$0.406→\$2.679`）；`GPT-6 Luna` token `3.9×` / 成本 `\$0.273` | 独立 178 项验收自动判定 | 前沿模型 `10/10→10/10` 零增益纯亏；低价模型 `3/10→10/10` 反比无护栏 Sol 省 `33%` | [MartinFowler 卡](../../../src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md) |
 | 01 推理闸门（OntoAct） | ontology schema + 世界知识构造 | 每次条件求值 + LLM 提议 | schema/记录维护；构造 token 另算 | 三值条件；固定 schema；模拟 | [OntoAct](../../../meta/audits/2026-11-11-source-purge.md#src-2610-21983) |
 | 02 checker（Ontology Catch） | curated/data-derived/LLM 本体 | curated 66k tokens/46s；data 28k/17s（每被 flag 的答案，不是每答案） | 审计；false alarm 重试 | 必须先超过空结果重试基线 | [Catch](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37809) |
 | 02 证据契约（OA-RAG） | concept cards + reasoner + SPARQL | 5.8 calls/9.7k tokens（Test 3） | grounding 校准；本体维护 | 同 8k 预算下 84.9% vs 66.7% | [OA-RAG](../../../meta/audits/2026-11-11-source-purge.md#src-2610-36335) |
@@ -39,8 +40,8 @@ updated: 2026-11-12
 ## 三个可算的盈亏平衡
 
 1. **编译**：`p_h > 2% + c/(0.929Q)`。Q=1,000、c=10 → 3.12%；p_h=2.5% 仍亏。**平均 −38% 不能当上线依据。**
-2. **分配**：没有单一 HSR 最小；按 harm–approval–cost 前沿选点。CASEL 8.7% approvals / 7.02% HSR；Risk-Menu 12.6% / 5.82%（模拟；CASEL 主表在 τ=∞，阈值关闭）。**审批少 30% 是否值得多 1.2 点 HSR，是业务问题。**
-3. **能力**：约束类收益随基线能力下降（POLAR；六点描述性拟合，不识别 causal headroom，不能当阈值）；知识投影增益不随容量上升（N&D，H2 p=0.85 是「未检出」，不是「证明无效应」）；9B 带投影 > 750B 不带（区间约 0.3 宽）。**没有一条适用于所有机制的能力曲线。**
+2. **编码护栏模型分层 ROI（E-42，替代已撤回的纯模拟 E-15）**：在 10 独立 Docker runs/arm × 178 验收项受控实验中，前沿模型 `GPT-6 Sol` 叠行为契约护栏使 token 涨 `10.5×`、成本涨 `6.6×`（`\$0.406→\$2.679`）而通过率不变（`10/10`）；低价模型 `GPT-6 Luna` 则从 `3/10→10/10` 且总费 `\$0.273` 反比无护栏前沿模型省 `33%`（不含先期契约编写工时）。**护栏是否回本取决于模型层级 × 失败基线 × 先期编写成本分摊，不能一刀切。**
+3. **能力**：编码护栏 ROI 随模型层级反转（E-42，已核；原 POLAR 斜率已撤回作历史示例）；知识投影增益在工业单厂不随容量上升（N&D，H2 p=0.85），而数据库逻辑薄层 `+A+P+R` 跨 3 档骨干均正但最优单算子随模型变化（`2606.03145`，E-12）。**没有一条适用于所有机制的能力曲线。**
 
 其余 9 个机制本页只给成本项与定性边界，没有 break-even 公式；不要把 3 条可算门槛和 9 条定性边界合成一个总分。
 
@@ -84,7 +85,7 @@ updated: 2026-11-12
 
 ### 实施决策
 
-1. **上线审批看盈亏平衡，不看平均收益。** 编译类用 `p_h` 的 95% CI 下界对 `p_min = 2% + c/(0.929Q)`；护栏类用 harm–approval 前沿点。「平均 −38%」「HSR 降 7.7 点」都不构成上线依据。`已核`（E-14/E-15；两个数都是模拟/条件值：−38% 是 hit/miss 混合，7.73 pp 是 CASEL 主表 τ=∞ 下相对 Uncertainty-Menu 的模拟差）→ 改变的是**审批材料里必须出现的分布项**（hit/miss、审批率、false-veto），不是机制选型。
+1. **上线审批看盈亏平衡与分层 ROI，不看平均收益。** 编译类用 `p_h` 的 95% CI 下界对 `p_min = 2% + c/(0.929Q)`；编码代理护栏按模型层级分档核算 token/时延/通过率 ROI（`E-42`；原纯模拟 `E-15` 已于 2026-11-28 撤回）。「平均 −38%」或单次演示均不构成上线依据。`已核`（E-14/E-42）→ 改变的是**审批材料里必须出现的分布项**（hit/miss、分层成本、误报/审批），不是机制选型。
 2. **评测预算先买 miss；false-veto 不在现成可买清单里。** miss penalty ±1.5pp 会让 `p_h*` 在 0.4–3.6% 间移动，hit saving ±1.5pp 只动 2.0–2.1%（[CAI digest](../../../src/papers/2610.41172-context-as-infrastructure/digest.md) §6.5）；false-veto 在现有 digest 里**没有可用的测量**——POLAR 的 1,745 条 blocked decisions 没有 harm/authorization 标签，CASEL 的 approvals 也不含「本可合法执行」的标注。所以 false-veto 要先建标注能力（抽 blocked decisions 人工标），不是向供应商买一个数。`已核`（CAI 敏感度、POLAR 无标签）＋`推测`（先标 blocked decisions 的预算顺序）→ 标注预算按「拦错了多少」而不是「省了多少」立项。
 3. **先建账本，再建本体。** 没有 per-query / per-decision ledger，`p_h`、审批率、hit/miss 分布都算不出来（`c` 能从编译日志单算，但没法按 hit/miss 分摊；φ 还要另抽标签审计），五维成本表只能填「未知」。`推测`（三篇 digest 的共同接口要求，不是任一论文结论）→ 决定工具链顺序：埋点先于建模。
 4. **按「基线能力 × 不可逆性」排部署顺序，不按机制先进度。** 约束类收益随基线能力上升而下降与强模型/retail 回退为原 E-04/E-13 历史警示（已于 2026-11-11 随 POLAR 移出撤回，不再作现役定锚）；**合法意图是否导致回退亦未测**。编译类只在答案本就在语料里、复用次数够高时回本（E-14）。`已核`（E-14 语料条件）＋`推测`（排序规则与护栏能力警示；原 E-04/E-13 已撤回，待新源）→ 决定先修弱模型那条链路，还是先修语料供给。
@@ -103,14 +104,14 @@ updated: 2026-11-12
 ### 组织/成本
 
 - **owner 三缺一即失效**（`推测`）：平台/评测 owner 拥有账本与单价表（本页交付物）；域 owner 拥有本体/投影与 curator 权重；财务/风控提供事故成本与审批人时口径。缺第三项，E4 退化成公式。
-- **人日**（全为 `推测`）：动作本体（POLAR Layer A）每域 2–5 curator 人日，接真实状态投影（Layer B）1–2 人周（[POLAR digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) §6.5 的估算，论文未测）；控制器 + 校准 + `c_base` 审计 + sandbox/审批集成 2–4 人周（[CASEL digest](../../../src/papers/2610.36570-casel/digest.md) §6.5 的估算）；账本 + 单价表 3–5 人日（本页首次提出，无出处）。三档不能相加当 TCO——它们分属不同 owner，且都只有量级精度。
-- **运行**：编译一次性 `c` + 每次查询条件性变化（hit −91% / miss +1.9%）；证据替换的配对子集时延约 3×（46.7 s → 140 s，**仅 7 题**，不是 N=200 的时延）。
-- **人审**：审批 8.7%（CASEL，模拟，τ=∞）到 13.8%（Consequence-Menu）——是各臂比例，不是同一机制的区间；每次审批的真实人时未测（G2/G3）——没有本人群实测前，NPV 里只能放区间敏感性，不能放点估计。
-- **维护**：增量重抽、`c_base`/`γ_m` 重标、本体修订；G3 未关，按季度复盘人时并录入账本。
+- **人日**（全为 `推测`）：动作本体（原 POLAR 已移出）每域 2–5 curator 人日，接真实状态投影 1–2 人周（[POLAR 历史记录](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082)）；控制器 + 校准 + sandbox/审批集成 2–4 人周（原 [CASEL 已移出](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570) 工程估算）；账本 + 单价表 3–5 人日（本页首次提出，无出处）。三档不能相加当 TCO——它们分属不同 owner，且都只有量级精度。
+- **运行**：编译一次性 `c` + 每次查询条件性变化（hit −91% / miss +1.9%）；证据替换的配对子集时延约 3×（46.7 s → 140 s，**仅 7 题**，不是 N=200 的时延）；编码代理行为护栏在前沿模型上实测 token 涨 `10.5×`、成本涨 `6.6×`（`E-42`）。
+- **人审**：审批人时未测（G2/G3）——没有本人群实测前，NPV 里只能放区间敏感性，不能放点估计。
+- **维护**：增量重抽、`c_base`/阈值重标、本体修订；G3 未关，按季度复盘人时并录入账本。
 
 ### 单位经济学（E4）：把单价代进公式
 
-> 公式来自 [CASEL digest](../../../src/papers/2610.36570-casel/digest.md) §6.5 的工程配方，不是论文结果：论文只给模拟的 HSR/审批/compute（0.486），没有金额。公式本身 `推测`（建模约定），代入的模拟基线 `已核`；控制器/参数细节见 [01/action-gate](../../01-constraint/action-gate/mechanism.md)。
+> 以下 NPV 拆解公式沿用原 [CASEL（2026-11-28 已移出，原 E-15 撤回）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570) 的会计建模框架，属于本页**建模约定（`推测`）**，不再引用其撤回模拟数字作现役锚点；实证运行费对照见 `E-42`（MartinFowler）。
 
 **统一反事实 = 不上护栏（do nothing）**：HSR 32.76%、approvals 0%、task success 29.48%（Table 2，模拟）；不是 Uncertainty-Menu/Risk-Menu。
 
@@ -184,11 +185,11 @@ updated: 2026-11-12
 
 | 来源 | 日期 | 类型 / 准入 | 它证明什么 | 它不能证明什么 |
 |---|---|---|---|---|
-| [中泰证券 QCon 2026](../../../src/web/qcon-2026-zhongtai-ontology/qcon-2026-zhongtai-ontology.card.md) | 2026-09-02 | talk / `admitted` | 900 万客户、6,000+ 指标的券商环境；本体语义层（指标五要素、7,000+ 同义词）；生成/执行分离；三个退役判例；权限到属性级 | 单券商；议题页只有摘要，无成本/失败率/对照；不能外推全行业 |
-| [中泰证券 CCSA TC601 案例](../../../src/web/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | engineering / `admitted` | 9,137 知识目录、6,503 指标文档、2,622 表、12 万+ 血缘；DataAgent 生产；业务本体仍在信用业务验证 | 规模是知识资产数，不是本体实体/查询量；无成本/准确率；单公司 |
-| [Snowflake 内部 context layer](../../../src/web/snowflake-context-layer-2026/snowflake-context-layer-2026.card.md) | 2026-08-17 | engineering / `admitted (probation)` | 5,600 员工、320k 查询/月；semantic views 版本化/CI；朴素语义视图延迟与预聚合维护爆炸 | 单公司自述；无外部采用；准确率/成本缺失 |
-| [Sigma 2,883-model semantic layer](../../../src/web/sigma-semantic-layer-2026/sigma-semantic-layer-2026.card.md) | 2026-10-27 | engineering / `admitted (probation)` | 2,883 dbt 模型、63 job、6 region；语义层版本化/列级暴露/PII guardrail；dbt Summit 2026 | 供应商自己跑自己的产品；无成本/失败/准确率；不是本体推理 |
-| [Netflix 本体驱动可观测性](../../../src/web/netflix-ontology-observability-2026/netflix-ontology-observability-2026.card.md) | 2026-10-16 | engineering / `admitted` | OWL/SHACL/SPARQL + 自建 QuipuDB；49,000 目录/2B 请求/日/38M 日志/秒；12 namespace | 无成本/收益；自建图存储是例外；假设有时错 |
+| [中泰证券 QCon 2026](../../../src/production/qcon-2026-zhongtai-ontology/qcon-2026-zhongtai-ontology.card.md) | 2026-09-02 | talk / `admitted` | 900 万客户、6,000+ 指标的券商环境；本体语义层（指标五要素、7,000+ 同义词）；生成/执行分离；三个退役判例；权限到属性级 | 单券商；议题页只有摘要，无成本/失败率/对照；不能外推全行业 |
+| [中泰证券 CCSA TC601 案例](../../../src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | engineering / `admitted` | 9,137 知识目录、6,503 指标文档、2,622 表、12 万+ 血缘；DataAgent 生产；业务本体仍在信用业务验证 | 规模是知识资产数，不是本体实体/查询量；无成本/准确率；单公司 |
+| [Snowflake 内部 context layer](../../../src/production/snowflake-context-layer-2026/snowflake-context-layer-2026.card.md) | 2026-08-17 | engineering / `admitted (probation)` | 5,600 员工、320k 查询/月；semantic views 版本化/CI；朴素语义视图延迟与预聚合维护爆炸 | 单公司自述；无外部采用；准确率/成本缺失 |
+| [Sigma 2,883-model semantic layer](../../../src/production/sigma-semantic-layer-2026/sigma-semantic-layer-2026.card.md) | 2026-10-27 | engineering / `admitted (probation)` | 2,883 dbt 模型、63 job、6 region；语义层版本化/列级暴露/PII guardrail；dbt Summit 2026 | 供应商自己跑自己的产品；无成本/失败/准确率；不是本体推理 |
+| [Netflix 本体驱动可观测性](../../../src/production/netflix-ontology-observability-2026/netflix-ontology-observability-2026.card.md) | 2026-10-16 | engineering / `admitted` | OWL/SHACL/SPARQL + 自建 QuipuDB；49,000 目录/2B 请求/日/38M 日志/秒；12 namespace | 无成本/收益；自建图存储是例外；假设有时错 |
 
 **证据配比（谁在证明什么）**：5 条 admitted/probation 里，严格意义的 OWL/对象本体只有 **Netflix**（可观测性领域、自建图存储）；**中泰**是治理语义层已生产、业务本体在信用业务**试点**；**Snowflake / Sigma** 是 BI/数仓语义层（指标、维度、verified query），不是本体推理。所以「本体在生产」的 A 类证据是 **1 条领域专用 + 1 条试点**，不是 4 条。把「语义层落地」读成「本体落地」会高估现状；这也是 10 必须先讲清配比、再讲形态的原因。
 
@@ -318,10 +319,10 @@ updated: 2026-11-12
 
 | 来源 | 日期 | 类型/准入 | 它证明什么 | 它不能证明什么 |
 |---|---|---|---|---|
-| [Google OKF v0.1](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) · [卡](../../../src/web/google-okf/google-okf.card.md) | 2026-06-12 | 官方博客 / `admitted`（定义） | OKF 是开放的 markdown+YAML 格式；一概念一文件；受 Karpathy LLM Wiki 启发 | 采用/效果；不是标准组织标准 |
+| [Google OKF v0.1](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) · [卡](../../../src/standards/google-okf/google-okf.card.md) | 2026-06-12 | 官方博客 / `admitted`（定义） | OKF 是开放的 markdown+YAML 格式；一概念一文件；受 Karpathy LLM Wiki 启发 | 采用/效果；不是标准组织标准 |
 | [Google OKF v0.2](https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals) | 2026-07-24 | 官方博客 / `admitted`（定义） | 加 provenance/trust/freshness/lifecycle/attestation，全部 opt-in；“advisory signals, not access control” | 信任信号≠真实性；仍需 producer 审计 |
 | [Knowledge Catalog 集成](https://cloud.google.com/blog/products/data-analytics/scale-okf-bundles-across-an-organization-with-knowledge-catalog) | 2026-08-26 | 官方博客 / C（产品能力） | OKF bundle 可映射成 Catalog Entry，继承 IAM；okf Aspect 13 字段；Acme 9 leaf/17 entries | 客户采用/规模/效果；sample 是合成 |
-| [中泰证券 CCSA 案例](../../../src/web/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | engineering / `admitted` | 用 OKF 组织 9,137 知识目录/6,503 指标文档/2,622 表/12 万+ 血缘；三泳道+证据门禁；业务本体验证中 | 业务本体全量；成本/准确率；单公司 |
+| [中泰证券 CCSA 案例](../../../src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | engineering / `admitted` | 用 OKF 组织 9,137 知识目录/6,503 指标文档/2,622 表/12 万+ 血缘；三泳道+证据门禁；业务本体验证中 | 业务本体全量；成本/准确率；单公司 |
 | [社区 ADR：不把 OKF 用于 skills](https://github.com/laurigates/claude-plugins/blob/main/docs/adrs/0021-open-knowledge-format-mapping-not-adopted.md) | 2026-07-12/11-02 | 工程决策 / C | 声明性知识 vs 可执行能力的区分；OKF 适合多消费者知识，不适合单 runtime 过程 | 不是生产采用；单项目 |
 | [OKF interop 批评](https://raw.githubusercontent.com/chrisgagne/grounded-forge/refs/heads/main/docs/architecture/okf-interop.md) | 2026-07 | 工程文档 / C | OKF 标准化容器，不标准化 producer/审计；“conformant bundle of confabulated claims validates cleanly” | 不是采用/效果；单项目 |
 
@@ -360,7 +361,7 @@ updated: 2026-11-12
 **迁移证据：两个方向都有人做，但没有“完成迁移”的案例**
 
 - **本体先行（只有 `signal`）**：[SCIMIN-CRM/SMW](https://ceur-ws.org/Vol-4293/paper50.pdf) 描述 OWL 本体 + Semantic MediaWiki；LLM 只产候选标注，自动校验（domain/range、datatype、hallucination）+ 专家 HITL 后才同步生产。**判 `signal`**：承建方写自己的 demonstrator，G3 无独立信号，无量化/规模/成本。Kunstenpunt 是“数据标准先行、再并库进 Wikibase”（`signal`，单机构）。
-- **OKF 先行（有生产，但下一跳未完成）**：中泰用 OKF 作权威源/交换格式，图数据库/对象关系写在后续规划，业务本体仍在信用业务验证（[卡](../../../src/web/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md)，`admitted`）。
+- **OKF 先行（有生产，但下一跳未完成）**：中泰用 OKF 作权威源/交换格式，图数据库/对象关系写在后续规划，业务本体仍在信用业务验证（[卡](../../../src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md)，`admitted`）。
 - **完成迁移**：截至 2026-11-12，公开渠道**没有找到**任何组织披露“OKF/Wiki → 本体”的完成案例（有路径、时间线、成本、失败）。这是检索阴性，不是“不存在”。
 
 **“OKF 会自己长成 ontology”是错的**：它不会自动长；要显式的上提工程（关系定型 + 人审 + 版本化 schema）。Linked.Archi 也明说两者 “neither is an evolution of the other”，只是同一阶梯的相邻层；它给出的路径是“先 OKF 捕获，再把高价值域提升到图”，这是**设计建议**，不是观测到的迁移。

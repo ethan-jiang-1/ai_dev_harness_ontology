@@ -3,7 +3,7 @@ status: draft
 deliverable_status: draft
 updated: 2026-11-28
 section: boundaries
-evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-15, E-17, E-18, E-20, E-21, E-22, E-23, E-24, E-33, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, C-03]  # E-02/03/04/13/16 withdrawn
+evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-17, E-18, E-20, E-21, E-22, E-23, E-24, E-33, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, E-42, E-43, C-03]  # E-02/03/04/13/15/16 withdrawn
 ---
 
 # 证据边界：15 条边界 + 12 条反例
@@ -22,10 +22,10 @@ evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-15, E-17, E-18, E-20, E-21, E-2
 | N03 | 深结构比薄语义层更值 | K0→K1 +54.6pp vs K1→K2 +19.8pp（`probation`）；薄层约贡献 73% | 跨域深结构增益超过薄层 | O-R03 | E-12 |
 | N04 | 投影排序普适（文本 > JSON > 查询） | GLM JSON 0.900 > 文本 0.891；Qwen 工具 0.407 < 检索 0.538；pooled element score 0.777 只是平均（`probation`） | 更多模型上文本—JSON 排序不翻转 | O-R04 | E-12 |
 | N05 | curated 本体更可靠 | E-02 撤回（W-01）；另见 E-38 双 SHACL 引擎空靶默过与 NL2SHACL-Bench 野生仓大面积缺配套本体 | 新源复现三来源对比后再说 | O-R05 | E-38（E-02 withdrawn） |
-| N06 | 有引擎就能拦 | trustgraph fail-open、只删 subject；open-ontologies 只做 CI/报告；semantica 校验时 `inference="none"`；ontop 重写不是 gate；`cognee strict` 不验边与公理 | 第二实现 fail-closed 且端到端有写授权 | O-R06 | E-20 / E-36 |
-| N07 | 有标签就能做访问控制 | 标签层（Glyph）/策略层（OPA/OpenFGA 无领域本体）/执行层（trustgraph post-filter 单实现 + sparql-llm VoID 路由）不能互推；读路径 ≠ 写授权 | 端到端策略+执行验证 | O-R07 | E-21 / E-22 / E-24 |
+| N06 | 有引擎就能拦 | trustgraph fail-open、只删 subject；fluree/db 强绑专用账本缺代理压测；pySHACL/TopQuadrant 空靶默过；semantica 校验时 `inference="none"`；ontop 重写不是 gate；`cognee strict` 不验边与公理 | 端到端低耦合 fail-closed 且含写授权实测 | O-R06 | E-20 / E-23 / E-36 |
+| N07 | 有标签就能做访问控制 | 标签层（Glyph）/策略层（OPA/OpenFGA 无领域本体）/执行层（trustgraph post-filter + fluree/db 图内策略 + sparql-llm VoID 路由）不能互推；读路径 ≠ 写授权 | 端到端策略+执行验证 | O-R07 | E-21 / E-22 / E-23 / E-24 |
 | N08 | 平均 −38% 可上线 | −38% = 43%×−91% + 57%×+1.9%；p_h=43% 是反推；时延 3× 只在 7 题上测 | 实测 p_h 与 43% 差 >10pp 且平均收益翻转 | O-R08 | E-08 / E-14 |
-| N09 | 审批越多越安全 | CASEL（`probation`）8.7% approvals/7.02% HSR；Uncertainty 6.9%/14.75%；Risk 12.6%/5.82%；Consequence 13.8%/4.38% | 审批疲劳建模后排序翻转 | O-R09 | E-15 |
+| N09 | 重型护栏对所有模型都划算 / 均值高即能上生产 | 强模型套重型护栏耗 10.5× token 零增量（弱模型 3/10→10/10）；Stripe Evals 3,864 次运行均分 78.1% 但严苛全过仅 29.4%（原 CASEL E-15 / O-R09 已撤回见 W-09） | 前沿模型在重护栏下展现低开销净增且均值贴近严苛通过率 | O-R18 | E-42（E-15 withdrawn） |
 | N10 | 不用别名记忆也能靠 ID 对齐 | 相对保留规范 ID 与语义回退的 `no-alias` 基线，加 alias memory 仍带来末期 CMR +7.8–12.1pp、人工审计 CMR +9.0–16.5pp（重连召回 +22.5–29.0pp）；纯 LLM-Norm 差 2.3–3.7× | 无 alias 对照显示同等 CMR 与召回 | O-R10 | E-05 |
 | N11 | SLB 可靠提示词消除 | cautionary prompts 只减约 1/4；placeholders 减 SLB token 97% 而准确率 +2.6；85% traces/24% tokens | prompt 使 SLB 降至 <5% 且不损准确率 | O-R11 | E-09 |
 | N12 | reward/内生拒绝可保工具安全 | 原 E-04 撤回（W-03）；E-35 证实对话可拒请求挂工具后仍以 9.8%–65.7% 越权，权重强拦在清零前先毁 82%–90% 良性调用，须靠外部确定性策略与因果配对监控 | 域内 mis-false-block + harm 前沿重测 | O-R12 | E-34 / E-35（E-04 withdrawn） |
@@ -44,8 +44,8 @@ evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-15, E-17, E-18, E-20, E-21, E-2
 | B2 | **E-01 的 ontology 是 `not measured`。** 不能写「本体无增益」；它测的是摘要树/大纲/wiki/实体图 | context；C-04 | 同一实验把 ontology 作为被测变量；或跨 harness 复现 |
 | B3 | **原 E-04 撤回（W-03）；现役 E-34/E-40 亦有硬盲区。** MFOTL 对 R-Judge 语义欺诈仅覆 23.6%、StepSafe 全程漏检 10.9%、SafeMCP 为仿真学习型世界模型 | action；M1/M3 | 同轨迹端到端联合测串联延迟、语义欺诈与误拦前沿 |
 | B4 | **原 E-13 撤回（W-03）；模型能力分化仅在供给侧有新证（E-36）。** Same Context（`probation`）显示静态说明书反噬强模型，但动作闸跨模型能力斜率仍缺新源 | action / context | 更多模型-域点复测动作闸与供给侧能力梯度 |
-| B5 | **E-12 是单工厂、9 任务、答案基本写在文本里（`probation`）。** 排序非普适；深度本体未测；`0.777→0.685` 是 element score 非准确率 | context；P1b/P1c | 跨域复现；答案不在文本里的任务；深度结构对照 |
-| B6 | **E-15 是模拟、无本体变量（`probation`）。** 不是本体增益；审批疲劳未建模 | action；M4 | 真实部署的 harm/审批数据；带本体变量的对照 |
+| B5 | **E-12 已获数据库逻辑重构第二独立域佐证（+11.6–28.6pp），但工业侧仍为单工厂 9 任务（`probation`）。** 排序非普适；深度本体未测；`0.777→0.685` 是 element score 非准确率 | context；P1b/P1c | 跨域复现；答案不在文本里的任务；深度结构对照 |
+| B6 | **E-42 是非本体编码代理一线工程实测（原 E-15 CASEL 模拟已撤回，W-09）。** 揭示模型层级 ROI 反转与均值 vs 严苛通过率悬崖，但非本体增益，且 Stripe Evals 不含沙箱真执行校验 | action / measurement；M4 | 沙箱真执行版实测；带本体变量的对照；真实审批疲劳数据 |
 | B7 | **E-16 撤回（W-04）；推理期条件验证仍为空白。** 尚无过门活跃实证 | reasoning（谱外） | 新源 + 真实工厂或百条带前提决策三值实测 |
 | B8 | **全仓 17 个活跃开源项目（核心对照表列 14 项 + 3 项底座参照）均为固定 commit 只读源码核查（除早期 4 项附单测外未联网跑全套测试）。** 不是效应量；不能证明「形态改变行为」 | execution-forms；checker / commit | 跑测试/对照；更多实现；同本体换形态消融 |
 | B9 | **E-38 闭合 W-01 但仍带双边界。** 双开源 SHACL 引擎同现空靶默过与 `DASH.FailureResult` 漏算；语义侧 `HRKG-HD`（1+5 采样）、`NL2SHACL-Bench` 与 `2609.12002`（裁判放水 `r=0.83–0.98`）均处 `probation` | checker；M4 | 开源引擎修复空靶默认行为 + 真实域 200 题误报/漏检实测 |

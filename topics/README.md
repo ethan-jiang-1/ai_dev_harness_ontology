@@ -1,11 +1,12 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-28
 ---
 
 # topics：六派与四轴
 
-> **2026-11-11 证据重置**：18 篇论文 + 3 个旧网页材料已移出，9 条 E 撤回。本页与各派页里按被删源写成的段落，**重写前不得作为判断**；清单见 [来源清除审计](../meta/audits/2026-11-11-source-purge.md)。
+> **Agent 写入门禁**：在 `topics/` 新增或修订判断前，必先读本目录 **[topics/AGENTS.md](./AGENTS.md)**（合格判断定义、归派三问、N/I/S 隔离与 L→E 五件套同步纪律）。
+> **当前底座口径**：经 2026-11-11 清除与 2026-11-28 源头质量审计，全仓最新源材料与 `E/L/O` 精确计数以 [state.md](../meta/status/state.md) 与 [src/manifest.md](../src/manifest.md) 为唯一权威（本页不重复抄数；审计见 [2026-11-11](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28](../meta/audits/2026-11-28-source-quality-audit.md)）。
 
 
 流水线的第二个工位。材料在 `src/` 里被读懂，在这里被综合成**可引用的判断**。
@@ -62,12 +63,12 @@ updated: 2026-11-12
 
 | 派 | 回答的问题 | 核心工程思想 | 介入时刻 | 约束强度 | 代表 |
 |---|---|---|---|---|---|
-| [05 生产](./05-produce/README.md) | 本体从哪来、怎么修 | 来源影响可信度（推测）；精化比新建常见（推测） | 本体未存在时 | — | CASTON（其余论文锚已移出） |
-| [03 知识](./03-knowledge/README.md) | 怎么让它知道得对 | **投影 pooled 最高但非普适**；编译只省预算、准确率 neutral | 供给时 | 弱 | Narrow & Deep、CAI、GGC |
-| [01 约束](./01-constraint/README.md) | 怎么不让它做错事 | 安全是**结构问题**：问「存在可逆序列吗」 | 动作前 / 落盘前 | **强** | CASEL、Glyph |
-| [02 判定](./02-judgment/README.md) | 怎么知道它做错了 | 判据必须外部且**可度量** | 输出时 / 输出后 | 强 | （论文锚已移出；看 OSS/标准） |
-| [04 状态](./04-state/README.md) | 怎么让它记得对 | 记忆是**状态**不是集合；本体克制到只做对齐与印证 | 跨轮 | 中 | EvoMemState、FIRME |
-| [06 测量](./06-measure/README.md) | 它到底有没有用 | 答对≠内部有本体；失败多归工作流 | 旁路 | 元 | SLB、Agents Are Systems |
+| [05 生产](./05-produce/README.md) | 本体从哪来、怎么修 | 语法合格 ≠ 语义可执行；规则图须作用域+逻辑组成对构建；精化比新建常见（推测） | 本体未存在时 | — | CASTON、NL2SHACL-Bench、IndusSpec-KG |
+| [03 知识](./03-knowledge/README.md) | 怎么让它知道得对 | 薄语义层先起量但非普适；静态总结会诱导强模型停查；编译只省预算；配置防 Lint Leakage | 供给时 | 弱 | N&D、2606.03145、CAI、Same Context、AGENTS.md Smells、SWE-Explore、sparql-llm |
+| [01 约束](./01-constraint/README.md) | 怎么不让它做错事 | 对话拒答在工具模式坍塌，必须由外置确定性闸门 + 因果源绑定 + 进程外延迟提交兜底 | 动作前 / 落盘前 / 读路径 | **强** | Refusal Transfer、Formal RV、KAIROS、StepSafe、Cedar、Fluree、TrustGraph、Glyph |
+| [02 判定](./02-judgment/README.md) | 怎么知道它做错了 | 判据必须外部且可度量；双 SHACL 引擎防空靶/错码；运行期证据图配轨迹监督；LLM 裁判有能力依赖放水 | 输出时 / 输出后 | 强 | VeriGraph、GraphRail、pySHACL、TopQuadrant/shacl、Trust LLM Judges、HRKG-HD |
+| [04 状态](./04-state/README.md) | 怎么让它记得对 | 记忆是状态不是集合；入口限体积、离线回溯轨迹验毒、Wiki+Search 协同、多写者分片 | 跨轮 / 跨运行 | 中 | EvoMemState、FIRME、Anthropic Agent Memory、cognee、oxigraph、altk-evolve |
+| [06 测量](./06-measure/README.md) | 它到底有没有用 | 54% 方差来自重复运行噪声；只看终态漏掉 SLB 与过程错；护栏 ROI 随模型层级翻转 | 旁路 | 元 | SLB、Agents Are Systems、AgentDebugX、MartinFowler Harness ROI、SWE-Explore |
 
 底座另置于 [00-harness](./00-harness/README.md)：控制回路的七个部件，01-04 都是往这些部件上接。
 
@@ -103,7 +104,7 @@ updated: 2026-11-12
 1. **「本体提升准确率」几乎都发生在弱端**（03 知识派）。强端改善的是「是否可用」，用准确率度量它必然得出「无增益」——这正是 [C-03](./conclusions.md#冲突) 记录的那条方法论问题。
 2. **中间空档最缺研究**：大量中间产物（计划、草稿、中间结论）既没判定也没授权，直接流向下一步。
 
-这张图目前是**组织假设**，不是 E 编号结论；现役分散锚点在 E-01、E-12（原约束端 E-04、E-13 已于 2026-11-11 撤回）。把它当强结论引用前，先看 [conclusions](./conclusions.md) 的等级。
+这张图目前是**组织假设**，不是 E 编号结论；现役分散锚点在 E-01、E-12、E-34、E-35、E-39、E-42（原约束端 E-04、E-13 已于 2026-11-11 撤回，原 E-15 已于 2026-11-28 撤回）。把它当强结论引用前，先看 [conclusions](./conclusions.md) 的等级。
 
 ## 派与派的边界
 
@@ -147,7 +148,7 @@ updated: 2026-11-12
 - 一条判断的唯一支撑被降级/移出 → 该判断同步降为 `推测` 或撤回；**不许“结论保留、出处换掉”**。
 - 多源支撑里有一源不合格 → 先看剩下的是否还够；不够就降级，并在 `claims.md` 记一条。
 - 交付物里的判断必须能追到 admitted 源；追不到的按 `推测` 处理或删。
-- 撤回清单以 [来源清除审计](../meta/audits/2026-11-11-source-purge.md) 为唯一出处，本页不维护副本。
+- 撤回清单以 [2026-11-11 来源清除审计](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28 源头质量审计](../meta/audits/2026-11-28-source-quality-audit.md) 为唯一出处，本页不维护副本。
 
 ## 三层来源：N 主干 / I 补充 / S 线索
 
@@ -155,7 +156,7 @@ updated: 2026-11-12
 
 | 层 | 是什么 | 能做什么 | 不能做什么 | 在哪 |
 |---|---|---|---|---|
-| **N 规范性** | 标准、规范、权威本体 | 定义词、定合格性、写边界 | 证明效果、给阈值 | `src/web/*` 标准卡；[规范主干](./trunk.md) |
+| **N 规范性** | 标准、规范、权威本体 | 定义词、定合格性、写边界 | 证明效果、给阈值 | `src/standards/*` 标准卡；[规范主干](./trunk.md) |
 | **I 资料性** | 论文、工程报告、开源代码 | 给效应量、数据、代码锚、失败模式 | 定义词（定义要回 N 或标 local） | `src/papers/*`、`src/open-source/*`；各派 `sources.md` |
 | **S 线索** | 只在候选队列里的信号 | 提示「有人在说」 | 进 claims/README/交付物；当证据 | 各派 `frontier.md` |
 

@@ -1,10 +1,10 @@
 ---
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # src/open-source：真实开源实现
 
-> 第三类源材料：不是论文（[papers](../papers/)），不是博客（[web](../web/)），是**可读代码的真实项目**。
+> 第三类源材料：不是论文（[papers](../papers/)），不是博客（[web](../manifest.md)），是**可读代码的真实项目**。
 > 目的：回答「论文里的本体机制，在真实 harness 里到底怎么被用 / 被执行，还是只被塞进 prompt」。
 
 ## 目录约定
@@ -53,7 +53,7 @@ src/open-source/
 |---|---:|---|---|---|
 | [trustgraph-ai/trustgraph](https://github.com/trustgraph-ai/trustgraph) | 2,902 | 两处：`extract/kg/ontology/`（loader/selector/triple_converter，从配置服务加载 OWL-like 结构）+ `specs/ontology/trustgraph.ttl`；**`policy/policy_filter.py` 是自研 SHACL-AF 求值器**，对查询结果做策略过滤 | `read-path`（读路径授权）；commit-gate 未定位 | 唯一成规模的「agent + 本体」平台（30 贡献者、1,603 commits、28 个月）。**SHACL 是真执行，但不是 pyshacl**——grep 库名会漏，要读 `policy_filter.py` |
 | [semantica-agi/semantica](https://github.com/semantica-agi/semantica) | 14,475 | `semantica/ontology/`（owl_generator / class_inferrer / competency_questions）；`run_shacl_validation()` 调 pyshacl；24 releases + strict-xfail CI | `checker`（输出后判定）；evidence 路径待核 | 影响最大，用来回答「高星是否真本体」；已核：pyshacl 与 OWL 生成是真代码。贡献者 100+（API 截断），承诺要逐条回代码 |
-| [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) | 2,848 | `src/shacl.rs` + `shacl_verified.rs`；314 个 `.ttl`、54 个 SHACL；W3C SHACL 测试套件；16 releases | `none`（影响报告，不是授权） | 真 SHACL 引擎 + 本体变更/回滚的声称，直接对应 commit boundary。12 贡献者、680/1,080 提交来自 `claude` 账号——AI 辅助，非造假，但别把 commit 数当人力 |
+| [fluree/db](https://github.com/fluree/db) | — | `fluree-db-policy/src/evaluate.rs` + `fluree-db-api/src/authorization.rs` 在查询与事务内核逐 flake 执行 Deny-Overrides 策略（支持 `$value` 宾语与 `modify`/`assert`/`retract`），内置 W3C SHACL 套件 | `read-path`（内核级读路径与写路径授权） | 闭合 `E-23` 单实现空白（与 `trustgraph` 形成内核默认拒绝 vs 应用层 post-filter 鲜明对照）；注意 `BUSL-1.1` 商业源许可及 `is_schema_flake` 读路径默认放行边界 |
 | [ontop/ontop](https://github.com/ontop/ontop) | 1,016 | OWL 2 QL 本体 + R2RML 映射 → SPARQL 重写成 SQL | `supply`（查询编译） | 2013 年至今的 OBDA 参考实现；「本体真被执行」的成熟形态，也可当 LLM 查询工具 |
 | [open-policy-agent/opa](https://github.com/open-policy-agent/opa) | 12,452 | 无本体；Rego 策略引擎；把标签/属性当 JSON data | `none`（策略层 adjunct；不执行 KG 过滤） | 补 04 C.1 策略层；CNCF graduated；不消费 Glyph 标签、不解析 OWL/SHACL；与 trustgraph 无现成集成 |
 | [ad-freiburg/qlever](https://github.com/ad-freiburg/qlever) | 940 | 无本体；RDF/SPARQL 引擎；完整 SPARQL 1.1 | `none`（B.3 执行层 adjunct） | 补 04 B.3 执行层；Text2SPARQL/QRAKEN 使用；940★ 低于临时门槛，按采用/工程价值例外；不做 OWL 推理 |
@@ -69,7 +69,7 @@ src/open-source/
 | [oxigraph/oxigraph](https://github.com/oxigraph/oxigraph) | 2,043 | Rust W3C SPARQL 1.1/1.2 + RDF 四元组存储：`Store::snapshot` 无锁一致读、`Transaction::commit` ACID 写与 CLI `read_only` 写封禁（无 OWL/SHACL 语义） | `none`（图存储与原子提交底座） | `open-ontologies` 底层存储；提供零锁读一致性与写端 HTTP 隔离，但不查语义矛盾或审批凭证 |
 | [AgentToolkit/altk-evolve](https://github.com/AgentToolkit/altk-evolve) | 138 | 记忆更新先过 `reconcile_decisions` 来源/类型校验与 `legal_hold` 继承，再封装 SHA-256 `PreparedWrites` 授权收据及 CPEX 同步钩子，然后进短 `transaction()`（`probation`） | `determinism`（状态写入对账与收据边界） | 防同进程非恶意绕过并锁死模型篡改归属；**但 `hooks/manager.py` 为进程全局单例**，第二客户端会重置合规插件 |
 
-**状态（2026-11-14）**：17 个项目已消化（覆盖 `01-constraint` 动作门控/ReBAC 策略/读路径、`02-judgment` `pySHACL`+`TopQuadrant/shacl` 双参考引擎、`03-knowledge` OBDA 与 VoID/Oxigraph 存储、`04-state` 实体词表锚定与 `altk-evolve` 对账收据、`06-measure` 轨迹失败归因与 lineage）；本地均已完成代码通读（`已读代码`），待独立环境补跑单测实测延迟。`1,000★` 门槛已撤销。
+**状态（2026-11-28）**：17 个项目已消化（本轮移除 `fabio-rovai/open-ontologies`〔AI 密集提交、缺独立外部采用，移至下方淘汰/观察并记 [审计](../../meta/audits/2026-11-28-source-quality-audit.md)〕，补入 `fluree/db` 闭合 `read-path` 权限过滤第二实现；覆盖 `01-constraint` 动作门控/ReBAC 策略/双读路径、`02-judgment` `pySHACL`+`TopQuadrant/shacl` 双参考引擎、`03-knowledge` OBDA 与 VoID/Oxigraph 存储、`04-state` 实体词表锚定与 `altk-evolve` 对账收据、`06-measure` 轨迹失败归因与 lineage）；本地均已完成代码通读（`已读代码`），单测运行时延 `未测`。`1,000★` 门槛已撤销。
 
 ### 对照 / 依赖（不建目录，在 digest 里引用）
 
@@ -95,6 +95,7 @@ src/open-source/
 
 | 项目 | stars | 为什么先不进 |
 |---|---:|---|
+| [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) | 2,848 | **2026-11-28 移出（excluded）**：单人主导 + 680/1,080 提交来自 `claude` 账号、配套论文早于 2026-06、无独立外部生产采用（消除与 `utopia` 双标；[tombstone](../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)） |
 | [deeplethe/utopia](https://github.com/deeplethe/utopia) | 8,692 | `crates/utopia-ingest/src/ontology_rdf.rs` 真解析 OWL 构造；但 3 个月做到 8.7k 星、536/929 提交来自 `claude`——先看稳定性与真实用户 |
 | [HelixDB/helix-foundry](https://github.com/HelixDB/helix-foundry) | 2,082 | `backend/ontology/` 是自建 Go schema，不是 RDF/OWL；1 个月，无独立使用证据 |
 | [FengZhenfei/carrel](https://github.com/FengZhenfei/carrel) | 801 | `app/kb_pipeline/ontology.py` 是 680 行 LinkML 子集；0 个 `.ttl/.owl`，OWL/SHACL 被推到「plugin side」；2 人 |

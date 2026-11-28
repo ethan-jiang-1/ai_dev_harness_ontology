@@ -114,7 +114,7 @@ updated: 2026-11-28
 - 论文文件：`<stem>.pdf`（原文，只读）/ `paper.md` / `references.md` / `appendix.md` / `card.md` / `digest.md` / `figures/`。
 - 开源文件：`card.md`（来源卡）/ `digest.md`（代码阅读，下游入口）/ `code-map.md`（文件/符号索引，可选）。
 - **模板唯一家**：全仓模板统一放 [meta/templates/](../templates/src/paper-card.md)（`src/` 三套在 `templates/src/`，`topics/` 在 `templates/topics/`）；**`src/` 不再自带 `_templates/`**。
-- 网页卡：`src/web/{来源}/<slug>.card.md`，与原文同名。
+- 材料卡（四条非 arXiv/非代码 lane）：`src/{standards,production,engineering,conferences}/{来源}/<slug>.card.md`，与原文同名（详见 [ADR 0018](../../adr/0018-src-epistemic-lanes.md)）。
 - 子主题目录：`topics/<派>/<子主题>/README.md`；按子机制命名，不按来源类型。派 README 只做地图，详细论证在子主题。
 - 结论/对象/实验编号见 [schema §4](../schema.md#4-编号前缀)。
 

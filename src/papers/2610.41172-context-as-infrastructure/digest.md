@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-08
 quality: B
+enabler: "强词法/混合检索 agent harness 与可编程索引期 LLM 编译成熟，使离线预编译原子 claim+逐字 span 导航树可按 p_h 盈亏公式精确换算 token 收益"
 based_on: card.md
 claims: [E-01, E-08, E-14]
 ---

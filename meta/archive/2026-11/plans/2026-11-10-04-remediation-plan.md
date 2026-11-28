@@ -256,8 +256,8 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 - `src/open-source/trustgraph-ai-trustgraph/digest.md`（删除单位/object 计数/版本缓存）
 - `src/papers/2607.28082-ggc/digest.md`（三数口径，如缺）
 - `src/papers/2610.37809-what-does-an-ontology-catch/digest.md`（PPV/O-F08，如缺）
-- `src/web/w3c-shacl/w3c-shacl.card.md`（targetClass 子类闭包，如缺）
-- `src/web/gbt-43697/gbt-43697.card.md`（三级名称，如缺）
+- `src/standards/w3c-shacl/w3c-shacl.card.md`（targetClass 子类闭包，如缺）
+- `src/standards/gbt-43697/gbt-43697.card.md`（三级名称，如缺）
 
 **meta**
 

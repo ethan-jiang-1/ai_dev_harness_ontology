@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 06 测量派：它到底有没有用
 
-> **2026-11-14 补证对账**：本派先前因 MIOE（E-10）、Diagnose（E-06）、POLAR / Ontology Catch 移出留下空白；**现已由 `AgentDebugX`（EMNLP 2026 System Demos + MIT 开源代码，admitted）补上 `failure-attribution` 实证底座（`E-33`）**。`mechanism/findings.md` 与原 Diagnose/Multi-agent 历史框架条目的旧文字仍保持 `推测`/历史参考；仍 admitted：SLB（E-07/E-09）、Agents Are Systems（E-18）、CAI（E-14）、CASEL（E-15）、E-20、AgentDebugX（E-33）。
+> **2026-11-28 源头质量对账**：原 MIOE（E-10）、Diagnose（E-06）、POLAR/Ontology Catch（2026-11-11）及纯合成模拟 CASEL / 原 E-15（2026-11-28，[审计](../../meta/audits/2026-11-28-source-quality-audit.md)）均已移出作历史参考；**本派现役由高信噪比一手底座立实**：`SLB`（`E-07/E-09`）、`Agents Are Systems`（`E-18`）、`CAI`（`E-14`）、`AgentDebugX`（`E-33`，补齐 `failure-attribution`）、以及 **2026-11-28 新增的 `MartinFowler Harness ROI` 与 `SWE-Explore`（`E-42`，补齐编码代理护栏成本–可靠性权衡与探索效率度量）**。
 
 ## 核心主张
 

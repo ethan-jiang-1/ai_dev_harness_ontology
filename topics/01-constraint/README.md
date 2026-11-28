@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 01 约束派：怎么不让它做错事
 
-> **2026-11-14 补缺对账**：原 POLAR/OntoAct/Commit Boundary 已移出（[审计](../../meta/audits/2026-11-11-source-purge.md)）；**现已由四批过门新锚重新立实**：`2610.28982`（NeurIPS '26，`E-35` 机理下限）、`2610.09793`（ACM CCS '26 Workshop，`E-34` 时序监控与因果源绑定）、`2606.01991`（ACL '26，SafeMCP 前置裁剪）、`cedar-policy/cedar-for-agents`（CNCF 官方编译型动作闸门），与已有 CASEL（E-15）、trustgraph（E-20/E-23）、Glyph（E-22）共同支撑本派。
+> **2026-11-28 源头质量对账**：原 POLAR/OntoAct/Commit Boundary（2026-11-11）与纯合成模拟 CASEL / 原 E-15（2026-11-28，[审计](../../meta/audits/2026-11-28-source-quality-audit.md)）均已移出；**本派现由多条高信噪比过门实证与代码锚支撑**：`2610.28982`（NeurIPS '26，`E-35` 机理下限）、`2610.09793`（ACM CCS '26 Workshop，`E-34` 时序监控与因果源绑定）、`2610.20960`（StepSafe，`E-40`）与 `2606.01991`（ACL '26，SafeMCP `Qwen3-8B` 学习型动态裁剪）、`KAIROS` + `Guarded Commits`（`E-39` 边界延迟提交）、`cedar-policy/cedar-for-agents`（CNCF 强类型 Default-Deny）、`openfga/openfga`（CNCF ReBAC）、以及**双读路径实现 `trustgraph` + `fluree/db`（`E-23`）**与 Apple `Glyph`（`E-22`）。
 
 ## 核心主张
 
@@ -31,10 +31,10 @@ updated: 2026-11-14
 
 ## 本派当前判断
 
-- **为什么必须靠外部结构，不能靠 Prompt 或模型自抑（`E-35`）**：对话域安全拒绝在 tool 模式下出现 9.8%–65.7% 系统性坍塌；强硬提示词与内部表征干预以毁掉 82%–90% 良性调用为代价失败（`2610.28982`，`已核`）。安全边界必须移出模型，由确定性外部闸门（如 `cedar-for-agents` Default-Deny 编译网关）与结构前置裁剪（SafeMCP 降 -38% 总开销）承担。
-- **动作前（`E-15` / `E-34`）**：单一静态白名单不够，需把时序/因果依赖编进形式运行时监控（>50% 组合攻击截停，前提是宿主记录审批与时间戳），且**必须锁定参数数据来源因果**（无来源绑定会被单行间接注入绕过 94–99%，绑定 `call ∧ answer` 降到 0%；`2610.09793`）。CASEL 的多模式分配应放在 harm–approval–cost–task success 前沿上看（`已核`模拟）。详见 [action-gate](./action-gate/README.md)。
-- **落盘前**：可推理 ≠ 可授权；`UNVERIFIED` 不能当 positive authorization support；需 claim-specific promotion、冲突解决、scope/version 检查，批准不跨 mutation 继承。**写路径**只有概念架构、无实现；**读路径**已有开源实现（trustgraph，见 commit-gate F5）。详见 [commit-gate](./commit-gate/README.md)。
-- **访问控制分三层**：标签/分类有生产级来源（Glyph），策略层无领域来源，执行层只有 trustgraph 单实现；有标签 ≠ 有策略 ≠ 执行正确。详见 [access-control](./access-control/README.md) F1–F3。
+- **为什么必须靠外部结构，不能靠 Prompt 或模型自抑（`E-35`）**：对话域安全拒绝在 tool 模式下出现 9.8%–65.7% 系统性坍塌；强硬提示词与内部表征干预以毁掉 82%–90% 良性调用为代价失败（`2610.28982`，`已核`）。安全边界必须移出模型，由确定性外部闸门（如 `cedar-for-agents` Default-Deny 编译网关）兜底；学习型动态裁剪（`SafeMCP` `Qwen3-8B` 降 -38% 费用但 Claude-3.5 效用 -12pp）与步级预警（`StepSafe` 仍漏检 10.9% 危害轨迹，`E-40`）只作前置降噪或升级信号。
+- **动作前（`E-34` / `E-40`）**：单一静态白名单不够，需把时序/因果依赖编进形式运行时监控（>50% 组合攻击提前截停，前提是宿主记录审批与时间戳），且**必须锁定参数数据来源因果**（无来源绑定会被单行间接注入绕过 94–99%，绑定 `call ∧ answer` 降到 0%；`2610.09793`）。原纯模拟 CASEL / `E-15` 已于 2026-11-28 撤回。详见 [action-gate](./action-gate/README.md)。
+- **落盘前与读路径（`E-39` / `E-23`）**：写路径已从概念设计推进到受控试点——`KAIROS` 进程外 OS/HTTP 边界延迟提交（AgentDojo ASR 47.0%→2.7%，并发 hold ≥2 时效用 90%→62%）+ `Guarded Commits`（`probation`）与 `altk-evolve` SHA-256 摘要收据；**读路径**已具双独立开源实现对照（`trustgraph` 应用层后过滤 fail-open/只删 subject vs `fluree/db` Rust 内核级 per-flake Deny-Overrides 绑 `object`/fail-closed，`BUSL-1.1`），但读路径过滤仍不等同写前业务审批授权。详见 [commit-gate](./commit-gate/README.md) 与 [read-path](./commit-gate/read-path.md)。
+- **访问控制分三层（`E-22` / `E-23`）**：标签/分类有生产级来源（Glyph），策略层无领域本体来源（OPA/OpenFGA 为通用基线），执行层读路径有 `trustgraph` / `fluree/db` 双实现但无跨实现统一泄漏率基准；有标签 ≠ 有策略 ≠ 执行正确。详见 [access-control](./access-control/README.md) F1–F3。
 - **策略层有语义、缺领域映射**：XACML/ODRL/Rego/ReBAC 能表达冲突/默认/义务，但「level 4 → 谁能读」不是标准给的，是工程选择；7 条测试可跑，但来源待入库。详见 [policy](./policy/README.md)。
 - **推理期**：它只拦有适用条件公理的动作，缺证据转观察；约束形式决定护栏还是天花板（验证条件不一定封顶，限制知识源可能封顶），但两项任务不是头对头，也不是安全保证。详见 [reasoning-gate](./reasoning-gate/README.md)。
 

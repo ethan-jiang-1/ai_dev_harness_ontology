@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-08
 quality: A
+enabler: "可区分 Persistent Facts / Relational State / Reasoning State 的三层状态表示与 GRPO 强化学习成熟，使记忆系统从被动检索升级为有冲突消解的状态机"
 based_on: card.md
 claims: [E-17]
 ---

@@ -174,8 +174,15 @@
 4. **工具/检索路线可能更便宜，但成本未测。** 查询工具 0.638、检索 0.597，分数低但天然可追溯；「更便宜」在 digest 里只是可能性（§6.5：论文没有成本对照），token 成本没有数字（`推测`）。若业务只要求可审计而非最高分，投影的边际价值可能不够覆盖构建 + 维护。
 5. **单 plant / 9 任务 / 4 模型的外部效度。** 所有 +19.8 pp 都来自一台设备；换到多设备或知识主要靠检索发现的场景，投影增益未被测。连「文本 > 工具」在 Qwen 上都反转过（工具 0.407 < 文档 0.538），排序不是普适规律。
 
+## 跨数据库逻辑层互证与编码代理上下文治理（2026-11-28 增补，E-12 / E-42）
+
+1. **数据库薄逻辑层（[2606.03145](../../../src/papers/2606.03145-text2sql-friendly-logical-design/digest.md)，`probation`，双源化 E-12）**：在 BIRD-Union（75 表/1,534 题）与 Spider-Union（78 表/1,004 题）× 4 管线 × 3 骨干上，不改底层物理数据语义，仅叠加三类等价逻辑变换——**抽象视图（`+A`）、工作负载分区（`+P`）、描述性重命名（`+R`）**——组合 `+A+P+R` 跨全部管线与骨干均为正收益（最高 `+4.2pp`），隐晦命名库（`N3` 高占比）收益最大，且零历史工作负载下 `+R` 即可直接生效；但单算子局部偶发轻微回退（`-0.1pp`/`-0.8pp`），工程上应先做 `+R` 与高频联表视图，上线前按库/模型消融选型。
+2. **编码代理静态配置异味治理（[2606.15828](../../../src/papers/2606.15828-agents-md-smells/digest.md)，IEEE SCAM 2026，`admitted`，E-42）**：对 100 个流行开源仓 `AGENTS.md`/`CLAUDE.md` 的实证挖掘显示 **`91/100`** 含配置异味，其中 **`62%` 把确定性 Linter/Formatter 规则错写进自然语言**（`Lint Leakage`，93% 人工核验精确率）、`42%` `Context Bloat`、`35%` `Skill Leakage`、`28%` `Conflicting Instructions`（精确率 57%）。投影/配置文档只放「机器无法靠确定性工具静态检查的架构约束与索引指针」，凡可由 Linter/Formatter/CI/Pre-commit 执行的一律下沉工具层。
+3. **代码仓探索的核心行召回优先原则（[2606.07297](../../../src/papers/2606.07297-swe-explore/digest.md)，`admitted`，E-42）**：在 848 issues / 203 仓 / 10 语言上，主流 coding agent 文件命中 `64.0–68.2%` 但精确行召回仅 `14.0–18.5%`，下游修复率与上下文效率高度相关（`CtxEff r=+0.950`），且**漏掉核心证据（`α<75%`）比混入适量冗余更具破坏性**；上下文供给应优先防止核心证据截断，而非盲目压缩掉关键定义行。
+
 ## 关联
 
-- [N&D digest](../../../src/papers/2610.11768-narrow-and-deep/digest.md)
+- [N&D digest](../../../src/papers/2610.11768-narrow-and-deep/digest.md) · [Text2SQL Logical Design digest](../../../src/papers/2606.03145-text2sql-friendly-logical-design/digest.md)
+- [AGENTS.md Smells digest](../../../src/papers/2606.15828-agents-md-smells/digest.md) · [SWE-Explore digest](../../../src/papers/2606.07297-swe-explore/digest.md)
 - [findings](./findings.md) · [frontier](./frontier.md)
 - [compilation](../compilation/README.md)

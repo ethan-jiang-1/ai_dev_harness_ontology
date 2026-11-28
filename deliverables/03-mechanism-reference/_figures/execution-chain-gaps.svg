@@ -75,11 +75,11 @@
     <use href="#dot-half" x="316" y="246"/><use href="#dot-half" x="408" y="246"/><use href="#dot-empty" x="500" y="246"/><use href="#dot-empty" x="592" y="246"/><use href="#dot-half" x="684" y="246"/>
     <text x="742" y="251" font-size="11" fill="#b91c1c">空靶跳过 + DASH.FailureResult 不翻 conforms，崩溃报合规</text>
 
-    <!-- Row 4: open-ontologies -->
+    <!-- Row 4: fluree/db -->
     <rect x="37" y="263" width="1106" height="33" fill="#f8fafc"/>
-    <text x="54" y="284" font-size="11.5" font-weight="700" fill="#0f172a">open-ontologies（CI 门）</text>
-    <use href="#dot-full" x="316" y="279"/><use href="#dot-half" x="408" y="279"/><use href="#dot-half" x="500" y="279"/><use href="#dot-empty" x="592" y="279"/><use href="#dot-full" x="684" y="279"/>
-    <text x="742" y="284" font-size="11" fill="#92400e">JSON 有三态，但外壳把未判定折叠成 exit 2；仅 CI 非单写授权</text>
+    <text x="54" y="284" font-size="11.5" font-weight="700" fill="#0f172a">fluree/db（read-path）</text>
+    <use href="#dot-full" x="316" y="279"/><use href="#dot-full" x="408" y="279"/><use href="#dot-half" x="500" y="279"/><use href="#dot-empty" x="592" y="279"/><use href="#dot-half" x="684" y="279"/>
+    <text x="742" y="284" font-size="11" fill="#065f46">图内策略缺省默认拒绝（fail-closed）；强绑专有账本缺代理压测</text>
 
     <!-- Row 5: sparql-llm -->
     <rect x="37" y="296" width="1106" height="33" fill="#ffffff"/>

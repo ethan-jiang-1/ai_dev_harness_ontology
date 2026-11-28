@@ -31,7 +31,7 @@ evidence: [E-20, E-21, E-22, E-24, E-33, E-34, E-36, E-38, E-39, E-41]
 | 层 | 核心问题 | 现役代码中的典型示例 | 这一层最常见的断裂 |
 |---|---|---|---|
 | **求值** | 规则算出了什么？ | `ontop` 重写 SQL、`pySHACL` / `TopQuadrant` 验图、`cedar-for-agents` 编策略 | 空目标静默返回真、默认不开推理、漏算失败结果节点 |
-| **决策** | 通过、违反还是未判定？ | `open-ontologies` 三态输出、`trustgraph` 阻断标记 | 外壳把「未判定」折叠进「通过」或统一错误码 |
+| **决策** | 通过、违反还是未判定？ | `pySHACL` / `TopQuadrant` 结构化报告、`fluree/db` 默认拒绝、`trustgraph` 阻断标记 | 外壳把「未判定/空靶/失败节点」折叠进「通过」或统一错误码 |
 | **执行** | 真的改变运行走向了吗？ | `trustgraph` 删主语三元组、`cedar-for-agents` 拒调工具、`KAIROS` 挂起写请求 | 异常默认放行、只删单侧、同进程标志被绕过 |
 | **授权** | 凭据是否足以推动落盘？ | `KAIROS` 进程外边界 + `altk-evolve` 摘要收据 + `oxigraph` 单写者事务 | 并发挂起退化、跨版本复用旧批准、混淆外传盲区 |
 | **审计** | 事后能否重放与归因？ | `AgentDebugX` 统一轨迹与 19 类枚举、`Guarded Commits` 构件回放 | 缺时间戳/审批字段、日志与快照脱节 |
@@ -48,7 +48,7 @@ evidence: [E-20, E-21, E-22, E-24, E-33, E-34, E-36, E-38, E-39, E-41]
 | **cedar-for-agents** | action | `compiled` | 将 MCP 工具签名与限流、时窗编译成强类型 Schema 与默认拒绝策略 | 不追查跨步工具返回因果污染，须配时序监控 |
 | **rdflib-pyshacl** | checker | `engine` | 执行 W3C SHACL Core/SPARQL 校验并支持元验证 | **空目标默认返回 `conforms=True`**；默认关推理 |
 | **TopQuadrant/shacl** | checker | `engine` | 基于 Jena ARQ 执行 SHACL 校验与规则推导 | **同存空目标跳过**；`DASH.FailureResult` 不反转总结果 |
-| **open-ontologies** | checker（CI 门） | `engine` | SHACL 转 SPARQL 或走 verified 三态校验并输出蕴含差异 | 只是 CI 规则门非单次写授权；外壳把未判定压成 exit 2 |
+| **fluree/db** | read-path | `engine` | 在查询求值期按图内策略规则过滤视图，缺策略默认拒绝（fail-closed） | 强绑定 Fluree 不可变账本（`BUSL-1.1`），缺代理回路端到端泄漏测试 |
 | **semantica** | checker | `compiled` | 派生 SHACL 并调用 `pySHACL` 离线校验 | 不在在线回路内自动拦截，默认关推理 |
 | **oxigraph** | commit / determinism | `engine` | 提供无锁读快照与单写者 ACID 事务提交 | 纯存储事务，**不含推理引擎与写授权策略** |
 | **altk-evolve** | commit / memory | `compiled` | 生成 SHA-256 摘要收据并做实体类型/来源和解与合规保留 | 授权标记仅靠 Python 约定**同进程可绕过**；双客户端重置清空全局插件 |

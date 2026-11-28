@@ -3,7 +3,7 @@
 > 只放已经能站住的判断。`F` 编号是子主题局部编号；跨页引用写 `checker/Fx`。
 
 ## 索引
-> **2026-11-13 对账**：F1–F6 来源于 Ontology Catch（2610.37809，已移出），本索引与 README 已同步降为 `推测`（机制/历史参考，原数值停用）；F7–F8（open-ontologies，E-20 admitted）保持 `已核（代码；未跑）`；F9 为基于原 D1 阈值的分析演示（`推测`）。
+> **2026-11-28 对账**：F1–F6 来源于 Ontology Catch（2610.37809，2026-11-11 移出），F7–F8 原来源 `open-ontologies` 已于 2026-11-28 审计移出（[tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)），均留作历史机制参考；**现役结构校验双锚为 F10（`pySHACL` + `TopQuadrant/shacl`，E-38），现役语义/裁判边界为 F11（`HRKG-HD` + `Trust LLM Judges`，E-38）**。
 
 | ID | 判断（一行） | 等级 |
 |---|---|---|
@@ -74,14 +74,14 @@
 - **条件**：适用于任何「部分覆盖」的 checker：shapes 不完整、约束被 skip、样本抽样、离线标注集缺答案。
 - **含义**：checker 的度量要同时报三个数：checked / passed / undetermined（或 skipped）；否则 catch 与 FA 都不可比。这直接约束 G1/G5 的评测口径。
 - **接口边界（2026-11-09 代码核对）**：exit 3 是 `oo-shacl` 子进程的；外层 `gate_exit_code` 把 `conforms:null` 映射为 exit 2，与解析失败同码。三态在 JSON 里保留（`conforms:null` + `undetermined`），在 shell 退出码里被折叠。引用「exit 3」时必须说明是哪一层。
-- **来源**：[open-ontologies digest](../../../src/open-source/fabio-rovai-open-ontologies/digest.md) §3–§5；`src/shacl_verified.rs`、`src/shacl.rs`、`src/main.rs` 的 `gate_exit_code`。
+- **来源**：[open-ontologies（2026-11-28 已移出，历史对照）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)；现役三态与空靶陷阱由 F10（`pySHACL` + `TopQuadrant/shacl`）承接。
 
-## F8 · 覆盖与保证不可兼得
+## F8 · 覆盖与保证不可兼得（原源已移出，历史对照）
 
 - **判断**：open-ontologies 的两条 SHACL 求值路径不是 superset：默认路径把约束编译成 SPARQL，支持 `sh:sparql` 与自定义组件，但会 skip 一部分约束；verified 路径（`oo-shacl`）覆盖 SHACL Core、声明的 soundness 有机器检查定理，但**明确拒绝** `sh:sparql` 与用户自定义组件（W3C 120 条里 22 条）。CLI 也拒绝把 `--verified` 与 temporal scope 合用，否则 scope 会被静默丢弃。
-- **等级**：已核（代码；本次未跑）。
+- **等级**：历史对照（2026-11-28 原源移出）。
 - **含义**：checker 选型不是「越强越好」，而是「用覆盖换保证」或反之；引用时必须说明用的是哪条路径、它拒了什么。这与 F7 的三态是同一件事的两面：保证越强，undetermined/拒绝的边界越显式。
-- **来源**：[open-ontologies digest](../../../src/open-source/fabio-rovai-open-ontologies/digest.md) §3–§5；`src/shacl_verified.rs`、`src/main.rs` 的 `Shacl` 分发。
+- **来源**：[open-ontologies（2026-11-28 已移出，历史对照）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)。
 
 <a id="f9--用-d1-的5pp--fa15阈值套-e-02"></a>
 ## F9 · 用 D1 的「+5pp / FA≤15%」阈值套原 E-02（源已撤回）
@@ -102,4 +102,4 @@
 
 - **判断**：在开放长文本输出检查上，普通简单三元组一致性（GCA）丢失限定修饰语义，而将 qualifier 挂上事实节点的超关系图 `HRKG-HD` 配前向未训练 RGAT + 反向验证，在长依赖 LHD（`LDS=29.39`）把篇级 F1 拉到 `66.1`（句级 `72.4`，高长依赖桶 `77.5` vs `67.2`；消融去 `RGAT` 跌 `48.2`、去 qualifier 跌 `56.8`）。另一方面，`2609.12002` 表明 LLM 绝对裁判存在随被测者能力上涨的假阳性宽松（$r \ge 0.83$），须用异构分歧度加权或降格回图结构检查。
 - **条件与边界**：均为 `probation`；`HRKG-HD` 需 `1+5` 采样 + 全文抽图，计算/内存开销大，不适配实时在线低延迟阻断，代码亦待独立复核。
-- **来源**：[HRKG-HD card](../../../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) · [Trust LLM Judges digest](../../../src/papers/2609.12002-trust-llm-judges/digest.md)。
+- **来源**：[HRKG-HD card](../../../src/conferences/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) · [Trust LLM Judges digest](../../../src/papers/2609.12002-trust-llm-judges/digest.md)。

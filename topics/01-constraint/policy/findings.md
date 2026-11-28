@@ -29,7 +29,7 @@
   - **OpenFGA**：ReBAC，关系闭包；没有「冲突」概念，只有 check/expand。
 - **含义**：策略表若写 `deny-overrides`，就要说明这是 XACML 语义，不是 ODRL；若写 `skip`，要说明它不是 allow（见 [F4](#f4--判定单位与三种未判定是策略设计的坑构造性发现)）。
 - **边界**：标准条款/版本待入库核对；OpenFGA 不是策略语言，是关系授权。
-- **来源**：[XACML 卡](../../../src/web/oasis-xacml-3.0/oasis-xacml-3.0.card.md) · [ODRL 卡](../../../src/web/w3c-odrl-2.2/w3c-odrl-2.2.card.md) · [OPA digest](../../../src/open-source/open-policy-agent-opa/digest.md)；Rego/OpenFGA 待入库。
+- **来源**：[XACML 卡](../../../src/standards/oasis-xacml-3.0/oasis-xacml-3.0.card.md) · [ODRL 卡](../../../src/standards/w3c-odrl-2.2/w3c-odrl-2.2.card.md) · [OPA digest](../../../src/open-source/open-policy-agent-opa/digest.md)；Rego/OpenFGA 待入库。
 - **等级**：`已核`（标准卡；条款/API 待核）。
 
 ## F3 · 领域标准不给映射
@@ -38,7 +38,7 @@
 - **含义**：`标签 → level` 可以找标准；`level + principal + action → effect` 是工程选择，要写清是「我们的默认」，不是标准要求。
 - **可证伪**：找到任一标准/监管文件，直接给出「级别 × 角色 × 动作」的 allow/deny 表，F3 后退。
 - **边界**：条款号未核；标准可能要求「分级 + 审批 + 审计」，但不等于策略表。
-- **来源**：[GB/T 43697 卡](../../../src/web/gbt-43697/gbt-43697.card.md) · [GB/T 35273 卡](../../../src/web/gbt-35273/gbt-35273.card.md) · 工程映射的构造例见 [F4](#f4--判定单位与三种未判定是策略设计的坑构造性发现)。
+- **来源**：[GB/T 43697 卡](../../../src/standards/gbt-43697/gbt-43697.card.md) · [GB/T 35273 卡](../../../src/standards/gbt-35273/gbt-35273.card.md) · 工程映射的构造例见 [F4](#f4--判定单位与三种未判定是策略设计的坑构造性发现)。
 - **等级**：`已核`（GB/T 摘要）/ `推测`（映射）。
 
 ## F4 · 判定单位与三种「未判定」是策略设计的坑（构造性发现）
@@ -53,5 +53,5 @@
 - **含义**：设计策略表时先钉三件事——**判定单位**（列/表/dataset/聚合）、**未判定的执行语义**（skip 返回还是 withhold）、**冲突次序**（谁先于谁）。三件不钉，11 条测试全绿也只证明测试内部自洽。
 - **可证伪**：找到一份公开策略规范/实现，把「无 subject 的查询」明确判为 allow 或 deny，并给出执行语义，第 1 条后退。
 - **边界**：执行层是单实现（trustgraph 读路径 post-filter、fail-open、只删 subject），不能外推为「普遍行为」；本页也不说「有策略就能拦」。
-- **来源**：E-21/E-22（[conclusions](../../conclusions.md)）；[access-control F1–F3](../../01-constraint/access-control/findings.md)；[XACML 卡](../../../src/web/oasis-xacml-3.0/oasis-xacml-3.0.card.md) · [ODRL 卡](../../../src/web/w3c-odrl-2.2/w3c-odrl-2.2.card.md)。
+- **来源**：E-21/E-22（[conclusions](../../conclusions.md)）；[access-control F1–F3](../../01-constraint/access-control/findings.md)；[XACML 卡](../../../src/standards/oasis-xacml-3.0/oasis-xacml-3.0.card.md) · [ODRL 卡](../../../src/standards/w3c-odrl-2.2/w3c-odrl-2.2.card.md)。
 - **等级**：`已核`（构造可复算）/ `推测`（生产普遍性）。

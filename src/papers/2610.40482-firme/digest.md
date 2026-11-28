@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-08
 quality: B
+enabler: "结构化实体主注册表与跨期别名记忆解耦，使通用 LLM 抽取器在多期真实企业文档上将匹配 token 降 40.3% 并提升跨期对齐率"
 based_on: card.md
 claims: [E-05]
 ---

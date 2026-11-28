@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 05 生产派：本体从哪来、怎么修
 
-> **2026-11-14 补证对账**：本派先前因撤源仅有 CASTON 与 FIRME（admitted）；**现已补入 `NL2SHACL-Bench`（ISWC 2026 `probation`）与 `IndusSpec-KG`（EMNLP 2026 `probation`）及 `pySHACL` 可消费验证底座**。但此前引自撤回源（OntoDoc、ReX-GG、Peeling、Evontree、SFE-O、E-02）的旧数字仍只作历史/机制参考、等级为 `推测`；新补两条生成基准当前属 `<6` 个月试用期，待多独立源或转正后再升跨派硬定论。
+> **2026-11-28 源头质量对账**：本派现役由 `CASTON`、`FIRME`、双开源 SHACL 校验引擎（`pySHACL` + `TopQuadrant/shacl`，原 `open-ontologies` 已于 2026-11-28 移出）及两条顶会 `probation` 基准（`NL2SHACL-Bench` ISWC 2026、`IndusSpec-KG` EMNLP 2026）共同立实；2026-11-11 撤回源的旧数字保持历史参考、`推测` 等级。
 
 ## 核心主张
 

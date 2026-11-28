@@ -1,11 +1,11 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 02 判定派：怎么知道它做错了
 
-> **2026-11-14 补缺对账**：原 Ontology Catch（E-02）与 OA-RAG（E-03）仍撤回作历史参考；**本轮已新补过门锚点**：代码级确定性参考引擎 [pySHACL](../../src/open-source/rdflib-pyshacl/digest.md)（`admitted`，`02-L13`）与裁判偏差校准实证 [Can We Trust LLM Judges](../../src/papers/2609.12002-trust-llm-judges/digest.md)（`probation`，`02-L11`/`02-L12`），共同支撑 E-20/E-25/E-27 及校准路线。
+> **2026-11-28 源头质量对账**：原 Ontology Catch（E-02）与 OA-RAG（E-03）仍留作历史撤回记录，原 `open-ontologies` 已于 2026-11-28 移出；**本派现由两条完整现役跨派结论支撑**：**`E-37`**（运行期证据图 `VeriGraph` `admitted` + 旁路三元组核查 `GraphRail` `probation`）与 **`E-38`**（双工业 SHACL 参考引擎 `RDFLib/pySHACL` + `TopQuadrant/shacl` + `NL2SHACL-Bench` + `HRKG-HD` + `Trust LLM Judges` 裁判放水实证）。
 
 ## 核心主张
 
@@ -27,10 +27,10 @@ updated: 2026-11-14
 
 ## 本派当前判断
 
-- **`[已撤回/历史]` curated 不等于可靠。** 原实证（Ontology Catch / E-02 已于 2026-11-11 撤回）称真实答案上 curated 精确度仅略优于随机、按发布状态使用的 schema 甚至可能与自身数据矛盾；现作待重证问题，详见 [checker/F2](./checker/findings.md)。
-- **`[已撤回/历史]` 空结果重试是必须超过的基线。** 原人工 fault 79.2%/FA 0% 源自已撤回的 E-02，现作比较基线设计提示，不作现役实证，详见 [checker/F3](./checker/findings.md)。
-- **`[已撤回/历史]` 接地等级要显式化，但别把它当保证。** 原 OA-RAG（E-03 已撤回）仅作结构提示，详见 [evidence](./evidence/README.md)。
-- **误报比漏检更贵。** 漏检只是放过一个错误；误报会让 agent 去改对的东西，产生新的、更隐蔽的错误。目前是 `推测`，待仓库外验证。
+- **运行期证据图 + 轨迹监督已达可控试点，但须防「伪高接地」与直连掉分（`E-37`）**：`VeriGraph-8B` 在 4 表格基准以 Typed Provenance DAG + 轨迹 SFT 达 Overall `73.68` / GR `87.61%`（去掉轨迹 SFT 暴跌至 `37.78` 却刷出 `95.01%` 伪高 GR）；`GraphRail`（`probation`）揭露 EM 答对轨迹仍有 `19.6%–55.1%` 过程无据错，0.5B 抽词 + 六态表离线召回 `85.4%–97.2%`，但在线直连刚性 ReAct 反降 `3.0pp`。详见 [evidence](./evidence/README.md)。
+- **双开源 SHACL 参考引擎均带空靶/错码假通过陷阱，LLM 绝对裁判呈系统性能力依赖放水（`E-38`）**：`pySHACL` 与 `TopQuadrant/shacl` 在 `focusNodes.isEmpty()` 时均默认返回 `conforms=true`，且 Jena `DASH.FailureResult` 不反转 `sh:conforms`；LLM 绝对打分裁判对强模型错案放水率随能力升高（`r=0.83–0.98`，5 异构投票仍留 `20.7%–44.9%` FPR），长文语义核查（`HRKG-HD`）算力开销大只宜离线旁路。详见 [checker](./checker/README.md) 与 [calibration](./calibration/README.md)。
+- **输出校验必须六类 + 三态 + 负控制（`E-27` / `02-L10`）**：`pass` 只在 `targeted > 0 && skipped == 0` 且无 `FailureResult` 时成立，避免空转污染分母。详见 [output-validation](./checker/output-validation.md)。
+- **误报与漏检谁更贵取决于代价比 `r`（`02-L3`，`推测`）**：漏检放过错误，误报触发错误修复；安全关键域与普通问答的 `r` 不同，没有代价比与标注集就无法选操作点（原 E-02/E-03 已撤回，仅作历史设计对照）。
 
 ## 何时用 · 何时别用
 

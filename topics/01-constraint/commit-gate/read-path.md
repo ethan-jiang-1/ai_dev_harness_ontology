@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-11-28
 rq: [RQ2, RQ4]
 evidence: [E-20, E-23]
 ---
@@ -13,11 +13,11 @@ evidence: [E-20, E-23]
 ## 0. 三句话
 
 - **trustgraph 只删 subject 侧**：命中 `tg-pol:blocks=true` 的节点，只删它作为 subject 的三元组；以它为 object 的三元组不删（`_triple_blocked` 只查 `triple.s`）。
-- **错误路径 fail-open**：`sh:SPARQLTarget` 异常 → 当不命中；`sh:SPARQLRule` 异常 → 无判定；缺 `sh:select`/`sh:construct` → 跳过；没有策略 → 原样返回。唯一 fail-closed 是「有策略 + 请求未带 `user_context`」。**SHACL-AF 对不支持的 custom target 只写「behavior undefined」+ SHOULD warn，不要求拒绝**；所以 fail-open 是实现选择，不是标准要求（[SHACL-AF 卡](../../../src/web/w3c-shacl-af/w3c-shacl-af.card.md)）。
-- **第二实现：机制有、证据不够**：sparql-guard（查询重写、fail-closed、subject+object 两侧、76 tests）在 2026-11-11 复跑 **76/76 通过**，是第二个 node-level 执行点；但单作者/1★/3 周/无独立采纳，不能当「已验证第二实现」。holosdb 是第三个执行点（扫描期、predicate/graph 级、默认拒绝），不能表达 node-level。
-- **没有泄漏率**：三个执行点都只有 case-level tests，没有同一套 10 用例的泄漏/误拦率；见 §7 EXP-001。
+- **错误路径 fail-open**：`sh:SPARQLTarget` 异常 → 当不命中；`sh:SPARQLRule` 异常 → 无判定；缺 `sh:select`/`sh:construct` → 跳过；没有策略 → 原样返回。唯一 fail-closed 是「有策略 + 请求未带 `user_context`」。**SHACL-AF 对不支持的 custom target 只写「behavior undefined」+ SHOULD warn，不要求拒绝**；所以 fail-open 是实现选择，不是标准要求（[SHACL-AF 卡](../../../src/standards/w3c-shacl-af/w3c-shacl-af.card.md)）。
+- **第二实现已闭合（2026-11-28 新增 `fluree/db`）**：除历史小项目探索（`sparql-guard` 76/76 通过但单作者 1★、`holosdb` 仅 predicate/graph 级）外，本仓已正式纳入成熟 Rust 语义账本数据库 **[fluree/db](../../../src/open-source/fluree-db/digest.md)**（`v4.2.9`, pin `9c67894264`, 14 贡献者/年, `BUSL-1.1`）：它在存储求值内核逐 flake 执行 Deny-Overrides（`fluree-db-policy/src/evaluate.rs:550-660`），同时绑定 `subject`、`object (&FlakeValue)`、`op`、`identity`，查询异常经 `?` 向上传播（fail-closed），且 `PolicyAuthorization::from_trusted_options`（`authorization.rs:48-65, 137-155`）空输入强置 `default_allow=Some(false)` 并 `remove_dataset_overrides` 防查询夹带提权；但源码同时暴露其自身边界：`is_schema_flake` 读路径默认放行、未类型化 alias 仍可能失配 `f:onClass`、裸 `f:modify` 只检事务前类型、直接调裸 SDK 可绕过包装层。
+- **没有统一泄漏率**：双独立实现（`trustgraph` 后过滤 vs `fluree/db` 内核级）均已完成源码审计，但仍缺同一套 10 用例跨实现线上实测泄漏率/误拦率；见 §7 EXP-001。
 
-依据：E-20 / E-23；[commit-gate F5–F7](./findings.md)；[trustgraph digest](../../../src/open-source/trustgraph-ai-trustgraph/digest.md) §3–§6。
+依据：E-20 / E-23；[commit-gate F5–F7](./findings.md)；[trustgraph digest](../../../src/open-source/trustgraph-ai-trustgraph/digest.md) §3–§6；[fluree/db digest](../../../src/open-source/fluree-db/digest.md) §3–§6。
 
 ## 1. 十条一致性用例
 
@@ -60,15 +60,15 @@ evidence: [E-20, E-23]
 
 | 执行点 | 代表 | 粒度 | 方向 | 异常 | 测试 | 成熟度 | 能不能当第二实现 |
 |---|---|---|---|---|---|---|---|
-| 查询结果后过滤（post-filter） | trustgraph `184f622` | node（subject 侧） | 只删 subject | fail-open | 31 条单测；无 object/异常注入 | 2,902★，30 贡献者 | **第一实现**；单实现限定仍成立 |
-| 查询重写（rewrite） | sparql-guard `6b68d76` | node + graph（SHACL 行级） | subject+object（含 triple term） | fail-closed；不能安全重写就拒 | **76/76 通过**（EXP-001，2026-11-11） | 1★，2026-10-10 建，单组织 | **机制合格、成熟度不够** → 候选 |
-| 扫描期过滤（scan） | holosdb `666238f` | predicate + graph | 方向无关（按谓词/图） | 默认 deny；编译错误传播 | **20/20 通过**（EXP-006） | 1★，2026-08 建，单作者 | **第三执行点**；不能表达 node-level → 不是替代 |
+| 查询结果后过滤（post-filter） | trustgraph `184f622` | node（subject 侧） | 只删 subject | fail-open | 31 条单测；无 object/异常注入 | 2,902★，30 贡献者，Apache-2.0 | **第一实现**（应用层后过滤） |
+| **内核级 per-flake 策略求值** | **`fluree/db` `9c67894` (`v4.2.9`)** | **flake 级（`subject` + `object` + `op`）** | **同时绑定 `subject` 与 `object (&FlakeValue)`** | **fail-closed（`?` 传播）+ `default_allow=false`** | 完整 Rust 单测/集成测（离线未跑） | 活跃至 2026-11-23，14 贡献者/年，**`BUSL-1.1`** | **合格第二实现（`admitted`）**；须留意 `is_schema_flake` 读放行、alias `f:onClass` 失配与裸 SDK 绕过 |
+| 查询重写（rewrite） | sparql-guard `6b68d76` | node + graph（SHACL 行级） | subject+object（含 triple term） | fail-closed；不能安全重写就拒 | **76/76 通过**（EXP-001，2026-11-11） | 1★，2026-10-10 建，单组织 | 机制合格、成熟度不够 → 仅实验参照 |
+| 扫描期过滤（scan） | holosdb `666238f` | predicate + graph | 方向无关（按谓词/图） | 默认 deny；编译错误传播 | **20/20 通过**（EXP-006） | 1★，2026-08 建，单作者 | 第三执行点；不能表达 node-level → 非替代 |
 
-**判定**：
+**判定（2026-11-28 更新）**：
 
-- **没有「已验证的第二实现」**：sparql-guard 机制合格、测试复跑通过，但单作者/1★/3 周/无独立采纳/无泄漏率；holosdb 是另一个执行点，粒度不同，不能替代 node-level post-filter。
-- **E-23 的「单实现」限定只指 trustgraph 的 SHACL-AF post-filter**；不要读成「read-path 只有一个实现」。
-- **共同缺口是评测，不是实现**：三者都只有 case-level tests，没有同一套 10 用例的泄漏/误拦率。
+- **合格第二实现已由 `fluree/db` 补齐**：与 `trustgraph`（应用层后过滤、fail-open、只删 subject）形成鲜明的内核级对照（逐 flake Deny-Overrides、绑定 `$value`/object、fail-closed、防 `from/fromNamed` 夹带）；但同时揭示内核级实现也有自身特有边界（`is_schema_flake` 读路径豁免、未类型化 alias 仍失配 `f:onClass`、裸 SDK 绕过、`BUSL-1.1` 协议约束）。
+- **共同缺口从「缺第二实现」转为「缺跨实现统一泄漏/误拦评测」**：双实现均尚未在 agent harness 真实工作流中跑同一套 10 用例量化泄漏率与误拦率。
 
 依据：E-20 / E-23；[EXP-001 §7](#7-exp-001三个执行点的代码测试复核2026-11-11)；[commit-gate frontier](./frontier.md)。
 
@@ -229,7 +229,7 @@ evidence: [E-20, E-23]
 
 ## 10. 外部依据（alias）
 
-- [W3C OWL 2 Profiles 卡](../../../src/web/w3c-owl2-profiles/w3c-owl2-profiles.card.md)：`eq-rep-s/p/o` / `SameIndividual` / RDF 1.1 §2；条件性（只在声明 RL/DL 蕴含时成立）。
+- [W3C OWL 2 Profiles 卡](../../../src/standards/w3c-owl2-profiles/w3c-owl2-profiles.card.md)：`eq-rep-s/p/o` / `SameIndividual` / RDF 1.1 §2；条件性（只在声明 RL/DL 蕴含时成立）。
 - 对照：Kirrane 等 2017（Semantic Web 8(2)）把 sameAs 放进访问控制传播；关键句为转述，二手；GraphDB/Stardog/Virtuoso/RDF4J 文档只作工程证据，不是规范。
 - 本页只用它说明「规则能写到什么程度」，不用它升 E。
 

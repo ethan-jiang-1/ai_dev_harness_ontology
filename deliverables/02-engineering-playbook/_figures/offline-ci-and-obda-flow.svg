@@ -48,16 +48,16 @@
     <line x1="490" y1="180" x2="514" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
 
     <rect x="520" y="138" width="234" height="84" rx="8" fill="#ecfdf5" stroke="#10b981"/>
-    <text x="637" y="162" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">3. oo-shacl + 蕴含差异</text>
-    <text x="637" y="182" font-size="10" fill="#064e3b" text-anchor="middle">open-ontologies --verified 验图</text>
-    <text x="637" y="200" font-size="10" fill="#064e3b" text-anchor="middle">查 entailments_lost / 跳公理数</text>
+    <text x="637" y="162" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">3. 双 SHACL 交叉验图</text>
+    <text x="637" y="182" font-size="10" fill="#064e3b" text-anchor="middle">pySHACL + TopQuadrant / semantica</text>
+    <text x="637" y="200" font-size="10" fill="#064e3b" text-anchor="middle">扫描 DASH.FailureResult 与跳过公理</text>
 
     <line x1="754" y1="180" x2="778" y2="180" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
 
     <rect x="784" y="138" width="342" height="84" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-    <text x="955" y="160" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">4. 读 JSON 保留三态（严禁只看 exit code）</text>
-    <text x="798" y="181" font-size="10.2" fill="#065f46">• 0=PASS 放行 ｜ 2=VIOLATION 阻断合并</text>
-    <text x="798" y="199" font-size="10.2" font-weight="700" fill="#b91c1c">• 3=UNDETERMINED 单独告警（外壳会把 null 折成 2）</text>
+    <text x="955" y="160" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">4. 读结构化三态报告（严禁裸读 boolean）</text>
+    <text x="798" y="181" font-size="10.2" fill="#065f46">• PASS 放行 ｜ FLAG 阻断合并（含负控 100%）</text>
+    <text x="798" y="199" font-size="10.2" font-weight="700" fill="#b91c1c">• UNDETERMINED（空靶/失败节点）同等阻断</text>
 
     <text x="54" y="252" font-size="10.5" fill="#475569">停线：负例检出 &lt;100%、干净误报 &gt;5%、或三态被外壳折叠成单一退出码 → 停止合并放行。</text>
   </g>

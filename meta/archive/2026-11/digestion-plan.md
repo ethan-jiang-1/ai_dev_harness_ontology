@@ -81,7 +81,7 @@ updated: 2026-11-07
 | [Diagnose the Workflow](../../audits/2026-11-11-source-purge.md#src-2610-35267) | 实证·方法论 | 16/1 | E-06、P2 | 06/failure-attribution（现挂 00，读完改 home） |
 | [FIRME](../../../src/papers/2610.40482-firme/card.md) | 实证·基准 | 20/4 | E-05 | 04/memory |
 | [OntoAct](../../audits/2026-11-11-source-purge.md#src-2610-21983) | 实证·基准 | 49/3（另有 76 张嵌入图） | reasoning-gate | 01/reasoning-gate |
-| [CASEL](../../../src/papers/2610.36570-casel/card.md) | 实证·模拟 | 6/3 | 01-L4/L5、成本 | 01/action-gate |
+| [CASEL](../../audits/2026-11-28-source-quality-audit.md#src-2610-36570) | 实证·模拟（已移出） | 6/3 | 原 01-L4/L5（已撤回） | 01/action-gate |
 | [Grid Agents](../../audits/2026-11-11-source-purge.md#src-2611-03534) | 实证·部署 + 基准 | 18/3 | 03/02、domains | 03（compilation 或 projection，读完定；双重 02） |
 | [SLB](../../../src/papers/2611.02395-solver-like-behavior/card.md) | 实证·基准 | 28/9 | E-07、E-09 | 06/trace（现挂 04，读完改 home） |
 | [MIOE](../../audits/2026-11-11-source-purge.md#src-2610-38326) | 机制研究 | 29/17 | E-10 | 06/mechanism |

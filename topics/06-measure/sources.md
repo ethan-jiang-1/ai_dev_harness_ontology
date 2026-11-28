@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 06 测量派 · 证据源
@@ -19,3 +19,6 @@ updated: 2026-11-14
 | [OpenLineage digest](../../src/open-source/openlineage-openlineage/digest.md) | open-source | 已读规范（一个 facet；未跑） | metrics/propagation；06-L17 | [card](../../src/open-source/openlineage-openlineage/card.md)（provenance）；`TestRunFacet.status` pass/fail/skip；`skip` ≠ undetermined；旁路审计 |
 | [AgentDebugX 论文 digest](../../src/papers/2607.18754-agentdebugx/digest.md) | conference (EMNLP 2026 Demos) | 精读 | failure-attribution；06-L25 / E-33 | [card](../../src/papers/2607.18754-agentdebugx/card.md)；Who&When 184 题 + GAIA 73 失败定向恢复 `13/73` |
 | [AgentDebugX 代码 digest](../../src/open-source/agentdebugx-agentdebugx/digest.md) | open-source (MIT) | 已读代码（未跑） | failure-attribution / trace；06-L25 / E-33 | [card](../../src/open-source/agentdebugx-agentdebugx/card.md)；`DiagnosePipeline` + 19 类分类法 + `RerunWorkflow` + `Scrubber` |
+| [SWE-Explore digest](../../src/papers/2606.07297-swe-explore/digest.md) | paper + public bench | 精读 | metrics；06-L26 / E-42 | [card](../../src/papers/2606.07297-swe-explore/card.md)；848 issues / 203 仓 / 10 语言；`CtxEff r=+0.950`、文件命中 vs 行召回断层 |
+| [MartinFowler Harness ROI 卡](../../src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md) | engineering (`admitted`) | 精读 | feasibility；06-L27 / E-42 | MartinFowler.com / Naresh Jain（2026-10-13，含全文快照）；10 Docker runs/arm × 178 验收项，前沿模型 10.5× token 零增量 vs 低价模型 3/10→10/10 |
+| [Stripe Evals 卡](../../src/engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md) | engineering (`admitted`) | 精读 | metrics / feasibility；06-L28 / E-42 | Stripe Engineering（2026-11-19，含全文快照 + `stripe/forge`）；69 场景 × 14 模型×Harness（3,864 runs）：均值 78.1% vs 严格全过 29.4%、MCP 插件全线提分但跨模型调用分化 +80% vs -26% |

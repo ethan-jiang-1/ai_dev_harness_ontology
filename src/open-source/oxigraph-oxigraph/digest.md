@@ -16,18 +16,18 @@ claims:
 
 ## 0. 三句话
 
-1. **它是什么**：开源 Rust RDF 1.1/1.2 + SPARQL 1.1/1.2 图存储引擎（2,043★，Apache-2.0/MIT，被 `fabio-rovai/open-ontologies` 用作底座，自带 Python/JS/CLI 绑定）。
+1. **它是什么**：开源 Rust RDF 1.1/1.2 + SPARQL 1.1/1.2 图存储引擎（2,043★，Apache-2.0/MIT，自带 Rust/Python/JS/CLI 绑定）。
 2. **本体怎么被用**：本身**仅执行 RDF quad 存储与 SPARQL 1.1/1.2 代数求值（adjunct）**；提供确定性快照 `Store::snapshot()`、写事务 `Store::start_transaction()`→`commit()` 和 CLI `read_only` 写端口封锁，但不执行 OWL 公理推理或 SHACL 校验（归位 `03-knowledge/querying` 执行底座参照，`seam: none`）。
 3. **证据到哪**：已核实 `Store` 事务生命周期、无锁快照隔离和 CLI `read_only` HTTP 拦截实现（`已核`）；大规模图写并发吞吐 `未测`。
 
 ## 1. 项目与维护状态
 
 - `oxigraph/oxigraph` 截至 `2026-11-14` 为 `2,043` stars、`192` forks，活跃至 `2026-11-11`，同时在 `crates.io`、`PyPI (pyoxigraph)`、`npm` 发布。
-- 在本仓库中作为比 `ad-freiburg/qlever` 更轻量、具备原生 ACID 事务写入（`rocksdb` / `memory`）的 RDF 底座对照组件，也是 `open-ontologies` SHACL 引擎下的真实数据承载层。
+- 在本仓库中作为比 `ad-freiburg/qlever` 更轻量、具备原生 ACID 事务写入（`rocksdb` / `memory`）的 RDF 底座对照组件。
 
 ## 2. 本体/数据在哪
 
-- Oxigraph 消费与持久化标准 RDF 四元组（Quads：Subject, Predicate, Object, GraphName）。如果团队同时存入 OWL 本体与业务三元组，Oxigraph **仅把它们按普通 RDF 三元组存储**，不会在读取或写入时自动做 `owl:subClassOf` / `owl:disjointWith` 闭包检查或 SHACL 触发（除非上层像 `open-ontologies` 那样读取 `Snapshot` 另跑校验）。
+- Oxigraph 消费与持久化标准 RDF 四元组（Quads：Subject, Predicate, Object, GraphName）。如果团队同时存入 OWL 本体与业务三元组，Oxigraph **仅把它们按普通 RDF 三元组存储**，不会在读取或写入时自动做 `owl:subClassOf` / `owl:disjointWith` 闭包检查或 SHACL 触发（必须由上层另接 `pySHACL` / `TopQuadrant/shacl` 或使用内建策略引擎的 `fluree/db`）。
 
 ## 3. 调用链
 
@@ -59,7 +59,7 @@ claims:
 | 对照对象 | 差异与补充 |
 |---|---|
 | `ad-freiburg/qlever` | Qlever 侧重超大规模只读/批加载查询性能；Oxigraph 强调嵌入式单进程多语言绑定、原生 ACID 更新事务与低门槛无锁 `Snapshot`（刚好匹配 `Guarded Commits` 所要求的写路径可原子提交存储后端）。 |
-| `fabio-rovai/open-ontologies` | `open-ontologies` 把 Rust SHACL 引擎套在图存储之上，但仍缺单次写授权账本；Oxigraph 只提供存储事务与整体 `read_only` 物理开关。 |
+| `fluree/db`（`BUSL-1.1`） | `fluree/db` 将 W3C SHACL 校验与内核级 per-flake Deny-Overrides 策略评估内建于图存储层；Oxigraph 只提供存储事务与整体 `read_only` 物理开关（历史参照 `open-ontologies` 已于 2026-11-28 审计移出 `src/`）。 |
 | `04-state/determinism` / 读稳定性 | Agent 多跳推理时共用一个 `Store::snapshot()`，可把「并发写干扰导致的查询非确定性」降为零。 |
 
 ## 8. 接线契约

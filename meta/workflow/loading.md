@@ -61,7 +61,7 @@
 D1 期待 → meta/archive/2026-11/plans/01-capability-status.md H1–H6 → topics 子主题 → digest §4/§5 → paper.md 指定节
 D2 recipe → topics/<子主题>/mechanism.md → digest §6.5 → open-source digest/代码
 D3 边界 → conclusions E 表 → digest §5/§9 → 附录 §3.7/§3.8
-D4 落地现状 → deliverables/10-production-landscape/01-chapters/ → E-28–E-32 / admitted digest → src/web
+D4 落地现状 → deliverables/10-production-landscape/01-chapters/ → E-28–E-32 / admitted digest → src/production / src/standards
 ```
 
 | 交付物 | 起点 | 走到哪停 | 默认不读 |

@@ -49,7 +49,7 @@
     <line x1="414" y1="190" x2="414" y2="218" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
     <rect x="332" y="224" width="164" height="46" rx="8" fill="#e2e8f0" stroke="#64748b"/>
     <text x="414" y="244" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">否 → 非本体参照</text>
-    <text x="414" y="261" font-size="9.5" fill="#475569" text-anchor="middle">例：#12 CASEL 审批路由</text>
+    <text x="414" y="261" font-size="9.5" fill="#475569" text-anchor="middle">例：#12 护栏 ROI（E-42）</text>
 
     <!-- Arrow 2->3 -->
     <line x1="520" y1="149" x2="556" y2="149" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
@@ -98,9 +98,9 @@
     <text x="66" y="425" font-size="10.2" font-weight="700" fill="#047857">• 验收条可直接写死且能执行</text>
 
     <rect x="312" y="348" width="246" height="100" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
-    <text x="324" y="369" font-size="11.5" font-weight="700" fill="#92400e">读路径过滤（trustgraph）→ B</text>
-    <text x="324" y="389" font-size="10.2" fill="#334155">• 边界是「未修盲区」：只删主语、fail-open</text>
-    <text x="324" y="407" font-size="10.2" fill="#334155">• 宾语方向泄漏未修、缺独立第二实现</text>
+    <text x="324" y="369" font-size="11.5" font-weight="700" fill="#92400e">读路径过滤（trustgraph/fluree）→ B</text>
+    <text x="324" y="389" font-size="10.2" fill="#334155">• trustgraph 仅删主语且 fail-open</text>
+    <text x="324" y="407" font-size="10.2" fill="#334155">• fluree 绑专用账本、缺代理压测</text>
     <text x="324" y="425" font-size="10.2" font-weight="700" fill="#b91c1c">• 若当成写授权用 → 直接判「越界」</text>
 
     <!-- Right Contrast: Commit Gate (B) & Post-checker (B) -->

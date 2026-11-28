@@ -43,7 +43,7 @@ parent: ../README.md
 
 > 它不在六位置，是因为只有 1 个实现、fail-open、单侧过滤，不满足「≥2 个独立实现」的扩轴规则（[outside §3.2](../02-positions/07-outside.md#32-read-path检索返回前)）。
 
-> **read-path 不是一种机制。** 至少存在四条路径：post-filter（trustgraph，node/subject，fail-open；**已入库**）、VoID schema 路由（`sparql-llm`，按 VoID 元数据选路；**2026-11-14 已作为第二 read-path 代码实现入库**，见 [E-21](../../../topics/conclusions.md)，与 post-filter 属不同子路径且暂无跨路线效应排序）、rewrite（sparql-guard，node+graph，fail-closed；**候选未入库**）、scan（holosdb；**候选未入库**）。**本文描述以 post-filter 为准**：就结果集访问过滤而言，已入库的 post-filter 仍只有 trustgraph 单实现。见 [read-path §3/§7](../../../topics/01-constraint/commit-gate/read-path.md)。
+> **read-path 不是一种机制。** 已入库代码覆盖三条子路径：post-filter（`trustgraph`，node/subject，fail-open）、图内策略账本（`fluree/db` `v4.2.9`，缺策略默认拒绝 fail-closed，但强绑专用不可变账本且缺代理端到端压测，**2026-11-28 已作为权限过滤第二独立代码实现入库**，见 [E-23](../../../topics/conclusions.md)）、VoID schema 路由（`sparql-llm`，按 VoID 元数据选路，见 [E-21](../../../topics/conclusions.md)）；另有 rewrite（sparql-guard）与 scan（holosdb）处于候选队列。**本文走查对象聚焦通用外挂式 post-filter（`trustgraph`）**：就通用图库外挂后置过滤而言，当前仍受单实现、fail-open 与主语单侧三限制约束。见 [read-path §3/§7](../../../topics/01-constraint/commit-gate/read-path.md)。
 
 ## 3. 成立到什么程度
 
@@ -54,7 +54,7 @@ parent: ../README.md
 | 只删 subject 侧 | 是 | 这是它的设计，不是缺陷；但意味着 object 方向不管 |
 | object 方向也不泄漏 | **否（代码已核）** | E-23 源码核实 `_triple_blocked` 只查 `triple.s`，敏感节点落在 object 位置时不删；生产泄漏率未测 |
 | 异常时 fail-closed | **否** | 异常 fail-open（E-20）；出错时可能放行 |
-| 有第二个独立实现 | **仅跨子路径有** | post-filter 仍只有 trustgraph；`sparql-llm`（E-21）是 VoID schema 路由的第二 read-path 代码实现，跨路线无效应排序 |
+| 有第二个独立实现 | **已有跨形态双实现** | `fluree/db`（E-23）已补齐图内策略默认拒绝第二实现，但强绑专用账本；通用外挂 post-filter 仍只有 `trustgraph`，另有 `sparql-llm`（E-21）VoID 词表路由 |
 | 能当写授权/落盘授权 | **否** | 读路径 ≠ 写授权（E-22） |
 | 覆盖向量/文档检索 | **未测（推断）** | E-20 的 trustgraph 是图查询结果过滤；03 没有说它覆盖向量/文档检索 |
 
@@ -62,10 +62,10 @@ parent: ../README.md
 
 ## 4. 四条不成立条件（缺一条就不能当闸）
 
-1. **异常 fail-open**：解析或规则执行出错时放行，而不是拒绝。W3C SHACL-AF 对不支持的 custom target 仅记「behavior undefined」并建议告警，不要求强制拒绝——因此 fail-open 是实现选择而非标准必然（[SHACL-AF 卡](../../../src/web/w3c-shacl-af/w3c-shacl-af.card.md)），且结果集事后删行与「查询时对象不可见」在否定/聚合语义上不等价。
+1. **异常 fail-open**：解析或规则执行出错时放行，而不是拒绝。W3C SHACL-AF 对不支持的 custom target 仅记「behavior undefined」并建议告警，不要求强制拒绝——因此 fail-open 是实现选择而非标准必然（[SHACL-AF 卡](../../../src/standards/w3c-shacl-af/w3c-shacl-af.card.md)），且结果集事后删行与「查询时对象不可见」在否定/聚合语义上不等价。
 2. **只删 subject 侧**：源码已核 `_triple_blocked` 仅检查 `triple.s`（E-23），敏感节点出现在 object 方向时原样返回。
 3. **不拦写/落盘**：它不改变写路径；不能替代 commit gate。
-4. **post-filter 仍为单实现**：就结果集过滤机制本身，已入库 pin commit 只有 trustgraph（`sparql-llm` 属 VoID schema 路由，不替代结果过滤的阻断/object 测试）。
+4. **通用外挂 post-filter 仍单实现且均缺代理压测**：尽管 `fluree/db` 已补齐图内策略第二实现，但其强绑自有不可变账本（`BUSL-1.1`），而外挂后置过滤仅 `trustgraph` 且两路线均缺代理回路端到端泄漏实测。
 
 > 这四条不是「永远不行」，是「在这四条修好之前，不能把 B 读成 A」。**§4 是「未修」；§5 是「未定义/未测」，两类要分开写。**
 
@@ -84,7 +84,7 @@ parent: ../README.md
 
 ## 6. 怎么用（读者动作）
 
-- **当可见性过滤用**：可以；但要标「best-effort、fail-open、post-filter 单实现（read-path 另有 `sparql-llm` VoID 路由）」。
+- **当可见性过滤用**：可以；但要标清路线边界——外挂 post-filter（`trustgraph`）为 best-effort/fail-open/仅主语侧，图内策略（`fluree/db`）绑专用账本且缺代理端到端泄漏实测（另有 `sparql-llm` VoID 路由）。
 - **当授权用**：不行；要么补 commit gate，要么用真正的策略执行点。
 - **量什么**：泄漏率（subject/object 分开）+ 误拦率 + 异常路径行为；三个都量不出，就写 `unknown`，不要写「已防止」。
 - **写进方案时**：把 §4 四条写成「未修清单」，不要写成「已知风险，可接受」。

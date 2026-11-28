@@ -20,7 +20,7 @@ parent: ../README.md
 |---|---|---|---|
 | **决策者**（要不要投/选谁） | [01 一页答案](./01-overview.md) → [09 决策](./09-decision.md) 的 5 个问题 | + [07 经济](./07-economics.md) + [08 案例台账](./08-cases.md#81-主台账) 的全部 8 条 A 类主台账 | + [10 边界](./10-boundaries.md) |
 | **架构师**（底座/形态怎么选） | [03 地图](./03-map.md) | + [04 美国](./04-us.md) / [05 中国](./05-china.md) + [08 案例](./08-cases.md) | + [07 经济](./07-economics.md) 的维护成本 + [11 来源](./11-sources.md) |
-| **研究者**（证据到底多硬） | [01 §1.4 证据天花板](./01-overview.md#14-证据天花板) | + [10 边界](./10-boundaries.md) + [11 来源](./11-sources.md) | 回 `src/web/` 卡与 `topics/06-measure/feasibility/mechanism.md` §生产落地图景 |
+| **研究者**（证据到底多硬） | [01 §1.4 证据天花板](./01-overview.md#14-证据天花板) | + [10 边界](./10-boundaries.md) + [11 来源](./11-sources.md) | 回 `src/production/` / `src/standards/` 卡与 `topics/06-measure/feasibility/mechanism.md` §生产落地图景 |
 
 ## 2.2 四个词，先说清
 

@@ -39,7 +39,7 @@ evidence: [E-20, E-25, E-27, E-38]
 
 ### 3.1 已核能力与关键实验数据
 
-- **双独立开源 SHACL 引擎的静默放行根因已代码级核实（`E-20 / E-38`）**：`rdflib/pySHACL` 的 `Validator.run()` 与 `TopQuadrant/shacl` 的 `ValidationEngine.java` 在 `focusNodes.isEmpty()` 时均跳过约束返回通过；后者在 `produceFailuresMode` 下生成的 `DASH.FailureResult` 不进 `updateConforms()` 计算，导致有失败节点仍返 `sh:conforms=true`；此外 `open-ontologies` 外层脚本还会把内部三态里的「未判定（exit 3）」压成单一退出码。
+- **双独立开源 SHACL 引擎的静默放行根因已代码级核实（`E-20 / E-38`）**：`rdflib/pySHACL` 的 `Validator.run()` 与 `TopQuadrant/shacl` 的 `ValidationEngine.java` 在 `focusNodes.isEmpty()` 时均跳过约束返回通过；后者在 `produceFailuresMode` 下生成的 `DASH.FailureResult` 不进 `updateConforms()` 计算，导致有失败节点仍返 `sh:conforms=true`；因此 CI 与运行期封装必须直接解析结构化校验报告、核对命中节点数 > 0 并独立扫描失败结果节点，绝不裸读总布尔值或单一 shell 退出码。
 - **大模型自动写 SHACL 的六类静默失效与验收法（`NL2SHACL-Bench`，`E-38`，`probation`）**：在 6 域 234 条规则 × 4 前沿 LLM 基准上，即使精确喂给本体切片 `O_i` 使语法/元形状合格率达 **86.8%–100%**，模型仍普遍自造 `sh:condition`/`sh:if`/`sh:then` 假词表、吞掉 `sh:inversePath` 与 `sh:or/sh:not`、把 `sh:hasValue` 错写为 `sh:class` 并写偏 `sh:targetClass`；单靠正例抽样（ASER）抓不出目标写错与过约束，必须叠 `Vocab-VR` 白名单与逻辑包含检查。
 - **长文本跨句矛盾需图结构加逆向验证（`HRKG-HD`，`E-38`，`probation`）**：在均长 644 token 的长混合文本基准上，关系图注意加逆向验证取得句级 **72.4 F1 / 74.3 准确率**，高长依赖桶达 **77.5 / 79.4**（对比基线 67.2 / 69.4），去掉图注意模块骤降至 **48.2**，但单样本需 `1+5` 次深模型采样。
 - **LLM 裁判的系统性能力依赖放水与难度漂移（`2609.12002`，`E-38`，`probation`）**：4,000+ 客观真值题 × 36 组跨家族互评证实，被测模型越强、所有裁判（含别家弱裁判）放过其错答案的假阳性率越高（相关系数 **`r = 0.83–0.98`**；`GPT-5` 对自身错题自宽容高达 **82%–100%**）；即便 **5 个异构模型无权多数投票（MV）**仍残留 **20.7%–44.9%** 假阳性放水（GSM8K 20.7% / MBPP 33.9% / QuALITY 41.9% / AIME 44.9%），且在 12 周任务难度漂移下静态权重迅速老化。

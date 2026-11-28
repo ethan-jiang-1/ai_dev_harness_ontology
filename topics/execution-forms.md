@@ -29,23 +29,24 @@ rq: [RQ1, RQ2, RQ5]
 
 **注意**：`compiled` 与 `engine` 的区别是「有没有一个显式的编译步骤」；`context` 不是「弱执行」，是「不执行，只供给」。不要把 `context` 当成 `engine` 的低配版——它们回答的是不同问题。
 
-`engine` 是统称：代码核对发现它至少覆盖 OWL 2 QL 查询重写（ontop）、SHACL-AF 策略求值（trustgraph）、SHACL 校验（semantica）、SHACL→SPARQL/verified Core（open-ontologies）四种语义。计数时不要把四种合成一个「强执行」。
+`engine` 是统称：代码核对发现它至少覆盖 OWL 2 QL 查询重写（ontop）、应用层 SHACL-AF 策略后过滤（trustgraph）、Rust 内核级 per-flake Deny-Overrides + W3C SHACL（`fluree/db`，`BUSL-1.1`）、SHACL 校验（semantica / pySHACL / TopQuadrant-shacl）与无推理 RDF 事务存储（oxigraph）等不同语义（原 `open-ontologies` 已于 2026-11-28 移出作历史参考）。计数时不要把它们合成一个「强执行」。
 
-## 42 个来源的判定（2026-11-14 Wave-2 对账：25 论文 + 17 开源）
+## 43 个来源的判定（2026-11-28 源头质量审计对账：26 论文 + 17 开源）
 
-计数：`engine` 9（2 论文 + 7 开源） / `compiled` 13（8 论文 + 5 开源） / `context` 4（3 论文 + 1 开源） / `label` 1 / `none` 15（11 论文 + 4 开源）。与 [meta/state](../meta/status/state.md) 一致。注：非 arXiv 会议卡 [IndusSpec-KG](../src/web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) 与 [HRKG-HD](../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) 属 `src/web/` 类别，未单列在本 42 篇 `execution_form` 字段内；18 篇移出论文的形态判定随源撤回，见 [清除审计](../meta/audits/2026-11-11-source-purge.md)，不再列。
+计数：`engine` 9（2 论文 + 7 开源） / `compiled` 14（9 论文 + 5 开源） / `context` 5（4 论文 + 1 开源） / `label` 1 / `none` 14（10 论文 + 4 开源）。与 [meta/state](../meta/status/state.md) 一致。注：非 arXiv 顶会与一线工程实证卡（`src/conferences/` 与 `src/engineering/`：`IndusSpec-KG`、`HRKG-HD`、`MartinFowler`、`Anthropic`、`Stripe Evals` 等）属材料卡 lane，未单列在本 43 篇 `execution_form` 字段内；2026-11-11 与 2026-11-28 移出源的形态判定随源撤回，见 [2026-11-11 清除审计](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/audits/2026-11-28-source-quality-audit.md)，不再列。
 
 | 来源 | 形态 | 依据（digest） | 备注 |
 |---|---|---|---|
-| trustgraph | `engine` | `policy/policy_filter.py` 自研 SHACL-AF 求值 | 读路径授权；轴外位置 `read-path` |
+| trustgraph | `engine` | `policy/policy_filter.py` 自研 SHACL-AF 求值 | 应用层读路径后过滤；轴外位置 `read-path` |
+| fluree/db | `engine` | Rust `fluree-db-policy/src/evaluate.rs` 逐 flake Deny-Overrides + W3C SHACL | 内核级读/写路径策略第二实现（`BUSL-1.1`）；`is_schema_flake` 读路径跳过 |
 | ontop | `engine` | TBox 饱和 + 查询重写成 SQL | 供给/查询编译；轴外位置 `supply` |
-| open-ontologies | `engine` | `shacl.rs` / `shacl_verified.rs` 两条求值路径 | 工具面；执行未跑起来（C2） |
 | rdflib-pyshacl | `engine` | `Validator.run()` 执行 W3C SHACL Core/SPARQL/AF | `checker` 底座；`targeted=0` 仍默认 pass |
 | topoteretes/cognee | `engine` | `RDFLibOntologyResolver` + `construct_data_points_and_edges_with_ontology` | `memory` 写入实体词表过滤（`strict` 不验边/公理） |
 | Formal RV (2610.09793) | `engine` | `MonPoly`/`VeriMon` 执行 MFOTL 时序监视规格 | `action-gate`；需 `call ∧ answer` 绑定与时间戳 |
 | NL2SHACL-Bench (2608.07530) | `engine` | `SHACL-SHACL` + `RDFGraphGen` + `SHACL2FOL` 验生成 SHACL | `05-produce`（`probation`）；验收生成物可执行性 |
 | TopQuadrant/shacl | `engine` | Jena ARQ `ValidationUtil.validateModel` / `ValidationEngine` | `checker` 第二开源引擎；`focusNodes` 空默认跳过且 `DASH.FailureResult` 不进 `conforms` |
 | oxigraph/oxigraph | `engine` | Rust RDF 1.1/1.2 + SPARQL 引擎，含 `Store::snapshot()` 与 ACID 事务 | `03/querying` & `04/determinism`；无 OWL/SHACL 推理 |
+| Text2SQL Logical Design (2606.03145) | `compiled` | 语义等价逻辑视图（`+A`）/分区（`+P`）/描述性重命名（`+R`）薄逻辑层 | `03/projection`（`probation`）；BIRD/Spider-Union 最高 `+4.2pp` |
 | CoeusBI (2606.15384) | `compiled` | 语义映射编译进 NL2SQL 检索约束 | 生产 BI 供给（内部报告） |
 | UniDataAgent (2609.27257) | `compiled` | 语义层编译为 SQL/指标执行计划 | 生产数据代理 |
 | cedar-for-agents | `compiled` | `SchemaGenerator` + `PolicyGenerator` 编译为 Cedar Schema 与策略 | `action-gate`；Default-Deny 拦截 MCP 调用 |
@@ -60,17 +61,17 @@ rq: [RQ1, RQ2, RQ5]
 | EvoMemState | `compiled` | 本体引导 relational state + 策略 | 记忆状态 |
 | semantica | `compiled` | 本体 `to_shacl` → pyshacl | 离线/CLI；checker 组件 |
 | N&D | `context` | 本体塔投影成约 45k 字符文本进 prompt | 供给（`probation`） |
+| AGENTS.md Smells (2606.15828) | `context` | 100 OSS 仓 `AGENTS.md`/`CLAUDE.md` 上下文配置异味挖掘 | `03/projection`（IEEE SCAM 2026）；`91%` 含异味、`62%` `Lint Leakage` |
 | Same Context (2610.20959) | `context` | 离线语义层总结+画像投影进上下文 & 压缩窗外豁免 | `03`/`04`（`probation`）；防强调查者惰性与长循环 |
 | AgentDebugX 论文 (2607.18754) | `context` | `AgentTrajectory` + 19 类分类表结构化引导 `DeepDebug` | `06` 归因基准与修复提示 |
 | AgentDebugX 代码 | `context` | `taxonomy.py` + `core/rules.py` + `DiagnosePipeline` | `06` 开源实现（含局部启发规则） |
 | Glyph | `label` | 列描述 + 敏感本体打标；不产策略判定 | 标签/治理 |
+| SWE-Explore (2606.07297) | `none` | 848 issues / 203 仓 / 10 语言代码仓探索基准（文件命中 vs 行召回） | `03/querying` & `06/metrics` harness 证据 |
 | SafeMCP (2606.01991) | `none` | `Qwen3-8B` 学习型世界模型动态工具裁剪（非符号本体契约） | 仿真安全对照基线 |
 | Trust LLM Judges (2609.12002) | `none` | 测 LLM 裁判对强模型错案的能力依赖性放水（`r=0.83–0.98`）与 12 周漂移 | `02-judgment`（`probation`）边界证据 |
 | Refusal Transfer (2610.28982) | `none` | 测文本拒答向工具模式迁移的系统失败 | `01-constraint` 存在论证标尺 |
 | StepSafe (2610.20960) | `none` | RL 训练的 `4B/8B` 神经前缀风险分类器（无外部形式规则求值） | `01/action-gate` 时机补位；`10.9%` 危害轨迹全程漏检 |
-| Controlled Variation Space (2610.06255) | `none` | Deterministic Envelope `s_i^- → B_i → G_i → s_i^+` 概念分解 | `04/determinism`（`probation`）；纯理论 `0` 实验 |
 | CAI | `none` | Table 1 ontology 是 `not measured` | 边界证据 |
-| CASEL | `none` | 无本体变量；审批/风险分配 | harness 证据 |
 | SLB | `none` | 「本体」是标注体系，不是域本体 | harness 证据 |
 | Agents are Systems | `none` | 全文无本体变量 | harness 证据 |
 | CASTON | `none` | 本体精化，未测下游执行 | 生产 |
@@ -91,7 +92,13 @@ rq: [RQ1, RQ2, RQ5]
 | trustgraph `184f622` | `read-path` | `engine` | `policy_filter.py` 从 `urn:graph:policy` 加载 SHACL-AF NodeShape；对候选节点跑 `sh:SPARQLTarget` + `sh:SPARQLRule`；`tg-pol:blocks` 默认 true；被 block 的 **subject 侧**三元组从查询结果删除；接在 `policy/triples/service.py` 返回前 | 不是动作前 gate；不做 OWL 推理；异常 fail-open；只删 subject 侧 |
 | semantica `39cf721` | `checker` | `compiled` | `OntologyEngine.to_shacl` 从 ontology dict 派生 SHACL；`validate_graph`/`run_shacl_validation` 调 pyshacl，`inference="none"`；CLI `validate shacl` | 不在 agent loop 内自动调用；不做 OWL 推理；没有 catch/FA 测量 |
 | ontop `964dbb7` | `supply` | `engine` | `QuestQueryProcessor` 构造时 `rewriter.setTBox(saturatedTBox)`；`reformulateIntoNativeQuery` 做 rewrite → unfold → SQL；`QuestStatement` 执行 | 不是 gate；不校验输出；不是 LLM agent |
-| open-ontologies `375fbc4` | `none`（工具面；CI 规则门，不是回路授权） | `engine` | 默认 `ShaclValidator` 把 SHACL 约束编译成 SPARQL 交 Oxigraph；`--verified` 走 `oo-shacl`（0/2/3，3=undetermined，`Certified`）；`closure_diff` 报蕴含损失 | 不授权单次写/落盘；`enforce` 是 CI 规则门；外层 CLI 把 `conforms:null` 映射为 exit 2；未跑 |
+| open-ontologies `375fbc4`（2026-11-28 已移出，历史对照） | `none`（原工具面对照） | `engine` | 原默认路径编为 SPARQL、`--verified` 走 `oo-shacl`；因单作者 AI 高占比提交且无外部生产采用已移出 `src/`，不再作现役锚点 | 历史对照 |
+
+### 2026-11-28 源头审计增补开源源码核对
+
+| 项目（commit） | 位置 | 形态 | 代码实际做什么 | 不做什么 |
+|---|---|---|---|---|
+| `fluree/db` `9c67894`（`v4.2.9`, `BUSL-1.1`） | `read-path` | `engine` | Rust 内核 `fluree-db-policy/src/evaluate.rs:550-660` 逐 flake 执行 Deny-Overrides，绑定 `subject`/`object (&FlakeValue)`/`op`/`identity`，异常经 `?` 传播（fail-closed）；`PolicyAuthorization::from_trusted_options` 空输入置 `default_allow=Some(false)` 并 `remove_dataset_overrides` 防夹带；内建 W3C SHACL 写前校验 | `is_schema_flake` 读路径默认放行；未类型化 alias 失配 `f:onClass`；裸 `f:modify` 只检事务前类型；绕过 `PolicyAuthorization` 调裸 SDK 可放行；`BUSL-1.1` 非 OSI 开源；未跑 `cargo test` |
 
 **四条代码级判断**（`已核（代码）`；只读代码，不等于跑通）：
 
@@ -144,7 +151,7 @@ rq: [RQ1, RQ2, RQ5]
 ## 它改变了什么
 
 1. **把「本体有没有用」拆成「哪种形态、在哪一格」**。`engine`/`compiled` 才谈得上执行；`context` 谈的是供给；`label` 只是命名。但 `engine` 内部至少四种语义（见代码核对），不能把「有引擎」当成一个强度刻度。
-2. **解释了 E 层的配比**。E 层里有多条来自 `none` 形态的来源（E-01/E-07/E-08/E-09/E-14/E-15/E-18），它们支撑的是 harness/度量命题，不是「本体执行」命题。
+2. **解释了 E 层的配比**。E 层里有多条来自 `none` 形态的来源（E-01/E-07/E-08/E-09/E-14/E-18/E-42；原 E-15 已撤回），它们支撑的是 harness/度量命题，不是「本体执行」命题。
 3. **它给了一个可证伪的问题，但不强制现在做实验**。同一接缝、同一内容、只换形态的消融是一个未来问题；需要时另立，不设默认实验线。
 4. **执行链把「求值/决策/执行/授权/审计」分开。** 四个项目分别落在不同层；同一 `engine` 可能只求值不执行，执行也可能没有授权（E-20）。这张链不增加新位置，只防止把「有引擎」读成「会拦/有授权」。
 

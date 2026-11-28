@@ -81,8 +81,8 @@ basis: E-20/E-38；execution-forms 代码核对
 
 1. **先建正反双例盘**：每条 SHACL 规则配已知违规坏样本（负控制）、干净样本与不支持约束样本；无负控制的规则不得进入 CI。
 2. **严审派生与大模型草拟的 shapes**：可借 `semantica` 从本体派生初稿，或用大模型草拟规则，但据 `NL2SHACL-Bench`（probation，6 域 234 条）实证，前沿模型虽语法合格率达 86.8%–100%，仍普遍自造 `sh:condition/sh:if/sh:then` 非标词表、吞掉逆路径并写偏 `sh:targetClass`——所有形状入库前必须连过 **RDF 解析 → `SHACL-SHACL` 元校验 → `sh:` 词表白名单 → 负控必捕**四道门。
-3. **保留原始 JSON 三态，绝不裸读 shell 退出码**：`open-ontologies` 内部验证路径（`--verified`）明确返回 `exit 3 = undetermined`，但外层脚本会把它与解析失败一同压成 `exit 2`；CI 必须直接解析结构化 JSON 报告，且 `UNDETERMINED` 与 `FLAG` 同等阻断发布。
-4. **变更前跑蕴含差异影响报告**：本体或形状更新时跑 `closure_diff`，把丢失的蕴含与跳过的约束一并写入 PR 评审单。
+3. **保留原始结构化三态报告，绝不裸读 `sh:conforms` 布尔值或 shell 退出码**：`rdflib/pySHACL` 与 `TopQuadrant/shacl` 在目标集为空时均默认返回通过，且后者生成的异常失败节点（`DASH.FailureResult`）不参与总布尔值计算；CI 封装脚本必须直接解析结构化校验报告、验证 `targeted_focus_nodes > 0` 与 `dash_failure_results == []`，且 `UNDETERMINED` 与 `FLAG` 同等阻断发布。
+4. **变更前跑双引擎交叉与影响比对**：本体或形状更新时用双独立 SHACL 引擎交叉校验并核对受影响实体范围，把跳过的约束与变更影响面一并写入 PR 评审单。
 
 | 验收维度 | 通过线 | 硬停线 |
 |---|---|---|
@@ -141,7 +141,7 @@ basis: E-20/E-38；execution-forms 代码核对
 | 开源实现 | 源码核实行为（固定 commit 静态审计） | 硬边界与不能证明什么 |
 |---|---|---|
 | **`semantica`** | `OntologyEngine.to_shacl` 可从本体派生形状（小本体 1,729 字符 / 54ms），`validate_graph` 调 `pySHACL` 返回违规列表 | 默认 `inference="none"` 不展开子类；依赖较重（numpy/scipy/pydantic）；纯离线 CLI 非在线回路；派生形状质量与漏检/误报未测 |
-| **`open-ontologies`** | 默认 `ShaclValidator` 将 SHACL 编译成 SPARQL 交 Oxigraph 求值；`--verified` 走 `oo-shacl` 输出 JSON 三态（exit 3 = undetermined）及 `closure_diff` | 仅作离线/CI 规则门，**非单次写授权**；严格验证分支拒绝含 `sh:sparql` 的扩展约束（120 条中拒 22 条）；外层包装将 `conforms:null` 压成 exit 2；仓内为只读静态审计，本地未联网执行单测 |
+| **`rdflib/pySHACL` + `TopQuadrant/shacl`** | 两套独立开源 W3C SHACL 核心/SPARQL 校验引擎，分别支持 `SHACL-SHACL` 元校验与完整 DASH 报告（原单人项目 `open-ontologies` 已于 2026-11-28 清退） | 仅作离线/CI 或旁路结构规则门，**非单次写授权**；双引擎均存在 `focusNodes` 为空时跳过约束直接返回 `conforms=true` 的陷阱，且 `TopQuadrant` 异常生成的 `DASH.FailureResult` 不翻转总布尔值；必须解析完整结构化报告并强制校验命中数 > 0 |
 | **`ontop`** | `QuestQueryProcessor` 构造期做 `saturatedTBox` 饱和，`reformulateIntoNativeQuery` 执行 `rewrite → unfold → SQL` 并由 `QuestStatement` 只读执行（最小 H2 示例已通） | 仅限 OWL 2 QL 只读查询；无法证明本体独立于映射的贡献（缺消融）；大规模生产并发延迟与代理集成吞吐未测 |
 
 **出处（可选上游）**：[execution-forms 代码核对](../../../topics/execution-forms.md#代码级核对2026-11-09) · [结论总表](../../../topics/conclusions.md)（E-20 / E-38） · [04-artifact-pack](../04-appendices/04-artifact-pack.md)

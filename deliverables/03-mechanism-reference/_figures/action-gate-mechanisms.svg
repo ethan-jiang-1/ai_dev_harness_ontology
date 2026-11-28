@@ -17,7 +17,7 @@
   <rect x="0" y="0" width="1200" height="76" fill="#0f172a" rx="12"/>
   <rect x="0" y="64" width="1200" height="12" fill="#0f172a"/>
   <text x="32" y="36" class="font title">动作闸（action）：内生拒答坍塌机理与四层外置防线盲区图谱</text>
-  <text x="32" y="59" class="font sub">动作执行前唯一前置阻断位置 · 放行钥匙必须物理离模型 · E-15 / E-34 / E-35 / E-40（含 W-03/W-04 边界）</text>
+  <text x="32" y="59" class="font sub">动作执行前唯一前置阻断位置 · 放行钥匙必须物理离模型 · E-34 / E-35 / E-40 / E-42（含 W-03/W-04/W-09 边界）</text>
 
   <!-- Top Band: Endogenous Refusal Collapse (E-35) -->
   <rect x="28" y="92" width="1144" height="142" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
@@ -107,22 +107,22 @@
   <text x="632" y="501" class="font small" style="fill:#92400e;">  （总攻击漏放率 ASR 21.7%–27.6%）</text>
   <text x="632" y="519" class="font small" style="fill:#92400e;">→ 仅作 ASK 人工升级与参数复核信号</text>
 
-  <!-- Col 4: SafeMCP / CASEL -->
+  <!-- Col 4: SafeMCP / Guardrail ROI -->
   <rect x="898" y="252" width="274" height="292" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
   <rect x="898" y="252" width="274" height="36" rx="10" fill="#7c3aed"/>
   <rect x="898" y="276" width="274" height="12" fill="#7c3aed"/>
-  <text x="912" y="275" class="font sec-title">层 4 · 动态裁剪与风险路由</text>
-  <text x="912" y="308" class="font bold" style="fill:#6d28d9;">SafeMCP / CASEL（E-40 / E-15）</text>
+  <text x="912" y="275" class="font sec-title">层 4 · 动态裁剪与层级 ROI</text>
+  <text x="912" y="308" class="font bold" style="fill:#6d28d9;">SafeMCP / 护栏成本（E-40/42）</text>
   <text x="912" y="330" class="font body">• SafeMCP（Qwen3-8B 世界模型）：</text>
   <text x="922" y="348" class="font small">工具发现层裁剪，总 API 费 -38%</text>
-  <text x="912" y="370" class="font body">• CASEL（12 万次模拟, probation）：</text>
-  <text x="922" y="388" class="font small">害率 14.75%→7.02% · 审批 8.7%</text>
+  <text x="912" y="370" class="font body">• 一线护栏实测（E-42，非本体）：</text>
+  <text x="922" y="388" class="font small">强模型 10.5× 零增 · 严苛 29.4%</text>
 
   <rect x="912" y="424" width="246" height="106" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
   <text x="922" y="445" class="font bold" style="fill:#5b21b6;">强限定边界：</text>
   <text x="922" y="465" class="font small" style="fill:#4c1d95;">× SafeMCP 非符号契约、仅测仿真，且使</text>
   <text x="922" y="481" class="font small" style="fill:#4c1d95;">  强模型 Claude-3.5 效用降 -12 pp！</text>
-  <text x="922" y="499" class="font small" style="fill:#4c1d95;">× CASEL 不含本体变量、未建模审批疲劳</text>
+  <text x="922" y="499" class="font small" style="fill:#4c1d95;">× 护栏投入须按模型层级与严苛全过算账</text>
   <text x="922" y="517" class="font small" style="fill:#4c1d95;">→ 辅助降噪/分流，绝不替代符号硬闸</text>
 
   <!-- Bottom Prerequisites & Withdrawn Strip -->
@@ -132,9 +132,9 @@
   <text x="44" y="630" class="font small" style="fill:#94a3b8;">现役基准原生显式审批极稀缺（AgentDojo 0% / STAC 1.2% / τ-bench 52.5%）→ 缺字段禁开硬闸</text>
 
   <rect x="608" y="562" width="564" height="90" rx="8" fill="#1e293b"/>
-  <text x="624" y="586" class="font bold" style="fill:#fbbf24;">已撤回与未闭子支（W-03 / W-04 边界）</text>
-  <text x="624" y="608" class="font body" style="fill:#e2e8f0;">原 POLAR 可逆性本体与 OntoAct 条件验证旧数均已撤回，不作现行依据</text>
+  <text x="624" y="586" class="font bold" style="fill:#fbbf24;">已撤回与未闭子支（W-03 / W-04 / W-09）</text>
+  <text x="624" y="608" class="font body" style="fill:#e2e8f0;">原 POLAR、OntoAct 与 CASEL 模拟旧数均已撤回，不作现行依据</text>
   <text x="624" y="630" class="font small" style="fill:#94a3b8;">拟重启「可逆性评分」须先按 W-03 在本域完成 200–500 条旁路误拦前沿实测</text>
 
-  <text x="32" y="675" class="font small">出处：03-mechanism-reference/02-positions/05-action.md · 证据锚：E-15 / E-34 / E-35 / E-40</text>
+  <text x="32" y="675" class="font small">出处：03-mechanism-reference/02-positions/05-action.md · 证据锚：E-34 / E-35 / E-40 / E-42</text>
 </svg>

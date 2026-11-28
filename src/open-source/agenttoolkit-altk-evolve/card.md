@@ -5,7 +5,7 @@ reading: 已读代码
 provenance: 一手代码
 updated: 2026-11-14
 admission: admitted (probation)
-gate_checked: 2026-11-14
+gate_checked: 2026-11-28
 impact_evidence: "I5: IBM AgentToolkit 开源项目 altk-evolve-core (PyPI v1.8.0, 138★, 19 forks, 9 贡献者, Apache-2.0, 418 Python 文件+unit/integration tests); I2/I3 待补充独立外部生产采用或顶会引用 (<6 月 probation)"
 liveness: "last_push 2026-10-28 / API 活跃 2026-11-13 (HEAD 2c285478aec8)"
 provenance_type: community
@@ -35,7 +35,7 @@ updates:
 
 # AgentToolkit/altk-evolve · 来源卡
 
-> **这是来源卡，不是消化正文。** 只记能定位到文件/链接的事实；与 `Guarded Commits`/`Controlled Variation Space` 对照见 [`digest.md`](./digest.md)，文件索引见 [`code-map.md`](./code-map.md)。
+> **这是来源卡，不是消化正文。** 只记能定位到文件/链接的事实；与 `Guarded Commits` 的写前对账机制对照见 [`digest.md`](./digest.md)，文件索引见 [`code-map.md`](./code-map.md)。
 > **注记**：其配套论文 *Closing the Consistency Gap*（arXiv `2609.08832`，IBM Research）因仅单公司信号，暂只作为前沿文献对照线索记入 `frontier.md`；本目录仅采信与核对开源实现 `AgentToolkit/altk-evolve` 的真实代码。
 
 ## 一句话

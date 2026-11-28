@@ -33,11 +33,11 @@ updates:
 
 # TopQuadrant/shacl · 来源卡
 
-> **这是来源卡，不是消化正文。** 只记能定位到文件/链接的事实；与 `pySHACL`、`open-ontologies` 的执行语义对照见 [`digest.md`](./digest.md)，文件索引见 [`code-map.md`](./code-map.md)。
+> **这是来源卡，不是消化正文。** 只记能定位到文件/链接的事实；与 `pySHACL` / `fluree/db` 的执行语义对照见 [`digest.md`](./digest.md)，文件索引见 [`code-map.md`](./code-map.md)。
 
 ## 一句话
 
-TopQuadrant 基于 Apache Jena 实现的开源 W3C SHACL 与 SHACL-AF 参考引擎，是独立于 Python `pySHACL` 和 Rust `open-ontologies` 之外的第三条工业级确定性校验器实现。
+TopQuadrant 基于 Apache Jena 实现的开源 W3C SHACL 与 SHACL-AF 参考引擎，是独立于 Python `pySHACL` 之外的第二条工业级独立开源确定性 SHACL 校验器参考实现。
 
 ## 本体在哪
 

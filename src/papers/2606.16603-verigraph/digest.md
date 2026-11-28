@@ -94,7 +94,11 @@ claims:
 
 - **最小数据契约**：`EvidenceNode{id, type∈{data, computed, claim}, runtime_ref?, value_snapshot}` + `EvidenceEdge{src_ids, edge_type∈{compute, ground, derive}, expr_or_annotation}` + 终局校验谓词 `reachable_from_raw(answer_claim_id) == True`。
 
-## 7. 原文与代码
+## 8. 与仓库判断的关系
+
+- 记入 `02-judgment/claims.md` 与跨派 **`E-37`**（闭合原 `W-02` / `02/evidence` `#4`/`R4` 空白，推入受控 `B 可试点`）：证明运行期类型化证据 DAG（`compute`/`bind`/`infer`）与过程轨迹 SFT 监督可摆脱模型自评标签幻觉，但必须用 `Task Score ∧ GR` 双尺联合验收防 `95% GR / 6% 任务分` 刷榜。
+
+## 9. 原文与代码
 
 - arXiv: [2606.16603](https://arxiv.org/abs/2606.16603) · 官方仓库: [RUC-NLPIR/VeriGraph](https://github.com/RUC-NLPIR/VeriGraph)
 - 原文分割见同目录 [paper.md](./paper.md)、[appendix.md](./appendix.md)

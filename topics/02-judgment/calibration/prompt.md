@@ -16,7 +16,7 @@ updated: 2026-11-07
 ## 输入
 
 - 本子主题 [README](./README.md)、派 [claims](../claims.md)、派 [sources](../sources.md)
-- 卡片：[What Does an Ontology Catch](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37809)、[OA-RAG](../../../meta/audits/2026-11-11-source-purge.md#src-2610-36335)、[CASEL](../../../src/papers/2610.36570-casel/card.md)
+- 卡片：[What Does an Ontology Catch（已移出）](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37809)、[OA-RAG（已移出）](../../../meta/audits/2026-11-11-source-purge.md#src-2610-36335)、[CASEL（已移出）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)；现役主锚见 [Trust LLM Judges](../../../src/papers/2609.12002-trust-llm-judges/digest.md)
 - 允许补充检索：LLM judge calibration / checker FP-FN / repair damage
 
 ## 输出

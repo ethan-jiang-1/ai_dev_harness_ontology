@@ -52,8 +52,8 @@ updated: 2026-11-11
 
 | 层 | 可以做什么 | 不可以做什么 | 放在哪 |
 |---|---|---|---|
-| **N 规范性** | 定义术语、定合格性、写边界 | 证明效果、给阈值、替代实验 | `src/web/*` 标准卡；本页 |
-| **I 资料性** | 给效应量、数据、代码锚、失败模式 | 定义术语（定义必须回到 N 或标 local） | `src/papers/*`、`src/open-source/*`；`topics/*/sources.md` |
+| **N 规范性** | 定义术语、定合格性、写边界 | 证明效果、给阈值、替代实验 | `src/standards/*` 标准卡；本页 |
+| **I 资料性** | 给效应量、数据、代码锚、失败模式 | 定义术语（定义必须回到 N 或标 local） | `src/papers/*`、`src/open-source/*`、`src/production/*`、`src/engineering/*`、`src/conferences/*`；`topics/*/sources.md` |
 | **S 线索** | 提示「有人在说/可能在动」 | 写进 claims/README/交付物；当证据 | 各派 `frontier.md` 候选队列 |
 
 **四条硬规则**：

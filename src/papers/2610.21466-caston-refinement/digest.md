@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-08
 quality: B
+enabler: "LLM 候选变更提议叠加 OWL/DL 一致性检验器，使既有领域本体的增量精化与修错成本大幅低于人工从零建模"
 based_on: card.md
 claims: [05-L2, 05-L5]
 ---

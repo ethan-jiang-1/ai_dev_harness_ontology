@@ -9,7 +9,7 @@ evidence: []
 
 > 多数本体文献默认本体已经存在；真实项目第一步往往是「造一个」。这里问「来源怎么影响可信度、生成物怎么被消费」，不负责精化（[refinement](../refinement/README.md)）。
 >
-> **2026-11-14 对账**：旧四篇来源 OntoDoc / ReX-GG / Peeling / Evontree（及 SFE-O）均已撤回（[黑名单](../../../meta/rules/excluded-sources.md)），其旧结论只作历史/机制参考（`推测`）。**本次新补两条顶会生成实证（均处 `<6` 月 `admitted (probation)`）**：[NL2SHACL-Bench](../../../src/papers/2608.07530-nl2shacl-bench/digest.md)（ISWC 2026，NL→可执行 SHACL 约束生成与校验）与 [IndusSpec-KG](../../../src/web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md)（EMNLP 2026，作用域+规则图生成），与代码侧 `semantica` / `pySHACL` 校验路径衔接。
+> **2026-11-14 对账**：旧四篇来源 OntoDoc / ReX-GG / Peeling / Evontree（及 SFE-O）均已撤回（[黑名单](../../../meta/rules/excluded-sources.md)），其旧结论只作历史/机制参考（`推测`）。**本次新补两条顶会生成实证（均处 `<6` 月 `admitted (probation)`）**：[NL2SHACL-Bench](../../../src/papers/2608.07530-nl2shacl-bench/digest.md)（ISWC 2026，NL→可执行 SHACL 约束生成与校验）与 [IndusSpec-KG](../../../src/conferences/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md)（EMNLP 2026，作用域+规则图生成），与代码侧 `semantica` / `pySHACL` 校验路径衔接。
 
 ## 状态
 
@@ -40,7 +40,7 @@ evidence: []
 | 接口/参数/成本/stop/客户指标（从 digest 吸收的 4 条工程发现；schema 是 E3 建议、成本/收益决策框架是 E4，均非论文产物） | [mechanism](./mechanism.md)「工程发现 1–4」（接口、参数、成本、stop 与客户指标） |
 | F1–F7 的证据/等级/边界 | [findings](./findings.md) |
 | 还缺什么、下一步 | [frontier](./frontier.md) |
-| 原始论文 | [NL2SHACL-Bench digest](../../../src/papers/2608.07530-nl2shacl-bench/digest.md) · [IndusSpec-KG 材料卡](../../../src/web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) · [pySHACL digest](../../../src/open-source/rdflib-pyshacl/digest.md) · 已撤回历史参考：[OntoDoc digest](../../../meta/audits/2026-11-11-source-purge.md#src-2611-01276) · [ReX-GG digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-41901) · [Peeling digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-41785) · [Evontree digest](../../../meta/audits/2026-11-11-source-purge.md#src-2510-26683) · [SFE-O digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37123) |
+| 原始论文 | [NL2SHACL-Bench digest](../../../src/papers/2608.07530-nl2shacl-bench/digest.md) · [IndusSpec-KG 材料卡](../../../src/conferences/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) · [pySHACL digest](../../../src/open-source/rdflib-pyshacl/digest.md) · 已撤回历史参考：[OntoDoc digest](../../../meta/audits/2026-11-11-source-purge.md#src-2611-01276) · [ReX-GG digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-41901) · [Peeling digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-41785) · [Evontree digest](../../../meta/audits/2026-11-11-source-purge.md#src-2510-26683) · [SFE-O digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37123) |
 | 研究提示词与输出 | [prompt.md](./prompt.md)；run 记在 `runs/`（有 prompt 才建） |
 
 ## 边界

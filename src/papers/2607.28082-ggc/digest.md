@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-09
 quality: B
+enabler: "轻量级二分类门控（基于生成置信度与结构特征）在 3B 级开源骨干上可选择性仅对 ~9.3% 高疑查询触发纠错，避开全量二次执行的 ~2× 耗时墙"
 based_on: card.md
 claims: []
 ---

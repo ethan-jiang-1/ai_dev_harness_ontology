@@ -26,5 +26,6 @@ updated: 2026-11-28
 | [0015](./0015-retire-04-and-renumber-05-to-10.md) | 退役 04，实证份改为 10 系列 | 04 的示例对象过期（教人从第 5 步开始）；判据打捞进 topics/02，35 文件删除；05→10 与 01–03 分架 |
 | [0016](./0016-unify-meta-structure.md) | 统一 `meta/` 治理结构与工作底稿分家 | 单入口 + `schema.md` + `rules/`/`workflow/` 二分 + 模板收归 `meta/templates/` + 计划与 `_workpapers/` 分家 |
 | [0017](./0017-deliverable-structural-slimming.md) | 交付物轻量化减脂与零跳号连续编号 | 删除 7 个空壳子目录 README、消解单文件套娃与顶层冲突，四份交付物全层级目录/文件/章标题统一为严格 `01..N` 连续编号，Check 15 机检防旧名回流 |
+| [0018](./0018-src-epistemic-lanes.md) | `src/` 升级为六条认知分流 lane 与统一 `src/manifest.md` | 拆解大杂烩 `src/web/` 为 `standards / production / engineering / conferences` 四条独立 lane（与 `papers / open-source` 并列为六条 lane），按认知分工与证据天花板隔离防噪，并增设一线工程博客红牌表 |
 
 **新增 ADR 的判据**：改变目录/层级/字段契约，或引入新的源类型/验证方式。只改内容判断，不写 ADR。

@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-12
+updated: 2026-11-28
 ---
 
 # ADR 0012：指令层单一出处与常设修复回路
@@ -24,3 +24,11 @@ updated: 2026-11-12
 - AGENTS 更短、触发词更密；加载细节下沉到 loading 与各层 README，按任务披露。
 - 修复成为常设任务：不再为每次“交付物不对”新开一份计划；计划层只留日志。
 - 被否决的替代方案：把 _plans 迁到 meta/plans（链接代价大于收益）；把全部加载集塞进 AGENTS（always-loaded 预算爆炸）。
+
+## 2026-11-28 演进补记（1 + 3 薄门禁卡与 Check 18）
+
+为解决 Agent 深入子目录写入时容易遗忘本层纪律的问题，在不破坏「每条规则一个家」前提下，将指令层细化为**「根 `AGENTS.md`（全局路由） + 三工位薄门禁卡（`src/AGENTS.md`、`topics/AGENTS.md`、`deliverables/AGENTS.md`）」**：
+
+- 裁决链不变：`CHARTER > meta/schema & meta/rules > 根 AGENTS > 工位 AGENTS > 各层 README`；
+- 三份工位 `AGENTS.md` 只放本工位「质量定义 + 红线核对 + 收口步骤」，严禁复制上游规则表或硬编码动态计数；
+- 由 `meta/tools/check_repo.py` **Check 18** 强制守门（校验 4 份文件存在、行数防膨胀上限与禁止硬编码动态计数），落实本仓 `E-42` 反 Lint Leakage 原则。

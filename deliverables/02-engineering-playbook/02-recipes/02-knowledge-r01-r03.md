@@ -2,7 +2,7 @@
 status: draft
 updated: 2026-11-28
 parent: ../README.md
-basis: E-08/E-12/E-14/E-36；projection & compilation mechanism
+basis: E-08/E-12/E-14/E-36/E-42；projection & compilation mechanism
 ---
 
 # R1–R3 · 知识供给：先薄语义层，再按模型画像与命中线决定投影或编译
@@ -74,7 +74,7 @@ basis: E-08/E-12/E-14/E-36；projection & compilation mechanism
 
 ### 证据、成本与停线
 
-- **核心证据**：工业单工厂 9 任务实测（`probation`）显示，薄点位语义单层带来 **+54.6 个百分点** 避坑率提升；跨模型与跨工厂必须在本域重测。
+- **核心证据**：工业单工厂 9 任务实测（`probation`）显示，薄点位语义单层带来 **+54.6 个百分点** 避坑率提升；第二独立域实证（数据库逻辑模式面向 AI 重构，`2606.03145`）在不动模型权重下亦将执行准确率提升 **+11.6 至 +28.6 个百分点**，证实先对齐消费侧字段与结构跨两域同向成立；跨模型与换域仍须在本域重测。
 - **典型成本（推测）**：任务标注 1–2 人日、字段与单位审计 2–5 人日、对照回放 1–2 人日、月维护约 0.5 人日。
 - **硬停线**：采用预注册二选一门槛（绝对避坑率 95% 置信下界 `≥ 0.90` **或** 相对裸基线增益 `≥ +10pp`，见 [06-canonical](../04-appendices/06-canonical.md)）；未达标且错误仍源自治理不清 → 退回修薄层；跨两模型方向相反 → 暂停推广；单位冲突未清零 → 严禁开工。
 
@@ -95,7 +95,7 @@ basis: E-08/E-12/E-14/E-36；projection & compilation mechanism
 
 在薄点位语义仍不足以消除跨节点误判时，将稳定领域描述自动投影为固定分节文本。但长视野 1,514 题实证（Same Context，probation）给出明确红牌：**对擅长自主查表的强推理模型无差别塞满汇总式静态说明书，会诱发模型误以为说明书已够用而提前停止调用工具——停查回合准确率从 68% 暴跌至 31%，单题开销升至 1.86 倍**；静态投影只在容易提前放弃的弱模型上带来 **+4.6 个百分点** 净增益。
 
-此外，针对含复杂表格与条件分支的工业长规范（IndusSpec-KG，probation），**必须将「章节作用域路径 + 逻辑规则单元」成对构建入图**（表类问答 F1 提升 **+120.2%**，从 0.287 升至 0.632）；仅套一层目录本体而不拆规则单元，整体 F1 反而略降（0.447→0.421）。
+此外，针对含复杂表格与条件分支的工业长规范（IndusSpec-KG，probation），**必须将「章节作用域路径 + 逻辑规则单元」成对构建入图**（表类问答 F1 提升 **+120.2%**，从 0.287 升至 0.632）；仅套一层目录本体而不拆规则单元，整体 F1 反而略降（0.447→0.421）。编码代理领域的两项 2026 实证进一步划出上下文投影的维护红线：对开源指令文档（`AGENTS.md`）的大规模审计发现 **91%** 存在规则臃肿、漂移或自相矛盾异味——**凡能写成确定性 Linter/CI 检查的规则一律下沉工具层，严禁堆进提示文档**；同时 848 题多语言定位基准（`SWE-Explore`）证实探索效率与上下文整洁度高度相关（`CtxEff r=+0.950`），且文件级命中与行级精准定位之间存在明显断层。
 
 ### 最小契约与固定分节规范
 
@@ -186,4 +186,4 @@ basis: E-08/E-12/E-14/E-36；projection & compilation mechanism
 3. **跳过薄层直接建塔，或向强模型硬塞说明书**：先对齐字段名与单位，并按模型行为画像决定投影轻重。
 4. **源本体变更却不重算版本号**：投影与编译索引必须与源版本严格同步，否则模型会稳定输出过时规则。
 
-**出处**：[projection 机制](../../../topics/03-knowledge/projection/mechanism.md) · [compilation 机制](../../../topics/03-knowledge/compilation/mechanism.md#p_h-calibration) · [05-produce 规则图判断](../../../topics/05-produce/claims.md) · [结论总表](../../../topics/conclusions.md)（E-08 / E-12 / E-14 / E-36）
+**出处**：[projection 机制](../../../topics/03-knowledge/projection/mechanism.md) · [compilation 机制](../../../topics/03-knowledge/compilation/mechanism.md#p_h-calibration) · [05-produce 规则图判断](../../../topics/05-produce/claims.md) · [结论总表](../../../topics/conclusions.md)（E-08 / E-12 / E-14 / E-36 / E-42）

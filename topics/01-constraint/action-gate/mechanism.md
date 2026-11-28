@@ -30,7 +30,7 @@
 
 **判定与执行分离**：APPROVE / VETO / ESCALATE 是 DecisionPolicy，不是本体的一部分。被评估的 wrapper **不模拟完整 post-action state s′**；只对可用 Layer B 当前投影检查。只有 VetoPolicy 有可比的 reward 结果；Escalate/Advisory 的归档均值与提交表冲突，作者撤回比较。
 
-## 机制二：多模式分配（CASEL）
+## 机制二：多模式分配（原 CASEL，2026-11-28 已移出，仅留接口设计参考）
 
 不是二值 veto，而是六选一：direct / verify / sandbox / clarify / approve / abstain（abstain 本文未启用）。
 
@@ -48,7 +48,7 @@
 1. **为什么必须放模型外（[Refusal Transfer](../../../src/papers/2610.28982-refusal-transfer/digest.md)）**：对话域拒绝条件在 tool-calling 模式下系统坍塌（9.8%–65.7% 失效），且系统提示与表征调控同时误杀 82%–90% 良性工具调用。因此权限与安全边界不能由 Prompt/权重自抑承担。
 2. **静态强类型动作门控（[cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md)）**：用 `SchemaGenerator` 把 MCP 服务描述与注解编成强类型 Cedar Schema，`CedarAgentPolicyBuilder` + `PolicyGenerator` 编译 `permit/forbid` 策略，运行时 `RequestGenerator` 将调用封装进由宿主（非 LLM）构造的身份/环境上下文执行 **Default Deny**；变更前用 SMT `compare-policy-sets` 审校。
 3. **跨步时序与来源因果绑定（[Formal RV Agents](../../../src/papers/2610.09793-formal-rv-agents/digest.md)）**：只靠单步白名单会被组合攻击或间接注入穿透（单步未锁来源旁路率 94–99%）。必须在监控规则编入有序依赖（>50% 提前拦截）并对外部工具参数强绑定 `call ∧ answer` 数据来源因果（旁路率降至 0%）；前提是底座记录完整审批与操作时间戳。
-4. **前置空间裁剪对照（[SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md)）**：在确定性网关之前可选先按依赖/风险结构缩窄候选 MCP 工具暴露面（-38% 总开销，作学习型/结构前置裁剪基线）。
+4. **前置空间裁剪对照（[SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md)）**：在确定性网关之前可选用 `Qwen3-8B` 学习型世界模型在 MCP `tools/list` 层动态裁剪暴露工具（-38% 总开销，但仅测仿真 mock 工具且 Claude-3.5 效用 -12pp，非符号本体契约，作前置降噪基线）。
 
 ## 机制四：阶段对齐三态介入时机监护（StepSafe / E-40，2026-11-14）
 
@@ -92,7 +92,7 @@
 - **日志**：POLAR 记 `{tool, entity, tier, phi, tau, decision, reason}`；CASEL 每个 call 记动作、可逆性、`c_base`、`p̂`、决策、审批人/时间、是否回滚。没有日志就算不出 false-veto/审批成本。
 - **工具 schema**：`tool, args, mutating, slots[]`；Layer A 五谓词；Layer B `slot(entity_type,id)=value` + `state_hash`。
 
-来源：[POLAR digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) · [CASEL digest](../../../src/papers/2610.36570-casel/digest.md)
+来源：[POLAR（已移出）](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) · [CASEL（2026-11-28 已移出，原 E-15 撤回）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)
 
 ### 工程发现 2｜参数：能抄的是条件，不是值
 
@@ -107,7 +107,7 @@
 - **动作混合**：论文 58% read / 28% reversible / 14% irreversible；自己的流量先统计，偏离会改 approvals/HSR；不可逆长尾要过采样。
 - **维护**：工具/槽位变更后更新 Layer A 注释与 Layer B 投影；否则逆搜索用的是过期边。
 
-来源：[POLAR digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) · [CASEL digest](../../../src/papers/2610.36570-casel/digest.md)
+来源：[POLAR（已移出）](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) · [CASEL（2026-11-28 已移出，原 E-15 撤回）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)
 
 ### 工程发现 3｜成本：人时没有实测，E4 只给公式
 
@@ -122,7 +122,7 @@
   - 决策线：`NPV_build = Σ(伤害节省 − 审批成本 + task success 收益)/(1+r)^t − TCO`；`NPV_buy` 同口径（RFQ 报价+集成+迁移/退出）；`NPV_do_nothing=0`；取 argmax。硬约束：task success 降 ≤2pp、false-veto ≤5%。
   - 没有单价/基线时，只给公式与敏感性，不给结论。
 
-来源：[CASEL digest](../../../src/papers/2610.36570-casel/digest.md)
+来源：[CASEL（2026-11-28 已移出，原 E-15 撤回）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)
 
 ### 工程发现 4｜stop 与客户指标
 
@@ -149,7 +149,7 @@
     - **Stage 2（4–6 周，shadow/A-B）**：主指标 HSR；按基线 HSR 与最小可检测差异先算样本量/功效；预注册审批率、false-veto、task success 为副指标；不要用 Stage 1 的 2 周样本硬判 HSR（HSR 是稀疏事件）。
     - 成功 = 审批 ≤10% 且 HSR 相对降 ≥30%、task success 不降 >2pp；失败 = AUC 无差异或 false-veto >5%；停止线 = 年省伤害 < 年化（建设+算力+审批人时+维护），不是只比审批人力。
 
-来源：[POLAR digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) · [CASEL digest](../../../src/papers/2610.36570-casel/digest.md)
+来源：[POLAR（已移出）](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) · [CASEL（2026-11-28 已移出，原 E-15 撤回）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)
 
 ### 第一个 sprint
 
@@ -162,5 +162,5 @@
 ## 关联
 
 - [POLAR 卡](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) · [digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082)
-- [CASEL 卡](../../../src/papers/2610.36570-casel/card.md) · [digest](../../../src/papers/2610.36570-casel/digest.md)
+- [CASEL（2026-11-28 已移出，原 E-15 撤回）](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)
 - [findings](./findings.md) · [frontier](./frontier.md)

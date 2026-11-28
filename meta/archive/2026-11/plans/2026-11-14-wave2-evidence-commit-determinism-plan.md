@@ -39,7 +39,7 @@ scope: Wave-2 高影响补强（evidence / checker / commit-gate / policy / dete
 ## 2. 执行工作包（WP1–WP5）
 
 - **WP1（4 开源 pin commit 只读源码审计）**：从 `/tmp/gap2_oss/` 对 O1–O4 精读核心执行路径至 `文件:符号`，写全 `card.md` / `code-map.md` / `digest.md`（含接线契约与未跑测试声明），登记 [src/open-source/README.md](../../../../src/open-source/README.md)。
-- **WP2（7 篇论文转换与双锚消化）**：将 PDF 转为 `paper.md` / `references.md` / `appendix.md`（非 arXiv `HRKG-HD` 按规则落 `src/web/acl-2026-hrkg-hd/` 并在材料卡写全 §0–§8 结构），提取表/图精确数字、条件、局限与 `enabler`，更新 [src/papers/manifest.md](../../../../src/papers/manifest.md) 与 [src/README.md](../../../../src/README.md)。
+- **WP2（7 篇论文转换与双锚消化）**：将 PDF 转为 `paper.md` / `references.md` / `appendix.md`（非 arXiv `HRKG-HD` 按规则落 `src/conferences/acl-2026-hrkg-hd/` 并在材料卡写全 §0–§8 结构），提取表/图精确数字、条件、局限与 `enabler`，更新 [src/papers/manifest.md](../../../../src/papers/manifest.md) 与 [src/README.md](../../../../src/README.md)。
 - **WP3（派内 `topics/` 综合）**：更新 `01-constraint`（`commit-gate`/`policy`/`action-gate`）、`02-judgment`（`evidence`/`checker`）、`03-knowledge`（`querying`）、`04-state`（`determinism`/`memory`）与 `06-measure` 的 `sources.md` / `claims.md` / `frontier.md` / 子主题 `README.md`、`mechanism.md`、`findings.md`。
 - **WP4（跨派 E 升级与 `deliverables/{01,02,03}` 回写）**：在 `topics/conclusions.md` 按需立新 E（`E-37..E-41`），同步更新 `evidence-anchors.md`、`execution-forms.md`、`seams.md`、`THESIS.md`；对照 `SCOPE.md` 严格评判 `01`/`02` 中的 `R4`/`R5`/`R9`/`#14`。
 - **WP5（闭环归档与全仓自检）**：更新 `meta/status/state.md` 与 `state-log.md`，将本计划改 `plan_status: completed` 并移至 `meta/archive/2026-11/plans/`，运行 `python3 meta/tools/check_repo.py` 直至 `0 errors / 0 warnings`。

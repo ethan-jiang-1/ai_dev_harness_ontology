@@ -6,7 +6,7 @@ updated: 2026-11-13
 # meta/：治理层入口与索引
 
 > **这是什么**：`meta/` 放**规则、流程、模板、状态、计划与自检工具**，不放内容判断（判断去 `topics/`，成品去 `deliverables/`）。
-> **单一权威原则**：本页只做门牌与索引，不复述任何规则条文。最高约束在 [CHARTER](../CHARTER.md)，Agent 路由在 [AGENTS](../AGENTS.md)，字段/枚举在 [schema](./schema.md)。冲突时：**CHARTER > schema / information-flow > AGENTS > 各层 README**。
+> **单一权威原则**：本页只做门牌与索引，不复述任何规则条文。最高约束在 [CHARTER](../CHARTER.md)，全局路由在 [AGENTS](../AGENTS.md)，工位门禁在 `src/AGENTS.md` / `topics/AGENTS.md` / `deliverables/AGENTS.md`，字段/枚举在 [schema](./schema.md)。冲突时：**CHARTER > schema / rules > 根 AGENTS > 工位 AGENTS > 各层 README**。
 > 现行工作区只读 `schema.md`、`rules/`、`workflow/`、`deliverables/`、`templates/`、`status/`、`plans/`、`tools/`；`audits/` 与 `archive/` 是历史快照，**不作现行规则**。
 
 ## 30 秒：你要干什么，去哪里

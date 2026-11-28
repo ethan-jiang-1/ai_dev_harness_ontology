@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 06 测量派 · 局部结论
@@ -24,7 +24,7 @@ updated: 2026-11-14
 | 06-L13 | （与 E-19 同句，重复计数）值不值得不是本体质量，是「位置 × 成本 × 使能条件」 | 推测 | 见 E-19 | 已拆成 E-19 的三条分位置判断；本行不再单独计 | 见 [feasibility](./feasibility/README.md) |
 | 06-L14 | 没有一条适用于所有机制的能力曲线：约束类随能力下降（原 E-13 已撤回，作历史假说），知识投影不随容量上升 | 推测 | E-12（原 E-13 已撤回） | Wave 1 综合；约束曲线缺新源 |
 | 06-L15 | 覆盖率可按「七类失效 × 八位置」分类；位置是专门化的，不能排成一条强度线，也不能合成百分比 | 推测 | [coverage](./metrics/coverage.md) / C-03 | 设计分类，非测量；矩阵逐格可反驳 |
-| 06-L16 | 同一机制换尺子可翻转结论方向：知识供给在准确率 neutral、在 token 上正收益（已核）；约束类任务账/风险账对比原引 E-04 已撤回（待新源） | 推测（跨来源综合；原 E-04 撤回） | E-01/E-08/E-12/E-14/E-15；C-03（原 E-04 已撤回） | 2×2 见 03 measurement；无同数据集两把尺子对照 |
+| 06-L16 | 同一机制换尺子可翻转结论方向：知识供给在准确率 neutral、在 token 上条件正收益（已核）；约束/护栏类在风险账上不可或缺（E-34/E-35/E-39），但在成本/效用账上随模型层级与误报翻转（E-42 前沿模型零增益涨 6.6× 费 vs 低价模型 3/10→10/10） | 推测（跨来源综合；原 E-04/E-15 均已撤回） | E-01/E-08/E-12/E-14/E-34/E-39/E-42；C-03 | 2×2 见 03 measurement；无同数据集两把尺子对照 |
 | 06-L17 | 跨段传播会换形态：同一 0 行可能来自缺 tag/错 join/超时/真答案为空；同一 allow 可能来自错 level/skip/版本；单段指标看不见 | 推测（综合） | metrics/propagation（原 E-06 已撤回） | 无跨段注入实验；只有 query 段成本有数 |
 | 06-L18 | 公开可核的 2026 生产/试点案例里，本体/语义层都长在已有底座上；未发现从零自建本体塔的公开成功案例。其中严格意义的 OWL/对象本体只有 Netflix，中泰业务本体仍在试点，Snowflake/Sigma 是 BI 语义层，Apple Glyph 是「数据目录 + 275 叶标签本体」的变体（3.4M 列/98K 表） | 已核（公开案例选择） | E-28 | 不是行业普查；底座含自研平台；阿里 Context0 只有产品文档，不计入 |
 | 06-L19 | 生产失败集中在语义定义、权限与维护（影子实体、口径漂移、权限旁路/聚合泄露、语义视图延迟/维护）；**权限还会前置地限制语义生产**（Glyph：最敏感的表不许先读值再分类，只能元数据+代码推断）；公开复盘里没有把图查询性能列为主诉 | 已核（多案例工程报告） | E-29 | 单公司自述为主；不是失败率；没有专门测图引擎性能；Glyph 接受率是 association、对 FN 盲 |
@@ -34,3 +34,6 @@ updated: 2026-11-14
 | 06-L23 | OKF 与本体之间是**非对称投影**：本体→OKF 可机械投影但丢关系类型/公理/约束（Atlas：导出丢的是 semantics, not data）；OKF→本体是有损草稿 + 关系定型人审（Atlas 称 lossy draft generator；Linked.Archi 称 relationship-typing gap）。三份独立工程文档互证；**不证生产采用**，也不证“会自动长成” | 已核（工程文档互证） | E-32 / [frontier](./feasibility/frontier.md) | Linked.Archi / Atlas / GMEOW 三份 C；SCIMIN（本体先行）仅 `signal`，不作反向证据；不外推 |
 | 06-L24 | 2026-11-12 补搜后，10 的七条缺口仍是 gap，但三条从「没查」变成「查过且阴性/只有 signal」：①成本从「无人月无金额」变成**两条客户自述**（江西农商投入 <50 万；江南农商 3 人×12 个月），仍无同一买方建设+维护配对与回收期；②中国侧多一个 B 级采用（小红书 DIBP，覆盖 80%+ 员工/周活 8,800+，摘要级、无失败），但五家大厂平台 0 条具名客户不变；③失败侧多一条「宣称 vs 使用」落差（NHS FDP 137 家「realising benefits」中 29 家 FOI 否认使用），仍无项目级 postmortem | 已核（检索与来源）/推测（量级） | E-30 / E-31；[frontier](./feasibility/frontier.md) | 三条都不过门（客户自述/议题摘要/调查报道）；只作 signal，不进 E 的承重句 |
 | 06-L25 | 结构化轨迹 Schema（`AgentTrajectory`/`AgentEvent` + 19 类失效分类法）加多轮局部诊断重跑在 Who&When（184 题 `qwen3.5-9b`）把严格「代理+精确步骤」归因从 `21.7%→28.8%`、在 GAIA 73 条失败轨迹定向修回 `13/73`（vs CRITIC `4/73` / Reflexion `6/73`）；但主要增益只在 `>40` 事件长轨迹（花费 `1.6×` tokens），顶级托管长上下文模型（`gemini-3.5-flash`）单遍已最强 | 已核（双锚：EMNLP Demos + MIT 代码；本地未跑 pytest） | [2607.18754 digest](../../src/papers/2607.18754-agentdebugx/digest.md)；[AgentDebugX digest](../../src/open-source/agentdebugx-agentdebugx/digest.md) | 填补原 E-06 撤回后的 `failure-attribution` 实证空白；归因恢复必须走人工/策略门控审批，Error Hub 跨项目复用待证 |
+| 06-L26 | 将代码仓探索从端到端补丁修复拆开度量（`SWE-Explore`，848 issues / 203 仓 / 10 语言）证实上游上下文效率 `CtxEff` 与下游修复率高度相关（`r=+0.950`，`HitFile +0.925`，`NoiseReg -0.812`），但主流 coding agent 文件命中 `64.0–68.2%` 与行级召回 `14.0–18.5%` 存在巨大落差，且漏掉核心证据（`α<75%`）比混入适量冗余伤更大 | 已核（公开多语言基准） | [SWE-Explore digest](../../src/papers/2606.07297-swe-explore/digest.md)；**已升 E-42** | `admitted`（SJTU+CUHK+UIUC + 公开评测仓）；协同 03-L20 |
+| 06-L27 | 编码代理的行为护栏 ROI 随模型层级翻转：在 10 独立 Docker runs/arm × 178 验收项受控实验中，对前沿模型 `GPT-6 Sol` 叠契约护栏令 token 涨 **`10.5×`**、耗时 `2.9×`、成本 `6.6×`（`\$0.406→\$2.679`）而通过率不变（`10/10`）；对低价模型 `GPT-6 Luna` 则将通过率由 **`3/10` 拉至 `10/10`** 且总费 `\$0.273` 反比无护栏前沿模型省 **`33%`**（不含先期契约编写工时） | 已核（一线工程受控实测） | [MartinFowler 卡](../../src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md)；**已升 E-42** | `admitted`（CHARTER §4.4.4，2026-10-13）；填补原 E-15 撤回后护栏经济学实证，限绿地 Java BFF 试点 |
+| 06-L28 | 编码代理在真实 API 集成评测中均值满足率严重掩盖严格全过率断层，且权威 MCP+Skills 供给在跨模型上呈剧烈成本/调用分化：Stripe Evals（69 场景 × 14 模型×Harness × 2 runs = 3,864 次运行，`stripe/forge`）实测全代理平均标准分 **`78.1%`** 而严格全过率仅 **`29.4%`**；挂 Stripe MCP 插件使 14/14 全部提分（`+2.7%`–`+7.9%`）、过时 API 参数引用由 `7%→1.3%`、Web 搜索 `-96%`，但工具调用变化跨模型反向（`Fable 5.1` `+53%`、`Gemini 4 Argon` `+80%` 且费用翻倍，而 `Gemini 3.8 Flash` `-26%`、`Fable 5.2` 费用反降） | 已核（一线工程基准 + 开源框架） | [Stripe Evals 卡](../../src/engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md)；**强化 E-42** | `admitted`（CHARTER §4.4.4，2026-11-19）；未做运行时沙盒执行验证，45 分钟超时作错误剔除分母 |

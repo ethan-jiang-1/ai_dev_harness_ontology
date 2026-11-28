@@ -3,7 +3,7 @@ status: draft
 deliverable_status: draft
 updated: 2026-11-28
 position: memory
-evidence: [E-05, E-17, E-36]
+evidence: [E-05, E-17, E-36, E-43]
 ---
 
 # memory：下一轮记得什么
@@ -46,6 +46,7 @@ evidence: [E-05, E-17, E-36]
 - **状态结构的收益在「会用」不在「多查」**：`EvoMemState`（`E-17`）完整检索率（85.6%）与最强基线相当，但在完整检索前提下的答对率（`Acc@complete`）跃升 **+11.5 与 +31.2 个百分点**（两个基准不可直接相减）；去掉关系态、推理态或强化学习训练信号分别掉点 6.4–16.4 个百分点（已核，纯文本、需评分信号）。
 - **压缩区外锁定契约抑制长程死循环与失忆**：长视野压缩对照（`Same Context`，`E-36`，`probation`）中，将不可变语义契约放在摘要重写区外，能把超百步死循环从 **9 个百分点压到 6 个百分点**、工具调用膨胀从 **4.1 倍压到 3.0 倍**、接地分下跌从 **-6 个百分点收窄至小于 1 个百分点**。
 - **`cognee` 严格模式源码核实**：审计 `topoteretes/cognee`（`E-36`）源码确认，`ONTOLOGY_MODE=strict` 仅核对实体节点是否命中 `class OR individual`，不验边谓词、不验 OWL `domain/range` 或基数公理，也不阻拦原生文本 chunk 进入向量检索库。
+- **生产级编码代理记忆工程纪律（Anthropic Engineering）**：一线工程实证补齐了长期记忆的三条运维边界——常驻记忆索引须设硬预算（约 **200 行 / 25KB**）防上下文稀释；后台定期整合（Dreaming）须对照原始对话记录校核以防静默幻觉固化；结构化 Wiki 加检索路径（**61%**）明显优于无结构长记忆，且多智能体共享记忆须由单写者按主题分片维护。
 
 ### 3.2 拦不住什么与五类失效模式
 
@@ -64,7 +65,8 @@ evidence: [E-05, E-17, E-36]
 | [E-05](../04-evidence/01-ledger.md)（FIRME） | 已核 | 注册表与别名复用对齐增量（CMR 与重连召回）及 token 节省 | 跨域泛化、长期错合污染幅度、零对齐基线净差 |
 | [E-17](../04-evidence/01-ledger.md)（EvoMemState） | 已核 | 关系态与推理态分离的正确率增益及消融掉点 | 跨模态记忆、无评分信号场景、跨运行确定性 |
 | [E-36](../04-evidence/01-ledger.md)（cognee + Same Context） | 已核 / 代码（Same Context **probation**） | `cognee strict` 仅做节点词表过滤；压缩区外锁契约降死循环与调用膨胀 | 记忆引擎内建完整公理验证 |
+| [E-43](../04-evidence/01-ledger.md)（Anthropic Agent Memory） | 已核（工程实证） | 常驻索引硬预算（~200 行/25KB）、回溯原始记录整合（Dreaming）、Wiki+检索（61%）与单写者分片 | 通用跨组织量化标准；替代外置公理校验 |
 
 **可证伪条件**：① 开源记忆引擎补齐完整关系边与公理校验且拦截向量库脏文本写入 → 更新 `cognee` 源码失效警告；② 无监督推理态在同类多轮记忆基准上稳定复现两位数正确率增益 → 放宽「必须有训练信号」条件；③ 跨年度生产实测显示错合污染可被定期和解控制在 1% 以内 → 放宽错误合并传播风险评级。
 
-> 上游指针：[memory/mechanism](../../../topics/04-state/memory/mechanism.md) · [identity/mechanism](../../../topics/04-state/identity/mechanism.md) · [04-state](../../../topics/04-state/README.md) · [conclusions](../../../topics/conclusions.md)（E-05 / E-17 / E-36） · 施工配方：[05-state-r07](../../02-engineering-playbook/02-recipes/05-state-r07.md)
+> 上游指针：[memory/mechanism](../../../topics/04-state/memory/mechanism.md) · [identity/mechanism](../../../topics/04-state/identity/mechanism.md) · [04-state](../../../topics/04-state/README.md) · [conclusions](../../../topics/conclusions.md)（E-05 / E-17 / E-36 / E-43） · 施工配方：[05-state-r07](../../02-engineering-playbook/02-recipes/05-state-r07.md)

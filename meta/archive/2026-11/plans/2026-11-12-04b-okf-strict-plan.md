@@ -34,8 +34,8 @@ scope: 05 · 4b（OKF/Wiki 底座）；上游 topics/06 与 src/web
 
 | 源 | 日期 | 它回答什么 | 预期判定 | 处置 |
 |---|---|---|---|---|
-| [Google OKF SPEC v0.2](https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md) · [卡](../../../../src/web/google-okf/google-okf.card.md) | 2026-07-24 | Q1：non-goals、0 次 ontology、semantic-layer 仅 §12.3、no execution/ACL | `admitted`（已有） | 保留；补引 §12.3 原文 |
-| [中泰 CCSA TC601](../../../../src/web/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | Q3：OKF 作权威源；图数据库/对象关系在后续规划；业务本体在信用业务验证 | `admitted`（已有） | 保留；把“方向不对称”标成我们的概括 |
+| [Google OKF SPEC v0.2](https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md) · [卡](../../../../src/standards/google-okf/google-okf.card.md) | 2026-07-24 | Q1：non-goals、0 次 ontology、semantic-layer 仅 §12.3、no execution/ACL | `admitted`（已有） | 保留；补引 §12.3 原文 |
+| [中泰 CCSA TC601](../../../../src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | Q3：OKF 作权威源；图数据库/对象关系在后续规划；业务本体在信用业务验证 | `admitted`（已有） | 保留；把“方向不对称”标成我们的概括 |
 | [SEMANTiCS 2026 · SCIMIN/SMW 论文](https://ceur-ws.org/Vol-4293/paper50.pdf) | 2026-10-13 | Q2/Q3：**本体先行**，wiki 是协作/标注界面，LLM 只产候选，自动校验 + 专家 HITL 后才进生产 | `signal`（承建方自述；初判 admitted 已复核下调） | **不建目录**；只进 frontier + 90 线索 |
 | [SCIMIN-CRM & MWF Ontology 1.0](https://sadeqzougari.github.io/scimin-crm/) | 2026 | 论文的 ontology 本体（OWL/RDF，类/属性） | 支撑材料 | 论文卡内引用，不单独建卡 |
 | [Linked.Archi · OKF and Linked.Archi](https://meta.linked.archi/docs/practice/okf-open-knowledge-format/) | 2026-07-17 | Q2：DIKW 分层；双向投影；**关系定型缺口**；何时值得上图 | `signal`/C（单项目、无独立采用、G3 不过） | 只进 frontier + mechanism 的 C 证据表；**不进 05 结论** |

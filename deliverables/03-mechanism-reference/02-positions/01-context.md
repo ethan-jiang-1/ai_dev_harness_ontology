@@ -3,7 +3,7 @@ status: draft
 deliverable_status: draft
 updated: 2026-11-28
 position: context
-evidence: [E-01, E-08, E-12, E-14, E-36]
+evidence: [E-01, E-08, E-12, E-14, E-36, E-42]
 ---
 
 # context：模型看到什么
@@ -41,7 +41,8 @@ evidence: [E-01, E-08, E-12, E-14, E-36]
 
 ### 3.1 已核能力与关键实验数据
 
-- **薄字段语义是单层最大知识增益**：单工厂 9 任务对照（`E-12`，`probation`）中，从裸地址与原始整数升级为「点位名称 + 单位 + 质量码」带来 **+54.6 个百分点** 避坑率提升；再叠加领域知识投影文本，避坑率从 0.605 升至 0.802，**再加 +19.8 个百分点**；文本投影的 pooled element score 为 0.777（高于 JSON 0.717、查询 0.638、检索 0.597），但排序非普适（GLM-5.2 的 JSON 0.900 反超文本 0.891）。
+- **薄字段语义是单层最大知识增益（跨两域同向）**：单工厂 9 任务对照（`E-12`，`probation`）中，从裸地址与原始整数升级为「点位名称 + 单位 + 质量码」带来 **+54.6 个百分点** 避坑率提升；再叠加领域知识投影文本，避坑率从 0.605 升至 0.802，**再加 +19.8 个百分点**；文本投影的 pooled element score 为 0.777（高于 JSON 0.717、查询 0.638、检索 0.597），但排序非普适（GLM-5.2 的 JSON 0.900 反超文本 0.891）。第二独立域实证（数据库逻辑模式面向 AI 重构，`2606.03145`）在不动模型权重下亦将执行准确率推升 **+11.6 至 +28.6 个百分点**。
+- **编码代理指令上下文的臃肿异味与定位断层**：大规模仓库审计（`2606.15828`）显示 **91%** 开源 `AGENTS.md` 指令文件含规则膨胀、过时或冲突异味，确定性规则应下沉静态检查器而非塞满提示文本；848 题多语言定位基准（`SWE-Explore`，`2606.07297`）证实探索效率与上下文整洁度高度相关（`CtxEff r=+0.950`），且文件级命中与行级精准定位间存在明显断层。
 - **长视野下静态说明书会反噬强推理模型**：在 1,514 题数据代理长视野对照（`Same Context`，`E-36`，`probation`）中，塞入整段静态语义说明诱使强推理模型过早停查工具，停查回合准确率从 **68% 跌到 31%**、总体调用开销升至 **1.86 倍**；静态语义层只在易提前放弃的弱模型上带来 **+4.6 个百分点** 净增益（开销 1.14 倍）。
 - **导航编译只在命中率跨过盈亏线后省成本**：在强检索框架（`E-01 / E-08 / E-14`）下，导航编译证据充分时省 **91%** token、不充分时多花 **1.9%**（混合均值省 38%），盈亏门槛 `p_min = 2% + c/(0.929Q)`；摘要树、大纲、百科与实体图在 FRAMES 基准上无准确率增益（且原文未测本体变量）。
 - **复杂规范入图必须「作用域 + 规则单元」成对构建**：在 3 部工业规范 1,548 题评测（`IndusSpec-KG`，`E-36`，`probation`）上，成对生成将整体 F1 推至 **0.557**（vs Document-to-Graph RAG 0.283、无本体规则图 0.461）、表格问答暴涨 **+120.2%**；单加目录层次 `+Ontology` 不拆规则单元反从 0.447 跌至 0.421。
@@ -68,4 +69,4 @@ evidence: [E-01, E-08, E-12, E-14, E-36]
 
 **可证伪条件**：① 对强调查者改用按需懒加载语义提示后，工具调用率不降且准确率稳定上升 → 细化静态供给粒度边界；② 跨域复现薄语义层 + 投影在答案不直接写在文本里的任务上仍有两位数增益 → 扩大投影适用域；③ 同一份约束写进上下文与编成外部硬闸在高危调用上无差异 → 推翻「供给不承担拒绝逻辑」。
 
-> 上游指针：[projection/mechanism](../../../topics/03-knowledge/projection/mechanism.md) · [compilation/mechanism](../../../topics/03-knowledge/compilation/mechanism.md) · [03-knowledge](../../../topics/03-knowledge/README.md) · [结论总表](../../../topics/conclusions.md)（E-01 / E-08 / E-12 / E-14 / E-36） · 施工配方：[02-knowledge-r01-r03](../../02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)
+> 上游指针：[projection/mechanism](../../../topics/03-knowledge/projection/mechanism.md) · [compilation/mechanism](../../../topics/03-knowledge/compilation/mechanism.md) · [03-knowledge](../../../topics/03-knowledge/README.md) · [结论总表](../../../topics/conclusions.md)（E-01 / E-08 / E-12 / E-14 / E-36 / E-42） · 施工配方：[02-knowledge-r01-r03](../../02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)

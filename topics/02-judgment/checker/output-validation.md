@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-10
+updated: 2026-11-28
 rq: [RQ2, RQ4]
-evidence: [E-20] # 原 E-02 已于 2026-11-11 撤回
+evidence: [E-20, E-27, E-38] # 原 E-02 已于 2026-11-11 撤回
 ---
 
 # 输出校验：把结果对象当判据
@@ -90,9 +90,9 @@ evidence: [E-20] # 原 E-02 已于 2026-11-11 撤回
 - `undetermined`：check 没跑/跑不完/样本不足；不能当 pass。
 - `coverage`：`checked/total`；没有它，catch/FA 不可比。
 
-开源侧已有实现把 undetermined 做成独立状态：open-ontologies 的 verified 路径用 exit code 3，默认路径会 skip 不支持的约束（`skipped_constraints`）；外层 `gate_exit_code` 会把 `conforms:null` 映射为 exit 2，与解析失败同码。引用时必须说明是哪一层。
+双开源工业参考引擎 `RDFLib/pySHACL` 与 `TopQuadrant/shacl`（Jena ARQ）源码互证：两套引擎在 `focusNodes.isEmpty()`（空靶 `targeted=0`）时均默返 `conforms=true`，且 `TopQuadrant/shacl` 在 `produceFailuresMode` 下产生的 `DASH.FailureResult` 不进 `updateConforms()` 判定；因此工程封装层必须外置「`targeted > 0` + 无 `DASH.FailureResult` + 元形状自检」才能输出真正三态（历史参照 `open-ontologies` 已于 2026-11-28 移出，[tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)）。
 
-依据：[checker F7](./findings.md)；[open-ontologies digest](../../../src/open-source/fabio-rovai-open-ontologies/digest.md) §3–§5。
+依据：[checker F10](./findings.md)；[pySHACL digest](../../../src/open-source/rdflib-pyshacl/digest.md) · [TopQuadrant/shacl digest](../../../src/open-source/topquadrant-shacl/digest.md)。
 
 ## 4. 示例 8 条检查（原 04 fixture，已退役）
 
@@ -155,4 +155,4 @@ SELECT ?col ?tagLevel ?colLevel WHERE {
 - **误报/成本未测**：6 类里只有 schema/cardinality 的成本低；cross-field 与 semantic plausibility 的误报没有本仓库数据。
 - **不要写「输出校验能拦住越权」**：它只能标出「结果与策略不一致」；执行层语义见 [policy F4](../../01-constraint/policy/findings.md)（skip ≠ allow）。
 
-依据：原 E-02（已撤回，历史对照）；[checker F7/F8](./findings.md)；[open-ontologies digest](../../../src/open-source/fabio-rovai-open-ontologies/digest.md)；gap：误报/成本、生产数据。
+依据：原 E-02（已撤回，历史对照）；[checker F10/F11](./findings.md)；[pySHACL digest](../../../src/open-source/rdflib-pyshacl/digest.md) · [TopQuadrant/shacl digest](../../../src/open-source/topquadrant-shacl/digest.md)（原 `open-ontologies` 已于 2026-11-28 移出，[tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)）；gap：误报/成本、生产数据。

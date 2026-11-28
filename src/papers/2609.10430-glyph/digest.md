@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-09
 quality: B
+enabler: "企业统一数据目录元数据与代码血缘解析叠加向量编码器（较融合策略带来 70× 收益），使无需扫描敏感行值即可对 3.4M 列完成 275 叶标签初分"
 based_on: card.md
 claims: [E-22]
 ---

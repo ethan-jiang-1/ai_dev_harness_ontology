@@ -100,7 +100,7 @@ parent: ../README.md
 | `O-xx` | 硬对象地址（公式/代码/表/反例） | [objects](../../../topics/objects.md) |
 | `M1–M5` | 03 的 5 条承重研究期待 | [03-gaps](../04-evidence/03-gaps.md) |
 | `B1–B15` / `N01–N12` | 证据边界 / 已测反例 | [02-boundaries](../04-evidence/02-boundaries.md) |
-| `W-01–W-06` | 已撤回源与接替清单（历史回查） | [01-ledger](../04-evidence/01-ledger.md#w-table) |
+| `W-01–W-09` | 已撤回源与接替清单（历史回查，含 W-09 CASEL） | [01-ledger](../04-evidence/01-ledger.md#w-table) |
 | `K0–K4` | 单工厂实验条件代号（原始点位/点位语义/知识投影/流程摘要/运行记录；**非标准**） | [01 K 页](../../01-capability-status/02-reference/03-k-ladder.md) |
 | `P1a–P3b` / `RQ1–RQ5` | 顶层研究假设与研究问题编号 | [THESIS](../../../THESIS.md) |
 
@@ -111,6 +111,6 @@ parent: ../README.md
 | 「有引擎 = 会拦」 | 执行 ≠ 健全 ≠ 授权（E-20）；双 SHACL 引擎均存在空靶静默放行 |
 | 「强端更好」 | 强端不是更好，是更窄；六位置是专门化的 |
 | 「覆盖率是一条强度线」 | 覆盖率是失效类别集合；矩阵是分类设计，不是实测百分比 |
-| 「read-path 能防泄漏」 | 它是尽力而为的可见性/词表控制；post-filter 单实现只删主语且异常 fail-open（E-23），VoID 路由（E-21）不查语义方向错 |
+| 「read-path 能防泄漏」 | 它是尽力而为的可见性/词表控制；`trustgraph` 后置过滤只删主语且异常 fail-open，`fluree/db` 强绑专用账本且缺代理压测（E-23），VoID 路由（E-21）不查语义方向错 |
 | 「commit gate 已无条件落地」 | 虽已借进程外延迟提交与摘要和解进入受控试点（E-39），但并发挂起 ≥2 实用率跌至 62%、盲于混淆外传且缺生产误挂起长期实测，远非通用完备授权 |
 | 「M1–M5 是结论」 | 是研究期待；未开或部分，不是实证结论 |

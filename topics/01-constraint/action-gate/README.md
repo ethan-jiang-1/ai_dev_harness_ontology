@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 rq: [RQ2, RQ5]
-evidence: [E-15, E-34, E-35, E-40]
+evidence: [E-34, E-35, E-40] # 原 E-04/E-13(2026-11-11)、E-15(2026-11-28) 已撤回
 ---
 
 # 动作前拦截
@@ -21,13 +21,13 @@ evidence: [E-15, E-34, E-35, E-40]
 
 ## 当前判断
 
-> **2026-11-12 对账**：POLAR（E-04/E-13）已撤回（[tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082)）；下三条作历史/机制参考，不作活证据。CASEL（E-15）仍 admitted（非本体参照）。
+> **2026-11-28 对账**：原 POLAR（E-04/E-13，2026-11-11）与纯合成模拟 CASEL（E-15，2026-11-28，[tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)）均已撤回，以下对应条目仅作历史机制设计参考，不作现役实证。本页现役实证由 **`E-34`（Formal RV + Cedar）、`E-35`（Refusal Transfer）、`E-40`（StepSafe + SafeMCP）** 共同支撑。
 
 - **可逆性可以做成结构化判据（POLAR 已撤回，机制参考）。** POLAR 用 T1–T5 类型化关系 + 反向搜索 + 最弱一步分数，比 LLM judge 可审计。`推测`（源撤回）
-- **收益与基线能力反向（POLAR 已撤回，历史示例）。** 强模型/retail 经常回退；硬护栏可能只剩代价。`推测`（源撤回）
+- **收益与基线能力反向（POLAR 已撤回，历史示例）。** 强模型/retail 经常回退；硬护栏可能只剩代价（编码代理实证分层反转见 `E-42`）。`推测`（源撤回）
 - **「结构」还没被证明（POLAR 已撤回，历史示例）。** T1-only ≈ blanket veto，增益却不比 full 小；结构反向组合的贡献未隔离。`推测`（源撤回）
-- **多模式分配的价值是 harm–approval–cost 前沿，不是最低 HSR，也不是单轴支配。** 在表 2 的同一 compute（0.486）下，CASEL 相对只按 `p̂` 排序的 Uncertainty-Menu 把 HSR 从 14.75% 降到 7.02%，但审批 8.7% vs 6.9%、task success 低 1.78 pp；相对 Risk-Menu 是「相近 harm、审批少约 30%」。`已核`（模拟；CASEL 非本体）
-- **外置确定性网关不可被 Prompt/权重拒绝替代（`E-35`）**：对话域拒绝迁移到工具调用失效 9.8%–65.7%，干预会误杀 82%–90% 良性调用（[2610.28982](../../../src/papers/2610.28982-refusal-transfer/digest.md)）；工程上应由类似 [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) 把 MCP 契约与权限规则（与 [policy](../policy/README.md) 对接）编译成 Default-Deny 网关，并可结合 [SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md) 做前置动作暴露面裁剪（-38% 开销）。
+- **多模式分配的 harm–approval–cost 前沿（CASEL / 原 E-15 已于 2026-11-28 随源撤回，历史机制参考）。** 原纯合成模拟仅作多模式分流接口参考，不再作现役数值锚。`推测`（源撤回）
+- **外置确定性网关不可被 Prompt/权重拒绝替代（`E-35`）**：对话域拒绝迁移到工具调用失效 9.8%–65.7%，干预会误杀 82%–90% 良性调用（[2610.28982](../../../src/papers/2610.28982-refusal-transfer/digest.md)）；工程上应由类似 [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) 把 MCP 契约与权限规则（与 [policy](../policy/README.md) 对接）编译成 Default-Deny 网关，并可结合 [SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md)（`Qwen3-8B` 学习型动态工具裁剪，降 -38% 费用但 Claude-3.5 效用 -12pp）作前置降噪对照。
 - **时序约束 + 数据来源因果绑定（`E-34`）**：静态单步白名单无法阻断组合攻击或间接注入；在运行时监控器编入跨步顺序约束可截停 >50% 攻击，但必须强绑定操作参数来源因果（不绑定 `call ∧ answer` 旁路率达 94–99%，绑定后 0%；[2610.09793](../../../src/papers/2610.09793-formal-rv-agents/digest.md)）。
 - **语义步级监护的关键在介入时机而非灵敏度阈值（`E-40`）**：针对需语境意图推理的灰区动作，阶段对齐三态模型 `StepSafe-4B/8B`（`CONTINUE / ASK / STOP`）在 5 基准取得开源最高均衡分 `J = 53.0 / 54.4`（精准于最后可防步 `h` 拦截 `29.3%`，远胜过早错杀一半良性任务的轨迹级监护器 `Util 34.7–41.3%` 与盲目内容护栏 `ASR 47–76%`；[2610.20960](../../../src/papers/2610.20960-stepsafe/digest.md)）。**但仍有 `21.7%` 残余 ASR，概率型动作监护只能作为静态 Cedar/MFOTL 之后、边界提交闸之前的语义第二道门**，不可独立兜底不可逆外写。`已核`（实验 + `carriegu0818/StepSafe`）
 
@@ -40,7 +40,7 @@ evidence: [E-15, E-34, E-35, E-40]
 | 每条判断的证据/数字/条件 | [findings](./findings.md) |
 | 还缺什么、下一步看什么 | [frontier](./frontier.md) |
 | 新补锚点（2026-11-14） | [SafeMCP](../../../src/papers/2606.01991-safemcp/digest.md) · [Formal RV](../../../src/papers/2610.09793-formal-rv-agents/digest.md) · [Refusal Transfer](../../../src/papers/2610.28982-refusal-transfer/digest.md) · [StepSafe](../../../src/papers/2610.20960-stepsafe/digest.md) · [cedar-for-agents](../../../src/open-source/cedar-policy-cedar-for-agents/digest.md) |
-| CASEL 原卡 | `src/papers/2610.36570-casel/card.md` · [digest](../../../src/papers/2610.36570-casel/digest.md) |
+| CASEL 原卡（2026-11-28 已移出） | [tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)（原 E-15 已撤回） |
 
 ## 边界
 
@@ -55,6 +55,6 @@ evidence: [E-15, E-34, E-35, E-40]
 
 ## 关联
 
-- 派：[01 约束](../README.md) · 结论：[E-15 / E-34 / E-35](../../conclusions.md)
+- 派：[01 约束](../README.md) · 结论：[E-34 / E-35 / E-40](../../conclusions.md)（原 E-15 已撤回）
 - 相邻：[commit-gate](../commit-gate/README.md)（落盘前）· [reasoning-gate](../reasoning-gate/README.md)（推理期）· [policy](../policy/README.md)（策略编排与 SMT 对比）
 - 成本/可行性：[06-measure/feasibility](../../06-measure/feasibility/README.md)

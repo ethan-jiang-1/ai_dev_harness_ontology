@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 03 知识派 · 局部结论
@@ -27,3 +27,6 @@ updated: 2026-11-14
 | 03-L16 | 四条查询路线（GGC/NLKGQ/KGVoyager/OBDA）按资产条件选，不按总分排；失败分生成前/后、探索、重写、度量五段 | withdrawn | [querying/compare](./querying/compare.md)；E-21 | 2026-11-11 源移出；待重写。无头对头；OBDA 的问题量/指标/成本未报；P1/P2 空格见订单 |
 | 03-L17 | 静态上下文语义层收益强烈依赖模型默认习性：能帮「提前放弃者」减半放弃率（+4.6pp，费用 `1.14×`），却会诱导强「调查者」用读摘要代替工具核验，使停查回合准确率从 `68%` 暴跌至 `31%`、全账单升至 `1.86×`（即使调用数降 22%） | 已核（论文实测） | [Same Context digest](../../src/papers/2610.20959-same-context-data-agents/digest.md)；**已升 E-36** | 5 基准 1,514 任务 × 7 模型；`admitted (probation)`，不可作「投影总是省钱/安全」推论 |
 | 03-L18 | VoID 编译式读路径门控（`sib-swiss/sparql-llm`：`SparqlVoidShapesLoader` + `validate_sparql_with_void`）可在发向端点前零推理拦截幻觉前缀与非法类/谓词并回传报错修正；但不校验业务滤波逻辑，强依赖端点暴露标准 VoID 分区 | 已核（代码+生产锚点） | [sparql-llm digest](../../src/open-source/sib-swiss-sparql-llm/digest.md)；支撑 E-21 | `expasy.org/chat` 生产 + TEXT2SPARQL 2026 #1（admitted，134★，`execution_form: compiled`）；本地未跑测试 |
+| 03-L19 | 流行开源仓的编码代理配置文件普遍把确定性规则错写进自然语言上下文：100 个仓库的 `AGENTS.md`/`CLAUDE.md` 中 **`91/100`** 含 ≥1 类配置异味，**`62%` 出现 `Lint Leakage`**（93% 人工核验精确率）、`42%` `Context Bloat`、`35%` `Skill Leakage`、`28%` `Conflicting Instructions`（精确率 57%）；确定性格式/静态检查应下沉给工具而非堆进提示文档 | 已核（同行评审实证） | [AGENTS.md Smells digest](../../src/papers/2606.15828-agents-md-smells/digest.md)；**已升 E-42** | IEEE SCAM 2026 Research Track（admitted，UFMG+IFMG + Zenodo 数据）；未测消除异味后的端到端任务分差 |
+| 03-L20 | 编码代理的代码仓探索存在严重「文件命中 vs 行级召回」断层：在 848 issues / 203 仓 / 10 语言（`SWE-Explore`）上，GPT-5.4 通用代理 `HitFile` 达 `64.0–68.2%` 但精确行召回 `Rec_l` 仅 `14.0–18.5%`；下游修复率与上下文效率高度相关（`CtxEff r=+0.950`），且**漏掉核心证据（`α<75%`）比混入适量冗余更具破坏性** | 已核（多语言基准实测） | [SWE-Explore digest](../../src/papers/2606.07297-swe-explore/digest.md)；**已升 E-42** | `admitted`（SJTU+CUHK+UIUC + 公开评测仓）；协同 06-L26；受限上下文行预算评测 |
+| 03-L21 | 在关系数据库 Text-to-SQL 中，不改变底层数据语义而叠加薄逻辑层——**抽象视图（`+A`）、工作负载分区（`+P`）、描述性重命名（`+R`）**——组合 `+A+P+R` 跨 BIRD-Union（75 表/1,534 题）与 Spider-Union（78 表/1,004 题）× 4 管线 × 3 骨干全部正收益（最高 `+4.2pp`，隐晦 `N3` 库提升最大，零历史 `+R` 直接有效），为 `E-12` 提供独立于工业单厂的第二域互证；但单个算子仍偶发轻微回退（`-0.1pp`/`-0.8pp`），需按库/模型消融选型 | 已核（论文实测，probation） | [Text2SQL Logical Design digest](../../src/papers/2606.03145-text2sql-friendly-logical-design/digest.md)；**双源化 E-12** | SFU+清华 DB 组 `probation`（`execution_form: compiled`）；打破 E-12 `n=1` 工厂孤证脆弱性 |

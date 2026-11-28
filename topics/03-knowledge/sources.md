@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 03 知识派 · 证据源
@@ -21,3 +21,6 @@ updated: 2026-11-14
 | [Same Context digest](../../src/papers/2610.20959-same-context-data-agents/digest.md) | preprint | 精读 | 03-L17, E-36（跨 04-L8） | [card](../../src/papers/2610.20959-same-context-data-agents/card.md)（provenance）；USC+Oracle+UPenn（probation）；语义层对强调查者停查降准 `68%→31%`、费 `1.86×` |
 | [sparql-llm digest](../../src/open-source/sib-swiss-sparql-llm/digest.md) | open-source | 已读代码（未跑） | 03-L18, E-21 | [card](../../src/open-source/sib-swiss-sparql-llm/card.md)（provenance）；`expasy.org/chat` 生产 + TEXT2SPARQL #1；VoID 编译校验 (`read-path`) |
 | [oxigraph digest](../../src/open-source/oxigraph-oxigraph/digest.md) | open-source | 已读代码（未跑） | querying 底座对照 / E-41 | [card](../../src/open-source/oxigraph-oxigraph/card.md)（provenance）；`admitted`（2,043★ Rust RDF）；`Store::snapshot()` 无锁读隔离 + ACID 事务，不做 OWL/SHACL |
+| [AGENTS.md Smells digest](../../src/papers/2606.15828-agents-md-smells/digest.md) | conference (IEEE SCAM 2026) | 精读 | 03-L19, E-42 | [card](../../src/papers/2606.15828-agents-md-smells/card.md)（provenance）；`admitted`（UFMG+IFMG + Zenodo）；100 OSS 仓 91% 含配置异味、62% `Lint Leakage` |
+| [SWE-Explore digest](../../src/papers/2606.07297-swe-explore/digest.md) | paper + public bench | 精读 | 03-L20, 06-L26, E-42 | [card](../../src/papers/2606.07297-swe-explore/card.md)（provenance）；`admitted`（SJTU+CUHK+UIUC）；848 issues / 203 仓 / 10 语言；文件命中 64–68% vs 行召回 14–19%，`CtxEff r=+0.950` |
+| [Text2SQL Logical Design digest](../../src/papers/2606.03145-text2sql-friendly-logical-design/digest.md) | preprint (probation) | 精读 | 03-L21, E-12 | [card](../../src/papers/2606.03145-text2sql-friendly-logical-design/card.md)（provenance）；SFU+清华 DB 组；BIRD/Spider-Union `+A+P+R` 最高 +4.2pp，双源化 E-12 |

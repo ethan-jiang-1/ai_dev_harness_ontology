@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 rq: [RQ4, RQ5]
 ---
 
@@ -55,6 +55,8 @@ rq: [RQ4, RQ5]
 | **TopQuadrant/shacl（6687b48b）** | Jena SHACL 参考引擎源码审计（空靶 + `DASH.FailureResult`） | **已入库（admitted，已读代码，E-38）** | 协同 `pySHACL` 立双引擎确定性检查门槛 |
 | **HRKG-HD（ACL 2026 Findings）** | 超关系知识图谱 + RGAT 长文语义一致检验 | **已入档（probation，协同 E-38）** | 核查录用后公开代码库并评估离线计算预算 |
 | LUCID / ResearchQA / EG-VAR（2606.19351 / 2607.11074 / 2607.12650） | 早期初筛信号 | **G2/G3 不建卡（signal）** | 独立机构与实证边界未过五门，仅留检索对照记录 |
+| GroundEval（2026） / Silent Regressions（2026） | 输出忠实度评测与静默回退检测线索 | **signal（2026-11-28 扫描）** | 未满独立跨机构/强影响力门槛，暂留候选观察 |
+| fabio-rovai/open-ontologies | 原 Rust SHACL 工具参照 | **已移出（[tombstone](../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)）** | 由 `RDFLib/pySHACL` + `TopQuadrant/shacl` 双工业参考引擎承接 |
 
 ## 入档判据
 

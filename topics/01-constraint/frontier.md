@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 rq: [RQ2, RQ4]
 ---
 
@@ -46,7 +46,8 @@ rq: [RQ2, RQ4]
 | OntoAct（2610.21983） | 推理期条件验证；动作空间压到概念层 | 已移出（[tombstone](../../meta/audits/2026-11-11-source-purge.md#src-2610-21983)：单机构/模拟） | 推理期约束方向待新源 |
 | Agentic Power System（2611.03534） | 真实工业流程的“证据→授权→人决策”链 | 已移出（[tombstone](../../meta/audits/2026-11-11-source-purge.md#src-2611-03534)：公司自证） | 找有独立采用的版本 |
 | POLAR 引用链 | 看有没有 follow-up 报告误剪率 | 待扫描 | 雪球一层；只收过门者 |
-| CASEL（2610.36570，CBASE 2026） | 后果 + 可逆性 + 歧义的运行时分配；模拟 12 万动作，有害轨迹 14.75%→7.02%；CASEL-NoRev 是 verify-only，15.53% 不能单归因给可逆性路由 | 已入档（probation） | 补 γ_m 实测；主表 τ̂=∞ |
+| CASEL（2610.36570，CBASE 2026） | 原纯合成模拟多模式分配 | 已移出（[tombstone](../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)：非顶会纯合成模拟、0 引用，原 E-15 撤回） | 动作护栏实证看 E-34/E-39/E-40，编码护栏 ROI 看 E-42 |
+| **fluree/db（v4.2.9, `BUSL-1.1`）** | Rust 内核级 per-flake Deny-Overrides 读/写路径策略第二独立实现 | **已入库（admitted，已读代码，01-L29 / E-23）** | 与 trustgraph 在同一 10 用例协议下测泄漏/误拦，并留意 `is_schema_flake` 与 alias 边界 |
 | What Can Be Enforced?（2607.22868） | 可执行安全策略的理论边界；false-block/miss 前沿 | 已移出（[tombstone](../../meta/audits/2026-11-11-source-purge.md#src-2607-22868)：单作者无采用） | 理论边界方向待合格新源 |
 | Safety monitors for agentic systems（2610.20960, StepSafe） | 阶段对齐三态安全监护器（CONTINUE/ASK/STOP）+ 开源 4B/8B | **已入档（admitted，E-40）** | 与 Cedar/MFOTL 组「静态在前 + 时机语义在后」 |
 | KAIROS（2610.18457） | 系统边界延迟提交闸：确定性快速直放 + 投机暂扣 + Oracle | **已入档（admitted，E-39）** | 与 `Guarded Commits` 组完整写前边界 |

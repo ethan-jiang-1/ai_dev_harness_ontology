@@ -28,7 +28,7 @@ parent: ../README.md
 - **context**：把知识**组织/格式化**进上下文（投影、分节、摘要）。它改变「怎么给」，不删行。
 - **判据**：如果实现里有「删除/拒绝」的动作，是 read-path；如果只是「选择/格式化」，是 context。
 - **反例**：把「检索前过滤」叫 context，会把「越权可见」误判成「供给问题」。
-- **例**：read-path 已有 2 个入库实现（`trustgraph` post-filter 与 `sparql-llm` VoID 路由，但权限过滤仍为单实现，E-20/E-21/E-23）；context 不删行。
+- **例**：read-path 已有 3 个入库代码实现（`trustgraph` 后置过滤、`fluree/db` 图内策略账本与 `sparql-llm` VoID 路由，E-20/E-21/E-23，仍缺代理回路端到端压测）；context 不删行。
 
 ### 1.2 determinism vs memory
 

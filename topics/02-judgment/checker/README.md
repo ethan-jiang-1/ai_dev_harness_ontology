@@ -35,7 +35,7 @@ evidence: [E-20, E-25, E-27, E-38]
 - **结构边界先用确定性 checker，不以 LLM 裁判代偿（`02-L11`）。** LLM 裁判在绝对打分上存在能力依赖性宽松（$r \ge 0.83$，5 模型无权投票仍留 20.7–44.9% 假阳性放水，[2609.12002](../../../src/papers/2609.12002-trust-llm-judges/digest.md)）；能落进 `pySHACL`/结构校验的问题不应让 LLM 裁判承担。`已核`（论文实验，probation）
 - **覆盖与保证不可兼得。** 同一 SHACL 引擎的两条路径：默认支持 `sh:sparql` 但会 skip；verified 覆盖 Core 但拒绝 `sh:sparql`（22/120）。选型时要说明用哪条、拒了什么。`已核`（代码；未跑）
 - **双引擎验证的 SHACL 静默假 pass 陷阱（`E-38` · `pySHACL` + `TopQuadrant/shacl` 源码核实）。** Python (`pySHACL`) 与 Java/Jena (`TopQuadrant/shacl`) 均把空靶命中（`targeted=0` / `focusNodes.isEmpty()`）放进 `sh:conforms = true`；更危险的是 Jena 引擎在开启 `produceFailuresMode` 后，约束运行崩溃写入 **`DASH.FailureResult`**，而 `updateConforms()` 只扫描 **`SH.ValidationResult`**，若调用方未显式排查 `FailureResult` 会把「引擎报错崩掉」当 `conforms=true` 静默放行！`已核`（双引擎源码）
-- **长文跨段限定幻觉需要超关系图 + 反向验证，且仅宜离线高价值检查（`E-38` · `HRKG-HD` ACL 2026 Findings `probation`）。** 长文档幻觉常在长距离修饰限定语之间相互拆台（LHD 平均 `644 tokens`、`LDS 29.39` 达 PHD 的 `30×`）；把 qualifier 挂上事实节点建超关系图配未训练前向 RGAT 与反向验证，在 LHD 篇级 F1 从普通三元组图 `GCA 60.8` 提至 **`66.1`**（句级 `72.4`，高长依赖桶 `77.5` vs `67.2`），但因须 `1+5` 采样与反向问询高时延，不适合线上低延迟阻断。[card](../../../src/web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md)
+- **长文跨段限定幻觉需要超关系图 + 反向验证，且仅宜离线高价值检查（`E-38` · `HRKG-HD` ACL 2026 Findings `probation`）。** 长文档幻觉常在长距离修饰限定语之间相互拆台（LHD 平均 `644 tokens`、`LDS 29.39` 达 PHD 的 `30×`）；把 qualifier 挂上事实节点建超关系图配未训练前向 RGAT 与反向验证，在 LHD 篇级 F1 从普通三元组图 `GCA 60.8` 提至 **`66.1`**（句级 `72.4`，高长依赖桶 `77.5` vs `67.2`），但因须 `1+5` 采样与反向问询高时延，不适合线上低延迟阻断。[card](../../../src/conferences/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md)
 
 ## 文件地图
 

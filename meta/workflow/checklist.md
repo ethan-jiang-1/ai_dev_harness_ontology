@@ -80,7 +80,7 @@
 - **计划与工作底稿分家**：带 `plan_status` 的推进计划放 `meta/plans/`（`active` ≤ 1，完成后进 `meta/archive/YYYY-MM/plans/`）；冷读、质量评分、内容审计等无状态底稿放 `deliverables/_workpapers/`。
 - **card 是来源卡，digest 是消化正文**：card 只放元数据 + 一页索引 + 图表位置 + 作者局限；digest 自包含（术语/方法/数字条件/边界/工程用法），不靠「详见 card」。
 - 图在论文目录的 `figures/`；topics 引用时带出处、页码、看什么。
-- 博客/工程原文在 `src/web/`，卡与原文同目录 `.card.md`；不放进 `topics/`。
+- 标准/生产报告/一线工程/非 arXiv 顶会原文分别在 `src/{standards,production,engineering,conferences}/`，卡与原文同目录 `.card.md`；不放进 `topics/`。
 - 子主题有 `prompt.md` 才建 `runs/`；run 带 `prompt` / `model` / `sources` / `claims_changed`。
 - run 不直接改 README；结论先过 `claims.md` / README。
 

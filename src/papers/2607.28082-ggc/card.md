@@ -23,7 +23,7 @@ updates:
   - topics/03-knowledge/querying/README.md
   - topics/execution-forms.md
 admission: admitted (probation)
-gate_checked: 2026-11-14
+gate_checked: 2026-11-28
 impact_evidence: "I2: NTU + A*STAR（2026-11-14 OpenAlex cited_by=0，仍处 <6 月试用期）"
 liveness: arXiv v1 2026-07-30
 provenance_type: academic

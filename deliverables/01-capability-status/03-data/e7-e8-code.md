@@ -7,7 +7,7 @@ target: X7 read-path / X8 commit gate
 
 # X7/X8 代码核对：执行 ≠ 健全 ≠ 授权
 
-> **工作底稿，不是交付正文。** 用于更新 D1 的 X7/X8 verdict；正式引用走 E-20 与 [execution-forms](../../../topics/execution-forms.md#代码级核对2026-11-09)、[01/commit-gate](../../../topics/01-constraint/commit-gate/README.md)。数字/行为来自 4 个开源项目的 pin commit 只读代码核对；本轮**没有重新跑代码**。
+> **2026-11-28 同步注**：原 `open-ontologies` 已于 2026-11-28 因单人仓库无独立采用清退（见 [质量审计](../../../meta/audits/2026-11-28-source-quality-audit.md)），离线 SHACL 现役代码锚点改为 `rdflib/pySHACL` + `TopQuadrant/shacl` + `semantica`；同时已补入 **`fluree/db`** 作为读路径权限过滤第二独立实现（图内策略默认拒绝，但强绑专用账本且缺代理集成实测，见 E-23）。下表保留首轮 4 项目静态审计原始记录作历史底稿，现役 X8 落盘写闸亦已由 E-39（`KAIROS` + `oxigraph` + `altk-evolve`）接替入 B。
 
 ## 1. X7 读路径
 

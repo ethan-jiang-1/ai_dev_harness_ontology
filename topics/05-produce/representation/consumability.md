@@ -40,7 +40,7 @@ evidence: [E-12, E-20, E-25]
 
 **读法**：这张表是能力矩阵，不是效应量。E-12 的 +54.6pp 是**文本投影**的命名/单位效应（n=1 工厂、9 任务），不是三档对照；不能拿来证明「词表够用」。SFE-O（已撤回）只证明「逻辑档表达 ≠ 执行」（历史参考），不能证明结构表覆盖多数场景。
 
-依据：E-12；[SFE-O digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37123) §4.1；[SHACL 材料卡](../../../src/web/w3c-shacl/w3c-shacl.card.md)、[LinkML docs](https://linkml.io/linkml/)（待入库）。
+依据：E-12；[SFE-O digest](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37123) §4.1；[SHACL 材料卡](../../../src/standards/w3c-shacl/w3c-shacl.card.md)、[LinkML docs](https://linkml.io/linkml/)（待入库）。
 
 ## 3. 契约六项 ↔ `build_report`
 
@@ -61,7 +61,7 @@ evidence: [E-12, E-20, E-25]
 
 **应新增**：`consumer`、`principal{role,tenant}`、`moment/as_of`、`answers{query_id,expected}`、`refuses{policy_id,condition}`、`contract_version`/`ontology_version`；`load_target` 与 `load_result` 拆开。
 
-依据：原 04 的 build A.1/A.5（已退役，[ADR 0015](../../../adr/0015-retire-04-and-renumber-05-to-10.md)）；[ODCS 材料卡](../../../src/web/odcs-v3.1/odcs-v3.1.card.md)。
+依据：原 04 的 build A.1/A.5（已退役，[ADR 0015](../../../adr/0015-retire-04-and-renumber-05-to-10.md)）；[ODCS 材料卡](../../../src/standards/odcs-v3.1/odcs-v3.1.card.md)。
 
 ## 4. 十个坏样本
 
@@ -86,8 +86,8 @@ evidence: [E-12, E-20, E-25]
 
 | 来源 | 用到的锚 | 等级 |
 |---|---|---|
-| [ODCS v3.1.0](../../../src/web/odcs-v3.1/odcs-v3.1.card.md) | `version/status`、`servers`、`roles`、`slaProperties`、`quality` | `已核`（材料卡；Required 待核） |
-| [W3C SHACL](../../../src/web/w3c-shacl/w3c-shacl.card.md) | targets、conformance、result 字段、shacl-shacl | `已核`（材料卡；条款待核） |
+| [ODCS v3.1.0](../../../src/standards/odcs-v3.1/odcs-v3.1.card.md) | `version/status`、`servers`、`roles`、`slaProperties`、`quality` | `已核`（材料卡；Required 待核） |
+| [W3C SHACL](../../../src/standards/w3c-shacl/w3c-shacl.card.md) | targets、conformance、result 字段、shacl-shacl | `已核`（材料卡；条款待核） |
 | W3C SHACL test suite | `core/property/minCount-001`、`core/node/nodeKind-001` 等 | `待核`（页面；未入库） |
 | LinkML | `gen-shacl`（Beta）、`linkml-validate` | `待核`（文档；未入库） |
 | CASTON | high 6/6、medium 0–25%；无下游 | `已核`（digest 转述；admitted） |

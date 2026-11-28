@@ -3,14 +3,14 @@ status: draft
 deliverable_status: draft
 updated: 2026-11-28
 target: 架构师 / 研究者
-basis: E-01, E-05, E-07–E-09, E-12, E-14, E-15, E-17–E-25, E-27, E-33–E-41, C-03, C-04（撤回清单见 04-evidence/01-ledger.md）
+basis: E-01, E-05, E-07–E-09, E-12, E-14, E-17–E-25, E-27, E-33–E-43, C-03, C-04（撤回清单见 04-evidence/01-ledger.md）
 ---
 
 # 03 · 机制参考：六个位置、三根分类轴与证据边界
 
 > **读者**：架构师 / 研究者 ｜ **回答**：为什么是这些位置与执行形态、证据边界在哪 ｜ **不回答**：具体怎么做（去 [02](../02-engineering-playbook/README.md)）、今天能做成什么（去 [01](../01-capability-status/README.md)）、业界实证现状（去 [10](../10-production-landscape/README.md)）。
 >
-> **状态**：`draft` ｜ **证据基座**：已同步至 `E-33..E-41`（含 `E-23/E-25/E-27`），撤回清单 W 表见 [04-evidence/01-ledger](04-evidence/01-ledger.md#w-table) ｜ **定性与红线**：[SCOPE.md](./SCOPE.md)。
+> **状态**：`draft` ｜ **证据基座**：已同步至 `E-33..E-43`（含 `E-23/E-25/E-27`），撤回清单 W 表见 [04-evidence/01-ledger](04-evidence/01-ledger.md#w-table) ｜ **定性与红线**：[SCOPE.md](./SCOPE.md)。
 
 ## 30 秒结论
 

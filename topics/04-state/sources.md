@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 04 状态派 · 证据源
@@ -17,6 +17,7 @@ updated: 2026-11-14
 | [Before Blaming digest（已移出）](../../meta/audits/2026-11-11-source-purge.md#src-2610-35267) | preprint | 精读 | —（原 E-06 已撤回） | [card](../../meta/audits/2026-11-11-source-purge.md#src-2610-35267)（tombstone）；position paper、单案例，仅作历史对照 |
 | [Same Context digest](../../src/papers/2610.20959-same-context-data-agents/digest.md) | preprint (probation) | 精读 | 04-L8 / 03-L17 / E-36 | [card](../../src/papers/2610.20959-same-context-data-agents/card.md)；5 基准 1,514 题 CET 全消融；S+C 压缩豁免防死循环 |
 | [cognee digest](../../src/open-source/topoteretes-cognee/digest.md) | open-source | 已读代码（未跑） | 04-L9 / E-20 / E-36 | [card](../../src/open-source/topoteretes-cognee/card.md)；33k+ stars 记忆引擎；`strict` 仅核类/实例词表，不验公理也不拦向量 chunk |
-| [Controlled Variation Space digest](../../src/papers/2610.06255-controlled-variation-space/digest.md) | preprint (probation) | 精读 | 04-L10, E-41 | [card](../../src/papers/2610.06255-controlled-variation-space/card.md)；纯概念模型（无 LLM 实测）；Deterministic Envelope 工作态/权威态隔离 + `c7` 不可改写退出门 |
+| [Controlled Variation Space（已移出）](../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-06255) | preprint（已移出） | 精读 | 原 04-L10（已撤回） | [tombstone](../../meta/audits/2026-11-28-source-quality-audit.md#src-2610-06255)；2026-11-28 审计因 0 实验纯概念文移出 `src/` |
 | [altk-evolve digest](../../src/open-source/agenttoolkit-altk-evolve/digest.md) | open-source (probation) | 已读代码（未跑） | 04-L11, E-39, E-41 | [card](../../src/open-source/agenttoolkit-altk-evolve/card.md)；`reconcile_decisions` + `PreparedWrites` SHA-256 收据 + 全局钩子风险；`pytest` 未测 |
 | [oxigraph digest](../../src/open-source/oxigraph-oxigraph/digest.md) | open-source | 已读代码（未跑） | 04-L12, E-41 | [card](../../src/open-source/oxigraph-oxigraph/card.md)；`admitted`；`Store::snapshot()` 消除多跳查询并发脏读漂移 + `start_transaction()/commit()` |
+| [Anthropic Agent Memory 卡](../../src/engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md) | engineering (`admitted`) | 精读 | 04-L13, E-43 | Anthropic Engineering（2026-11-06，含全文快照）；Pokémon Red 413 vs 9 文件、Claude Code 200 行/25KB 硬限、Dreaming 核对原始 transcript、Stainless Wiki+Search 61%、多写者分片 57/57 |

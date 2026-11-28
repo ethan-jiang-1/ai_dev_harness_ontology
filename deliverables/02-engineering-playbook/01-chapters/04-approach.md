@@ -75,12 +75,12 @@ parent: ../README.md
 | **cedar-for-agents** | action-gate | MCP 工具强类型 Schema 导出、默认拒绝策略与差分分析 | 单步授权不管跨步数据流污点，须配时序监控与企业角色映射 |
 | **rdflib-pyshacl** | checker | W3C SHACL Core/SPARQL 校验与 SHACL-SHACL 元验证 | 目标集为空时默认返回通过；默认不开推理 |
 | **TopQuadrant/shacl** | checker | Jena ARQ 完整 SHACL 与 DASH 引擎 | 同存空目标跳过；失败结果节点不反转总布尔值 |
-| **open-ontologies** | checker（CI） | JSON 三态输出与蕴含差异影响报告 | 仅作 CI 门非单次写授权；外壳退出码会折叠未判定态 |
+| **fluree/db** | read-path | 图内原生策略规则与缺策略默认拒绝（fail-closed） | 强绑定 Fluree 不可变账本（BUSL-1.1），缺代理回路端到端泄漏测试 |
 | **semantica** | checker | 本体到 SHACL 的自动派生链路 | 离线 CLI 工具非在线拦截，默认关推理 |
 | **oxigraph** | commit / determinism | 无锁读快照与单写者 ACID 事务提交 | 纯 RDF 事务存储，不含本体推理与业务写授权 |
 | **altk-evolve**（probation） | commit / memory | SHA-256 摘要收据与实体类型/来源和解 | 授权标志仅靠 Python 约定同进程可绕过；双客户端重置会清空全局插件 |
 | **openfga** | policy（通用） | 编译期 ReBAC 图类型校验（带环与深度上限） | 不解析 OWL/SHACL 公理；新版检查遇错会静默降级旧版 |
-| **trustgraph** | read-path | 策略图加用户上下文契约与 SHACL-AF 过滤 | 异常默认放行、只删主语侧、缺第二独立实现 |
+| **trustgraph** | read-path | 策略图加用户上下文契约与 SHACL-AF 过滤 | 异常默认放行、只删主语侧、60 秒缓存无版本（虽已与 fluree 构成双实现，仍禁当写授权） |
 | **sib-swiss/sparql-llm** | read-path | 编译期 VoID 分区词表拦截幻觉前缀与谓词 | 不查业务语义方向写反；依赖端点维护 VoID 图 |
 | **topoteretes/cognee** | memory | 节点级实体词表归一化与查询概念提示 | 严格模式不验边谓词与公理，也不拦原生文本进向量库 |
 | **ontop** | supply | TBox 饱和与 SPARQL 到 SQL 展开重写 | 只读数据访问层，不是闸门也不校验产出 |

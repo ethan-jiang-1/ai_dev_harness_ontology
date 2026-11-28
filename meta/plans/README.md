@@ -25,8 +25,6 @@ updated: 2026-11-28
 
 ## 当前计划
 
-| 计划 | 状态 | 范围 | 说明 |
-|---|---|---|---|
-| *（暂无 `active` 推进计划）* | — | — | `2026-11-28-deliverable-elevation-plan.md` 已完成 Phase 0–3 并归档；下一优先级看 [state.md](../status/state.md#当前目标下一步做什么) |
+> **当前 `plan_status: active` 计划数：0**（最新完成的 [2026-11-28 上游提质与高信噪比补搜计划](../archive/2026-11/plans/2026-11-28-upstream-quality-and-high-signal-search-plan.md) 已于 2026-11-28 验收收口并归档）。新立项前请先查阅 [state.md](../status/state.md#当前目标下一步做什么)。
 
-> 2026-11-09 至 2026-11-28 已完成的 26 份历史计划（含已收口的 IA 整改、内容补强、Wave-2 与交付物提质计划）已归档至 [archive/2026-11/plans/](../archive/2026-11/README.md#2026-11-已归档计划)。
+> 2026-11-09 至 2026-11-28 已完成的 27 份历史计划（含已收口的 IA 整改、内容补强、Wave-2、交付物提质与上游源头去噪提质计划）已归档至 [archive/2026-11/plans/](../archive/2026-11/README.md#2026-11-已归档计划)。

@@ -1,15 +1,15 @@
 ---
 status: seed
-updated: 2026-11-12
+updated: 2026-11-28
 rq: [RQ3]
-evidence: [E-02, E-05]  # E-02 withdrawn；E-05(FIRME) admitted
+evidence: [E-05, E-38]  # 原 E-02(2026-11-11) 已撤回；FIRME(E-05) 与双 SHACL 引擎(E-38) admitted
 ---
 
 # 生命周期：来源、精化、演化
 
 > **薄页（<2 篇独立来源）**：本页判断只作候选/边界，**不承担稳定判断**；引用时必须带「单来源」限定。
 
-> **2026-11-12 对账**：三源偏向的效应量来源 E-02(Ontology Catch) 与 Evontree/OntoAct 已撤回，相关数字作历史示例、降 `推测`；**FIRME（E-05）与 open-ontologies 代码检查（E-20）仍 admitted，保持 `已核`**。四阶段框架是综合（`推测`）。
+> **2026-11-28 对账**：三源偏向原锚 E-02（2026-11-11）与原 `open-ontologies`（2026-11-28，[tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)）均已移出作历史参考；**FIRME（E-05）与双开源 SHACL 校验引擎（`pySHACL` + `TopQuadrant/shacl`，E-38）保持 `已核`**。四阶段框架是综合（`推测`）。
 
 ## 状态
 
@@ -51,7 +51,7 @@ evidence: [E-02, E-05]  # E-02 withdrawn；E-05(FIRME) admitted
 
 这四段是框架性归纳（`推测`），不是三篇 digest 直接测出来的：CASTON 落在第 2 段，Evontree 落在第 1/4 段，FIRME 落在第 3 段。阶段 2 到 4 的共同难点：**没有人对「这个本体今天仍然成立」负责。** 与代码不同，本体没有测试，失效是静默的。
 
-**工具侧的部分反例（`已核`，代码；未跑）**：open-ontologies 把本体变更做成可执行检查——SHACL 校验（默认路径会列 `skipped_constraints`；verified 路径的 `oo-shacl` 用 exit 3 = undetermined，外层 CLI 再把 `conforms:null` 映射为 exit 2）、闭包差分（丢了哪些蕴含、带证书与 exit code）。所以更准确的说法是：**本体没有回归测试，但可以有一致性/约束检查**；工具让失效可见，不替人负责语义正确。引用时不要把「有检查」写成「有测试」。详见 [open-ontologies digest](../../../src/open-source/fabio-rovai-open-ontologies/digest.md)。
+**工具侧的部分反例（`已核`，代码；未跑）**：`RDFLib/pySHACL` 与 `TopQuadrant/shacl`（Jena ARQ）两大工业 SHACL 参考引擎可将本体变更与数据约束做成离线 CI 检查，但两者在 `targeted=0` 时均默返 `conforms=true` 且 Jena 的 `DASH.FailureResult` 不反转 `conforms`（详见 `E-38`）；因此更准确的说法是：**本体没有语义回归测试，但可配外置三态/元形状门禁做结构一致性检查**；工具让违规可见，不替人负责语义正确（原 `open-ontologies` 已于 2026-11-28 移出，[tombstone](../../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)）。
 
 ## 失效模式
 

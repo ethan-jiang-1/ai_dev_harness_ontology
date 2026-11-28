@@ -217,9 +217,10 @@ def main() -> int:
         if "/claims.md" in path:
             defined_l.update(re.findall(r"\|\s*(\d{2}-L\d+)\s*\|", text))
 
+    MATERIAL_LANES = ("src/standards/", "src/production/", "src/engineering/", "src/conferences/")
     for path, text in texts.items():
         name = rel(path)
-        if RAW_PAPER.match(name) or name.startswith("src/web/") or name.startswith("meta/tools/"):
+        if RAW_PAPER.match(name) or name.startswith(MATERIAL_LANES) or name.startswith("meta/tools/"):
             continue
         for eid in set(re.findall(r"\bE-\d{2}\b", text)):
             if eid not in defined_e:
@@ -391,27 +392,30 @@ def main() -> int:
                     if len(cells) > 4 and seam not in cells[4]:
                         errors.append(f"README seam mismatch: {repo} card={seam} table={cells[4]!r}")
 
-    # 6c. src/web material cards gate fields (CHARTER §4)
-    web_dir = os.path.join(ROOT, "src/web")
-    for dirpath, _, filenames in os.walk(web_dir):
-        for fname in sorted(filenames):
-            if not fname.endswith(".card.md"):
-                continue
-            cpath = os.path.join(dirpath, fname)
-            card, _ = parse_frontmatter(open(cpath, encoding="utf-8").read())
-            if not card:
-                errors.append(f"missing frontmatter: {rel(cpath)}")
-                continue
-            adm = scalar(card, "admission")
-            if adm not in ADMISSION:
-                errors.append(f"invalid or missing admission {adm!r}: {rel(cpath)}")
-            elif adm in {"admitted", "admitted (probation)"}:
-                for key in ("gate_checked", "liveness", "provenance_type", "impact_evidence"):
-                    if not scalar(card, key):
-                        errors.append(f"missing {key} in admitted card: {rel(cpath)}")
-            standing = scalar(card, "standing")
-            if standing and standing not in {"normative", "informative"}:
-                errors.append(f"invalid standing {standing!r}: {rel(cpath)}")
+    # 6c. material-card lanes gate fields (CHARTER §4: standards / production / engineering / conferences)
+    material_lane_dirs = [os.path.join(ROOT, d.rstrip("/")) for d in MATERIAL_LANES]
+    for lane_dir in material_lane_dirs:
+        if not os.path.isdir(lane_dir):
+            continue
+        for dirpath, _, filenames in os.walk(lane_dir):
+            for fname in sorted(filenames):
+                if not fname.endswith(".card.md"):
+                    continue
+                cpath = os.path.join(dirpath, fname)
+                card, _ = parse_frontmatter(open(cpath, encoding="utf-8").read())
+                if not card:
+                    errors.append(f"missing frontmatter: {rel(cpath)}")
+                    continue
+                adm = scalar(card, "admission")
+                if adm not in ADMISSION:
+                    errors.append(f"invalid or missing admission {adm!r}: {rel(cpath)}")
+                elif adm in {"admitted", "admitted (probation)"}:
+                    for key in ("gate_checked", "liveness", "provenance_type", "impact_evidence"):
+                        if not scalar(card, key):
+                            errors.append(f"missing {key} in admitted card: {rel(cpath)}")
+                standing = scalar(card, "standing")
+                if standing and standing not in {"normative", "informative"}:
+                    errors.append(f"invalid standing {standing!r}: {rel(cpath)}")
 
     # 7. conclusion level counts (section based; rows do not repeat the level)
     counts = Counter()
@@ -457,7 +461,8 @@ def main() -> int:
             errors.append(f"meta/state md count {state_match.group(1)} != actual {len(files)}")
 
         web_cards = sum(
-            1 for _, _, fs in os.walk(os.path.join(ROOT, "src/web"))
+            1 for lane_dir in material_lane_dirs if os.path.isdir(lane_dir)
+            for _, _, fs in os.walk(lane_dir)
             for f in fs if f.endswith(".card.md")
         )
         for label, pattern, actual in (
@@ -593,7 +598,7 @@ def main() -> int:
         if "/_workpapers/" in name or "/_plans/" in name or "/runs/" in name:
             continue
         cleaned = strip_code(text)
-        for raw_target in re.findall(r"`(src/(?:papers|open-source|web)/[^`\s]+?)`", cleaned):
+        for raw_target in re.findall(r"`(src/(?:papers|open-source|standards|production|engineering|conferences|web)/[^`\s]+?)`", cleaned):
             if any(ch in raw_target for ch in "{}*<>") or "..." in raw_target:
                 continue
             target_path = raw_target.split("#", 1)[0].rstrip(".,;:)")
@@ -781,7 +786,8 @@ def main() -> int:
         actual_o_prob = count_probation(os.path.join(oss_dir, d, "card.md") for d in oss_projects)
         actual_w_prob = count_probation(
             os.path.join(dp, fn)
-            for dp, _, fns in os.walk(web_dir)
+            for lane_dir in material_lane_dirs if os.path.isdir(lane_dir)
+            for dp, _, fns in os.walk(lane_dir)
             for fn in fns if fn.endswith(".card.md")
         )
         for label, pat, actual in (
@@ -887,7 +893,7 @@ def main() -> int:
     calendar_re = re.compile(r"\bWeek\s*\d+|90\s*天试点|2\s*周内|2\s*周\s*shadow|3[–-]5\s*天|2[–-]4\s*周|两周\s*sprint|\bTimebox\b")
     code_density_re = re.compile(r"\b(?:E-\d{2}|O-[A-Z]\d{2}|Q-\d{2}|C-\d{2}|W-\d{2}|K[0-4]x?|R\d{1,2}|P[1-3][ab]|M[1-5]|X[1-9]|0[1-6]-L\d+)\b")
     exempt_hygiene = {
-        "SCOPE.md", "README.md",
+        "SCOPE.md", "README.md", "AGENTS.md",
         "deliverables/01-capability-status/02-reference/01-glossary.md",
         "deliverables/01-capability-status/02-reference/02-canonical.md",
         "deliverables/02-engineering-playbook/04-appendices/02-traceability.md",
@@ -1047,6 +1053,47 @@ def main() -> int:
                 errors.append(f"missing {wid} row in W-table: {w_rel}")
             elif not re.search(pat, w_rows[wid]):
                 errors.append(f"W-table drift on {wid} in {w_rel}: expected /{pat}/, got {w_rows[wid][:60]!r}")
+
+    # 17. Upstream source quality & anti-noise hygiene (ADR 0005 read-only, warn-only)
+    conceptual_prob_re = re.compile(r"无实证基准|0\s*实验|Conceptual Only|纯概念推演")
+    for d in paper_dirs:
+        pcard = os.path.join(papers_dir, d, "card.md")
+        pdig = os.path.join(papers_dir, d, "digest.md")
+        if pcard in texts:
+            cfm, cbody = parse_frontmatter(texts[pcard])
+            if cfm and scalar(cfm, "admission") == "admitted (probation)" and conceptual_prob_re.search(texts[pcard]):
+                warnings.append(f"probation paper declares conceptual/zero-eval (violates CHARTER §4.4.3): src/papers/{d}/card.md")
+        if pdig in texts:
+            dfm, dbody = parse_frontmatter(texts[pdig])
+            if not dfm or not scalar(dfm, "enabler"):
+                warnings.append(f"paper digest missing enabler frontmatter: src/papers/{d}/digest.md")
+            if "## 8." not in dbody:
+                warnings.append(f"paper digest missing required anchor '## 8.': src/papers/{d}/digest.md")
+
+    # 18. 1+3 Instruction-layer gatekeeper hygiene (ADR 0012 + E-42 anti-bloat / anti-drift)
+    required_agents = (
+        ("AGENTS.md", 90),
+        ("src/AGENTS.md", 80),
+        ("topics/AGENTS.md", 80),
+        ("deliverables/AGENTS.md", 80),
+    )
+    mutable_agents_count_re = re.compile(
+        r"(?:\b\d+\s*(?:篇论文|个开源|张材料卡|份在库材料|个\s*md)\b|\bE-01[–-]E-\d+\b|\bA=\d+\s*/\s*B=\d+|\b(?:E|L)=\d{2,}\b)"
+    )
+    for ag_rel, max_lines in required_agents:
+        ag_abs = os.path.join(ROOT, ag_rel)
+        if ag_abs not in texts:
+            errors.append(f"missing required instruction gatekeeper: {ag_rel}")
+            continue
+        ag_lines = texts[ag_abs].splitlines()
+        if len(ag_lines) > max_lines:
+            errors.append(f"instruction gatekeeper bloat ({len(ag_lines)} > {max_lines} lines): {ag_rel}")
+        for lineno, line in enumerate(ag_lines, 1):
+            m_mc = mutable_agents_count_re.search(line)
+            if m_mc:
+                errors.append(
+                    f"hardcoded mutable count {m_mc.group(0)!r} in instruction gatekeeper {ag_rel}:{lineno} (point to state.md instead)"
+                )
 
     # 8. summary
     print(f"md files: {len(files)}  papers: {len(paper_dirs)}  open-source: {len(oss_projects)}")

@@ -165,9 +165,17 @@ FIRME 的本体是最小固定形态：product/topic 两类 + `CONTAINS`/`PARENT
 - **`topoteretes/cognee` 实码边界（`已核` 源码，时延 `未测`）**：`ONTOLOGY_MODE=strict` 仅调用 `ensure_ontology_usable_in_strict_mode` 检查本体解析非空，并在 `_canonicalize_extracted_graph` 里以 `RDFLibOntologyResolver.find_closest_match` 核对抽取节点是否属于「类 OR 实例」表、丢弃未匹配节点；**完全不校验关系边谓词与 `rdfs:domain`/`range`/cardinality/disjointWith，也不阻止原始文本 chunks 落进向量检索库**。真正入图公理拦截须外接 `pySHACL`（[02 checker](../../02-judgment/checker/README.md)），否则「开 strict」会制造假安全感。
 - **工作记忆压缩隔离（`2610.20959`，单基准 `probation`）**：当长视野智能体启用增量摘要压缩时，静态语义层/连接键必须安置在压缩重写窗口之外（`immutable_ontology_contract_anchors`），否则压缩反复抹除上下文导致重复重查；S+C 隔离把 `>100` 步死循环由 9pp 降至 6pp、调用膨胀由 4.1× 降至 3.0×、掉接地分由 -6pp 降至 <1pp。
 
+### 长视野记忆体积硬上限、离线验毒、Wiki+Search 协同与多写者分片（2026-11-28 增补，E-43 / 04-L13）
+
+- **入口体积硬上限（防记忆整理吞噬执行）**：[Anthropic Agent Memory](../../../src/engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md) 实战显示，Pokémon Red ~10k 步中 Sonnet 3.7 失控写下 `413` 文件/`225` 目录（连续 17 步纯整理零推进）仅拿 `1` 徽章，而 Fable 5 仅写 `9` 文件/`2` 目录 + `global.md` 拿到 `4` 徽章；Claude Code 生产硬限 `MEMORY.md` 索引仅加载前 **`200` 行或 `25 KB`**，细枝末节一律沉入按需查阅的专题文件。
+- **离线 Dreaming 必须核对原始 session transcript（防毒笔记自强化）**：CL-Bench 中过细硬规则（「只记失败」）反而伤及更强模型（Opus 4.7/5）；而单条错误笔记（Mt. Moon 错记）即可令后续策略反复掉洞失败，必须由异步整理任务对照原始轨迹核真纠偏，不能只把笔记彼此再摘要。
+- **Wiki 与实时检索并行，而非相互替代**：Stainless 真实代码仓（~350k 文件 / ~420M tokens，25 题）中纯 Wiki 仅 `48%`（仍低于纯 Search `53%`），**Wiki + Search 协同达 `61%` 并每问省约 `20,000` tokens**；Harvey 24 题多文档并购 Wiki `87%` 胜 Search `73%`，但单文档任务无净增益且部分场景 Wiki 反而比原文件更大。
+- **多代理并发写入按实体/文档分片 + 原文逐字引文**：LAB 合同多代理共写同一汇总表因并发覆写只存 `41/57` 事实（`72%`）；改为「一代理一合同独立页 + 保留原文逐字摘录」后升至 `57/57`（`100%`）。
+
 ## 关联
 
 - [FIRME digest](../../../src/papers/2610.40482-firme/digest.md)
 - [EvoMemState digest](../../../src/papers/2611.03743-evomemstate/digest.md)
 - [Same Context digest](../../../src/papers/2610.20959-same-context-data-agents/digest.md) · [cognee digest](../../../src/open-source/topoteretes-cognee/digest.md)
+- [Anthropic Agent Memory 卡](../../../src/engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md)
 - [findings](./findings.md) · [frontier](./frontier.md)

@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 # 04 状态派：怎么让它记得对
@@ -23,7 +23,7 @@ updated: 2026-11-14
 | [identity](./identity/README.md) | 跨源、跨期的同一性 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 | [determinism](./determinism/README.md) | 跨运行的一致性锚点 | `draft`，已拆 F/G | **不在此抄数** → dashboard | dashboard |
 
-**薄页（<2 篇独立来源）**：identity（0 篇主归位；FIRME 经 `also_supports` 供给）。`determinism` 已于 2026-11-14 退出薄页（oxigraph `admitted` + altk-evolve / Controlled Variation Space 双 `probation` + SLB）。薄页只作候选/边界，不承担稳定判断。
+**薄页（<2 篇独立来源）**：identity（0 篇主归位；FIRME 经 `also_supports` 供给）。`determinism` 现由 `oxigraph`（`admitted`）+ `altk-evolve`（`probation`）+ `SLB`（`admitted`）三路支撑（原纯概念文 `2610.06255` 已于 2026-11-28 移出）；`memory` 现新增 `Anthropic Agent Memory`（`admitted`，`04-L13 / E-43`）。薄页只作候选/边界，不承担稳定判断。
 
 ## 本派当前判断
 
@@ -32,6 +32,7 @@ updated: 2026-11-14
 - **增益在「会用」，不在「检索更多」。** EvoMemState Complete Retrieval 85.6%（MemoryBank 86.4%，相当），但 Acc@complete 只有 70.8%（LoCoMo-Refined，同基准最强 baseline +11.5）/ 68.5%（MemSyco，+31.2）；两个数分属不同基准，不可相减。`已核` 详见 [memory/F4](./memory/findings.md)。
 - **评估分三层，Reasoning State 不是形式保证。** CMR、human audit、抽取保真/round-trip 不能互相替代（`已核` 分层 / `推测` 不可互替）；推理状态是自然语言/结构化规则，不可形式验证（`已核`）。详见 [memory/F3](./memory/findings.md)、[F5](./memory/findings.md)。
 - **生产引擎把 `strict` 当实体词表过滤，而非公理闸门（[04-L9](./claims.md)）。** `topoteretes/cognee` 源码核实：`ONTOLOGY_MODE=strict` 仅对节点核对「类 OR 实例」词表，**不查边谓词、`domain/range`/基数/互斥公理，也不拦截原生 chunks 进向量库**（`已核` 源码，运行时延 `未测`）。若必须开工作记忆压缩，须把静态本体/连接键放在压缩重写窗之外防重复重查死循环（`2610.20959` S+C，`已核` 单基准 probation）。
+- **长视野记忆须控体积硬上限、离线对照轨迹验毒，且 Wiki 须与检索并行、多写者须分片（[04-L13](./claims.md) / `E-43`）。** Anthropic Engineering 实战报告证实：失控写记忆会吞噬任务推进（Sonnet 3.7 建 413 文件/225 目录仅 1 徽章 vs Fable 5 9 文件拿 4 徽章），Claude Code 生产硬限 `MEMORY.md` 为前 `200` 行/`25 KB`；单条毒笔记可锁死决策，须离线 **Dreaming** 回溯原始 session transcript 验真；Stainless 大仓纯 Wiki `48%` 低于纯 Search `53%`，**Wiki + Search 协同达 `61%` 并省 ~20k tok/Q**；多代理共写同一汇总表丢事实（`41/57` = `72%`），改一代理一独立页+逐字引文达 `57/57`（`100%`）。`已核`（一线工程实证）
 
 ## 两种克制的做法
 

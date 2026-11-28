@@ -56,7 +56,7 @@
 
   <rect x="332" y="148" width="240" height="58" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
   <text x="344" y="170" class="font bold" style="fill:#5b21b6;">落点：read-path（检索返回前）</text>
-  <text x="344" y="191" class="font small">归谱外：post-filter 仅单实现，不满足扩轴</text>
+  <text x="344" y="191" class="font small">归谱外：缺代理回路双向端到端压测</text>
 
   <text x="332" y="230" class="font bold">排除四个易混主位置：</text>
   <text x="332" y="254" class="font body">✗ <tspan class="bold">不是 context</tspan>：删结果集，非组织提示</text>
@@ -65,12 +65,12 @@
   <text x="332" y="326" class="font body">✗ <tspan class="bold">不是 commit</tspan>：无写凭证，不是写授权</text>
 
   <rect x="332" y="346" width="240" height="126" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="342" y="368" class="font bold">区分 read-path 内部四子路径：</text>
+  <text x="342" y="368" class="font bold">区分 read-path 内部子路径：</text>
   <text x="342" y="390" class="font small">• post-filter（trustgraph）← 本文对象</text>
-  <text x="342" y="408" class="font small">• VoID 词表路由（sparql-llm, E-21）</text>
-  <text x="342" y="426" class="font small">• rewrite（sparql-guard，候选未入库）</text>
-  <text x="342" y="444" class="font small">• scan（holosdb，候选未入库）</text>
-  <text x="342" y="463" class="font small" style="fill:#475569;">注：E-21 不替代结果集权限过滤测试</text>
+  <text x="342" y="408" class="font small">• 图内策略账本（fluree/db, E-23）</text>
+  <text x="342" y="426" class="font small">• VoID 词表路由（sparql-llm, E-21）</text>
+  <text x="342" y="444" class="font small">• rewrite/scan（候选未入库）</text>
+  <text x="342" y="463" class="font small" style="fill:#475569;">注：fluree 绑专用账本，仍缺代理压测</text>
 
   <!-- Arrow 2->3 -->
   <text x="597" y="295" text-anchor="middle" class="font bold" style="fill:#475569;font-size:18px;">→</text>
@@ -97,8 +97,8 @@
   <text x="634" y="369" class="font small" style="fill:#7f1d1d;">进程外提交授权（commit gate）</text>
 
   <rect x="622" y="390" width="248" height="82" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="634" y="411" class="font bold" style="fill:#92400e;">4. post-filter 仅单实现 + 别名暗漏</text>
-  <text x="634" y="431" class="font small" style="fill:#92400e;">入库 pin commit 仅 trustgraph；</text>
+  <text x="634" y="411" class="font bold" style="fill:#92400e;">4. 缺代理端到端压测 + 别名暗漏</text>
+  <text x="634" y="431" class="font small" style="fill:#92400e;">fluree 绑专用账本，外挂仅 trustgraph；</text>
   <text x="634" y="448" class="font small" style="fill:#92400e;">未类型化 alias 逃过 shape 靶点</text>
   <text x="634" y="465" class="font small" style="fill:#92400e;">（生产泄漏率与误拦率当前均为 0 实测）</text>
 
@@ -118,7 +118,7 @@
 
   <text x="920" y="264" class="font bold" style="fill:#0f766e;">方案评审落地四动作：</text>
   <text x="920" y="288" class="font body">1. 当可见性用：明标 fail-open、</text>
-  <text x="932" y="306" class="font body">只删主语、post-filter 单实现</text>
+  <text x="932" y="306" class="font body">只删主语与账本绑定边界</text>
   <text x="920" y="330" class="font body">2. 当授权用：<tspan class="bold" style="fill:#b91c1c;">否决</tspan>，补外置闸</text>
   <text x="920" y="354" class="font body">3. 验收必量：主/宾语分列泄漏率</text>
   <text x="932" y="372" class="font body">+ 误拦率 + 异常故障注入</text>
@@ -131,8 +131,8 @@
   <!-- Bottom Strip: Distinguish Unfixed vs Unmeasured -->
   <rect x="28" y="508" width="1144" height="74" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
   <text x="46" y="534" class="font bold" style="fill:#0f172a;">走查方法论铁律：严分「未修（§4）」与「未定义 / 未测（§5）」</text>
-  <text x="46" y="558" class="font body">• 未修清单（fail-open / 仅删主语 / 不拦写 / 单实现）修好前，绝不可把 B 读成 A；</text>
-  <text x="580" y="558" class="font body">• 未测空白（泄漏率、第二实现、向量检索覆盖）回上游 frontier，不在交付物补猜。</text>
+  <text x="46" y="558" class="font body">• 未修清单（fail-open / 仅删主语 / 不拦写 / 缺压测）修好前，绝不可把 B 读成 A；</text>
+  <text x="580" y="558" class="font body">• 未测空白（泄漏率、通用低耦合实现、向量检索覆盖）回上游 frontier，不在交付物补猜。</text>
 
   <text x="32" y="604" class="font small">出处：03-mechanism-reference/05-reference/05-claim-walkthrough.md · 证据锚：E-20 / E-21 / E-22 / E-23</text>
 </svg>

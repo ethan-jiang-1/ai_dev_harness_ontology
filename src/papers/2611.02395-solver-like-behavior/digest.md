@@ -2,6 +2,7 @@
 status: draft
 updated: 2026-11-08
 quality: A
+enabler: "开源推理模型暴露完整思维链 trace 叠加 Z3/PDDL/Python 形式化求解器对照，首次可定量观测推理轨迹与生成程序间的冗余及错误继承"
 based_on: card.md
 claims: [E-07, E-09]
 ---

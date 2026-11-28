@@ -185,8 +185,8 @@ Google 2026-08-26 的博客（[原文](https://cloud.google.com/blog/products/da
 
 | 证据 | 日期 | 等级 | 能证明 | 不能证明 |
 |---|---|---|---|---|
-| [Google OKF 规范 v0.1/v0.2](../../../src/web/google-okf/google-okf.card.md) | 2026-06-12 / 07-24 | `admitted`（定义） | 格式、字段、non-goals、词频；不是本体/语义层 | 采用、效果、迁移 |
-| [中泰 CCSA TC601](../../../src/web/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | `admitted` / A 类 | OKF 承载 9,137 知识目录；业务本体在验证 | 本体全量、成本、准确率 |
+| [Google OKF 规范 v0.1/v0.2](../../../src/standards/google-okf/google-okf.card.md) | 2026-06-12 / 07-24 | `admitted`（定义） | 格式、字段、non-goals、词频；不是本体/语义层 | 采用、效果、迁移 |
+| [中泰 CCSA TC601](../../../src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | `admitted` / A 类 | OKF 承载 9,137 知识目录；业务本体在验证 | 本体全量、成本、准确率 |
 | [SCIMIN/SMW 论文](https://ceur-ws.org/Vol-4293/paper50.pdf) | 2026-10-13 | `signal`（承建方自述；不入 `src/`） | 有一篇会议论文描述“本体先行的 wiki”做法 | 采用、规模、效果、成本；**不撑本页任何判断** |
 | [Knowledge Catalog 集成](https://cloud.google.com/blog/products/data-analytics/scale-okf-bundles-across-an-organization-with-knowledge-catalog) | 2026-08-26 | C（产品能力） | bundle→Entry、IAM、13 字段；示例是合成 | 客户采用、规模、效果 |
 | [Linked.Archi](https://meta.linked.archi/docs/practice/okf-open-knowledge-format/) · [Atlas](https://github.com/AtlasDevHQ/atlas/blob/main/docs/research/okf-interop-spike.md) · [GMEOW](https://github.com/Blackcat-Informatics/gmeow-ontology/blob/main/docs/okf.md) | 2026-07-17 / 07-02 / 日期未标 | C（实现/框架） | 映射非对称、关系定型缺口、投影有损 | 生产采用、迁移完成 |

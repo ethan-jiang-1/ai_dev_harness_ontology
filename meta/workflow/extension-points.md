@@ -22,7 +22,7 @@ updated: 2026-11-13
 |---|---|---|---|
 | 一篇论文 | `src/papers/{arxiv_id}-{slug}/`（模板在 [templates/src/](../templates/src/paper-card.md)） | `src/papers/manifest.md`、对应派 `sources.md`、[state](../status/state.md) | 跳过 `digest.md`；把 `signal` 建目录；只写 `card.md` |
 | 一个开源项目 | `src/open-source/{org}-{repo}/`（pin `commit`） | `src/open-source/README.md`、对应派 `sources.md`、[state](../status/state.md) | vendor 代码；不写 `digest.md`；只凭 README/star 升 `已核` |
-| 一个网页/标准/生产报告 | `src/web/{来源}/<slug>.card.md` | `src/web/README.md`、对应派 `sources.md`、[state](../status/state.md) | 用厂商营销文当跨组织 E；在役标准不附 `liveness` 活动证据 |
+| 一个标准/生产报告/一线工程/非 arXiv 顶会 | `src/{standards,production,engineering,conferences}/{来源}/<slug>.card.md` | [src/manifest.md](../../src/manifest.md)、该 lane `README.md`、对应派 `sources.md`、[state](../status/state.md) | 用厂商营销文当跨组织 E；在役标准不附 `liveness` 活动证据；绕过工程博客红牌表 |
 | 一个子主题 | `topics/<派>/<子主题>/`（模板在 [templates/topics/](../templates/topics/note-template.md)） | 该派 `README.md` 与 `sources.md` | 按来源类型建子主题；预建空目录 |
 | 一条局部判断 | `topics/<派>/claims.md`（`0x-L<n>`） | 对应卡片 `updates:`；派 `README.md`（若改顶层结论） | 直接跳过 `claims.md` 改 `conclusions.md` |
 | 一条跨派结论 | `topics/conclusions.md`（`E-xx`）+ 一句 `**做法` + `mechanism` 链接 | 引用页、[state](../status/state.md) 结论计数 | 无 `mechanism` 链接塞 12 步流程；引 withdrawn 源供等级 |

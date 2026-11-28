@@ -58,15 +58,15 @@ claims:
 - **异常≠一定降级为 `conforms=false`**：当开启 `SHACLPreferences.isProduceFailuresMode()` 时，约束运行异常产生 **`DASH.FailureResult`**；而 `updateConforms()` **仅识别 `SH.ValidationResult`**！若调用方只读 `sh:conforms` 而不扫 `DASH.FailureResult`，系统会把「校验引擎内部崩溃」当成 **`sh:conforms = true` 放行**！
 - **不支持自动修复**：发现违例仅生成报告，不改写 LLM 输出或 data graph。
 
-## 7. 与 `pySHACL` / `open-ontologies` 对照
+## 7. 与 `pySHACL` / `fluree/db` 对照
 
-| 维度 | `RDFLib/pySHACL` | `TopQuadrant/shacl`（本仓） | `fabio-rovai/open-ontologies` |
+| 维度 | `RDFLib/pySHACL` | `TopQuadrant/shacl`（本仓） | `fluree/db`（`BUSL-1.1`） |
 |---|---|---|---|
-| 语言生态 | Python / RDFLib | Java / Apache Jena ARQ | Rust / Oxigraph |
-| `sh:sparql` 支持 | 支持 | 完整支持（`SPARQLConstraintExecutor`） | default 支持（会 skip）；`verified` 拒 22/120 |
-| `targeted=0` 默认行为 | 静默 `conforms=True` | 静默 `sh:conforms = true`（`line 556`） | 二态/exit 折算 |
-| 运行时约束异常表达 | Python 抛异常 | 可生成 `DASH.FailureResult`，**但不反转 `sh:conforms`**（须另检） | `conforms:null` 折叠成 exit 2 |
-| 元形状自检 | 支持 `meta_shacl=True` | `validateShapes=true` + `ExcludeMetaShapesFilter` 控制 | 有限 |
+| 语言生态 | Python / RDFLib | Java / Apache Jena ARQ | Rust（内嵌语义账本引擎） |
+| `sh:sparql` 支持 | 支持 | 完整支持（`SPARQLConstraintExecutor`） | SHACL 写前数据校验 + 内核级策略查询求值 |
+| `targeted=0` 默认行为 | 静默 `conforms=True` | 静默 `sh:conforms = true`（`line 556`） | 策略层支持 `default_allow=false` 拒绝兜底，SHACL 层按 W3C 规范 |
+| 运行时约束异常表达 | Python 抛异常 | 可生成 `DASH.FailureResult`，**但不反转 `sh:conforms`**（须另检） | 策略求值错误沿 Rust `?` 向上传播（fail-closed） |
+| 元形状自检 | 支持 `meta_shacl=True` | `validateShapes=true` + `ExcludeMetaShapesFilter` 控制 | 内建词表/账本约束（历史参照 `open-ontologies` 已于 2026-11-28 移出 `src/`） |
 
 ## 8. 接线契约
 

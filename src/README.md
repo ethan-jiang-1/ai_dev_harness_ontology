@@ -1,48 +1,48 @@
 ---
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
-# src：来源层（三类材料，各自一目录）
+# src：来源层（六条认知分流 lane，总账见 `manifest.md`）
 
-流水线的第一个工位。三类源材料，落点不同、契约相同：
+> **Agent 入库操作规程**：改动 `src/` 前必先读本目录 **[`src/AGENTS.md`](./AGENTS.md)**（入库三道门、六条 lane 路由、红线与收口四步）。
 
-| 类 | 落点 | 目录粒度 | 原文形态 |
+流水线的第一个工位。按 **[ADR 0018](../adr/0018-src-epistemic-lanes.md)**，全仓源材料按**认知分工与证据天花板**分为 6 条 lane（原 `src/web/` 已按认知角色拆分），统一总账见 **[`src/manifest.md`](./manifest.md)**：
+
+| Lane | 落点 | 认知角色 / 证据天花板 | 目录粒度 & 原文形态 |
 |---|---|---|---|
-| 论文 | `papers/` | 一篇一目录 `{arxiv_id}-{slug}/` | PDF + `paper.md` |
-| 网页/博客/非 arXiv 论文 | `web/` | 一源一目录 `{来源}/` | 原文 MD；论文另存 PDF |
-| 真实代码项目 | `open-source/` | 一个项目一目录 `{org}-{repo}/` | 不 vendor，pin commit + 链接 |
+| **1. 论文** | `papers/` | 同行评审/预印本实证；可撑 `已核（论文）` | `{arxiv_id}-{slug}/`：PDF + `paper.md` + `card.md` + `digest.md` |
+| **2. 开源项目** | `open-source/` | 真实代码实现与运行时机制；可撑 `已核（代码）` | `{org}-{repo}/`：pin commit（不 vendor）+ `card.md` + `digest.md` |
+| **3. 规范标准** | `standards/` | **只定词与合格性（N 层）**，绝不证效应量 | `{std}/`：原文摘录 + `<stem>.card.md`（见 [standards/README](./standards/README.md)） |
+| **4. 生产案例** | `production/` | 企业生产规模部署报告（§4.4.2 窄例外）；只证存在性与条件 | `{org}-{slug}/`：原文快照 + `<stem>.card.md`（见 [production/README](./production/README.md)） |
+| **5. 一线工程实证** | `engineering/` | 一线编码代理/harness 团体与高信誉 KOL 实测（§4.4.4 二维防噪门） | `{org}-{slug}/`：原文完整快照 + `<stem>.card.md`（见 [engineering/README](./engineering/README.md)） |
+| **6. 非 arXiv 顶会** | `conferences/` | 非 arXiv 同行评审会议论文（ACL/EMNLP 等） | `{conf}-{slug}/`：PDF + 正文 MD + `<stem>.card.md`（见 [conferences/README](./conferences/README.md)） |
 
-三类都解决三件事：**原文/代码在不在、它说了什么或怎么走、我们消化出了什么**。
+六条 lane 共同解决三件事：**原文/代码在不在、它说了什么或怎么走、我们消化出了什么**。
 
 ## 0. 读者与写法：src 是给 Agent 的干货层
 
 - **读者**：Agent（检索、引用、复用事实）；人不作为第一读者。
-- **写什么**：思想、工程实践、事实、数字与条件、`file:symbol`、失败模式；`digest.md` 自包含，不要求读原文。
+- **写什么**：思想、工程实践、事实、数字与条件、`file:symbol`、失败模式；`digest.md`（或材料卡四条 lane 的 `.card.md`）自包含，不要求读原文。
 - **不写什么**：面向人的导读、路线图、总结陈词；这些在 `deliverables/`。
-- **完成信号**：Agent 不读原文，就能从 digest 取用一条事实/锚点/条件。
+- **完成信号**：Agent 不读原文，就能从 digest/材料卡取用一条事实/锚点/条件。
 - **边界**：不追求“好读”，追求“可取用”；面向人的重述是 `deliverables/` 的事。
 
-> 非 arXiv 的会议论文/数据集（Zenodo、DLR 等）也落 `web/`，`source_type: paper`；材料卡即消化正文，不另建 digest（见 [web/README](./web/README.md)）。
+> `standards/`、`production/`、`engineering/`、`conferences/` 四条材料卡 lane 统一采用「原文快照 + `<stem>.card.md` 完整消化」结构，不另建 `digest.md`；每条 lane 均设独立 `README.md` 声明准入门槛与红牌规则，全仓 65 份材料统一索引见 [`src/manifest.md`](./manifest.md)。
 
 ```
 src/
-├── papers/
-│   ├── manifest.md          # 全仓唯一论文登记（现行 19 篇；历史批次见审计）
-│   └── {arxiv_id}-{slug}/
-│       ├── {arxiv_id}-{slug}.pdf     # 原文，只读
-│       ├── paper.md                  # 正文全文 MD（保留页码标记）
-│       ├── references.md             # 参考文献（默认不读）
-│       ├── appendix.md               # 附录/补充材料（默认不读）
-│       ├── card.md                   # 来源卡：元数据 + 论文说了什么（短）
-│       ├── digest.md                 # 消化正文：自包含，下游唯一入口
-│       └── figures/                  # 论文原图（有图才建）
-├── web/                              # 网页/博客原文 + 同名 .card.md
-├── open-source/
-│   └── {org}-{repo}/
-│       ├── card.md                   # 来源卡：repo/commit/license/本体在哪/调用点（短）
-│       ├── digest.md                 # 代码阅读正文：自包含，下游唯一入口
-│       └── code-map.md               # 可选：文件/符号/调用链索引
-└── README.md                         # 模板统一在 ../meta/templates/src/，src/ 不再自带模板
+├── manifest.md                       # 全仓 6 条 lane 唯一全局索引（65 份在库材料）
+├── papers/                           # 1. arXiv 论文（26 篇：17 admitted + 9 probation）
+│   ├── manifest.md                   # 论文细账
+│   └── {arxiv_id}-{slug}/            # PDF + paper.md + card.md + digest.md + figures/
+├── open-source/                      # 2. 开源项目（17 项：16 admitted + 1 probation）
+│   ├── README.md                     # 开源选择标准与细账
+│   └── {org}-{repo}/                 # card.md + digest.md + code-map.md
+├── standards/                        # 3. 规范标准（11 份 N 层标准，全部 admitted）
+├── production/                       # 4. 生产案例（6 份：3 admitted + 2 probation + 1 signal）
+├── engineering/                      # 5. 一线工程实证（3 份，全部 admitted，含红牌防噪表）
+├── conferences/                      # 6. 非 arXiv 顶会（2 份 ACL/EMNLP，probation）
+└── README.md                         # 本说明（模板统一在 ../meta/templates/src/）
 ```
 
 ## 0.1 两个角色 + 一份原文，一句话
@@ -102,7 +102,7 @@ src/
 
 ## 1. 论文的规则（`papers/`）
 
-网页的规则见 [web/README](./web/README.md)；开源项目的规则见 §1.1。三类共用的是 §0 的角色关系与 §4 的字段纪律。
+网页的规则见 [web/README](./manifest.md)；开源项目的规则见 §1.1。三类共用的是 §0 的角色关系与 §4 的字段纪律。
 
 1. **原文只读。** `*.pdf` / 网页原文不改写、不摘编；修改只发生在 `card.md` / `digest.md`。
 2. **一篇一目录。** 目录用 `{arxiv_id}-{slug}`；PDF 保留原名；来源卡固定 `card.md`，消化固定 `digest.md`。
@@ -111,7 +111,7 @@ src/
 5. **digest 自包含。** 不假设读者读过论文或 card：定义术语、解释方法、数字带条件、说明不能证明什么、给出工程用法。链接只放原文/代码，放在最后。
 6. **topics 引 digest，不引 card 作为内容。** `sources.md` 可同时给 card（provenance）与 digest（内容），但内容判断只从 digest 来。
 7. **图随论文。** 原图放 `figures/`；文件名 `fig-{n}-{slug}.png`；图注写「看什么」、页码、版权。
-8. **登记。** 论文在 [`papers/manifest.md`](./papers/manifest.md) 登记；`_download.log` 保留下载结果；网页规则见 [`web/README.md`](./web/README.md)；开源项目规则见 [`open-source/README.md`](./open-source/README.md)。
+8. **登记。** 论文在 [`papers/manifest.md`](./papers/manifest.md) 登记；`_download.log` 保留下载结果；网页规则见 [`web/README.md`](./manifest.md)；开源项目规则见 [`open-source/README.md`](./open-source/README.md)。
 
 ## 1.1 开源项目的规则（`open-source/`）
 
@@ -216,40 +216,43 @@ open-source/{org}-{repo}/
 
 | 材料 | 卡 / 消化 | 阅读 / 来源 | 已喂到 |
 |---|---|---|---|
-| 25 篇过门论文（15 admitted + 10 probation） | 各目录 `card.md` / `digest.md` | 精读/L2/L1 见各卡；新旧 probation 分批到 2027-05-11/14 | 01/02/03/04/05/06 派页与 E 表 |
-| ACL 2026 Findings HRKG-HD（2026-07） | [card](./web/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) | 精读 / ACL Findings 正文 PDF | 02/checker 与 02/evidence；probation |
-| EMNLP 2026 IndusSpec-KG（2026-10-24） | [card](./web/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) | 精读 / EMNLP 正文 PDF | 05/generation（05-L13）与 03；probation |
+| 26 篇过门论文（17 admitted + 9 probation） | 各目录 `card.md` / `digest.md` | 精读/L2/L1 见各卡；probation 已于 2026-11-28 复核 | 01/02/03/04/05/06 派页与 E 表 |
+| MartinFowler / Naresh Jain · Are Harnesses Worth the Cost?（2026-10-13） | [card](./engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md) | 精读 / 原文完整快照 | 06/feasibility、01/02 与 **`E-42`**（§4.4.4 实战 KOL） |
+| Anthropic Engineering / Lance Martin · Components of Agent Memory（2026-11-06） | [card](./engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md) | 精读 / 原文完整快照 | 04/memory、03/knowledge 与 **`E-43`**（§4.4.4 实战团体） |
+| Stripe Engineering · Stripe Integration Evals（2026-11-19，含开源 `stripe/forge`） | [card](./engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md) | 精读 / 原文完整快照 | 06/feasibility、01/02/03 与 **`E-42`**（§4.4.4 实战团体） |
+| ACL 2026 Findings HRKG-HD（2026-07） | [card](./conferences/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) | 精读 / ACL Findings 正文 PDF | 02/checker 与 02/evidence；probation |
+| EMNLP 2026 IndusSpec-KG（2026-10-24） | [card](./conferences/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) | 精读 / EMNLP 正文 PDF | 05/generation（05-L13）与 03；probation |
 | UniDataAgent（中国联通，2026-09-23） | [card](./papers/2609.27257-unidataagent/card.md) / [digest](./papers/2609.27257-unidataagent/digest.md) | 已消化 / 原文正文 | 10 中国；E-28/E-30/E-31 |
 | CoeusBI（百度，VLDB 2026，2026-06-13） | [card](./papers/2606.15384-coeusbi/card.md) / [digest](./papers/2606.15384-coeusbi/digest.md) | 已消化 / 原文正文 | 10 中国；E-28/E-30/E-31 |
-| 18 篇移出论文 | [tombstone](../meta/audits/2026-11-11-source-purge.md) | — | E-02/03/04/06/10/11/13/16/26 已撤回；主题页待重写 |
-| HN · Netflix ontology-driven observability（2026-10-19） | [card](./web/hn-netflix-ontology-observability/hn-netflix-ontology-observability.card.md) | 已消化 / thread 原文 | 10 06.1 与 90.2 的 signal；不升 E |
-| 中泰证券 QCon 2026（2026-09-02） | [card](./web/qcon-2026-zhongtai-ontology/qcon-2026-zhongtai-ontology.card.md) | 摘要级 / 议题页 | 10 中国；E-28/E-29/E-30 |
-| 中泰证券 CCSA TC601（2026-10-15） | [card](./web/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 已消化 / 报道正文 | 10 中国、OKF；E-28/E-29/E-31/E-32 |
-| Snowflake 内部 context layer（2026-08-17） | [card](./web/snowflake-context-layer-2026/snowflake-context-layer-2026.card.md) | 已消化 / 官方博客 | 10 美国；E-28/E-29/E-31 |
-| Sigma 2,883-model semantic layer（2026-10-27） | [card](./web/sigma-semantic-layer-2026/sigma-semantic-layer-2026.card.md) | 已消化 / dbt 博客 | 10 美国；E-28/E-29/E-31 |
-| Netflix 本体驱动可观测性（2026-10-16） | [card](./web/netflix-ontology-observability-2026/netflix-ontology-observability-2026.card.md) | 已消化 / 官方博客 | 10 美国；E-28/E-29 |
-| Google Open Knowledge Format v0.1/v0.2（2026-06/07） | [card](./web/google-okf/google-okf.card.md) | 精读 / 规范正文 + 官方博客 | 10 4b、E-32；Knowledge Catalog 只到 C |
-| GB/T 43697-2024 数据分类分级规则 | [card](./web/gbt-43697/gbt-43697.card.md) | 摘要级 / 原文摘要 | 01/policy F3/F4；三级 vs 1–4 是工程映射 |
-| GB/T 35273-2020 个人信息安全规范 | [card](./web/gbt-35273/gbt-35273.card.md) | 摘要级 / 原文摘要 | 01/policy；PII 类别，不是 level 表 |
-| W3C ODRL 2.2 | [card](./web/w3c-odrl-2.2/w3c-odrl-2.2.card.md) | 精读 / 原文正文 | 01/policy F2；冲突/义务/版本 |
-| OASIS XACML 3.0 | [card](./web/oasis-xacml-3.0/oasis-xacml-3.0.card.md) | 精读 / 原文正文 | 01/policy F2；合并算法/obligation |
-| W3C SHACL | [card](./web/w3c-shacl/w3c-shacl.card.md) | 摘要级 / 原文摘要 | 05/consumability、02/output-validation §2.5 |
-| ODCS v3.1.0 | [card](./web/odcs-v3.1/odcs-v3.1.card.md) | 精读 / 原文正文 | 05/consumability §3、02 附录 D §10.1 |
-| W3C OWL 2 Profiles | [card](./web/w3c-owl2-profiles/w3c-owl2-profiles.card.md) | 摘要级 / 原文摘要 | read-path §9 alias 规则；02 R8、03 claim 走查 |
-| W3C SHACL-AF | [card](./web/w3c-shacl-af/w3c-shacl-af.card.md) | 摘要级 / 原文正文 | read-path fail-open 的标准边界；02 R8、03 claim 走查 |
-| ISO/IEC 21838（顶层本体） | [card](./web/iso-iec-21838/iso-iec-21838.card.md) | 摘要级 / 原文摘要 | 05/representation；TLO 与领域本体边界 |
-| OMG Commons 1.3 | [card](./web/omg-commons/omg-commons.card.md) | 摘要级 / 原文摘要 | 05/representation；可复用模块与最小承诺 |
-| 开源项目 | 状态与进度见 [open-source/README](./open-source/README.md) | 17 个已消化（含 OpenFGA/TopQuadrant SHACL/Oxigraph/altk-evolve） | `topics/01-constraint`、`02-judgment`、`03-knowledge`、`04-state`、`05-produce`、`06-measure` |
+| 20 篇移出论文 + 1 开源移出 | [2026-11-11 审计](../meta/audits/2026-11-11-source-purge.md) · [2026-11-28 审计](../meta/audits/2026-11-28-source-quality-audit.md) | — | E-02/03/04/06/10/11/13/15/16/26 已撤回；主题页已同步 |
+| HN · Netflix ontology-driven observability（2026-10-19） | [card](./production/hn-netflix-ontology-observability/hn-netflix-ontology-observability.card.md) | 已消化 / thread 原文 | 10 06.1 与 90.2 的 signal；不升 E |
+| 中泰证券 QCon 2026（2026-09-02） | [card](./production/qcon-2026-zhongtai-ontology/qcon-2026-zhongtai-ontology.card.md) | 摘要级 / 议题页 | 10 中国；E-28/E-29/E-30 |
+| 中泰证券 CCSA TC601（2026-10-15） | [card](./production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 已消化 / 报道正文 | 10 中国、OKF；E-28/E-29/E-31/E-32 |
+| Snowflake 内部 context layer（2026-08-17） | [card](./production/snowflake-context-layer-2026/snowflake-context-layer-2026.card.md) | 已消化 / 官方博客 | 10 美国；E-28/E-29/E-31 |
+| Sigma 2,883-model semantic layer（2026-10-27） | [card](./production/sigma-semantic-layer-2026/sigma-semantic-layer-2026.card.md) | 已消化 / dbt 博客 | 10 美国；E-28/E-29/E-31 |
+| Netflix 本体驱动可观测性（2026-10-16） | [card](./production/netflix-ontology-observability-2026/netflix-ontology-observability-2026.card.md) | 已消化 / 官方博客 | 10 美国；E-28/E-29 |
+| Google Open Knowledge Format v0.1/v0.2（2026-06/07） | [card](./standards/google-okf/google-okf.card.md) | 精读 / 规范正文 + 官方博客 | 10 4b、E-32；Knowledge Catalog 只到 C |
+| GB/T 43697-2024 数据分类分级规则 | [card](./standards/gbt-43697/gbt-43697.card.md) | 摘要级 / 原文摘要 | 01/policy F3/F4；三级 vs 1–4 是工程映射 |
+| GB/T 35273-2020 个人信息安全规范 | [card](./standards/gbt-35273/gbt-35273.card.md) | 摘要级 / 原文摘要 | 01/policy；PII 类别，不是 level 表 |
+| W3C ODRL 2.2 | [card](./standards/w3c-odrl-2.2/w3c-odrl-2.2.card.md) | 精读 / 原文正文 | 01/policy F2；冲突/义务/版本 |
+| OASIS XACML 3.0 | [card](./standards/oasis-xacml-3.0/oasis-xacml-3.0.card.md) | 精读 / 原文正文 | 01/policy F2；合并算法/obligation |
+| W3C SHACL | [card](./standards/w3c-shacl/w3c-shacl.card.md) | 精读 / 原文正文 | 05/consumability、02/output-validation §2.5 |
+| ODCS v3.1.0 | [card](./standards/odcs-v3.1/odcs-v3.1.card.md) | 精读 / 原文正文 | 05/consumability §3、02 附录 D §10.1 |
+| W3C OWL 2 Profiles | [card](./standards/w3c-owl2-profiles/w3c-owl2-profiles.card.md) | 精读 / 原文正文 | read-path §9 alias 规则；02 R8、03 claim 走查 |
+| W3C SHACL-AF | [card](./standards/w3c-shacl-af/w3c-shacl-af.card.md) | 精读 / 原文正文 | read-path fail-open 的标准边界；02 R8、03 claim 走查 |
+| ISO/IEC 21838（顶层本体） | [card](./standards/iso-iec-21838/iso-iec-21838.card.md) | 摘要级 / 原文摘要 | 05/representation；TLO 与领域本体边界 |
+| OMG Commons 1.3 | [card](./standards/omg-commons/omg-commons.card.md) | 摘要级 / 原文摘要 | 05/representation；可复用模块与最小承诺 |
+| 开源项目 | 状态与进度见 [open-source/README](./open-source/README.md) | 17 个已消化（本轮移除 `open-ontologies`，补入 `fluree/db` 闭合读路径双实现） | `topics/01-constraint`、`02-judgment`、`03-knowledge`、`04-state`、`05-produce`、`06-measure` |
 
-> 论文按篇记；开源按项目记在 `open-source/README`；标准按卡记。**一处明细，一处总账（总计数见 [state.md](../meta/status/state.md)）。**
-> 2026-11-11 起首轮清源留 10 篇，2026-11-12 增至 12 篇，2026-11-14 两波补强共增至 **25 篇**（另 EMNLP/ACL 2026 非 arXiv 论文 2 篇入 `web/`），被删的 18 篇只在 [审计](../meta/audits/2026-11-11-source-purge.md) 留 tombstone。
+> 论文按篇记；开源按项目记在 `open-source/README`；其余四条材料卡 lane 统一索引见 [src/manifest.md](./manifest.md)。**一处明细，一处总账（总计数见 [state.md](../meta/status/state.md)）。**
+> 2026-11-28 审计清退 2 篇违规论文 + 1 开源项目，定向补入 3 篇高信噪比论文 + 3 张一线工程实证卡 + `fluree/db`，并按 [ADR 0018](../adr/0018-src-epistemic-lanes.md) 拆分为 6 条 lane，全仓现行 **26 篇论文 + 17 开源 + 22 材料卡（65 份）**。
 
 ## 7. 已知缺口
 
-- **持续维护被删源的长尾引用。** 18 篇论文 + 3 个旧网页已移出，主题页与交付物主干已按 2026-11-11 清除审计降级或标记撤回，新增/修改引用前仍须核对 `tombstone` 与 [黑名单](../meta/rules/excluded-sources.md)。
-- 在库过门论文中仍有 10 篇 arXiv + 2 篇 EMNLP/ACL 处于 `probation`（GGC/Agents/N&D/CASEL + NL2SHACL-Bench/Trust-Judges/Same-Context/GraphRail/Guarded Commits/Controlled Variation Space + IndusSpec-KG/HRKG-HD）；试用期满未获第二独立信号则移出。
-- 9 条 E 曾撤回（E-02/03/04/06/10/11/13/16/26），E-19 降为 `推测`；`E-33..E-41` 已先后于 2026-11-14 两波补强建锚。
+- **持续维护被删源的长尾引用。** 20 篇论文 + 1 开源 + 3 个旧网页已移出，新增/修改引用前必查 [黑名单](../meta/rules/excluded-sources.md)。
+- 在库过门论文中仍有 **9 篇 arXiv + 2 篇 EMNLP/ACL + 2 张生产卡 + 1 开源** 处于 `probation`（`2026-11-28` 已全量复核）；试用期满未获第二独立信号则移出。
+- 10 条 E 已撤回（E-02/03/04/06/10/11/13/15/16/26），E-19 降为 `推测`；`E-33..E-43` 已建锚。
 - 部署层 TCO / 人月核算与生产级独立失败复盘仍缺公开账本。
 - `quality` 是粗分，不是同行评审结论；引用时仍看证据等级。
-- 开源侧：17 个已消化（新增 `openfga/openfga`、`TopQuadrant/shacl`、`oxigraph/oxigraph`、`AgentToolkit/altk-evolve`；本地均 `已读代码`，单测运行时延 `未测`）。
-- 硬对象 94 里 20 个已随删论文标「已撤回」（2026-11-12 对账，含 O-T05/T06/T07/P02/P03 五个停线/协议）；换锚待过门新源，见 [objects 变更记录](../topics/objects.md)。
+- 开源侧：17 个已消化（新增 `fluree/db` 闭合 `read-path` 权限过滤第二实现；本地均 `已读代码`，单测运行时延 `未测`）。
+- 硬对象注册明细与撤回记录见 [objects 变更记录](../topics/objects.md)。

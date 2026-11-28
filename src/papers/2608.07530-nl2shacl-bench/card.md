@@ -5,7 +5,7 @@ reading: 精读
 provenance: 原文正文
 updated: 2026-11-14
 admission: admitted (probation)
-gate_checked: 2026-11-14
+gate_checked: 2026-11-28
 published: 2026-07-24
 liveness: ISWC 2026 accepted (v2 2026-08-22; Zenodo DOI 10.5281/zenodo.20082565 + GitHub)
 impact_evidence: "I1: ISWC 2026 Resources Track (doi:10.1007/978-3-032-42026-8_23); 单机构 TUM 3 人，<6 个月暂记 probation（已有公开框架 DE-TUM/NL2SHACL-Framework & 数据集）"

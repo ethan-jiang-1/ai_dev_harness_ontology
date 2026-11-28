@@ -6,7 +6,7 @@ provenance: 一手代码
 updated: 2026-11-14
 admission: admitted
 gate_checked: 2026-11-14
-impact_evidence: "I2/I3: Rust 生态主流 SPARQL 1.1/1.2 图数据库与 pyoxigraph/npm 多语言上游底座（open-ontologies 等直接依赖）; I5: 340+ Rust 源文件、完整 fuzz 与 HTTP/read_only 集成测试"
+impact_evidence: "I2/I3: Rust 生态主流 SPARQL 1.1/1.2 图数据库与 pyoxigraph/npm 多语言上游底座（2,043★，crates.io/PyPI/npm 广泛依赖）; I5: 340+ Rust 源文件、完整 fuzz 与 HTTP/read_only 集成测试"
 liveness: "last_push 2026-11-11 (HEAD 78734be853a4)"
 provenance_type: community
 repo: oxigraph/oxigraph
@@ -33,11 +33,11 @@ updates:
 
 # oxigraph/oxigraph · 来源卡
 
-> **这是来源卡，不是消化正文。** 只记能定位到文件/链接的事实；与 `Qlever` / `open-ontologies` 的存储与事务界线对照见 [`digest.md`](./digest.md)，文件索引见 [`code-map.md`](./code-map.md)。
+> **这是来源卡，不是消化正文。** 只记能定位到文件/链接的事实；与 `Qlever` / `fluree/db` 的存储与事务界线对照见 [`digest.md`](./digest.md)，文件索引见 [`code-map.md`](./code-map.md)。
 
 ## 一句话
 
-Rust 编写的 W3C SPARQL 1.1/1.2 与 RDF 1.1/1.2 图存储引擎（被 `fabio-rovai/open-ontologies` 作为底层存储使用，并发布 Rust/Python/JS/CLI 分发），提供无锁一致性快照与 ACID 写事务及服务级 `read_only` 写隔离，但不内建 OWL 推理或 SHACL 约束校验。
+Rust 编写的 W3C SPARQL 1.1/1.2 与 RDF 1.1/1.2 图存储引擎（发布 Rust/Python/JS/CLI 多语言分发），提供无锁一致性快照与 ACID 写事务及服务级 `read_only` 写隔离，但不内建 OWL 推理或 SHACL 约束校验。
 
 ## 本体在哪
 

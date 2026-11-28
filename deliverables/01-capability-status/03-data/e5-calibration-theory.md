@@ -40,7 +40,7 @@ target: X5 false-veto / false-block
 
 ## 4. 边界
 
-- 它是理论 + 诊断，不是 POLAR/CASEL 的替代；没有 ontology，没有本体的可逆性判据。
+- 它是理论 + 诊断，不是历史已撤回的 POLAR/CASEL（分别于 2026-11-11 与 2026-11-28 清退）的替代；没有 ontology，没有本体的可逆性判据。
 - AgentDojo 是 prompt-injection 安全评测，不是工具授权/commit gate；外推要谨慎。
 - Conformal 证书是 marginal、label-conditional、per deployment proposal；不是 within-episode independence，也不是语义正确性。
 - block-all 的「零 miss」是 vacuous certificate；不能当「安全」。
