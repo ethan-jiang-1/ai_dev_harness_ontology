@@ -53,7 +53,7 @@ rq: [RQ3]
 | Controlled Variation Space（2610.06255） | 原受控非确定性概念框架 | **已移出（[tombstone](../../meta/records/audits/2026-11-28-source-quality-audit.md#src-2610-06255)：0 实验纯概念文）** | 缺实跑多运行基准实验，待后续实证论文补全 |
 | **AgentToolkit/altk-evolve（2c28547）** | 演进记忆状态防篡改对账、`PreparedWrites` SHA-256 收据与全局钩子风险 | **已入库（probation，已读代码，E-41）** | 补第二独立采用；关联 IBM 单企论文 `2609.08832`（G2 单企业信号，不单建论文目录） |
 | **oxigraph/oxigraph（78734be）** | 无锁 `Store::snapshot()` 读隔离与 ACID 图更新事务 | **已入库（admitted，已读代码，E-41）** | 与上游包络/账本适配器测端到端组合开销 |
-| **Anthropic Engineering: Components of Agent Memory（2026-11-06）** | 长视野记忆硬上限（200 行/25KB）、Dreaming 核对原始轨迹验毒、Wiki+Search 协同与多写者分片 | **已入档（admitted，04-L13 / E-43）** | 追踪更大题量独立复现与跨组织多写者冲突基准 |
+| **Anthropic Engineering: Components of Agent Memory（2026-11-06）** | 长视野记忆硬上限（200 行/25KB）、Dreaming 核对原始轨迹验毒、Wiki+Search 协同与多写者分片 | **已入档（admitted (probation)，04-L13 / E-43）** | 追踪更大题量独立复现与跨组织多写者冲突基准 |
 
 ## 入档判据
 

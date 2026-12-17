@@ -93,3 +93,8 @@ basis: E-01/E-12/E-20/E-33–E-41; THESIS P1a–P1c（撤回清单见 01/03 口�
 - **进程外延迟提交与长历史压缩隔离（E-36 / E-39 / E-41）**：进程外操作系统/HTTP 代理边界延迟提交（KAIROS）把 AgentDojo（GPT-4.1）攻击成功率从 **47.0% 压至 2.7%**（83% 良性操作走 1–10ms 确定性快路径；关挂起改即时硬拒反将良性效用从 85.1% 腰斩至 42.7%），但**在 AgentDyn（GPT-4o）上并发挂起达到 2 条及以上时任务实用率从 90% 骤降至 62%**，且不覆盖混淆编码外传（同条账本回放 `Guarded Commits` 与收据库 `altk-evolve` 均处 `probation`）。长历史开启摘要压缩时把不可变领域契约锁在重写区外（Same Context，`probation`），可将超百步死循环从 **9 个百分点压至 6 个百分点**、调用膨胀从 **4.1 倍压至 3.0 倍**、掉接地分从 **-6 个百分点压至小于 1 个百分点**。
 - **源码级静默放行陷阱汇总**：`topoteretes/cognee` 严格模式仅滤实体词表、不验边公理且不拦原文进向量库；`trustgraph` 仅删主语侧三元组、宾语侧不删且异常默认放行；`openfga` 新版检查遇错静默退回旧版；`altk-evolve` 授权标记仅靠同进程约定可绕过，新建第二个客户端还会重置全局合规插件。
 - **上游总表指针**：本页全部数字抽取自 [结论总表](../10_topics/conclusions.md)（主力条目 `E-01`、`E-12`、`E-20`、`E-33`–`E-41`，可选阅读）。
+
+
+## 7. 要发起外部验证 / 试点时
+
+外部读者先读 [EXECUTIVE-BRIEF](./EXECUTIVE-BRIEF.md)；用 [OWNER-VALIDATION-PACK](./OWNER-VALIDATION-PACK.md) 做 10 题冷读与签字；要批准试点时读 [PILOT-CHARTER](./PILOT-CHARTER.md)（R1 + R10 优先，动作/提交闸只 shadow）。三者都是 owner 工具，当前没有真人验证或真实试点结果；owner、许可与外发范围尚为 TBD。

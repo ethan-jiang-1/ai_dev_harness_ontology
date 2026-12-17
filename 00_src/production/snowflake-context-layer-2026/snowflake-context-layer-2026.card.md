@@ -6,6 +6,7 @@ provenance: 原文正文
 updated: 2026-11-12
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-11
 liveness: 2026-08-17 Snowflake 官方博客在线
 impact_evidence: "I2: Snowflake + AtScale/dbt 语义层生态的独立讨论；I3: Snowflake 内部 5,600 员工 / 320,000 查询（作者自述）；I4: 未找到独立社区讨论"
 provenance_type: company

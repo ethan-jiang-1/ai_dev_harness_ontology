@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" role="img" aria-labelledby="title desc">
-  <title id="title">失败不在图引擎：七种坑落在语义运维的五道关</title>
+  <title id="title">公开复盘主诉是语义/权限：七种坑落在五道关</title>
   <desc id="desc">五道关从左到右：来源映射、定义、权限、计算与物化、维护与退役。七种公开复盘里的失败形态分别挂在对应的关下：影子实体；口径漂移、证据不足仍交付 SQL；权限按人特批、聚合泄露；朴素语义视图延迟；预聚合维护爆炸。底部结论：没有 A 类复盘把图查询性能列为主诉，验收应查语义定义、版本、权限与证据链。</desc>
 
   <defs>
@@ -17,8 +17,8 @@
 
   <rect width="1180" height="560" fill="url(#bg)"/>
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <text x="40" y="42" font-size="23" font-weight="700" fill="#0f172a">失败不在图引擎：七种坑落在语义运维的五道关</text>
-    <text x="40" y="68" font-size="13" fill="#475569">已核：中泰（QCon / CCSA）+ Snowflake。这些是失败形态，不是失败率——分母未知。</text>
+    <text x="40" y="42" font-size="23" font-weight="700" fill="#0f172a">公开复盘主诉是语义/权限：七种坑落在五道关</text>
+    <text x="40" y="68" font-size="13" fill="#475569">已核：中泰（QCon / CCSA）+ Snowflake。这些是失败形态，不是失败率——分母未知；图引擎性能未直接测量。</text>
   </g>
 
   <!-- stage chips -->

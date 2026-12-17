@@ -4,12 +4,13 @@ source_type: engineering
 reading: 精读
 provenance: 原文正文
 updated: 2026-11-28
-admission: admitted
+admission: admitted (probation)
 gate: practitioner-evidence
 gate_checked: 2026-11-28
+first_admitted: 2026-11-28
 published: 2026-10-13
 liveness: MartinFowler.com (2026-10-13) + HN & Reddit active discussions (2026-10/11)
-impact_evidence: "I2: Martin Fowler editorial platform (Thoughtworks) + Naresh Jain (Specmatic/Xnsio); I4: independent Hacker News & Reddit technical engineering discussions; CHARTER §4.4(4) practitioner-evidence with controlled 10-run × 2-model × 178-check quantitative experiment"
+impact_evidence: "I4: HN/Reddit 讨论（原卡未附线程/计数，G3 只计 1 个独立信号）；I2 中的发布平台不视为作者/采用/治理参与，原文未提供独立 I1–I3；G3 重裁 2026-12-17 → admitted (probation)，2027-05-28 前补第二独立信号"
 provenance_type: community
 source: https://martinfowler.com/articles/are-harnesses-worth-the-cost.html
 author: Naresh Jain (edited/published on MartinFowler.com)

@@ -50,7 +50,7 @@
       <text x="282" y="196">权限特批 / 聚合泄露</text>
       <text x="282" y="220">权限前置阻断读值分类</text>
       <text x="282" y="244">宽表视图延迟 / 维护爆</text>
-      <text x="282" y="268">图引擎性能主诉：0 条</text>
+      <text x="282" y="268">图引擎性能主诉：0 条（未直接测量）</text>
     </g>
     <rect x="282" y="326" width="168" height="26" rx="13" fill="#f1f5f9" stroke="#e2e8f0"/>
     <text x="366" y="343" font-size="9.5" fill="#475569" text-anchor="middle">已核：中泰/Snowflake/Glyph</text>

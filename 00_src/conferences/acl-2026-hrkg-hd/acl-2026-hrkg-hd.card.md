@@ -6,6 +6,7 @@ provenance: 原文正文
 updated: 2026-11-14
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-14
 published: 2026-07-01
 liveness: "Findings of the Association for Computational Linguistics: ACL 2026 (July 2026), pp. 33477–33494"
 impact_evidence: "I1: 同行评审 Findings of ACL 2026 录用正文; 单机构 (国防科技大学 NUDT) 且文中代码/基准仅声明录用后开源、尚未核实独立仓库与第三方引用，暂记 probation"

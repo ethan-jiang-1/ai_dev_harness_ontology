@@ -6,6 +6,7 @@ provenance: 原文正文
 updated: 2026-11-14
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-14
 published: 2026-10-14
 liveness: arXiv v2 2026-10-22
 impact_evidence: "I2: USC + Oracle AI + UPenn（<6 个月暂记 probation；7 模型 × 8 CET 全组合 × 5 基准 1,514 长视野任务实证）"

@@ -6,6 +6,7 @@ provenance: 一手代码
 updated: 2026-11-14
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-14
 impact_evidence: "I5: IBM AgentToolkit 开源项目 altk-evolve-core (PyPI v1.8.0, 138★, 19 forks, 9 贡献者, Apache-2.0, 418 Python 文件+unit/integration tests); I2/I3 待补充独立外部生产采用或顶会引用 (<6 月 probation)"
 liveness: "last_push 2026-10-28 / API 活跃 2026-11-13 (HEAD 2c285478aec8)"
 provenance_type: community

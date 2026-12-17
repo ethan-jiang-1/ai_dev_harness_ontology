@@ -130,3 +130,14 @@ PDF/card/digest          结论可被引用              只抽取不新增
 - 交稿 → [gates](meta/rules/gates.md)，先跑 `python3 meta/tools/check_repo.py`。
 
 纪律见 [AGENTS](./AGENTS.md)（写之后 / 护栏）；本页只指路，不复制流程。
+
+## 版本、维护与许可
+
+| 字段 | 值 |
+|---|---|
+| 版本 | 2026-12-17（draft） |
+| 维护者 / owner | **TBD — owner 指定** |
+| 引用 | 建议格式：`<repo URL TBD>`，访问日期；对外引用前确认最新 version |
+| 许可 / 分发 | **TBD — owner 决定；未定前不对外分发** |
+
+> 对外交付与外部验证的状态见 [EXECUTIVE-BRIEF](./20_deliverables/EXECUTIVE-BRIEF.md)；真人冷读与真实 pilot 尚未发生。

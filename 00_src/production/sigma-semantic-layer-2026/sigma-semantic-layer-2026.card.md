@@ -6,6 +6,7 @@ provenance: 原文正文
 updated: 2026-11-12
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-11
 liveness: 2026-10-27 dbt Labs 博客在线
 impact_evidence: "I2: Sigma + dbt Labs 两个独立机构；I3: Sigma 生产 2,883 个 dbt 模型 / 6 个 region；I4: dbt Summit 2026 议题"
 provenance_type: company

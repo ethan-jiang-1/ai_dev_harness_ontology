@@ -8,6 +8,14 @@ updated: 2026-12-17
 > 本页是 [state](./state.md) 的历史日志：逐次改动与**当时的**计数。
 > **这里的数字是快照，不是现行计数**；现行状态看 [current](./current.md) 与 [state](./state.md)。
 
+## 2026-12-17 Harness 质量整改 Phase 1–2（D-03；D-04–D-07）
+
+- **质量测量**：新增 [quality_score.py](../../meta/tools/quality_score.py) 与使用说明；按 12 维权重重算 2026-11-28 自评（旧报告 86.6/85.6/83.4/90.2 而非 86.4/87.8/84.8/91.0），旧报告 append 更正；首次五视角基线报告入库。
+- **条件与定位**：01/02/03/10 摘要与细节页传播单工厂 9 任务 / 5 读数+4 事故 / 4-of-9 ceiling / revised rubric / κ；68→31 限定停查回合；2,304×5 与 3,864 单位；移除 73% 可加性派生（02 主路径图）；03 scope 与 memory 覆盖 `●→◐`；Search-R1 恢复每基准 500 标注；10 A（弱）/五平台/失败措辞/成本锚点（BCH 三警队、SEC obligation、IRS、Kaiasm 值域）与官方链接；D-04 首准入时钟与 D-05 03 边界。
+- **来源独立性**：依 D-07 将 MartinFowler / Anthropic / Stripe 三张 engineering 卡由 `admitted` 降为 `admitted (probation)`；18 张 probation 卡补 `first_admitted`；manifest/state/current/E-42/E-43/L 行与交付物证据台账同步；建 [跨线轮](../../10_topics/_rounds/2026-12-17-quality-review/README.md) 并跑通。
+- **QA 与流程**：修 Check 4d（RE 重命名后薄页扫描）、密度阈值 2.5→2.0、撤回 ID 改为逐句/分段 caveat 守卫、新增 `first_admitted` 校验；新增 [seeded-fault 测试](../../meta/tools/test_check_repo.py) 5 项全过；`quality_score.py` 与 loading 路由/前置已更新；active plan 唯一。
+- **状态**：md 681；check_repo 0 errors / 0 warnings（本轮收口时再复跑）；外部真人冷读、真实生产 pilot、许可/署名仍为 owner 待办；不把 agent 复评写成真人验证。
+
 ## 2026-12-17 fresh-agent 审计修复与治理框架迁移（D-01；ADR 0020）
 
 - **审计修复**：清理 `E-15`/CASEL 的现行页引用，校正 state withdrawn-L（37）、`objects.md` 头部（133/101 及类型/硬度）、README 移出源计数；HN signal 卡改为 `admission: signal` 并登记 [CHARTER §5 EX-02](../../CHARTER.md#5-唯一例外)；修复唯一审计权威/旧 `web/` lane/schema 位置等指针；CHARTER §9 与 ADR 0012 统一裁决链。

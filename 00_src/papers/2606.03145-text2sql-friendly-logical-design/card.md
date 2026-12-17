@@ -6,6 +6,7 @@ provenance: 原文正文
 updated: 2026-11-28
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-28
 published: 2026-06-02
 liveness: arXiv 2606.03145v1 (2026-06-02)
 impact_evidence: "I2: Simon Fraser University + Tsinghua University (Jiannan Wang DB group) multi-institution; multi-benchmark controlled ablation on BIRD-Union (1,534 pairs/75 tables) + Spider-Union (1,004 pairs/78 tables) × 4 pipelines × 3 backbones (<6 个月暂记 probation，待补顶会录用/公开代码/独立引用第二信号)"

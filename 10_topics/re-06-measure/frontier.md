@@ -46,8 +46,8 @@ rq: [RQ4]
 | 部署指标线 | 上手/集成/审计 | 待扫描 | 用检索式 1/2 |
 | Agents Are Systems（2610.01618） | 54% 结果方差来自重复同一配置；信息 > 时间/模型；验证工具 > 提示；18k 轨迹 | 已入档（probation） | 正文补方差分解与 config 定义 |
 | AgentDebugX（EMNLP 2026 demo） | 失败观测/归因/修复闭环 | **已入档（admitted，含 MIT 开源代码 + EMNLP 2026 正文）** | 归档 `06-L25` / `E-33`；后续补测 Error Hub 跨项目长期复用净收益 |
-| **MartinFowler: Are Harnesses Worth the Cost?（2026-10-13）** | 编码代理按模型层级的行为护栏成本–通过率受控实测（Sol 10.5× token 零增量 vs Luna 3/10→10/10） | **已入档（admitted，06-L27 / E-42）** | 补测棕地遗留项目先期契约编写工时与多任务泛化 |
-| **Stripe Engineering: Stripe Integration Evals（2026-11-19）** | 69 场景 × 14 模型×harness × 3,864 次运行，揭示均值 `78.1%` vs 严苛通过率 `29.4%` 悬崖及插件跨模型分歧（开源 `github.com/stripe/forge`） | **已入档（admitted，06-L28 / E-42）** | 跟踪沙箱真执行版 evals 与其他一线工程平台多代理基准 |
+| **MartinFowler: Are Harnesses Worth the Cost?（2026-10-13）** | 编码代理按模型层级的行为护栏成本–通过率受控实测（Sol 10.5× token 零增量 vs Luna 3/10→10/10） | **已入档（admitted (probation)，06-L27 / E-42）** | 补测棕地遗留项目先期契约编写工时与多任务泛化 |
+| **Stripe Engineering: Stripe Integration Evals（2026-11-19）** | 69 场景 × 14 模型×harness × 3,864 次运行，揭示均值 `78.1%` vs 严苛通过率 `29.4%` 悬崖及插件跨模型分歧（开源 `github.com/stripe/forge`） | **已入档（admitted (probation)，06-L28 / E-42）** | 跟踪沙箱真执行版 evals 与其他一线工程平台多代理基准 |
 | **SWE-Explore（2606.07297）** | 剥离探索与补丁修复的 848 题多语言代码定位基准（`CtxEff r=+0.950`） | **已入档（admitted，06-L26 / E-42）** | 与上下文投影/编译指标联动 |
 | CASEL（2610.36570） | 原纯合成模拟护栏分配 | **已移出（[tombstone](../../meta/records/audits/2026-11-28-source-quality-audit.md#src-2610-36570)）** | 原 E-15 撤回；实证成本–可靠性权衡改锚定 E-42 |
 | Intention-behavior consistency failure attribution | 多 agent 失败归因 | 待扫描 | 读摘要 |

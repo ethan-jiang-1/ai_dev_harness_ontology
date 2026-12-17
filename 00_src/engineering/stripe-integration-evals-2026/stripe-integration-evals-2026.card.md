@@ -8,9 +8,10 @@ updated: 2026-11-28
 source: https://stripe.dev/blog/stripe-integration-evals-methodology
 author: Kiran Prasad, Yiing Chau Mak, Manish Kurse (Stripe Engineering)
 published: 2026-11-19
-admission: admitted
+admission: admitted (probation)
 gate_checked: 2026-11-28
-impact_evidence: "I2/I3/I5 (CHARTER §4.4.4 practitioner-evidence): Stripe 支付工程团队公开实测（69 真实集成场景 × 14 模型×harness 组合 × 2 runs × 2 臂 = 3,864 次运行），配套开源评测框架 github.com/stripe/forge（2026-11-19），披露均值与严格全过率断层（78.1%→29.4%）、过时参数下降（7%→1.3%）与跨模型工具调用分化（+53% vs -26%）"
+first_admitted: 2026-11-28
+impact_evidence: "I5: stripe/forge 公开基准（机构自有；外部采用未证）；原 I2/I3 同机构/自产自用；I4 未文档化；G3 重裁 2026-12-17 → admitted (probation)，2027-05-28 前补第二独立信号"
 liveness: "published 2026-11-19 + public GitHub stripe/forge"
 provenance_type: practitioner-team
 updates:

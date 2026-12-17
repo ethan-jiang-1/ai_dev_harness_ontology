@@ -6,6 +6,7 @@ provenance: 原文正文
 updated: 2026-11-14
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-14
 published: 2026-10-24
 liveness: EMNLP 2026 Main (Oct 24–29 2026) + HuggingFace IndusSpec-QA + GitHub Ontology-KG/ontology_based_kg_paper
 impact_evidence: "I1: EMNLP 2026 Main Conference (pp. 33282–33311); 单机构 Hanyang Univ，<6 个月暂记 probation"

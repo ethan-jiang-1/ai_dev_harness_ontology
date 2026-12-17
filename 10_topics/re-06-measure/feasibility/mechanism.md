@@ -7,7 +7,7 @@ updated: 2026-11-29
 
 > 只写「怎么算、怎么选」。判断回 [findings](./findings.md)，边界/下一步回 [frontier](./frontier.md)。
 >
-> **2026-11-28 源头质量对账**：成本表中 **N&D / 2606.03145 / CAI / FIRME / EvoMemState / CASTON / MartinFowler Harness ROI（`E-42`）仍 admitted**；**原纯合成模拟 CASEL / E-15（2026-11-28，[tombstone](../../../meta/records/audits/2026-11-28-source-quality-audit.md#src-2610-36570)）与 POLAR / OntoAct / Ontology Catch / OA-RAG / OntoDoc / Grid（2026-11-11）均已撤回**——其成本/效应数字仅作历史示例，不作活证据。五成本维度与算法框架是设计（`推测`）。
+> **2026-11-28 源头质量对账**：成本表中 **N&D / 2606.03145 / CAI / FIRME / EvoMemState / CASTON / MartinFowler Harness ROI（`E-42`）2026-12-17 G3 重裁为 admitted (probation)**；**原纯合成模拟 CASEL / E-15（2026-11-28，[tombstone](../../../meta/records/audits/2026-11-28-source-quality-audit.md#src-2610-36570)）与 POLAR / OntoAct / Ontology Catch / OA-RAG / OntoDoc / Grid（2026-11-11）均已撤回**——其成本/效应数字仅作历史示例，不作活证据。五成本维度与算法框架是设计（`推测`）。
 
 ## 五个成本维度
 

@@ -141,11 +141,19 @@ updated: 2026-12-17
 
 原第三章曾短暂保留为长版附录，现已随 03 位置卡全面升级迁入 [历史归档](../meta/archive/2026-11/03-constraint-spectrum-legacy.md)。原大纲与规划已删除，git 历史保留；不再有第四个 `handbook/` 目录。
 
+## 外部验证包（owner 使用，不是第五份手册）
+
+- [EXECUTIVE-BRIEF.md](./EXECUTIVE-BRIEF.md)：两页决策简报；owner / 许可 / 外部验证状态均为 TBD。
+- [OWNER-VALIDATION-PACK.md](./OWNER-VALIDATION-PACK.md)：外部冷读 10 题、反馈表、outcome 指标与外部验证待办。
+- [PILOT-CHARTER.md](./PILOT-CHARTER.md)：窄试点章程（R1 + R10 优先，R5/R6/R9 只 shadow），含 1–2 人周估算、宿主集成 checklist 与停线。
+
+> 这三个文件是 owner 发起的验证/试点工具，不进入四份手册的编号结构；不代表已有人类验证或真实试点。
+
 ## 质量评估（维护者用）
 
 评估 01–03 与 10 时**只用一套口径**：[交付物质量评分卡](../meta/deliverables/quality.md)（十二维 + 五条硬门槛 + 测量协议 + 使用纪律；维度定义不在本页复述）。评分不自动改 `status`；报告落 `meta/records/workpapers/YYYY-MM-DD-quality-review.md`，同维度比上次 ±1 才写 delta。
 
-**现行分（唯一口径）**：2026-11-28 Phase 0–3 提质后代理复评（[rubric v1.3 复评](../meta/records/workpapers/2026-11-28-quality-review.md)，G1–G5 全过、12 项 D2 全核）：`01=86.4` / `02=87.8` / `03=84.8`（较 2026-11-11 历史独立基准 `77/77/73` 分别 `+9.4/+10.8/+11.8`）；`10=91.0` 单独一表（较 2026-11-12 自评 `88.8` 升 `+2.2`），不与前三份同表排序。仍待外部独立真人冷读后再议 `deliverable_status: stable`。
+**现行分（唯一口径）**：2026-12-17 Phase 1 独立代理复评（HEAD `d19f8e7`，[workpaper](../meta/records/workpapers/2026-12-17-harness-quality-review.md)；agent proxy，不是人类验证）：`01=83.6` / `02=82.8` / `03=85.8` / `10=88.6`，G1–G5 全过；03/10 达标，01/02 未达目标。更早的 2026-11-28 自评报告列出的 86.4/87.8/84.8/91.0 按其自身格值复算应为 86.6/85.6/83.4/90.2，已在[旧报告](../meta/records/workpapers/2026-11-28-quality-review.md)追加更正；以 [quality_score.py](../meta/tools/quality_score.py) 复算为准。外部真人冷读未做，`deliverable_status` 仍是 `draft`；Phase 2 修复后的分数待再复评。
 
 ## 待做
 

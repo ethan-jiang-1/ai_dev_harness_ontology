@@ -4,12 +4,13 @@ source_type: engineering
 reading: 精读
 provenance: 原文正文
 updated: 2026-11-28
-admission: admitted
+admission: admitted (probation)
 gate: practitioner-evidence
 gate_checked: 2026-11-28
+first_admitted: 2026-11-28
 published: 2026-11-06
 liveness: Anthropic Engineering (2026-11-06) + active Hacker News & Reddit discussions (2026-11)
-impact_evidence: "I2: Anthropic Engineering (Claude Code / Managed Agents team) + Lance Martin (KOL); I3: production Claude Code auto-memory architecture (200-line/25KB hard cap) + Stainless ~350k-file internal corpus; I4: widespread independent HN & Reddit technical discussions; CHARTER §4.4(4) practitioner-evidence"
+impact_evidence: "I4: HN/Reddit 技术讨论（1 个独立信号）；原 I2 作者与机构同源，I3 为自产自用，不计独立；G3 重裁 2026-12-17 → admitted (probation)，2027-05-28 前补第二独立信号"
 provenance_type: company
 source: https://www.anthropic.com/research/components-of-agent-memory
 author: Lance Martin (Anthropic Engineering)

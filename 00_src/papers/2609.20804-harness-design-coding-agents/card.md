@@ -6,6 +6,7 @@ provenance: 原文正文
 updated: 2026-11-29
 admission: admitted (probation)
 gate_checked: 2026-11-29
+first_admitted: 2026-11-29
 published: 2026-09-17
 liveness: arXiv v1 (2026-09-17) + HN technical discussion & Hugging Face Papers (2026-09/10)
 impact_evidence: "I2: 4 independent institutions (UMass Amherst, Emory University, UNC Charlotte, Zoom Video Communications; Hamed Zamani & Fei Liu groups) with 176-setting 2-benchmark controlled ablation; I4: Hacker News technical thread & HF Papers (pending 2nd independent I1/I3/I5 signal within 6-month probation window until 2027-05-29)"

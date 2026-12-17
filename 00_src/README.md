@@ -40,7 +40,7 @@ updated: 2026-12-17
 │   └── {org}-{repo}/                 # card.md + digest.md + code-map.md
 ├── standards/                        # 3. 规范标准（11 份 N 层标准，全部 admitted）
 ├── production/                       # 4. 生产案例（6 份：3 admitted + 2 probation + 1 signal）
-├── engineering/                      # 5. 一线工程实证（3 份，全部 admitted，含红牌防噪表）
+├── engineering/                      # 5. 一线工程实证（3 份，全部 admitted (probation)，2026-12-17 G3 重裁）
 ├── conferences/                      # 6. 非 arXiv 顶会（2 份 ACL/EMNLP，probation）
 └── README.md                         # 本说明（模板统一在 ../meta/templates/src/）
 ```

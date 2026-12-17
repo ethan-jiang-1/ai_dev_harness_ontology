@@ -6,6 +6,7 @@ provenance: 原文正文
 updated: 2026-11-14
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-14
 published: 2026-09-10
 liveness: arXiv 2026-09-10
 impact_evidence: "I2: Microsoft + MIT（<6 个月暂记 probation；跨 4 基准 × 6 模型 36 组配对完整实证）"

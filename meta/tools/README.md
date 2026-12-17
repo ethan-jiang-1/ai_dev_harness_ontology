@@ -17,6 +17,8 @@ python3 meta/tools/check_repo.py
 
 退出码 `0` = 通过（**0 errors / 0 warnings**）；非零即存在硬错误或告警，修复前禁止提交。
 
+改 checker 后跑 seeded-fault 回归：`python3 meta/tools/test_check_repo.py`（5 项：RE 薄页、内码阈值、撤回 ID 分段 caveat、state 计数、`first_admitted`）。退出码 0 才表示检查本身没被静默改坏。
+
 ## [`check_repo.py`](./check_repo.py) 查什么
 
 | 检查项 | 查什么 | 失败怎么修 |
@@ -29,7 +31,7 @@ python3 meta/tools/check_repo.py
 | 6. 准入与防复入卫生 | `00_src/{standards,production,engineering,conferences}`、`papers`、`open-source` 准入五字段齐全；[黑名单](../rules/excluded-sources.md) ID 未重新入库；无死 `00_src/` 反引号路径；无未加 caveat 的撤回 E/L/O | 清理撤回引用、补 caveat 或移出违禁源 |
 | 7. 计数与计划卫生 | [state.md](../status/state.md) 的 md/论文/开源/材料卡/`execution_form`/结论/硬对象计数与文件树一致；`meta/plans/` 中 `plan_status: active` ≤ 1 | 先修源头或刷新 `state.md` |
 | 11. SVG 合法性、覆面与时效门 | `20_deliverables/**/*.svg` XML 合法、无坏图链（ERROR）、无孤儿图、关键总览图不落后于当前计数，且 `START.md` 与四份 `01-overview.md` 均嵌入至少 1 张合法 SVG（WARNING） | 修 XML/链接、补图或刷新 SVG |
-| 12. `state.md` 全字段校核 | 动态校核 `L` 总数、withdrawn-L 数、论文/开源/材料卡 `probation` 细分、`01`/`02` A/B/C/gap（解析不到亦告警防空转）、`10` A 类条数，以及 `objects.md` 头部注册/现存/撤回/类型/硬度计数 | 刷新 `state.md`、`objects.md` 或源头计数 |
+| 12. `state.md` 全字段校核 | 动态校核 `L` 总数、withdrawn-L 数、论文/开源/材料卡 `probation` 细分、`01`/`02` A/B/C/gap（解析不到亦告警防空转）、`10` A 类条数，以及 `objects.md` 头部注册/现存/撤回/类型/硬度计数；对 2026-12 起的质量复评报告调用 `quality_score.py`，总分表不可复算即 ERROR | 刷新 `state.md`、`objects.md`、源头计数或评分表 |
 | 13. 补丁腐化与跨份同步门 | 拦截退役交付物残余号（`09-appendix`/`支撑 04`/`支撑 05`/`R9（设计）` 等，ERROR）；告警已升档主体章残留撤回实操词与 `START`/`03` 跨份 Wave-2 断流 | 换血重写主体章或同步下游 |
 | 14. 内容卫生仪表盘（只告警） | 统计 `01/02/03/10` 正文散文内码密度（主章超 `2.0/1k` 自动告警），并汇总顶层免责墙与主观日历排期页数 | 按 [conventions 交付物内容品控五条](../rules/conventions.md#交付物内容品控五条) 逐章清理 |
 | 15. 交付物编号、章号与旧名防回流（ADR 0017） | 校验 `01/02/03/10` 所有子目录、正文文件与 `01-chapters/NN-*.md` 的 `# H1` 章号严格 `01..N` 连续对齐，并拦截 `AGENTS`/`README`/`20_deliverables/`/`meta/{rules,workflow,deliverables}/` 中的 ADR 0017 前旧目录名残留（ERROR） | 按 [ADR 0017](../adr/0017-deliverable-structural-slimming.md) 规范命名 |
@@ -54,3 +56,8 @@ python3 meta/tools/quality_score.py meta/records/workpapers/<quality-review>.md
 ```
 
 它会识别 `维 | 权重 | 01/02/03/10` 的表格、重算 /100 总分与 A–D 簇分；报告中的总分行若不一致，返回非零并打印 `MISMATCH`。只读，不写文件；修改 rubric 维度/权重时须同步本工具并重跑四份。
+
+
+## [`test_check_repo.py`](./test_check_repo.py)：seeded-fault 回归
+
+用一份临时 hardlink 副本注入单一缺陷后跑 checker，覆盖：RE 重命名后薄页扫描、主章内码阈值、逐句撤回 ID caveat、state md 计数、probation 卡 `first_admitted`。不会修改当前 worktree。

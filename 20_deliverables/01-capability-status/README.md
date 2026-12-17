@@ -9,7 +9,6 @@ basis: E-01, E-05, E-07–E-09, E-12, E-14, E-17–E-25, E-27, E-33–E-43, C-01
 # 01 · 现状：本体接进 harness，今天能完成什么
 
 > **读者**：决策者 / 工程负责人 ｜ **回答**：今天能做成什么、不能承诺什么 ｜ **不回答**：具体怎么做（去 [02](../02-engineering-playbook/README.md)）、为什么是这些位置（去 [03](../03-mechanism-reference/README.md)）。
->
 > **状态**：`draft` ｜ **计数**：A=3 / B=8 / C=1 / 非本体=1 / gap=1（详见 [口径总表](02-reference/02-canonical.md)） ｜ **定性与红线**：[SCOPE.md](./SCOPE.md)。
 
 ## 30 秒结论

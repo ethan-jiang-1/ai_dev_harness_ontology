@@ -22,6 +22,7 @@ updates:
 published: 2026-10
 admission: admitted (probation)
 gate_checked: 2026-11-28
+first_admitted: 2026-11-11
 impact_evidence: "I2: KIER + UST; real testbed（2026-11-14 OpenAlex cited_by=0，仍处 <6 月试用期）"
 liveness: arXiv 2026-10
 provenance_type: academic

@@ -25,10 +25,19 @@ import glob as glob_mod
 import re
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 from collections import Counter
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _TOOLS_DIR not in sys.path:
+    sys.path.insert(0, _TOOLS_DIR)
+try:
+    from quality_score import check_file as quality_check_file
+except Exception:  # pragma: no cover - keep the base gate usable if the helper is absent
+    quality_check_file = None
+
 
 STATUS = {"seed", "draft", "stabilized", "superseded"}
 SOURCE_TYPE = {"paper", "preprint", "blog", "engineering", "standard", "talk", "survey", "open-source"}
@@ -107,6 +116,19 @@ def scalar(fields, key):
         return None
     return value.split("#")[0].strip()
 
+
+
+def caveat_per_segment(line: str, ids: set[str], id_pattern: str, caveat_re) -> bool:
+    """Require each sentence/table segment containing a withdrawn id to carry its own caveat.
+
+    Table rows are treated as one segment (their status column is the unit); prose is split
+    at sentence boundaries so a caveat in another sentence cannot mask an active reference.
+    """
+    segments = [line] if line.lstrip().startswith("|") else re.split(r"[。；;]", line)
+    for segment in segments:
+        if set(re.findall(id_pattern, segment)) & ids and not caveat_re.search(segment):
+            return False
+    return True
 
 def main() -> int:
     errors = []
@@ -739,6 +761,20 @@ def main() -> int:
                 if not fm.get(k):
                     errors.append(f"oss card missing {k}: 00_src/open-source/{proj}/card.md")
 
+    # D9 auditability: every probation card must carry an immutable first admission date.
+    for path, text in texts.items():
+        name = rel(path)
+        if not (name.startswith("00_src/") and (name.endswith("card.md") or name.endswith(".card.md"))):
+            continue
+        fm, _ = parse_frontmatter(text)
+        if fm.get("admission") == "admitted (probation)":
+            fa = scalar(fm, "first_admitted")
+            gc = scalar(fm, "gate_checked")
+            if not fa:
+                errors.append(f"probation card missing first_admitted: {name}")
+            elif gc and str(fa) > str(gc):
+                errors.append(f"probation first_admitted later than gate_checked: {name}")
+
     skip_e_guard = {
         "10_topics/conclusions.md",
         "10_topics/evidence-anchors.md",
@@ -763,7 +799,7 @@ def main() -> int:
         for lineno, line in enumerate(text.splitlines(), 1):
             if not is_w_ledger:
                 hits = sorted(set(re.findall(r"\b(E-\d+)\b", line)) & withdrawn)
-                if hits and not caveat_re.search(line):
+                if hits and not caveat_per_segment(line, withdrawn, r"\b(E-\d+)\b", caveat_re):
                     errors.append(f"uncaveated withdrawn {hits} in {name}:{lineno}")
                 if "有效主力" in line:
                     active_part = re.split(r"[（(]", line, maxsplit=1)[0]
@@ -771,11 +807,11 @@ def main() -> int:
                     if bad_active:
                         errors.append(f"withdrawn {bad_active} listed as 有效主力 in {name}:{lineno}")
                 hits_l = sorted(set(re.findall(r"\b(0[1-6]-L\d+)\b", line)) & withdrawn_l)
-                if hits_l and not caveat_re.search(line):
+                if hits_l and not caveat_per_segment(line, withdrawn_l, r"\b(0[1-6]-L\d+)\b", caveat_re):
                     errors.append(f"uncaveated withdrawn {hits_l} in {name}:{lineno}")
                 if name.startswith("20_deliverables/") and withdrawn_o:
                     hits_o = sorted(set(re.findall(r"\b(O-[A-Z]\d{2})\b", line)) & withdrawn_o)
-                    if hits_o and not caveat_re.search(line):
+                    if hits_o and not caveat_per_segment(line, withdrawn_o, r"\b(O-[A-Z]\d{2})\b", caveat_re):
                         errors.append(f"uncaveated withdrawn {hits_o} in {name}:{lineno}")
             if os.path.exists(excl_path):
                 bad_ids = [pid for pid in sorted(excl_ids) if pid in line]
@@ -969,10 +1005,21 @@ def main() -> int:
             cases_txt = open(cases_path, encoding="utf-8").read()
             m_sec = re.search(r"## (?:6|8)\.1 主台账(.*?)(?:\n### |\n## |\Z)", cases_txt, re.S)
             if m_sec:
-                a_rows = re.findall(r"^\|\s*\d+\s*\|[^\n]*\|\s*\*\*A(?:（probation）)?\*\*\s*\|", m_sec.group(1), re.M)
+                a_rows = re.findall(r"^\|\s*\d+\s*\|[^\n]*\|\s*\*\*A(?:（probation）|（弱）)?\*\*\s*\|", m_sec.group(1), re.M)
                 m_10 = re.search(r"(\d+)\s*条\s*A\s*类\s*admitted/probation\s*生产证据", state_plain)
                 if m_10 and int(m_10.group(1)) != len(a_rows):
                     errors.append(f"meta/state 10 A-class count {m_10.group(1)} != actual {len(a_rows)}")
+
+    # Quality-review score tables must be reproducible; historical 2026-11 reports are exempt
+    # after the append-only correction.  New reports (2026-12 onward) are gated.
+    if quality_check_file is not None:
+        for path in sorted(texts):
+            name = rel(path)
+            if not (name.startswith("meta/records/workpapers/2026-12-") and "quality-review" in os.path.basename(name)):
+                continue
+            _, mismatch = quality_check_file(Path(path))
+            if mismatch:
+                errors.append(f"quality score table not reproducible: {name} (run meta/tools/quality_score.py)")
 
     # 13. Patchwork-banner rot, cross-deliverable Wave sync & retired tag residue
     wave2_ids = {"E-37", "E-38", "E-39", "E-40", "E-41"}

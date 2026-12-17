@@ -30,6 +30,7 @@ updated: 2026-11-13
 | `execution_form` | 源卡 | `engine` / `compiled` / `context` / `label` / `none` / `unknown` | 本体以什么形态被执行（第四轴） |
 | `admission` | `00_src/` 卡 | `admitted` / `admitted (probation)` / `signal` / `excluded` | 五门准入判定；没有就是未判；见 [CHARTER §4](../CHARTER.md#4-素材准入material-gate) |
 | `gate_checked` | `00_src/` 卡 | `YYYY-MM-DD` | 最后一次过门日期 |
+| `first_admitted` | `00_src/` 卡（probation 必填） | `YYYY-MM-DD` | 首次准入日期；probation 的 6 个月时钟只从此起算，不因后续复核重置 |
 | `impact_evidence` | `00_src/` 卡 | `I1: ...; I3: ...` | 逐条列独立信号（`I1`–`I5`）；`admitted` 必填 |
 | `liveness` | `00_src/` 卡 | 文本 + 日期 | 最近一次活动及日期（G2 证据） |
 | `provenance_type` | `00_src/` 卡 | `standard-body` / `academic` / `foundation` / `community` / `company` / `individual` | 来源结构，决定 G4 |
