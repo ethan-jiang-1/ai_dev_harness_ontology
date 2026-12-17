@@ -10,6 +10,20 @@ scope: 依据 2026-12-17 五视角质量评估，修复本仓可自主处理的�
 > **基线**：5 个独立只读 subagent 的评估，详见 [2026-12-17 质量评估基线](../records/workpapers/2026-12-17-harness-quality-review.md) 与 [2026-12-17 fresh-agent 复评](../records/2026-12-17-fresh-agent-clarity-review.md)。独立 v1.3 复评：01=86.4、02=82.0、03=84.6、10=88.6；证据/严谨总体 7.1/10；外部买方 7.5/10；流程评估显示 QA 有效性与外部验证是短板。
 > **目标**：把**可自主修复**的差距修到位，让独立 v1.3 复评达到 **01≥86.4、02≥85、03≥85、10≥88.6**（02/03 是重点），且四份均通过 G1–G5、无已知条件/撤回源/定位冲突；同时降低自评失真与检查盲区，让 harness 结论可信、可复现、可继续增长。
 > **非目标**：不编造外部证据、不执行仓内实验、不假造真人冷读或真实试点；外部真人验证与真实生产 pilot 只能准备包，不能代签。不可自主决定的法律/许可/署名问题留 owner。
+> **Phase 1 复评（HEAD `d19f8e7`，2026-12-17）**：独立 v1.3：01=83.6、02=82.8、03=85.8、10=88.6；证据/严谨 7.2/10；外部买方 7.8/10。**03、10 达标；01、02 未达目标**；仍需 Phase 2。
+
+## Phase 2（首轮复评后继续）
+
+- [ ] 02 残留 73%：`context-vs-compaction-tension.svg` 与所有派生文案改为“端点差不可加、O-F14 未做交互检验”，加 grep/图件守卫。
+- [ ] R1/X1 全面统一：01 决策记录/术语/K 阶梯 SVG 与 02 artifact-pack 的 OR-of-fail 逻辑；02 R1 补 3×5 smoke vs 功效样本量说明。
+- [ ] E-42 剩余限制：Stripe 无运行时沙盒/45 分钟剔除、2609 单 run；Stripe 3,864 的 ×2×2 传播到交付物；Wiki/Harvey 与“固定分节投影”归因修正。
+- [ ] 03 条件：context 位置与 ledger 的 `+54.6/+19.8` 补注册/修订 rubric、4/9 触顶、κ；GraphRail“每基准 500 条”精度；W 表加“历史仅追溯”横幅。
+- [ ] 10 一致：A（弱）定义与主台账一致；`failure-map.svg` / `04-us.md` 标题；`us-landscape-split.svg` 的 Snowflake 日期；`10-map.svg` 主诉限定；Kaiasm 价格区间。
+- [ ] 成本锚点上游化：BCH/SEC/IRS/Kaiasm 作为 B 类采购记录登记到 `00_src` 或明确 external B-only（不得混作 admitted），并同步 evidence base/审计边界。
+- [ ] D8 逐 ID/分段守卫；seeded-fault 测试；`quality_score.py` 纳入闸门；QC 规则去重；首个真实 round；state-log/current 收口。
+- [ ] 来源独立性重裁：15 个 probation + 3 张工程卡；`first_admitted` 字段与到期计算；同步 manifest/state/E-42/E-43/交付物。
+- [ ] 外部验证包：真人冷读包、license/owner、outcome 指标、一页 pilot charter、host-integration/IAM/审批 UX 清单。
+- [ ] 再次独立复评 01/02/03/10；更新本计划；达标后归档与最终 commit。
 
 ## 0. 基线记录与测量校准
 
