@@ -39,7 +39,7 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 - `09-…/`：工作底稿、长版历史附录（data / appendix）。
 - `90+`：查阅页（glossary / canonical / k-ladder / templates / reference / transfer / placement / reader-checks…）。
 - **README 不编号**；`START.md` 不动。
-- 两位数字：避免 `10-` 排到 `2-` 前面；与仓库既有 `01-constraint`、`01-capability-status` 一致。
+- 两位数字：避免 `10-` 排到 `2-` 前面；与仓库既有 `re-01-constraint`、`01-capability-status` 一致。
 
 ### 2.4 链接
 
@@ -92,7 +92,7 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 | `sections/canonical.md` | `02-sections/91-canonical.md` |
 | `recipes/README.md` | `03-recipes/README.md`（不编号） |
 | `recipes/readiness.md` | `03-recipes/r00-readiness.md` |
-| `recipes/knowledge.md` | `03-recipes/r01-r03-knowledge.md` |
+| `recipes/knowledge.md` | `03-recipes/r01-rre-03-knowledge.md` |
 | `recipes/judgment.md` | `03-recipes/r04-r05-judgment.md` |
 | `recipes/constraint.md` | `03-recipes/r06-r08-r09-constraint.md` |
 | `recipes/state.md` | `03-recipes/r07-state.md` |

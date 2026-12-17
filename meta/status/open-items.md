@@ -1,0 +1,28 @@
+---
+status: draft
+updated: 2026-12-17
+---
+
+# 未办事项（open items）
+
+> 本页只记**欠着的事**：已知债务、待裁或待复核项。现在做什么见 [current.md](./current.md)；计数见 [state.md](./state.md)；历史见 [state-log.md](./state-log.md)。本页不重复当前目标。
+
+## 已知债务（别当成已完成）
+
+> 这些是**已识别但未做完**的事。每条写清"缺什么、谁能关、判据"，避免下一轮误以为已完成。
+
+| # | 债务 | 现状 | 关闭判据 |
+|---|---|---|---|
+| D1 | **10 仍无“四项齐全”A 类** | 8 条 A 类 admitted/probation（5 web + 3 论文）+ 3 家农商行 signal + 小红书 B + NHS signal；成本有五类价，**2026-11-12 补到两条客户自述投入**（江西 <50 万上限、江南 3 人×12 月），仍无同一买方建设+维护配对、无人月单价、无回收期；失败只有运行中的坑 + NHS「宣称 vs 使用」，无项目级 postmortem；五平台客户侧 0（已判定“窗口内不存在”，见 [frontier](../../10_topics/re-06-measure/feasibility/frontier.md) 与 10 的 90.3） | 出现任一条：带人月的审计复盘、项目级失败 postmortem、五平台任一客户署名复盘；写进 10 且可追到卡 |
+| D2 | **坏样本清单无实测入口** | 原 04 fixture 的 8 条未跑坏样本 + clean FP 随 fixture 退役（ADR 0015）；清单留在 [consumability §4](../../10_topics/re-05-produce/representation/consumability.md)，是设计检查表、不是实测 | 不关：需要新的可跑样例（新份立项或仓库外 EXP），不在退役文档里补跑 |
+| D4 | **02 R3 缺 extractor 规格** | **已关闭（2026-11-28）**：已在 [02-knowledge-r01-r03.md](../../20_deliverables/02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md#r3--证据编译只买-claim--逐字-span) 落齐抽取器输入/输出契约、零宽容逐字偏移校验、覆盖 <50% 止损与原生分片回退规则（标 `示例/未测`） | 已关闭 |
+| D5 | **03 施工细节未补（有意为之）** | T1–T5、Layer B、τ 无定义 | **不关**：需先有新的 admitted 源；现在补=把 withdrawn 装成手册 |
+| D6 | **10 条 E 无做法（全是 withdrawn）** | 已撤回行不需要做法（2026-11-28 增撤回 E-15） | 不关；重新 admitted 时一并补 |
+| D7 | **10 篇 `probation` 论文 + 4 张材料卡 + 1 个开源缺第二信号** | 2026-11-28 清退 `2610.06255`/`2610.36570` 并入 `2606.03145`；2026-11-29 新入 `2609.20804`（4 机构 176 组受控消融，缺 I1/I5 诚实标 `probation`） | 到期前每张卡上出现第二个 I1–I3 独立信号 |
+| D8 | **Check 10 的撤回 ID caveat 仍按整行判断** | 已有“有效主力”短语的硬拦截（防 loading 类回归）；但同一行其他 caveat 词仍可能掩盖某个已撤回 E/L/O | 改成分段/逐 ID 守卫，并为每种合法写法补反例；改前不得用新格式记录撤回 ID |
+| D9 | **probation 观察期起算时钟未统一** | CHARTER §4.4.3 与部分 10 交付物按「发表后 6 个月」，staleness.md、源卡与 manifest 按「首次准入后 6 个月」；同一源可有两套到期日（如 Snowflake 2027-02-17 vs 2027-05-11） | owner 决定一种时钟并回改 CHARTER/staleness/卡/manifest/10；未决前不据此提前清退 |
+
+
+## 维护
+
+- 新欠账写明「缺什么 / 谁能关 / 关闭判据」；关闭后标记或删除，并在 [state-log](./state-log.md) 留一行。

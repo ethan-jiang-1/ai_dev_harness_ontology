@@ -66,7 +66,7 @@ updates: []
 ## 喂到哪个主题
 
 - `GLOSSARY`：可复用本体模块 / 最小承诺
-- `10_topics/05-produce`：本体分层的规范化依据
+- `10_topics/re-05-produce`：本体分层的规范化依据
 - `meta/status/term-baseline.md`：差异表 v0
 
 ## 原文摘录

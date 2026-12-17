@@ -51,8 +51,8 @@ provenance_type: standard-body
 
 | 结论/判断 | 关系 | 说明 |
 |---|---|---|
-| [consumability](../../../10_topics/05-produce/representation/consumability.md) F1/A5 | 支持（validate 关） | `violations` 只数 shape 违反；`targeted=0` 时必须 `undetermined`，不是 pass |
-| [output-validation](../../../10_topics/02-judgment/checker/output-validation.md) | 支持（三态/no_target） | report 给 focus/path/sourceShape；`conforms=true` 但在答案图上 target 无实例 → 空转 |
+| [consumability](../../../10_topics/re-05-produce/representation/consumability.md) F1/A5 | 支持（validate 关） | `violations` 只数 shape 违反；`targeted=0` 时必须 `undetermined`，不是 pass |
+| [output-validation](../../../10_topics/re-02-judgment/checker/output-validation.md) | 支持（三态/no_target） | report 给 focus/path/sourceShape；`conforms=true` 但在答案图上 target 无实例 → 空转 |
 | [E-20](../../../10_topics/conclusions.md) | 边界 | SHACL 是「执行形态」之一；执行 ≠ 健全、≠ 授权 |
 | 04 A.4/A.5 | 一致 | 2 条 shape：TagHasLevel、HasTagClass；`violations=2` 是已声明坏样本，不是覆盖率 |
 
@@ -68,8 +68,8 @@ provenance_type: standard-body
 
 ## 喂到哪个主题
 
-- `10_topics/05-produce/representation/consumability.md`
-- `10_topics/02-judgment/checker/output-validation.md`
+- `10_topics/re-05-produce/representation/consumability.md`
+- `10_topics/re-02-judgment/checker/output-validation.md`
 
 ## 原文摘录（2026-11-28 核自 `https://www.w3.org/TR/shacl/`）
 

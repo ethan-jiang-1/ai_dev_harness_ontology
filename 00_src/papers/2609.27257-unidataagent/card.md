@@ -18,15 +18,15 @@ arxiv: 2609.27257
 title: "UniDataAgent: An Ontology-Grounded Agent for Enterprise Question-to-Report Automation"
 authors: Yutai Duan, Yahui Zhao, Zhangti Li, Yu Ma, Zhenfeng Qi, Shaoyang Yuan, Jing Fan, Jie Liu
 pdf: 2609.27257-unidataagent.pdf
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: feasibility
 also_supports: []
 evidence_role: mechanism-only
 execution_form: compiled
 updates:
-  - 10_topics/06-measure/feasibility/mechanism.md
-  - 10_topics/06-measure/feasibility/findings.md
-  - 10_topics/06-measure/claims.md
+  - 10_topics/re-06-measure/feasibility/mechanism.md
+  - 10_topics/re-06-measure/feasibility/findings.md
+  - 10_topics/re-06-measure/claims.md
   - 10_topics/conclusions.md
   - 20_deliverables/10-production-landscape/01-chapters/05-china.md
   - 20_deliverables/10-production-landscape/01-chapters/08-cases.md

@@ -18,15 +18,15 @@ arxiv: "2609.20804"
 title: "An Empirical Study of Harness Design for Coding Agents"
 authors: "Run-Ze Fan, Zihao Zhang, Simin Ma, Yebowen Hu, Shouju Wang, Kaiqiang Song, Fei Liu, Hamed Zamani, Xiaoyang Wang"
 pdf: 2609.20804-harness-design-coding-agents.pdf
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: feasibility
 also_supports: [metrics]
 evidence_role: harness-evidence
 execution_form: none
 updates:
-  - 10_topics/06-measure/sources.md
-  - 10_topics/06-measure/claims.md
-  - 10_topics/06-measure/feasibility/mechanism.md
+  - 10_topics/re-06-measure/sources.md
+  - 10_topics/re-06-measure/claims.md
+  - 10_topics/re-06-measure/feasibility/mechanism.md
   - 10_topics/conclusions.md
   - 10_topics/evidence-anchors.md
   - 10_topics/objects.md

@@ -8,15 +8,15 @@ arxiv: 2610.21466
 title: Ontology Refinement with Embeddings and LLMs - A Case Study on CASTON
 authors: Hui Yang, Ziyu Li, Xuan Liu, Anders Jarfors, He Tan, Jiaoyan Chen
 pdf: 2610.21466-caston-refinement.pdf
-home: 10_topics/05-produce
+home: 10_topics/re-05-produce
 subtopic: refinement
 also_supports: []
 evidence_role: mechanism-only
 execution_form: none
 updates:
-  - 10_topics/05-produce/refinement/README.md
-  - 10_topics/05-produce/claims.md
-  - 10_topics/05-produce/sources.md
+  - 10_topics/re-05-produce/refinement/README.md
+  - 10_topics/re-05-produce/claims.md
+  - 10_topics/re-05-produce/sources.md
   - 10_topics/conclusions.md
 published: 2026-10
 admission: admitted

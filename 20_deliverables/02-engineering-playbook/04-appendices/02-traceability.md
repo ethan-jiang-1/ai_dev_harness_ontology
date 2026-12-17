@@ -13,18 +13,18 @@ parent: ../README.md
 | R | 主 E | mechanism / 主题页 | 关键限定（含 probation 标注） | 01 评级 | 不能证明 |
 |---|---|---|---|---|---|
 | R0 准入 | E-12/E-20/E-34/E-38/E-39 | 工程建议 | 检查项是工程配方（`推测`） | 前置 | 通过 R0 ≠ 有效 |
-| R1 K1 | E-12（工业 `probation` + 数据库重构 `probation`） | [projection](../../../10_topics/03-knowledge/projection/mechanism.md) | 双域同向（工业单工厂 +54.6pp / 数据库逻辑重构全组合最高 +4.2pp、单算子偶发 -0.1/-0.8pp） | A | 无条件跨域增益 |
+| R1 K1 | E-12（工业 `probation` + 数据库重构 `probation`） | [projection](../../../10_topics/re-03-knowledge/projection/mechanism.md) | 双域同向（工业单工厂 +54.6pp / 数据库逻辑重构全组合最高 +4.2pp、单算子偶发 -0.1/-0.8pp） | A | 无条件跨域增益 |
 | R2 投影 | E-12 / E-36 / E-42 | 同上 | 强模型停查反噬（68%→31%）；91% 指令文档异味需规则下沉工具；作用域规则图（IndusSpec-KG） | B | 开放域/多设备；对强模型无差别塞满有效 |
-| R3 编译 | E-08/E-14 | [compilation](../../../10_topics/03-knowledge/compilation/mechanism.md) | FRAMES；单 compiler；时延 3× 仅 7 题 | B | 准确率提升；企业语料 |
-| R4 证据 | E-37（`VeriGraph` + `GraphRail` `probation`） | [evidence](../../../10_topics/02-judgment/evidence/mechanism.md) | 仅表格/多跳 QA 旁路；禁直连 ReAct 重生成（`-3.0pp`） | **B** | 开放域零退化；形式保证 |
-| R5 checker | E-20/E-25/E-27/E-38（`NL2SHACL`/`HRKG-HD`/`2609.12002` `probation`） | [checker](../../../10_topics/02-judgment/checker/mechanism.md) | 双 SHACL 防空靶/`DASH.FailureResult`；LLM 裁判系统放水（`r=0.83–0.98`）；语义仅旁路 | **B** | 低延在线语义；单/多 Judge 零放水 |
-| R6 动作闸 | E-34/E-35/E-40（原 E-04/E-13/E-15 withdrawn） | [action-gate](../../../10_topics/01-constraint/action-gate/mechanism.md) | 须 `timestamp/approval/call↔return`；`StepSafe` 漏 `10.9%`；`SafeMCP` 为仿真学习世界模型 | B（可逆支 **W-03 gap**） | 结构覆语义欺诈（R-Judge 23.6%）；神经守卫替硬闸 |
-| R7 记忆 | E-05/E-17/E-36/E-41/E-43 | [identity](../../../10_topics/04-state/identity/mechanism.md)、[memory](../../../10_topics/04-state/memory/mechanism.md) | 专有数据；S+C 摘要外（`probation`）；索引预算 ~200 行/25KB + 回溯整合 + 单写者；`cognee strict` 只核实体词表；`oxigraph` 读快照 | B | 跨模态；false merge 传播 |
-| R8 读路径 | E-20/E-21（`GGC` `probation`）/E-22/E-23/E-24 | [read-path](../../../10_topics/01-constraint/commit-gate/read-path.md) | 权限侧已有 `trustgraph`（fail-open/subject-only）与 `fluree/db`（图内 fail-closed/绑账本）双实现 + VoID 静态校验；`GGC` 省 45% | B（条件性） | 写授权；通用代理回路端到端 0 泄漏 |
-| R9 落盘 | E-39（`Cordon` + `KAIROS` `admitted`；`Guarded Commits`/`altk-evolve` `probation`） | [commit-gate](../../../10_topics/01-constraint/commit-gate/mechanism.md) | 进程外边界（任务级影子态+发件箱 / 延迟暂扣）；AgentDyn 并发 hold `≥2` 实用率 `90%→62%`；限受管可观测工具、不覆混淆载荷 | **B** | 全并发无损；未受管插件防逃逸；同进程 `_authorize` 安全 |
+| R3 编译 | E-08/E-14 | [compilation](../../../10_topics/re-03-knowledge/compilation/mechanism.md) | FRAMES；单 compiler；时延 3× 仅 7 题 | B | 准确率提升；企业语料 |
+| R4 证据 | E-37（`VeriGraph` + `GraphRail` `probation`） | [evidence](../../../10_topics/re-02-judgment/evidence/mechanism.md) | 仅表格/多跳 QA 旁路；禁直连 ReAct 重生成（`-3.0pp`） | **B** | 开放域零退化；形式保证 |
+| R5 checker | E-20/E-25/E-27/E-38（`NL2SHACL`/`HRKG-HD`/`2609.12002` `probation`） | [checker](../../../10_topics/re-02-judgment/checker/mechanism.md) | 双 SHACL 防空靶/`DASH.FailureResult`；LLM 裁判系统放水（`r=0.83–0.98`）；语义仅旁路 | **B** | 低延在线语义；单/多 Judge 零放水 |
+| R6 动作闸 | E-34/E-35/E-40（原 E-04/E-13/E-15 withdrawn） | [action-gate](../../../10_topics/re-01-constraint/action-gate/mechanism.md) | 须 `timestamp/approval/call↔return`；`StepSafe` 漏 `10.9%`；`SafeMCP` 为仿真学习世界模型 | B（可逆支 **W-03 gap**） | 结构覆语义欺诈（R-Judge 23.6%）；神经守卫替硬闸 |
+| R7 记忆 | E-05/E-17/E-36/E-41/E-43 | [identity](../../../10_topics/re-04-state/identity/mechanism.md)、[memory](../../../10_topics/re-04-state/memory/mechanism.md) | 专有数据；S+C 摘要外（`probation`）；索引预算 ~200 行/25KB + 回溯整合 + 单写者；`cognee strict` 只核实体词表；`oxigraph` 读快照 | B | 跨模态；false merge 传播 |
+| R8 读路径 | E-20/E-21（`GGC` `probation`）/E-22/E-23/E-24 | [read-path](../../../10_topics/re-01-constraint/commit-gate/read-path.md) | 权限侧已有 `trustgraph`（fail-open/subject-only）与 `fluree/db`（图内 fail-closed/绑账本）双实现 + VoID 静态校验；`GGC` 省 45% | B（条件性） | 写授权；通用代理回路端到端 0 泄漏 |
+| R9 落盘 | E-39（`Cordon` + `KAIROS` `admitted`；`Guarded Commits`/`altk-evolve` `probation`） | [commit-gate](../../../10_topics/re-01-constraint/commit-gate/mechanism.md) | 进程外边界（任务级影子态+发件箱 / 延迟暂扣）；AgentDyn 并发 hold `≥2` 实用率 `90%→62%`；限受管可观测工具、不覆混淆载荷 | **B** | 全并发无损；未受管插件防逃逸；同进程 `_authorize` 安全 |
 | R10 离线 SHACL | E-20/E-38 | [execution-forms](../../../10_topics/execution-forms.md) | 离线/CI 三态；本地未联网跑全套单测；派生与生成 shapes 须过元校验与负控 | A | in-loop 自动拒收；语义正确 |
 | R11 OBDA | E-20 | [execution-forms](../../../10_topics/execution-forms.md) | OWL 2 QL 只读重写；无 agent 并发实测；缺去公理消融 | A | 本体独立贡献；DL 推理 |
-| R12 受监管 | Grid 已移出（W-05） | [compilation 机制三](../../../10_topics/03-knowledge/compilation/mechanism.md) | benchmark 已移出 | **gap** | 客户指标；形式安全 |
+| R12 受监管 | Grid 已移出（W-05） | [compilation 机制三](../../../10_topics/re-03-knowledge/compilation/mechanism.md) | benchmark 已移出 | **gap** | 客户指标；形式安全 |
 
 > R12 唯一实证锚已移出；R0 是综合工程准入配方（`推测`），非单一 E。
 
@@ -57,8 +57,8 @@ parent: ../README.md
 
 | 事项 | 为什么 | 去哪 |
 |---|---|---|
-| 推理期条件闸（E-16） | 模拟、固定 schema、无真实工厂；与 action-gate 边界未稳；**已撤回（W-04）** | [reasoning-gate](../../../10_topics/01-constraint/reasoning-gate/mechanism.md)；01 gap |
-| 跨运行确定性 | **E-41** 已补 `oxigraph` 快照/`altk-evolve` 和解/`SLB` 基线，缺多轮重放对比实测曲线 | [determinism](../../../10_topics/04-state/determinism/mechanism.md)；01 C |
+| 推理期条件闸（E-16） | 模拟、固定 schema、无真实工厂；与 action-gate 边界未稳；**已撤回（W-04）** | [reasoning-gate](../../../10_topics/re-01-constraint/reasoning-gate/mechanism.md)；01 gap |
+| 跨运行确定性 | **E-41** 已补 `oxigraph` 快照/`altk-evolve` 和解/`SLB` 基线，缺多轮重放对比实测曲线 | [determinism](../../../10_topics/re-04-state/determinism/mechanism.md)；01 C |
 | 多智能体共享本体 | 无可判定设计/证据；00-harness 唯一空白 | [orchestration](../../../10_topics/00-harness/orchestration.md)；01 C/空白 |
 
 ## 5. 孤儿检查

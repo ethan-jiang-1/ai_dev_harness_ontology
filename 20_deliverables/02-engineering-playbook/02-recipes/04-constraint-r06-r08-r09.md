@@ -314,6 +314,6 @@ obligation_O3:  ALWAYS (
 ### 4.2 词源与上游机制链接
 
 - **规范词源**：图约束语义取自 `N: W3C SHACL` 与 `N: W3C SHACL-AF`；策略表达与合并语义取自 `N: W3C ODRL 2.2` 与 `N: OASIS XACML 3.0`（标准只定词，不给执行点与效应量）；「动作闸 / 读路径过滤 / 进程外落盘授权 / 来源投毒」为本仓工作词（`local`）。
-- **上游详细程序（路线 B）**：[action-gate 机制](../../../10_topics/01-constraint/action-gate/mechanism.md) · [policy 机制](../../../10_topics/01-constraint/policy/mechanism.md) · [commit-gate 机制](../../../10_topics/01-constraint/commit-gate/mechanism.md) · [read-path 机制](../../../10_topics/01-constraint/commit-gate/read-path.md) · [W-03 历史表](../04-appendices/06-canonical.md#w-table)
+- **上游详细程序（路线 B）**：[action-gate 机制](../../../10_topics/re-01-constraint/action-gate/mechanism.md) · [policy 机制](../../../10_topics/re-01-constraint/policy/mechanism.md) · [commit-gate 机制](../../../10_topics/re-01-constraint/commit-gate/mechanism.md) · [read-path 机制](../../../10_topics/re-01-constraint/commit-gate/read-path.md) · [W-03 历史表](../04-appendices/06-canonical.md#w-table)
 
 > 回 [recipes 索引](README.md) ｜ 看 [判定配方（R4–R5）](03-judgment-r04-r05.md) ｜ 看 [2026 契约包](../04-appendices/04-artifact-pack.md)

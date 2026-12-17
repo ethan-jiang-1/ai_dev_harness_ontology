@@ -69,4 +69,4 @@ evidence: [E-05, E-17, E-36, E-43]
 
 **可证伪条件**：① 开源记忆引擎补齐完整关系边与公理校验且拦截向量库脏文本写入 → 更新 `cognee` 源码失效警告；② 无监督推理态在同类多轮记忆基准上稳定复现两位数正确率增益 → 放宽「必须有训练信号」条件；③ 跨年度生产实测显示错合污染可被定期和解控制在 1% 以内 → 放宽错误合并传播风险评级。
 
-> 上游指针：[memory/mechanism](../../../10_topics/04-state/memory/mechanism.md) · [identity/mechanism](../../../10_topics/04-state/identity/mechanism.md) · [04-state](../../../10_topics/04-state/README.md) · [conclusions](../../../10_topics/conclusions.md)（E-05 / E-17 / E-36 / E-43） · 施工配方：[05-state-r07](../../02-engineering-playbook/02-recipes/05-state-r07.md)
+> 上游指针：[memory/mechanism](../../../10_topics/re-04-state/memory/mechanism.md) · [identity/mechanism](../../../10_topics/re-04-state/identity/mechanism.md) · [re-04-state](../../../10_topics/re-04-state/README.md) · [conclusions](../../../10_topics/conclusions.md)（E-05 / E-17 / E-36 / E-43） · 施工配方：[05-state-r07](../../02-engineering-playbook/02-recipes/05-state-r07.md)

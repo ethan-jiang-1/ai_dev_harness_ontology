@@ -21,15 +21,15 @@ ontology_role: adjunct
 seam: none
 execution_form: compiled
 evidence_role: boundary-ruler
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: policy
 also_supports:
-  - 10_topics/01-constraint/access-control
+  - 10_topics/re-01-constraint/access-control
 updates:
-  - 10_topics/01-constraint/policy/frontier.md
-  - 10_topics/01-constraint/policy/README.md
-  - 10_topics/01-constraint/sources.md
-  - 10_topics/01-constraint/claims.md
+  - 10_topics/re-01-constraint/policy/frontier.md
+  - 10_topics/re-01-constraint/policy/README.md
+  - 10_topics/re-01-constraint/sources.md
+  - 10_topics/re-01-constraint/claims.md
 ---
 
 # openfga/openfga · 来源卡

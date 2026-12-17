@@ -8,15 +8,15 @@ arxiv: 2610.01618
 title: "Agents Are Systems, Not Models: Rethinking Agentic Evaluation"
 authors: Luis Wiedmann, Leander Girrbach, Cordelia Schmid, Zeynep Akata
 pdf: 2610.01618-agents-are-systems.pdf
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: metrics
 also_supports: []
 evidence_role: harness-evidence
 execution_form: none
 updates:
-  - 10_topics/06-measure/metrics/README.md
-  - 10_topics/06-measure/claims.md
-  - 10_topics/06-measure/sources.md
+  - 10_topics/re-06-measure/metrics/README.md
+  - 10_topics/re-06-measure/claims.md
+  - 10_topics/re-06-measure/sources.md
   - 10_topics/conclusions.md
 published: 2026-10
 admission: admitted (probation)

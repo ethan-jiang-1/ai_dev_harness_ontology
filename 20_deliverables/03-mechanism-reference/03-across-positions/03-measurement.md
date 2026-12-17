@@ -47,4 +47,4 @@ evidence: [E-01, E-05, E-08, E-12, E-14, E-17, E-18, E-20, E-33, E-34, E-36, E-3
 2. **定向恢复重跑前必须保留人工或外部权限审批门**，严禁让归因库自动无审批回放高危写工具；
 3. 事后归因永远不能替代在线动作前阻断。
 
-> 上游指针：[10_topics/06-measure/metrics/mechanism.md](../../../10_topics/06-measure/metrics/mechanism.md) · 失败归因：[failure-attribution/mechanism.md](../../../10_topics/06-measure/failure-attribution/mechanism.md) · 证据台账：[01-ledger](../04-evidence/01-ledger.md)
+> 上游指针：[10_topics/re-06-measure/metrics/mechanism.md](../../../10_topics/re-06-measure/metrics/mechanism.md) · 失败归因：[failure-attribution/mechanism.md](../../../10_topics/re-06-measure/failure-attribution/mechanism.md) · 证据台账：[01-ledger](../04-evidence/01-ledger.md)

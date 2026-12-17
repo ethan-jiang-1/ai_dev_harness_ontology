@@ -13,18 +13,18 @@ impact_evidence: "I2: Martin Fowler editorial platform (Thoughtworks) + Naresh J
 provenance_type: community
 source: https://martinfowler.com/articles/are-harnesses-worth-the-cost.html
 author: Naresh Jain (edited/published on MartinFowler.com)
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: feasibility
-also_supports: [01-constraint/action-gate, 02-judgment/checker]
+also_supports: [re-01-constraint/action-gate, re-02-judgment/checker]
 updates:
-  - 10_topics/06-measure/claims.md
-  - 10_topics/06-measure/feasibility/mechanism.md
+  - 10_topics/re-06-measure/claims.md
+  - 10_topics/re-06-measure/feasibility/mechanism.md
   - 10_topics/conclusions.md
 ---
 
 # Are Harnesses Worth the Cost?（MartinFowler.com / Naresh Jain）· 材料卡
 
-> **高信誉工程 KOL 一手实证卡（[CHARTER §4.4(4)](../../../CHARTER.md#44-三个窄例外)）**。原文完整快照见同目录 [martinfowler-are-harnesses-worth-the-cost-2026.md](./martinfowler-are-harnesses-worth-the-cost-2026.md)。按 `source-types.md` 守住工程报告天花板：`已核` 仅限「作者在受控实验条件下观测并报告了下列数字」，外推到一般项目或旧代码库标 `推测`。
+> **高信誉工程 KOL 一手实证卡（[CHARTER §4.4(4)](../../../CHARTER.md#44-四个窄例外)）**。原文完整快照见同目录 [martinfowler-are-harnesses-worth-the-cost-2026.md](./martinfowler-are-harnesses-worth-the-cost-2026.md)。按 `source-types.md` 守住工程报告天花板：`已核` 仅限「作者在受控实验条件下观测并报告了下列数字」，外推到一般项目或旧代码库标 `推测`。
 
 ## 0. 三句话
 
@@ -64,7 +64,7 @@ updates:
 
 ## 3. 与仓库判断的关系
 
-- 写入 `10_topics/06-measure/claims.md` 局部判断并共同撑起 **`E-42`**（跨派 coding agent harness 证据）：
+- 写入 `10_topics/re-06-measure/claims.md` 局部判断并共同撑起 **`E-42`**（跨派 coding agent harness 证据）：
   - 直接填补原 `E-15`（CASEL 纯模拟）撤回后「护栏/harness 成本–可靠性权衡」的一手实证视角，并与 `E-19`（按位置/模型/成本决定做不做）、`Q-03`（护栏是否净提升表现取决于基线与开销）、`E-38`（确定性外置校验优于代理自评）形成强互证。
 - **工程可用性**：选型与成本测算时，按模型档位拆开「内循环持续传感器（救低价/不稳定模型）」与「终局一次独立确定性门（保旗舰模型低开销验收）」，绝不把重型内循环 harness 无脑套到已饱和任务上。
 

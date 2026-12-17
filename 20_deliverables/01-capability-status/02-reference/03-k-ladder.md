@@ -28,7 +28,7 @@ parent: ../README.md
 >
 > **本仓库的准入状态**：N&D 卡是 `admitted (probation)`（单站点，2027-05-11 前补第二独立信号）。所以 E-12 可用，但只到 `已核`，不能写成 `已证`；probation 到期补不到信号就移出。
 >
-> **按 [ADR 0011](../../../adr/0011-source-standing-and-term-baseline.md) 的源位阶**：K0–K4 判 `local`（`local`：论文条件，不是 normative 源）；anchor 是论文 Table 1/§2.8；scope 只到 N&D 的五个条件，不能外推成行业层级或成熟度。
+> **按 [ADR 0011](../../../meta/adr/0011-source-standing-and-term-baseline.md) 的源位阶**：K0–K4 判 `local`（`local`：论文条件，不是 normative 源）；anchor 是论文 Table 1/§2.8；scope 只到 N&D 的五个条件，不能外推成行业层级或成熟度。
 
 ## 2. 五个条件：原文、人话、测到什么
 
@@ -94,7 +94,7 @@ parent: ../README.md
 
 > **表中除 OPC UA/IEC 61360 外，都是学术/社区框架，不是本仓库的 normative 源。** 它们只用来回答「为什么不能直接拿一个现成阶梯替代 K」，不构成对任何框架的背书。
 >
-> **所以：有共识的是「点位元数据字段」，不是「K0–K4 阶梯」。** 作为外部对照，说「K1 的内容对应 OPC UA/IEC 61360 的信号名/单位/质量码」是稳的；但**要写进本仓库的术语定义，得先按 [CHARTER §4.4](../../../CHARTER.md#44-三个窄例外) 入卡并标 `standing: normative`**。说「K1 是行业知识层级」是不稳的。
+> **所以：有共识的是「点位元数据字段」，不是「K0–K4 阶梯」。** 作为外部对照，说「K1 的内容对应 OPC UA/IEC 61360 的信号名/单位/质量码」是稳的；但**要写进本仓库的术语定义，得先按 [CHARTER §4.4](../../../CHARTER.md#44-四个窄例外) 入卡并标 `standing: normative`**。说「K1 是行业知识层级」是不稳的。
 
 ## 7. 在 01 里怎么用（五条）
 
@@ -118,6 +118,6 @@ parent: ../README.md
 
 ## 9. 维护
 
-- **最后核查**：2026-11-11。核查过程、引用快照与「哪些是我们的扩展」见 [工作底稿](../../_workpapers/2026-11-11-k-ladder-provenance.md)（可选，不是正文）。
+- **最后核查**：2026-11-11。核查过程、引用快照与「哪些是我们的扩展」见 [工作底稿](../../../meta/records/workpapers/2026-11-11-k-ladder-provenance.md)（可选，不是正文）。
 - **什么时候改这页**：论文有 peer-reviewed 版本并改表；出现标准组织给出的正式分级；或我们决定全仓去掉 K 编号。
 - **改的时候**：先改本页与 [glossary](01-glossary.md)，再改 01 的正文引用；02/03 的定义锚点见各自术语页（04 的术语页已随 ADR 0015 退役）。

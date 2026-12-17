@@ -65,4 +65,4 @@ evidence: [E-37]
 
 **可证伪条件**：① 在开放长文档分析域上，类型化证据图无法维持高于直接提示的接地率或任务分下降 → 收窄适用域至表格与计算型任务；② 引入带置信门限的受控重生成后，在线 ReAct 准确率稳定高于基线 → 放宽旁路限制；③ 独立人工盲标显示节点绑定正确但推理语义错误占主导 → 说明必须强制配对下游语义校验器。
 
-> 上游指针：[evidence/mechanism](../../../10_topics/02-judgment/evidence/mechanism.md) · [02-judgment](../../../10_topics/02-judgment/README.md) · [conclusions](../../../10_topics/conclusions.md)（E-37） · 施工配方：[03-judgment-r04-r05](../../02-engineering-playbook/02-recipes/03-judgment-r04-r05.md)
+> 上游指针：[evidence/mechanism](../../../10_topics/re-02-judgment/evidence/mechanism.md) · [re-02-judgment](../../../10_topics/re-02-judgment/README.md) · [conclusions](../../../10_topics/conclusions.md)（E-37） · 施工配方：[03-judgment-r04-r05](../../02-engineering-playbook/02-recipes/03-judgment-r04-r05.md)

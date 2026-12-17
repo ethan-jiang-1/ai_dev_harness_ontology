@@ -48,13 +48,13 @@ updated: 2026-11-28
 **E 表保持窄**（`结论 / 出处 / 影响 / 状态`），不塞分步程序。但每条 E 必须做到两件事：
 
 1. **一句「做法」**：要用起来得先做什么 / 默认值 / 最容易踩的坑。写不出一句，说明还没吃透。
-2. **指向详细程序的链接**：分步、参数表、stop、回滚、第一个 sprint 一律住在 `10_topics/<派>/<子主题>/mechanism.md`，E 行给出链接。
+2. **指向详细程序的链接**：分步、参数表、stop、回滚、第一个 sprint 一律住在 `10_topics/re-NN-<派>/<子主题>/mechanism.md`，E 行给出链接。
 
 **为什么不让 E 自包含**：E 越宽，越容易“什么都想塞、什么都塞不全”；实测质量最高的做法内容都长在 mechanism/§6 的形状里。
 
 **消费端规则（交付物）**：引用 E 时，若这段内容涉及“怎么做”，**必须同时给 mechanism 链接**（放「出处/可选」即可，主路径仍自包含）。只引 E 不给做法链接 = 交付物缺一块。
 
-- 例（合规）：E-23 =「10 条用例里 1/4 正常、只看第 1 条会得出相反结论；alias leak 是唯一新发现」+ 链 [read-path](../../10_topics/01-constraint/commit-gate/read-path.md)（fail-closed 最小策略、alias 前置三层都在那）。
+- 例（合规）：E-23 =「10 条用例里 1/4 正常、只看第 1 条会得出相反结论；alias leak 是唯一新发现」+ 链 [read-path](../../10_topics/re-01-constraint/commit-gate/read-path.md)（fail-closed 最小策略、alias 前置三层都在那）。
 - 例（不合规）：E 行里贴 12 步标定流程——这属于 mechanism。
 
 ### 只收「能长期保障质量」的做法（不是一次性技巧）
@@ -97,13 +97,13 @@ updated: 2026-11-28
 | 二手转述 | 写「转述自 X」，并加 `待核` |
 | 未读原文 | 不许写成事实；写成「某文报告」 |
 
-**综述的一句摘要不是论文结论。** 本仓库已经因此踩过一次坑：三篇论文的转述丢了限定条件，见 [综述卡](../audits/2026-11-11-source-purge.md#src-web-weixin-laoliu)。
+**综述的一句摘要不是论文结论。** 本仓库已经因此踩过一次坑：三篇论文的转述丢了限定条件，见 [综述卡](../records/audits/2026-11-11-source-purge.md#src-web-weixin-laoliu)。
 
 ## 字段使用口径（枚举定义见 [schema](../schema.md)）
 
-**字段词汇冻结（[ADR 0012](../../adr/0012-instruction-layer-single-home.md)）**：本页只说明口径，完整合法值见 [schema.md](../schema.md)。
+**字段词汇冻结（[ADR 0012](../adr/0012-instruction-layer-single-home.md)）**：本页只说明口径，完整合法值见 [schema.md](../schema.md)。
 
-- **源位阶与术语（[ADR 0011](../../adr/0011-source-standing-and-term-baseline.md)）**：`normative` 可定义术语、定合格性；`informative` 只能举例、佐证；**术语定义只能引 `normative`**。自造词标 `local` 并首现解释，不得写成「业界/标准」；标准卡不能证明「本体提升 agent 效果」。术语差异判定：`aligned` / `narrower` / `broader` / `divergent` / `local`（见 [基线整改计划](../archive/2026-11/plans/2026-11-11-baseline-correction-plan.md)）。
+- **源位阶与术语（[ADR 0011](../adr/0011-source-standing-and-term-baseline.md)）**：`normative` 可定义术语、定合格性；`informative` 只能举例、佐证；**术语定义只能引 `normative`**。自造词标 `local` 并首现解释，不得写成「业界/标准」；标准卡不能证明「本体提升 agent 效果」。术语差异判定：`aligned` / `narrower` / `broader` / `divergent` / `local`（见 [基线整改计划](../archive/2026-11/plans/2026-11-11-baseline-correction-plan.md)）。
 - **`status` vs `reading` vs `L1/L2/L3`**：文档成熟度（`seed`/`draft`/`stabilized`/`superseded`）、阅读进度（`未读`…`已消化`）、digest 深度（`L1/L2/L3`）是三套正交维度，禁止混填。
 - **`updated`**：只记实质修订，搬家/改链不刷日期。
 - **正文标注**：推断句至少在段末标一次 `已核` / `推测` / `存疑`（映射见 [schema §3.1](../schema.md#31-证据等级四档)）。
@@ -114,8 +114,8 @@ updated: 2026-11-28
 - 论文文件：`<stem>.pdf`（原文，只读）/ `paper.md` / `references.md` / `appendix.md` / `card.md` / `digest.md` / `figures/`。
 - 开源文件：`card.md`（来源卡）/ `digest.md`（代码阅读，下游入口）/ `code-map.md`（文件/符号索引，可选）。
 - **模板唯一家**：全仓模板统一放 [meta/templates/](../templates/src/paper-card.md)（`00_src/` 三套在 `templates/src/`，`10_topics/` 在 `templates/topics/`）；**`00_src/` 不再自带 `_templates/`**。
-- 材料卡（四条非 arXiv/非代码 lane）：`00_src/{standards,production,engineering,conferences}/{来源}/<slug>.card.md`，与原文同名（详见 [ADR 0018](../../adr/0018-src-epistemic-lanes.md)）。
-- 子主题目录：`10_topics/<派>/<子主题>/README.md`；按子机制命名，不按来源类型。派 README 只做地图，详细论证在子主题。
+- 材料卡（四条非 arXiv/非代码 lane）：`00_src/{standards,production,engineering,conferences}/{来源}/<slug>.card.md`，与原文同名（详见 [ADR 0018](../adr/0018-src-epistemic-lanes.md)）。
+- 子主题目录：`10_topics/re-NN-<派>/<子主题>/README.md`；按子机制命名，不按来源类型。派 README 只做地图，详细论证在子主题。
 - 结论/对象/实验编号见 [schema §4](../schema.md#4-编号前缀)。
 
 ## 台账纪律

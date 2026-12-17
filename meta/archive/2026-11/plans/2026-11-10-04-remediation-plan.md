@@ -58,7 +58,7 @@ scope: content-remediation
 | N4 | 12 条 leak cases 里 5 条在 fixture 没有数据/开关；L5 COUNT 的 `expected_rows:0` 语义不对 | reference §5 加 `illustrative/needs` 列；C.3 表改为「expected effect + sensitive object absent」；JSON 只加 `note`，不扩 harness；明确「这是测试设计，不是可执行套件」 |
 | N5 | 只有 2 条 audit 记录；没有 allow 案例 | 加 dec-0003 CQ1 steward allow（同一 schema）；「2 条」改「3 条」；CQ3 的 governance 记录用 query log 表描述，不新增 JSON |
 | N6 | `tag_version` / `contract_version` 没有来源；`snapshot` 是日期；`executor` 不记版本 | A.5 加「版本来源」表：policy←policy.json；ontology←ontology.ttl；tag/contract←`fixture 约定`（没有独立文件）；snapshot 标「日期标签，不是 hash」；真 replay 需要 hash+parser 版本，写进 boundaries |
-| N7 | `build_report` 没有 consumer/principal/query_id；契约六项与 build_report 只有部分对应 | A.5 加覆盖表（从 `10_topics/05-produce/representation/consumability.md` §3 消化）；不新增 JSON 字段，只在正文表里标「缺」 |
+| N7 | `build_report` 没有 consumer/principal/query_id；契约六项与 build_report 只有部分对应 | A.5 加覆盖表（从 `10_topics/re-05-produce/representation/consumability.md` §3 消化）；不新增 JSON 字段，只在正文表里标「缺」 |
 | N8 | 9 件产物里没有 `build_report` 文件，但 A.5 有 JSON | README §2 注明「build_report 是 A.5 的内联样例，不单独成文件；9 件不变」 |
 
 ### 2.3 证据/来源（P1）
@@ -68,7 +68,7 @@ scope: content-remediation
 | E1 | `build.md:38` 说「覆盖表见参考表 §2」，但 §2 是 10 个坏样本 | reference 加 §0「契约 ↔ build_report 覆盖表」；改链接 |
 | E2 | `govern.md:104` 说「六类里只有前两类成本低」，reference §6 是四低一中一高 | 改为「前四类低，第五类中，第六类高；只测了前两类」 |
 | E3 | `build.md:87` 的 PPV「见 evidence」但 evidence 没有 | evidence 加 O-F08 的公式/值，或删「见 evidence」 |
-| E4 | `10_topics/01-constraint/policy/mechanism.md` 的 10 条测试 ID 与 04 `policy_tests.json` 已分叉 | 以 `policy_tests.json` 为 canonical（11 条），回改 topic 表；两边注明「对齐版本」 |
+| E4 | `10_topics/re-01-constraint/policy/mechanism.md` 的 10 条测试 ID 与 04 `policy_tests.json` 已分叉 | 以 `policy_tests.json` 为 canonical（11 条），回改 topic 表；两边注明「对齐版本」 |
 | E5 | read-path 说 object 命中「返回 1 行」，04 L2 说「保留 3 行」 | 统一 query 与计数；说明 1 行是单 object 探针，3 行是 `?col` 全表探针 |
 | E6 | GGC 只写 92.34/98.33，reference 写 90.23→98.33 | B.3 补一句「Generator 单跑 90.23；全量 92.34；选择性 98.33」；不改变判断 |
 | E7 | O-F14/O-N28/F1 没有链接 | evidence 加 O-F08/O-F14 链接；正文首次出现给一句人话 |
@@ -131,7 +131,7 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 
 ### C1 · 读源 + 证据对齐（2–3 天）
 
-- 读：`10_topics/01-constraint/policy/mechanism.md`、`README.md`、`10_topics/01-constraint/commit-gate/read-path.md`、`10_topics/05-produce/representation/consumability.md`、`10_topics/objects.md`、`10_topics/03-knowledge/querying/compare.md`、`00_src/open-source/trustgraph-ai-trustgraph/digest.md`、`00_src/papers/2607.28082-ggc/digest.md`、`00_src/papers/2610.37809-what-does-an-ontology-catch/digest.md`。
+- 读：`10_topics/re-01-constraint/policy/mechanism.md`、`README.md`、`10_topics/re-01-constraint/commit-gate/read-path.md`、`10_topics/re-05-produce/representation/consumability.md`、`10_topics/objects.md`、`10_topics/re-03-knowledge/querying/compare.md`、`00_src/open-source/trustgraph-ai-trustgraph/digest.md`、`00_src/papers/2607.28082-ggc/digest.md`、`00_src/papers/2610.37809-what-does-an-ontology-catch/digest.md`。
 - **只读、手算、对照；不运行示例/脚本，不做实验。**
 - 建「承重句 → E/T/S/O → 条件」矩阵；04 每条主句一行。
 - 找 6 个 P0 的源条件：raw/governed、CQ3 principal、skip、执行单位、审计粒度、policy 顺序。源里没有的，标 `gap`，不编。
@@ -245,11 +245,11 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 
 **topics**
 
-- `10_topics/01-constraint/policy/mechanism.md`、`README.md`、`findings.md`（只在判断变化时）
-- `10_topics/01-constraint/commit-gate/read-path.md`
-- `10_topics/05-produce/representation/consumability.md`
+- `10_topics/re-01-constraint/policy/mechanism.md`、`README.md`、`findings.md`（只在判断变化时）
+- `10_topics/re-01-constraint/commit-gate/read-path.md`
+- `10_topics/re-05-produce/representation/consumability.md`
 - `10_topics/objects.md`（O-F08/O-F14 入口）
-- `10_topics/01-constraint/claims.md`、`10_topics/05-produce/claims.md`（如判断变化）
+- `10_topics/re-01-constraint/claims.md`、`10_topics/re-05-produce/claims.md`（如判断变化）
 
 **src**
 
@@ -270,9 +270,9 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 
 先读这四份，不写正文：
 
-1. `10_topics/01-constraint/policy/mechanism.md`：11 条测试、冲突消解、审计最小单元。
-2. `10_topics/01-constraint/commit-gate/read-path.md`：object 方向、fail-open、1 行 vs 3 行。
-3. `10_topics/05-produce/representation/consumability.md`：三关、10 坏样本、契约↔build_report。
+1. `10_topics/re-01-constraint/policy/mechanism.md`：11 条测试、冲突消解、审计最小单元。
+2. `10_topics/re-01-constraint/commit-gate/read-path.md`：object 方向、fail-open、1 行 vs 3 行。
+3. `10_topics/re-05-produce/representation/consumability.md`：三关、10 坏样本、契约↔build_report。
 4. `00_src/open-source/trustgraph-ai-trustgraph/digest.md`：`_triple_blocked`、缓存、版本。
 
 产出「6 个 P0 的源条件表」：raw/governed、CQ3 principal、skip、执行单位、审计粒度、policy 顺序。源里没有的标 `gap`。这张表是 C2 的输入，不直接进 04。

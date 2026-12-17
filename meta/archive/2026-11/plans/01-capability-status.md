@@ -42,15 +42,15 @@ target: 20_deliverables/01-capability-status 的 E1–E9
 
 | # | 期待（简） | topics 现在能给什么 | 链上断点 | src 里已有什么 | 需要新 src？ | 优先级 |
 |---|---|---|---|---|---|---|
-| E1 | K1 在目标域 ≥ +10pp | E-12；[03/projection](../../../../10_topics/03-knowledge/projection/README.md)；N&D | 单工厂、9 任务；无跨域 | N&D digest/paper | 低：先抽分任务表；跨域大概率扫不到 | P2 |
-| E2 | 投影 ≥ +5pp、≤60k | E-12；[03/projection](../../../../10_topics/03-knowledge/projection/README.md)；N&D | 单工厂；顺序敏感；无多设备 | N&D digest/paper | 低：同 E1；投影粒度候选可看 | P2 |
-| E3 | `p_h ≥ p_min` | E-08/E-14；[03/compilation](../../../../10_topics/03-knowledge/compilation/README.md)；CAI | 缺自己的 `p_h`/miss/`c`/`Q`；43% 是反推 | CAI digest/paper §8.6 | 中：企业 RAG 复盘；Grep 候选 | P1 |
-| E4 | catch ≥5pp、FA ≤15% | E-02；[02/checker](../../../../10_topics/02-judgment/checker/README.md)；Catch | 缺自己的故障分布；false-veto | Catch digest/paper Tables 4–6 | 中：LogT / CORE-LLM-Bench / judge 校准 | P1 |
-| E5 | false-veto ≤5%、harm 降 | E-04/E-13/E-15；[01/action-gate](../../../../10_topics/01-constraint/action-gate/README.md)；POLAR/CASEL | **false-veto 无标签**；T1-only 未配对 | POLAR digest/paper；CASEL digest | 高：What Can Be Enforced? / Safety monitors / 审批疲劳 | **P0** |
-| E6 | CMR/Acc@complete +10pp | E-05/E-17；[04/memory](../../../../10_topics/04-state/memory/README.md)、[identity](../../../../10_topics/04-state/identity/README.md)；FIRME/EvoMem | 专有/文本 only；无跨域 | FIRME/EvoMem digest/paper | 中：APEX-MEM / KROMA | P1 |
-| E7 | 读路径 object 方向不泄漏 | E-20；[01/commit-gate](../../../../10_topics/01-constraint/commit-gate/README.md)；trustgraph | **只有 1 个独立实现**；fail-open | trustgraph 代码 | 高：扫第二个 SHACL/策略过滤实现 | P1 |
-| E8 | 写路径 false-defer ≤20% | E-20 否定证据；[01/commit-gate](../../../../10_topics/01-constraint/commit-gate/README.md)；Commit Boundary | **无实现、无 false-defer** | Commit Boundary 概念 | 高：扫 commit gate/写授权实现 | **P0** |
-| E9 | 跨运行收敛可度量 | 无 E；[04/determinism](../../../../10_topics/04-state/determinism/README.md) | 设计提案；无度量 | 无 | 高：扫重复运行/漂移度量 | P2 |
+| E1 | K1 在目标域 ≥ +10pp | E-12；[03/projection](../../../../10_topics/re-03-knowledge/projection/README.md)；N&D | 单工厂、9 任务；无跨域 | N&D digest/paper | 低：先抽分任务表；跨域大概率扫不到 | P2 |
+| E2 | 投影 ≥ +5pp、≤60k | E-12；[03/projection](../../../../10_topics/re-03-knowledge/projection/README.md)；N&D | 单工厂；顺序敏感；无多设备 | N&D digest/paper | 低：同 E1；投影粒度候选可看 | P2 |
+| E3 | `p_h ≥ p_min` | E-08/E-14；[03/compilation](../../../../10_topics/re-03-knowledge/compilation/README.md)；CAI | 缺自己的 `p_h`/miss/`c`/`Q`；43% 是反推 | CAI digest/paper §8.6 | 中：企业 RAG 复盘；Grep 候选 | P1 |
+| E4 | catch ≥5pp、FA ≤15% | E-02；[02/checker](../../../../10_topics/re-02-judgment/checker/README.md)；Catch | 缺自己的故障分布；false-veto | Catch digest/paper Tables 4–6 | 中：LogT / CORE-LLM-Bench / judge 校准 | P1 |
+| E5 | false-veto ≤5%、harm 降 | E-04/E-13/E-15；[01/action-gate](../../../../10_topics/re-01-constraint/action-gate/README.md)；POLAR/CASEL | **false-veto 无标签**；T1-only 未配对 | POLAR digest/paper；CASEL digest | 高：What Can Be Enforced? / Safety monitors / 审批疲劳 | **P0** |
+| E6 | CMR/Acc@complete +10pp | E-05/E-17；[04/memory](../../../../10_topics/re-04-state/memory/README.md)、[identity](../../../../10_topics/re-04-state/identity/README.md)；FIRME/EvoMem | 专有/文本 only；无跨域 | FIRME/EvoMem digest/paper | 中：APEX-MEM / KROMA | P1 |
+| E7 | 读路径 object 方向不泄漏 | E-20；[01/commit-gate](../../../../10_topics/re-01-constraint/commit-gate/README.md)；trustgraph | **只有 1 个独立实现**；fail-open | trustgraph 代码 | 高：扫第二个 SHACL/策略过滤实现 | P1 |
+| E8 | 写路径 false-defer ≤20% | E-20 否定证据；[01/commit-gate](../../../../10_topics/re-01-constraint/commit-gate/README.md)；Commit Boundary | **无实现、无 false-defer** | Commit Boundary 概念 | 高：扫 commit gate/写授权实现 | **P0** |
+| E9 | 跨运行收敛可度量 | 无 E；[04/determinism](../../../../10_topics/re-04-state/determinism/README.md) | 设计提案；无度量 | 无 | 高：扫重复运行/漂移度量 | P2 |
 
 **先做 P0 的理由**：E5/E8 是 D1 里「B 可试点」和「C 只能设计」的分界；它们的 verdict 一变，§2 能力地图的 A/B/C 就要改。其余 E 更多是补限定，不会改变分层。
 
@@ -197,14 +197,14 @@ target: 20_deliverables/01-capability-status 的 E1–E9
 
 | 期待 | 缺口 | 去哪 |
 |---|---|---|
-| E1 / E2 | 跨域、投影长度/顺序、多设备 | [03/projection/frontier](../../../../10_topics/03-knowledge/projection/frontier.md) G1/G2/G5；[03/frontier](../../../../10_topics/03-knowledge/frontier.md) |
-| E3 | 企业 `p_h`/miss、φ、维护成本 | [03/compilation/frontier](../../../../10_topics/03-knowledge/compilation/frontier.md) G1/G2/G4 |
-| E4 | 真实错误分布、净修复、校准 | [02/checker/frontier](../../../../10_topics/02-judgment/checker/frontier.md) G1/G3；[02/calibration/frontier](../../../../10_topics/02-judgment/calibration/frontier.md) G1/G2 |
-| E5 | false-veto、T1-only 配对、审批疲劳 | [01/action-gate/frontier](../../../../10_topics/01-constraint/action-gate/frontier.md) G1/G3/G4 |
-| E6 | 跨域、false merge 传播/回滚 | [04/memory/frontier](../../../../10_topics/04-state/memory/frontier.md) G5；[04/identity/frontier](../../../../10_topics/04-state/identity/frontier.md) G1/G2 |
-| E7 | 第二个 read-path 实现、object 方向 | [01/commit-gate/frontier](../../../../10_topics/01-constraint/commit-gate/frontier.md) G1；[00_src/open-source/README](../../../../00_src/open-source/README.md) 状态表 |
-| E8 | 实现、false-defer、重入协议 | [01/commit-gate/frontier](../../../../10_topics/01-constraint/commit-gate/frontier.md) G1/G3/G4 |
-| E9 | 跨运行收敛度量 | [04/determinism/README](../../../../10_topics/04-state/determinism/README.md) 开放问题 |
+| E1 / E2 | 跨域、投影长度/顺序、多设备 | [03/projection/frontier](../../../../10_topics/re-03-knowledge/projection/frontier.md) G1/G2/G5；[03/frontier](../../../../10_topics/re-03-knowledge/frontier.md) |
+| E3 | 企业 `p_h`/miss、φ、维护成本 | [03/compilation/frontier](../../../../10_topics/re-03-knowledge/compilation/frontier.md) G1/G2/G4 |
+| E4 | 真实错误分布、净修复、校准 | [02/checker/frontier](../../../../10_topics/re-02-judgment/checker/frontier.md) G1/G3；[02/calibration/frontier](../../../../10_topics/re-02-judgment/calibration/frontier.md) G1/G2 |
+| E5 | false-veto、T1-only 配对、审批疲劳 | [01/action-gate/frontier](../../../../10_topics/re-01-constraint/action-gate/frontier.md) G1/G3/G4 |
+| E6 | 跨域、false merge 传播/回滚 | [04/memory/frontier](../../../../10_topics/re-04-state/memory/frontier.md) G5；[04/identity/frontier](../../../../10_topics/re-04-state/identity/frontier.md) G1/G2 |
+| E7 | 第二个 read-path 实现、object 方向 | [01/commit-gate/frontier](../../../../10_topics/re-01-constraint/commit-gate/frontier.md) G1；[00_src/open-source/README](../../../../00_src/open-source/README.md) 状态表 |
+| E8 | 实现、false-defer、重入协议 | [01/commit-gate/frontier](../../../../10_topics/re-01-constraint/commit-gate/frontier.md) G1/G3/G4 |
+| E9 | 跨运行收敛度量 | [04/determinism/README](../../../../10_topics/re-04-state/determinism/README.md) 开放问题 |
 
 **用法**：如果某个期待找不到 frontier 指针，说明它的缺口还没被登记；先补 `frontier.md` 的 G/N，再谈补 `00_src/`。这是「支持层先落地」的顺序。
 
@@ -218,7 +218,7 @@ target: 20_deliverables/01-capability-status 的 E1–E9
 | H4 FIRME/EvoMem | 完成 | [e6 数据表](../../../../20_deliverables/01-capability-status/03-data/e6-memory.md)：alias +7.8–12.1pp；非全部设置过 +10pp/90%；跨域未知 |
 | H5/H6 代码 | 完成（只读，未重跑） | [e7/e8 代码](../../../../20_deliverables/01-capability-status/03-data/e7-e8-code.md)：trustgraph 只删 subject、fail-open；四项目无写授权 |
 | P0 源扫描 | 完成（摘要级） | [P0 扫描](../../../../20_deliverables/01-capability-status/03-data/p0-source-scan.md)：2610.16838（授权 benchmark，go）、2607.22868（false-block/miss 前沿，go）；无 commit gate 实现 |
-| P0 入档 | 完成 2 篇 | [2610.16838 digest](../../../audits/2026-11-11-source-purge.md#src-2610-16838)（L2；harness-evidence / none）；[2607.22868 digest](../../../audits/2026-11-11-source-purge.md#src-2607-22868)（L2；harness-evidence / none）；均不升 E；manifest 24 篇 |
+| P0 入档 | 完成 2 篇 | [2610.16838 digest](../../../records/audits/2026-11-11-source-purge.md#src-2610-16838)（L2；harness-evidence / none）；[2607.22868 digest](../../../records/audits/2026-11-11-source-purge.md#src-2607-22868)（L2；harness-evidence / none）；均不升 E；manifest 24 篇 |
 | E5 校准理论 | 完成（已入档 L2） | [e5 校准理论](../../../../20_deliverables/01-capability-status/03-data/e5-calibration-theory.md)：NP false-block/miss 前沿；δ=.05 时每个 judge 都 block-all；δ=.10 false block .78；false-veto 应报前沿不是单点 |
 | P1/P2 源扫描 | 完成（摘要级） | [P1/P2 扫描](../../../../20_deliverables/01-capability-status/03-data/p1-p2-source-scan.md)：无第二个 read-path；E9 有 Suite v0 候选（harness 级）；E1/E2 无跨域复现 |
 | D1 verdict | 完成第一轮 | [01 §2.4](../../../../20_deliverables/01-capability-status/01-chapters/03-map.md#24-e1e9-verdict2026-11-09-第一轮) 与 [§9](../../../../20_deliverables/01-capability-status/01-chapters/06-acceptance.md#52-期待与数据需求验收规格)：5 条 `supported（限定）`、1 条 `conditional`、3 条 `unknown` |

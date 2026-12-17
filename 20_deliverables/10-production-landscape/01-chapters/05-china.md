@@ -191,5 +191,5 @@ CCSA TC601 WG15 于 2026-08-20 成立（信通院组长、中移九天联席，�
 ## 5.8 出处与核验
 
 - 中泰 QCon / CCSA、百度 CoeusBI、中国联通 UniDataAgent 全量来源卡与准入核验：[11 来源 §11.1](./11-sources.md#111-过门证据admitted--probation)
-- 上游机制与判断：[生产落地图景（2026-11）](../../../10_topics/06-measure/feasibility/mechanism.md#landscape-2026-11)（可选/出处） · E-28 / E-29 / E-30 / E-31
+- 上游机制与判断：[生产落地图景（2026-11）](../../../10_topics/re-06-measure/feasibility/mechanism.md#landscape-2026-11)（可选/出处） · E-28 / E-29 / E-30 / E-31
 - 全量 C/signal 线索与阴性检索日志：[11 来源](./11-sources.md)；本页的 C 类只在"方案存在"一栏出现，不进采用/效果结论。

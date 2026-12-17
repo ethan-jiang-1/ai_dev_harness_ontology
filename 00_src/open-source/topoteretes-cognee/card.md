@@ -21,13 +21,13 @@ ontology_role: core
 seam: memory
 execution_form: engine
 evidence_role: execution-test
-home: 10_topics/04-state
+home: 10_topics/re-04-state
 subtopic: memory
 also_supports: []
 updates:
-  - 10_topics/04-state/claims.md
-  - 10_topics/04-state/sources.md
-  - 10_topics/04-state/memory/README.md
+  - 10_topics/re-04-state/claims.md
+  - 10_topics/re-04-state/sources.md
+  - 10_topics/re-04-state/memory/README.md
   - 10_topics/conclusions.md
   - 10_topics/execution-forms.md
 ---

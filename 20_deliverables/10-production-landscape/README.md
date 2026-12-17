@@ -55,4 +55,4 @@ basis: E-28/E-29/E-30/E-31/E-32；8 条 admitted/probation 生产证据（含 Ap
 
 - 正文只从 admitted/probation 证据抽取；C/signal 线索不撑结论。
 - 11 张图在 [`_figures/`](./_figures/)，索引在 [02-guide §2.5](./01-chapters/02-guide.md#25-本份的图快速解读用)；改正文数字时必须同步改图。
-- 新证据先回 `10_topics/06-measure/feasibility/mechanism.md` 与 `00_src/production/` / `00_src/standards/` 卡，再改本份；上游结论编号详见 [conclusions](../../10_topics/conclusions.md)（可选）。
+- 新证据先回 `10_topics/re-06-measure/feasibility/mechanism.md` 与 `00_src/production/` / `00_src/standards/` 卡，再改本份；上游结论编号详见 [conclusions](../../10_topics/conclusions.md)（可选）。

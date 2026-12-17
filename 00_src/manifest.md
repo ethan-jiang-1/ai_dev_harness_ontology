@@ -4,7 +4,7 @@ updated: 2026-11-29
 
 # 00_src 全局来源台账（6 条 Lane 统一索引）
 
-> **单一全局目录视图（[ADR 0018](../adr/0018-src-epistemic-lanes.md)）**：本仓 `00_src/` 按**认知分工与证据天花板**分为 6 条 lane，替代原按格式归堆的 `web` lane。论文细账见 [papers/manifest.md](./papers/manifest.md)（28 篇），开源细账见 [open-source/README.md](./open-source/README.md)（17 项目）；下表统一登记全仓 **6 条 lane / 67 份在库材料**（其中 66 份 `admitted`/`probation` + 1 份 HN 社区讨论 `signal`）。
+> **单一全局目录视图（[ADR 0018](../meta/adr/0018-src-epistemic-lanes.md)）**：本仓 `00_src/` 按**认知分工与证据天花板**分为 6 条 lane，替代原按格式归堆的 `web` lane。论文细账见 [papers/manifest.md](./papers/manifest.md)（28 篇），开源细账见 [open-source/README.md](./open-source/README.md)（17 项目）；下表统一登记全仓 **6 条 lane / 67 份在库材料**（其中 66 份 `admitted`/`probation` + 1 份 HN 社区讨论 `signal`）。
 
 ## 1. 六条 Lane 总览
 
@@ -46,4 +46,4 @@ updated: 2026-11-29
 
 ## 3. 已淘汰黑名单
 
-全部被移出/禁引源见 [meta/rules/excluded-sources.md](../meta/rules/excluded-sources.md) 及两轮审计报告（[2026-11-11](../meta/audits/2026-11-11-source-purge.md) · [2026-11-28](../meta/audits/2026-11-28-source-quality-audit.md)）。
+全部被移出/禁引源见 [meta/rules/excluded-sources.md](../meta/rules/excluded-sources.md) 及两轮审计报告（[2026-11-11](../meta/records/audits/2026-11-11-source-purge.md) · [2026-11-28](../meta/records/audits/2026-11-28-source-quality-audit.md)）。

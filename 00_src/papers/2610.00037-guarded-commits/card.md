@@ -18,17 +18,17 @@ arxiv: "2610.00037"
 title: "Guarded Commits: Transactional Human Approvals for LLM Workflows"
 authors: "Laurent Bindschaedler, Ferdi Kossmann, Chunwei Liu, Jason Mohoney"
 pdf: 2610.00037-guarded-commits.pdf
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: commit-gate
 also_supports:
-  - 10_topics/01-constraint/policy
-  - 10_topics/04-state/determinism
+  - 10_topics/re-01-constraint/policy
+  - 10_topics/re-04-state/determinism
 evidence_role: harness-evidence
 execution_form: compiled
 updates:
-  - 10_topics/01-constraint/commit-gate/README.md
-  - 10_topics/01-constraint/sources.md
-  - 10_topics/01-constraint/claims.md
+  - 10_topics/re-01-constraint/commit-gate/README.md
+  - 10_topics/re-01-constraint/sources.md
+  - 10_topics/re-01-constraint/claims.md
 ---
 
 # Guarded Commits · 来源卡

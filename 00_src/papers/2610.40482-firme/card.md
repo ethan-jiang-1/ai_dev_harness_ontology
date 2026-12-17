@@ -8,16 +8,16 @@ arxiv: 2610.40482
 title: "FIRME: Registry-Anchored Memory Graphs for Evolving, Heterogeneous Investor Knowledge"
 authors: Yunbai Zhang, Yunyi Gao, Han-Tai Shiao（Vanguard）
 pdf: 2610.40482-firme.pdf
-home: 10_topics/04-state
+home: 10_topics/re-04-state
 subtopic: memory
 also_supports: ['identity']
 evidence_role: execution-test
 execution_form: compiled
 updates:
-  - 10_topics/04-state/memory/README.md
-  - 10_topics/04-state/identity/README.md
-  - 10_topics/04-state/claims.md
-  - 10_topics/04-state/sources.md
+  - 10_topics/re-04-state/memory/README.md
+  - 10_topics/re-04-state/identity/README.md
+  - 10_topics/re-04-state/claims.md
+  - 10_topics/re-04-state/sources.md
   - 10_topics/conclusions.md
 published: 2026-10
 admission: admitted

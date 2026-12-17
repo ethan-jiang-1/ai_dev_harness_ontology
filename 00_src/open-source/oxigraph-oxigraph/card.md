@@ -21,13 +21,13 @@ ontology_role: adjunct
 seam: none
 execution_form: engine
 evidence_role: boundary-ruler
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: querying
 also_supports:
-  - 10_topics/01-constraint/commit-gate
+  - 10_topics/re-01-constraint/commit-gate
 updates:
-  - 10_topics/03-knowledge/querying/README.md
-  - 10_topics/01-constraint/commit-gate/README.md
+  - 10_topics/re-03-knowledge/querying/README.md
+  - 10_topics/re-01-constraint/commit-gate/README.md
   - 10_topics/execution-forms.md
 ---
 

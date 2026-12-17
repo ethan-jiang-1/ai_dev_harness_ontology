@@ -16,7 +16,7 @@ ontology_role: core
 seam: supply
 execution_form: engine
 evidence_role: mechanism-only
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic:
 also_supports: []
 updates: []

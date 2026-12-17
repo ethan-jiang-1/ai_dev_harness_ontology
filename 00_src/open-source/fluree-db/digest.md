@@ -47,7 +47,7 @@ claims: [01-L29]
 
 ## 4. 与仓库判断的关系
 
-- 记入 `10_topics/01-constraint/claims.md`（`01-L29`）并**实质升级 `E-20` 与 `E-23`**：
+- 记入 `10_topics/re-01-constraint/claims.md`（`01-L29`）并**实质升级 `E-20` 与 `E-23`**：
   - 闭合了 [03-gaps.md](../../../20_deliverables/03-mechanism-reference/04-evidence/03-gaps.md) 长期悬置的「读路径权限过滤仅有 `trustgraph` 单实现」缺口；
   - 同时证实在 `E-23` 中发现的「未类型化别名漏配 `f:onClass`」是语义图访问控制的跨引擎结构性问题，内核级 fail-closed（`default_allow=false`）可将“静默泄漏”转化为“安全拒绝”，但前置身份/类型对齐（`E-05`）仍不可省。
 

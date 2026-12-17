@@ -18,17 +18,17 @@ arxiv: "2606.16603"
 title: "VeriGraph: Towards Verifiable Data-Analytic Agents"
 authors: "Jiajie Jin, Zhao Yang, Wenle Liao, Yuyang Hu, Guanting Dong, Xiaoxi Li, Yutao Zhu, Zhicheng Dou"
 pdf: 2606.16603-verigraph.pdf
-home: 10_topics/02-judgment
+home: 10_topics/re-02-judgment
 subtopic: evidence
 also_supports:
-  - 10_topics/02-judgment/checker
-  - 10_topics/06-measure/trace
+  - 10_topics/re-02-judgment/checker
+  - 10_topics/re-06-measure/trace
 evidence_role: execution-test
 execution_form: compiled
 updates:
-  - 10_topics/02-judgment/evidence/README.md
-  - 10_topics/02-judgment/sources.md
-  - 10_topics/02-judgment/claims.md
+  - 10_topics/re-02-judgment/evidence/README.md
+  - 10_topics/re-02-judgment/sources.md
+  - 10_topics/re-02-judgment/claims.md
 ---
 
 # VeriGraph · 来源卡

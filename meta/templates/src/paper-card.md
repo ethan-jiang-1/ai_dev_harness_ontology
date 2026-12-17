@@ -18,7 +18,7 @@ arxiv:
 title:
 authors:
 pdf: <stem>.pdf          # 同目录 PDF
-home:                    # 归位：10_topics/<派>
+home:                    # 归位：10_topics/re-NN-<派>
 subtopic:                # 子主题目录（主归位，可空）
 also_supports: []        # 其余被喂到的子主题（可空）
 evidence_role: unclear  # execution-test | mechanism-only | harness-evidence | boundary-ruler | unclear

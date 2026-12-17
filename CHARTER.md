@@ -61,7 +61,7 @@
 | 判定 | 条件 | 能放哪 | 能撑什么 |
 |---|---|---|---|
 | `admitted` | G1–G5 全过 | `00_src/`，建 card + digest | `E` / `L` / 交付物 |
-| `signal` | G1、G5 过；G2 或 G3 未证 | 只进 `frontier.md` 候选队列，不建目录 | 只作「有人在说」的线索；不撑 E/L/交付物 |
+| `signal` | G1、G5 过；G2 或 G3 未证 | 只进 `frontier.md` 候选队列，不建目录（唯一留痕例外：§5 EX-02） | 只作「有人在说」的线索；不撑 E/L/交付物 |
 | `excluded` | G1/G4/G5 任一失败，或审计后被证伪 | 移出 `00_src/`，留 tombstone | 无 |
 
 **判定写在卡上**：`admission`、`gate_checked`、`impact_evidence`（逐条列 I1–I5 的证据，不写形容词）、`liveness`。没有 `impact_evidence` 的，一律按 `signal` 处理。
@@ -70,11 +70,11 @@
 
 - 本宪章生效后，**所有已有材料按同一套门重审**；“历史语料”“已消化”“已经引用过”“曾经是基础”都不是豁免。
 - 不合格的：**立即移出 `00_src/`**，不等补证；依赖它的 `E-xx` / `L-xx` 逐条重判——唯一支撑的降为 `推测` 或撤回，多源支撑的换锚或标 `contested`；交付物里对应段落删掉或降级。
-- 删除不是失忆：路径、原因、受影响的 E/L 写进 `meta/audits/YYYY-MM-DD-material-gate.md`；原文在 git 历史里。
+- 删除不是失忆：路径、原因、受影响的 E/L 写进 `meta/records/audits/YYYY-MM-DD-material-gate.md`；原文在 git 历史里。
 - 每 6 个月重审一次；`impact` 6 个月未升级的，从 `admitted` 降为 `signal` 并移出。
-- **迁移期只给“改引用”，不给“留材料”**：源先删，引用后改；迁移期内被删源的判断一律不得引用。迁移期不超过 30 天（2026-11-11 → 2026-12-11），到期未改完的页面标 `superseded`，不得对外。
+- **迁移期只给“改引用”，不给“留材料”**：源先删，引用后改；迁移期内被删源的判断一律不得引用。迁移期不超过 30 天（2026-11-11 → 2026-12-11）；2026-12-17 复核时该窗口已到期，不管是否仍有残余引用，都按现行准入/撤回与 `superseded` 规则处理，不再作为迁移期例外。
 
-<a id="44-三个窄例外"></a>
+<a id="44-四个窄例外"></a>
 ### 4.4 四个窄例外（二维防噪门：信源公信力 × 硬证据载体）
 
 1. **在役标准**：不套 G1 的发布日期，但必须同时满足：仍是现行版本；有 2026-06 后的维护活动（WG/TC、errata、新版本、**≥2 个活跃实现**）。休眠、被取代、只剩存档页的标准按 `excluded`。卡上记 `gate: standard-in-force` 和活动证据。
@@ -96,7 +96,8 @@
 - 删了以后某条判断塌了 → 说明那条判断本来就不成立；**塌掉比留着噪声好**。
 - 不允许“先留着，以后再补影响证据”；留着的每一天，它都在给下游供错误前提。
 
-## 5. 唯一例外
+<a id="5-唯一例外"></a>
+## 5. 例外登记（EX-xx）
 
 | ID | 范围 | 为什么 | 复查 / 到期 | 关闭条件 |
 |---|---|---|---|---|
@@ -135,9 +136,10 @@
 
 - 本文件：宪章（最高约束）。
 - [AGENTS.md](./AGENTS.md)：操作手册（落点、流程、准入检查）。
-- [meta/rules/conventions.md](./meta/rules/conventions.md)：写作约定（字段、证据等级）。
-- [meta/workflow/checklist.md](./meta/workflow/checklist.md)：交稿检查。
-- 冲突时：**宪章 > `meta/schema` / `meta/rules` > [AGENTS.md](./AGENTS.md) > 工位 AGENTS > 各层 README**（[ADR 0012](./adr/0012-instruction-layer-single-home.md)）。
+- [meta/schema.md](./meta/schema.md)：字段、枚举、证据等级与编号前缀的唯一权威。
+- [meta/rules/conventions.md](./meta/rules/conventions.md)：写作约定（写作口径与干货门槛；字段/证据等级以 `meta/schema.md` 为准）。
+- [meta/rules/gates.md](meta/rules/gates.md)：交稿检查。
+- 冲突时：**宪章 > `meta/schema` / `meta/rules` > [AGENTS.md](./AGENTS.md) > 工位 AGENTS > 各层 README**（[ADR 0012](meta/adr/0012-instruction-layer-single-home.md)）。
 - 修改宪章需要用户明确同意；agent 不得自行放宽。
 
 ## 10. 反模式（看到就停）

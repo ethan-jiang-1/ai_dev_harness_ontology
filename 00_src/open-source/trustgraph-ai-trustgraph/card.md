@@ -16,7 +16,7 @@ ontology_role: core
 seam: read-path
 execution_form: engine
 evidence_role: mechanism-only
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic:
 also_supports: []
 updates: []
@@ -64,14 +64,14 @@ AI governance platform for agents；本体有两个用途——抽取阶段的�
 
 | 论文 digest | 机制 | 这里对应 / 缺失 |
 |---|---|---|
-| [Commit Boundary](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37407) | 授权判据：可推理 ≠ 可授权 | 读路径的可见性判定；写路径的 commit gate 未定位（待核） |
-| [POLAR](../../../meta/audits/2026-11-11-source-purge.md#src-2610-08082) | 动作执行前按本体剪枝 | 形态不同：这里过滤查询结果，不是剪动作 |
+| [Commit Boundary](../../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37407) | 授权判据：可推理 ≠ 可授权 | 读路径的可见性判定；写路径的 commit gate 未定位（待核） |
+| [POLAR](../../../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082) | 动作执行前按本体剪枝 | 形态不同：这里过滤查询结果，不是剪动作 |
 
 ## 局限
 
 - **没有用 pyshacl**：SHACL-AF 是自研求值器（`policy_filter.py`），别用「grep pyshacl」判断它有没有执行。
 - 策略是**读路径**（返回结果过滤），不是写路径的 commit gate；也不能直接当「动作前拦截」证据。
-- **不属于六时刻**：位置在「查询结果返回前」，最接近 checker 但对象是检索结果，不是模型产出；见 digest §4 与 `10_topics/01-constraint/frontier.md`。
+- **不属于六时刻**：位置在「查询结果返回前」，最接近 checker 但对象是检索结果，不是模型产出；见 digest §4 与 `10_topics/re-01-constraint/frontier.md`。
 - 本体从配置服务加载，不是直接解析 `specs/ontology/trustgraph.ttl`。
 - 只读到入口与 docstring，调用链未通读；「是否真在 LLM 提议的动作上生效」未核。
 
@@ -81,4 +81,4 @@ AI governance platform for agents；本体有两个用途——抽取阶段的�
 - [x] 定位本体加载与调用点
 - [ ] 跑 `tests/unit/test_extract/test_ontology` 与 `test_policy`
 - [x] 已完成（2026-11-12 核对：文件已存在）
-- [x] 已完成（2026-11-12 核对：文件已存在），回链 `10_topics/01-constraint`
+- [x] 已完成（2026-11-12 核对：文件已存在），回链 `10_topics/re-01-constraint`

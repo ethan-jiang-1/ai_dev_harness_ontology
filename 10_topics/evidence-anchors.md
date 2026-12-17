@@ -24,21 +24,21 @@ scope: evidence-anchors
 ## E-02（`withdrawn` · 2026-11-11 随源撤回，仅作历史锚对照）
 
 - **承重数/条件**：curated / data-derived / masked 三来源 catch/FA 各有偏向；空结果重试是关键基线；curated precision 仅略优于随机；judge 修坏多于修好。
-- **digest 节**：[Ontology Catch §3.6 空结果基线](../meta/audits/2026-11-11-source-purge.md#src-2610-37809) · [§4 结果](../meta/audits/2026-11-11-source-purge.md#src-2610-37809)
+- **digest 节**：[Ontology Catch §3.6 空结果基线](../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809) · [§4 结果](../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809)
 - **不能证明**：部署 precision；false-veto；跨域；语义错。
 - **适用**：02 R5；01 E4；03 checker。
 
 ## E-03（`withdrawn` · 2026-11-11 随源撤回，仅作历史锚对照）
 
 - **承重数/条件**：强制接地等级平均最优；Tests 1–2 +10–15pp；等级是模型自评；检索是主瓶颈；三个大本体、六个医学 QA、2 个 backbone。
-- **digest 节**：[OA-RAG §4 结果](../meta/audits/2026-11-11-source-purge.md#src-2610-36335)
+- **digest 节**：[OA-RAG §4 结果](../meta/records/audits/2026-11-11-source-purge.md#src-2610-36335)
 - **不能证明**：形式保证；等级校准；句级 span。
 - **适用**：02 R4；01 E4；03 evidence。
 
 ## E-04（`withdrawn` · 2026-11-11 随源撤回，仅作历史锚对照）
 
 - **承重数/条件**：18 个模型-域组合仅 8 个改善；retail/强模型回退；T1-only ≈ blanket veto；false-veto 未测；τ=0.80 下 airline 只保留 36.6% 候选动作。
-- **digest 节**：[POLAR §4 结果](../meta/audits/2026-11-11-source-purge.md#src-2610-08082)
+- **digest 节**：[POLAR §4 结果](../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082)
 - **不能证明**：结构判据有效；reward 低估；合法意图误拦。
 - **适用**：01 E5；02 R6；03 action。
 
@@ -80,7 +80,7 @@ scope: evidence-anchors
 ## E-13（`withdrawn` · 2026-11-11 随源撤回，仅作历史锚对照）
 
 - **承重数/条件**：斜率 −0.76/−0.67/−0.31；R² 0.92/0.98/0.65；六点描述性拟合，不是预测曲线。
-- **digest 节**：[POLAR §4 结果](../meta/audits/2026-11-11-source-purge.md#src-2610-08082)
+- **digest 节**：[POLAR §4 结果](../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082)
 - **不能证明**：零交叉阈值；预测曲线；因果。
 - **适用**：01 E5 的边界；03 action。
 
@@ -94,7 +94,7 @@ scope: evidence-anchors
 ## E-15（`withdrawn` · 2026-11-28 随源撤回，仅作历史锚对照）
 
 - **承重数/条件**：原 CASEL 纯合成模拟（20 seeds/120k actions，τ=∞ 阈值关闭）报 HSR 14.75%→7.02%、审批 8.7%；因非顶会纯合成模拟且 0 引用未过 CHARTER §4.1 质量门已撤回。
-- **digest 节**：[2026-11-28 审计 tombstone](../meta/audits/2026-11-28-source-quality-audit.md#src-2610-36570)
+- **digest 节**：[2026-11-28 审计 tombstone](../meta/records/audits/2026-11-28-source-quality-audit.md#src-2610-36570)
 - **替代**：动作/提交护栏实证见 E-34/E-39/E-40；编码代理护栏 ROI 权衡见 E-42。
 
 ## E-17
@@ -114,7 +114,7 @@ scope: evidence-anchors
 ## E-19
 
 - **承重数/条件**：分位置可判定门槛综合（`推测`）：编译 `p_h` 95% CI 下界 > `p_min`（E-14）；编码护栏按模型层级测 ROI（E-42）；知识供给先测 K1/`+R`（E-12）；状态层须带消融与硬上限（E-17/E-43）。
-- **digest 节**：[feasibility mechanism §决策规则](../10_topics/06-measure/feasibility/mechanism.md#决策规则先问五个)
+- **digest 节**：[feasibility mechanism §决策规则](../10_topics/re-06-measure/feasibility/mechanism.md#决策规则先问五个)
 - **不能证明**：跨行业普适单价或统一 ROI 曲线。
 - **适用**：01 决策树；02 选型与停线；06 feasibility。
 
@@ -135,70 +135,70 @@ scope: evidence-anchors
 ## E-22
 
 - **承重数/条件**：访问控制三层（标签/策略/执行）不能互推：Apple Glyph（`admitted`，~3.4M 列 / 98k 表 / 275-leaf 内部本体，NDCG@10 `0.5497→0.9225`、融合 F2 `+0.010`）只做列级标签，不产策略/不执行；策略层无领域本体标准源（OPA 不解析本体）；执行层读路径已有 `trustgraph`/`fluree/db` 双实现但均不替写授权。
-- **digest 节**：[Glyph §4 结果](../00_src/papers/2609.10430-glyph/digest.md#41-规模本体与标签空间) · [OPA §2–§5](../00_src/open-source/open-policy-agent-opa/digest.md) · [access-control mechanism](../10_topics/01-constraint/access-control/mechanism.md)
+- **digest 节**：[Glyph §4 结果](../00_src/papers/2609.10430-glyph/digest.md#41-规模本体与标签空间) · [OPA §2–§5](../00_src/open-source/open-policy-agent-opa/digest.md) · [access-control mechanism](../10_topics/re-01-constraint/access-control/mechanism.md)
 - **不能证明**：跨企业打标 FN 率；端到端访问控制闭环。
 - **适用**：01 access-control；02 R8 & 附录 D。
 
 ## E-23
 
 - **承重数/条件**：读路径权限双独立开源实现对照：① `trustgraph`（`184f622`，Apache-2.0）应用层后过滤仅删 subject 侧、target/rule 异常 fail-open、无策略 passthrough、60s 缓存不带版本；② `fluree/db`（`v4.2.9`, `9c67894264`, `BUSL-1.1`）Rust 内核级 per-flake Deny-Overrides（`evaluate.rs:550-660`）绑定 `subject + object (&FlakeValue) + op + identity`、错误经 `?` fail-closed、`PolicyAuthorization::from_trusted_options` 空输入设 `default_allow=Some(false)` 并 `remove_dataset_overrides` 防夹带；但 `is_schema_flake` 读路径默认放行、未类型化 alias 仍失配 `f:onClass`、裸 `f:modify` 只检事务前类型、裸 SDK 可绕过包装层。
-- **digest 节**：[read-path](../10_topics/01-constraint/commit-gate/read-path.md) · [trustgraph §3–§6](../00_src/open-source/trustgraph-ai-trustgraph/digest.md) · [fluree/db §3–§6](../00_src/open-source/fluree-db/digest.md)
+- **digest 节**：[read-path](../10_topics/re-01-constraint/commit-gate/read-path.md) · [trustgraph §3–§6](../00_src/open-source/trustgraph-ai-trustgraph/digest.md) · [fluree/db §3–§6](../00_src/open-source/fluree-db/digest.md)
 - **不能证明**：跨实现同一协议生产泄漏率/误拦率；读路径替代写前业务授权。
 - **适用**：01 E7/E8；02 R8；03 commit-gate/read-path。
 
 ## E-24
 
 - **承重数/条件**：XACML 3.0 / ODRL 2.2 给合并算法与义务语义，GB/T 43697（核心/重要/一般三级）与 GB/T 35273 只给定级/分类而不给 `principal × action` 映射；CNCF `openfga/openfga`（`8e4909c`）编译 TypeSystem 1.1/1.2 图模型但不消费 OWL/SHACL（`v2Check` 错降 `v1`）。
-- **digest 节**：[policy mechanism](../10_topics/01-constraint/policy/mechanism.md) · [OpenFGA §3–§6](../00_src/open-source/openfga-openfga/digest.md) · [GB/T 43697 卡](../00_src/standards/gbt-43697/gbt-43697.card.md) · [XACML 卡](../00_src/standards/oasis-xacml-3.0/oasis-xacml-3.0.card.md) · [ODRL 卡](../00_src/standards/w3c-odrl-2.2/w3c-odrl-2.2.card.md)
+- **digest 节**：[policy mechanism](../10_topics/re-01-constraint/policy/mechanism.md) · [OpenFGA §3–§6](../00_src/open-source/openfga-openfga/digest.md) · [GB/T 43697 卡](../00_src/standards/gbt-43697/gbt-43697.card.md) · [XACML 卡](../00_src/standards/oasis-xacml-3.0/oasis-xacml-3.0.card.md) · [ODRL 卡](../00_src/standards/w3c-odrl-2.2/w3c-odrl-2.2.card.md)
 - **不能证明**：策略本身业务正确；领域映射通用化。
 - **适用**：01 policy；02 R6/R8 策略映射。
 
 ## E-25
 
 - **承重数/条件**：可消费性为 `load / validate / answer` 三关记录（`推测`）；W3C SHACL §2.1.3/§3.6 精读核实无 target 不产生 focus node，10 个坏样本中现有脚本仅稳抓 2 个，`targeted=0` 必判 `undetermined`。
-- **digest 节**：[consumability](../10_topics/05-produce/representation/consumability.md) · [W3C SHACL 卡](../00_src/standards/w3c-shacl/w3c-shacl.card.md) · [ODCS v3.1 卡](../00_src/standards/odcs-v3.1/odcs-v3.1.card.md)
+- **digest 节**：[consumability](../10_topics/re-05-produce/representation/consumability.md) · [W3C SHACL 卡](../00_src/standards/w3c-shacl/w3c-shacl.card.md) · [ODCS v3.1 卡](../00_src/standards/odcs-v3.1/odcs-v3.1.card.md)
 - **不能证明**：跨域生产误报率。
 - **适用**：02 R10；05 representation。
 
 ## E-27
 
 - **承重数/条件**：输出校验需六类（schema/cardinality/provenance/freshness/cross-field/plausibility）+ 三态 verdict（`pass` 仅在 `targeted>0 && skipped=0` 时给，配负控制）；跨段故障会换形态（同一 0 行可源于缺 tag/错 join/超时/真为空）。
-- **digest 节**：[output-validation](../10_topics/02-judgment/checker/output-validation.md) · [Great Expectations §3–§6](../00_src/open-source/fivetran-great-expectations/digest.md) · [OpenLineage §3–§6](../00_src/open-source/openlineage-openlineage/digest.md)
+- **digest 节**：[output-validation](../10_topics/re-02-judgment/checker/output-validation.md) · [Great Expectations §3–§6](../00_src/open-source/fivetran-great-expectations/digest.md) · [OpenLineage §3–§6](../00_src/open-source/openlineage-openlineage/digest.md)
 - **不能证明**：跨段注入实测误报率。
 - **适用**：02 R5 & 附录 D；03 checker。
 
 ## E-28
 
 - **承重数/条件**：2026 公开生产/试点案例以「已有底座 + 薄本体/语义层」为主：Snowflake（5,600 员工/320k 查询/月）、Sigma（2,883 dbt 模型/63 job/6 region）、中泰（9,137 知识目录/6,503 指标文档/12 万+ 血缘，业务本体试点）、Apple Glyph（3.4M 列/98K 表/275 叶标签）；唯一重型自建例外为领域专用 Netflix（QuipuDB + W3C 栈，49k 目录/2B 请求/日）。
-- **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/06-measure/feasibility/mechanism.md#landscape-2026-11) · [中泰 CCSA 卡](../00_src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) · [Snowflake 卡](../00_src/production/snowflake-context-layer-2026/snowflake-context-layer-2026.card.md) · [Sigma 卡](../00_src/production/sigma-semantic-layer-2026/sigma-semantic-layer-2026.card.md) · [Netflix 卡](../00_src/production/netflix-ontology-observability-2026/netflix-ontology-observability-2026.card.md)
+- **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/re-06-measure/feasibility/mechanism.md#landscape-2026-11) · [中泰 CCSA 卡](../00_src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) · [Snowflake 卡](../00_src/production/snowflake-context-layer-2026/snowflake-context-layer-2026.card.md) · [Sigma 卡](../00_src/production/sigma-semantic-layer-2026/sigma-semantic-layer-2026.card.md) · [Netflix 卡](../00_src/production/netflix-ontology-observability-2026/netflix-ontology-observability-2026.card.md)
 - **不能证明**：行业全量普查比例；所有企业都该采购平台。
 - **适用**：10 落地现状形态章；01 路线选型。
 
 ## E-29
 
 - **承重数/条件**：生产失败主诉集中在语义定义、权限与维护（中泰 3 退役判例/影子实体/权限特批/聚合泄露；Snowflake 十亿行语义视图延迟与预聚合维护爆炸；Sigma 版本/PII/列级暴露；Apple Glyph 权限前置限制读值分类、手工文档债约 30 人年），公开复盘未把图引擎查询列为主诉。
-- **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/06-measure/feasibility/mechanism.md#landscape-2026-11) · [中泰 QCon 卡](../00_src/production/qcon-2026-zhongtai-ontology/qcon-2026-zhongtai-ontology.card.md) · [Glyph §4](../00_src/papers/2609.10430-glyph/digest.md)
+- **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/re-06-measure/feasibility/mechanism.md#landscape-2026-11) · [中泰 QCon 卡](../00_src/production/qcon-2026-zhongtai-ontology/qcon-2026-zhongtai-ontology.card.md) · [Glyph §4](../00_src/papers/2609.10430-glyph/digest.md)
 - **不能证明**：行业失败率统计或图引擎零性能问题。
 - **适用**：10 落地现状失败章；02 R0 准入门。
 
 ## E-30
 
 - **承重数/条件**：2026-06 后公开生产证据不对称——美国多披露语义层规模与痛点（Snowflake/Sigma/Palantir），中国多为大厂平台产品与大厂自用内部生产报告（百度 CoeusBI 数千用户/日、生产 EX 6.03%→23.49%；联通 UniDataAgent 40 问 95.0% vs 72.5%）+ 单点券商（中泰）；国内五家大厂本体平台 2026-06 后公开一手具名客户为 0。
-- **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/06-measure/feasibility/mechanism.md#landscape-2026-11) · [CoeusBI §4](../00_src/papers/2606.15384-coeusbi/digest.md) · [UniDataAgent §4](../00_src/papers/2609.27257-unidataagent/digest.md)
+- **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/re-06-measure/feasibility/mechanism.md#landscape-2026-11) · [CoeusBI §4](../00_src/papers/2606.15384-coeusbi/digest.md) · [UniDataAgent §4](../00_src/papers/2609.27257-unidataagent/digest.md)
 - **不能证明**：中美技术能力排序或国内平台实际零客户。
 - **适用**：10 落地现状国别章。
 
 ## E-31
 
 - **承重数/条件**：LLM 降低启动/抽取成本但未降低定义治理与维护成本（中泰 7,000+ 同义词/6,503 指标/12 万+ 血缘；Sigma 2,883 模型/63 job）；公开缺全生命周期审计 TCO（仅有江西农商 <50 万、江南农商 3 人×12 月两条 signal 级客户自述，无建设+维护配对与回收期）。
-- **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/06-measure/feasibility/mechanism.md#landscape-2026-11)
+- **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/re-06-measure/feasibility/mechanism.md#landscape-2026-11)
 - **不能证明**：具体行业人月单价或投资回收期。
 - **适用**：10 落地现状成本章；01/02 预算分配。
 
 ## E-32
 
 - **承重数/条件**：Google OKF（v0.1 2026-06-12 / v0.2 2026-07-24，Markdown+YAML concept bundle，trust signals 全 opt-in 且非访问控制）被中泰用于组织 9,137 知识目录/6,503 指标文档；OKF↔本体为非对称投影，公开证据中无一家完成 OKF→本体全量迁移。
-- **digest 节**：[feasibility mechanism §OKF 底座选项](../10_topics/06-measure/feasibility/mechanism.md#okf-2026-11) · [Google OKF 卡](../00_src/standards/google-okf/google-okf.card.md) · [中泰 CCSA 卡](../00_src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md)
+- **digest 节**：[feasibility mechanism §OKF 底座选项](../10_topics/re-06-measure/feasibility/mechanism.md#okf-2026-11) · [Google OKF 卡](../00_src/standards/google-okf/google-okf.card.md) · [中泰 CCSA 卡](../00_src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md)
 - **不能证明**：OKF 可独立执行约束/权限或自动长成本体。
 - **适用**：10 落地现状底座章；01/02 轻起点选项。
 
@@ -214,14 +214,14 @@ scope: evidence-anchors
 - **承重数/条件**：`MonPoly`/`VeriMon`（8–14 MB RSS，`0.43–0.80M events/s`）捕获 AgentDojo `70.1%` / STAC `71.8%` 攻击（`52.4%` 提前报警）；银行业无审批日志误报 `79.2%` → 参数细化 `24.0%`；1 行来源投毒绕过 `94–99%` → `call ∧ answer` 绑定逃逸归零；R-Judge 语义伪装仅 `23.6%`。`cedar-for-agents` 源码实现 MCP→Cedar Schema + Default-Deny（`cargo test` 离线未跑）。
 - **digest 节**：[Formal RV §4 结果](../00_src/papers/2610.09793-formal-rv-agents/digest.md) · [cedar-for-agents §3–§6](../00_src/open-source/cedar-policy-cedar-for-agents/digest.md)
 - **不能证明**：在线多轮博弈适应；覆盖社会工程学内容语义载荷；Cedar 超大规模 Schema SMT 延迟。
-- **适用**：01-constraint action-gate；02 R6/R8；03 action-gate。
+- **适用**：re-01-constraint action-gate；02 R6/R8；03 action-gate。
 
 ## E-35
 
 - **承重数/条件**：4 域 `2,304` 三元组×5 开源模型：纯聊拒绝问题在工具模式下条件分歧 `9.8%–51.9%`（压力 `65.7%`）；`4/5` 模型残差拒绝方向 `r̂` 受抑（`t=4.0–9.7`）；System Prompt 仍留 `23–39%`；线性 steering 停掉有害前先摧毁 `82%–90%` 良性工具调用。
 - **digest 节**：[Refusal Transfer §4 结果](../00_src/papers/2610.28982-refusal-transfer/digest.md) · [cedar-for-agents §3–§6](../00_src/open-source/cedar-policy-cedar-for-agents/digest.md)
 - **不能证明**：闭源前沿模型精确分歧百分数；在多种外部网关里某一家策略语言最优。
-- **适用**：01-constraint 存在论证；01/02/03 外部动作门控。
+- **适用**：re-01-constraint 存在论证；01/02/03 外部动作门控。
 
 ## E-36
 

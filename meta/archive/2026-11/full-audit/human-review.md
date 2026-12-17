@@ -12,19 +12,19 @@
 |---|---|---|---|---|
 | D1 | CAI（2610.41172） | [digest](../../../../00_src/papers/2610.41172-context-as-infrastructure/digest.md) §6.5/§6.6 | ① 2% 门/样本量/stop 是否可执行？② 成本能否报批（缺什么）？③ 第一个 sprint 是否排得出？ | pass / fail / 不确定 |
 | D2 | N&D（2610.11768） | [digest](../../../../00_src/papers/2610.11768-narrow-and-deep/digest.md) §6.5/§6.6 | ① 15/5 出口与 3 任务×2 模型是否匹配？② 投影 2–3 人日 vs 2 天是否可信？③ 可追溯性是否被夸大？ | pass / fail / 不确定 |
-| D3 | Evontree（2510.26683） | [digest](../../../audits/2026-11-11-source-purge.md#src-2510-26683) §4.2/§4.3/§6 | ① Table 6 消融后，“规则贡献”是否被说清？② 1 万 raw→90 gap 的规模是否可接受？③ 安全 stop 是否可执行？ | pass / fail / 不确定 |
-| D4 | Ontology Catch（2610.37809） | [digest](../../../audits/2026-11-11-source-purge.md#src-2610-37809) §6.5/§6.6 | ① catch/FA 采纳门在你域是否合理？② per-flagged 成本是否够算？③ 空结果基线是否被尊重？ | pass / fail / 不确定 |
+| D3 | Evontree（2510.26683） | [digest](../../../records/audits/2026-11-11-source-purge.md#src-2510-26683) §4.2/§4.3/§6 | ① Table 6 消融后，“规则贡献”是否被说清？② 1 万 raw→90 gap 的规模是否可接受？③ 安全 stop 是否可执行？ | pass / fail / 不确定 |
+| D4 | Ontology Catch（2610.37809） | [digest](../../../records/audits/2026-11-11-source-purge.md#src-2610-37809) §6.5/§6.6 | ① catch/FA 采纳门在你域是否合理？② per-flagged 成本是否够算？③ 空结果基线是否被尊重？ | pass / fail / 不确定 |
 | D5 | SLB（2611.02395） | [digest](../../../../00_src/papers/2611.02395-solver-like-behavior/digest.md) §6.5/§6.6 | ① placeholders 契约是否可照做？② 50 题验收是否够？③ 闭源无 trace 的 audit-only 是否可接受？ | pass / fail / 不确定 |
 
 ## 二、5 个 topic（实施/价值向）
 
 | # | topic | 读什么 | 只问三个问题 | 记录 |
 |---|---|---|---|---|
-| T1 | action-gate | [mechanism](../../../../10_topics/01-constraint/action-gate/mechanism.md) 的“实施与客户价值” | ① 会改变你哪个决策？② false-veto 指标是否可测？③ 你会先做 shadow 吗？ | pass / fail / 不确定 |
-| T2 | checker | [mechanism](../../../../10_topics/02-judgment/checker/mechanism.md) 的“实施与客户价值” | ① 采纳门与 V3 是否是同一把尺？② per-1k 成本能否算？③ 你会先建空结果基线吗？ | pass / fail / 不确定 |
-| T3 | generation | [mechanism](../../../../10_topics/05-produce/generation/mechanism.md) 的“实施与客户价值” | ① 可消费性闸门是否可判？② 四条路线是否过度合并？③ 你会先做 40 术语试点吗？ | pass / fail / 不确定 |
-| T4 | feasibility | [mechanism](../../../../10_topics/06-measure/feasibility/mechanism.md) 的“实施与客户价值” | ① 8 个 V3 是否够立项？② NPV/账本是否可算？③ 你会先买“可算的机制”吗？ | pass / fail / 不确定 |
-| T5 | metrics | [mechanism](../../../../10_topics/06-measure/metrics/mechanism.md) 的“实施与客户价值” | ① 单一分数评测是否会被替换？② 5 runs/噪声地板是否可执行？③ 你会先改评测口径吗？ | pass / fail / 不确定 |
+| T1 | action-gate | [mechanism](../../../../10_topics/re-01-constraint/action-gate/mechanism.md) 的“实施与客户价值” | ① 会改变你哪个决策？② false-veto 指标是否可测？③ 你会先做 shadow 吗？ | pass / fail / 不确定 |
+| T2 | checker | [mechanism](../../../../10_topics/re-02-judgment/checker/mechanism.md) 的“实施与客户价值” | ① 采纳门与 V3 是否是同一把尺？② per-1k 成本能否算？③ 你会先建空结果基线吗？ | pass / fail / 不确定 |
+| T3 | generation | [mechanism](../../../../10_topics/re-05-produce/generation/mechanism.md) 的“实施与客户价值” | ① 可消费性闸门是否可判？② 四条路线是否过度合并？③ 你会先做 40 术语试点吗？ | pass / fail / 不确定 |
+| T4 | feasibility | [mechanism](../../../../10_topics/re-06-measure/feasibility/mechanism.md) 的“实施与客户价值” | ① 8 个 V3 是否够立项？② NPV/账本是否可算？③ 你会先买“可算的机制”吗？ | pass / fail / 不确定 |
+| T5 | metrics | [mechanism](../../../../10_topics/re-06-measure/metrics/mechanism.md) 的“实施与客户价值” | ① 单一分数评测是否会被替换？② 5 runs/噪声地板是否可执行？③ 你会先改评测口径吗？ | pass / fail / 不确定 |
 
 ## 三、四个判断（每项一句话）
 

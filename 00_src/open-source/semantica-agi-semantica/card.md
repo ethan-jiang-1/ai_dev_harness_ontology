@@ -16,7 +16,7 @@ ontology_role: core
 seam: checker
 execution_form: compiled
 evidence_role: mechanism-only
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic:
 also_supports: []
 updates: []
@@ -63,8 +63,8 @@ graph-native context / accountable AI 平台；本体模块负责生成 OWL、�
 
 | 论文 digest | 机制 | 这里对应 / 缺失 |
 |---|---|---|
-| [OntoDoc](../../../meta/audits/2026-11-11-source-purge.md#src-2611-01276) | 本体生成/文档化 | 有 OWL 生成器与文档模块；生成质量未独立评测（待核） |
-| [What Does an Ontology Catch](../../../meta/audits/2026-11-11-source-purge.md#src-2610-37809) | 本体作为判定器 | pyshacl 校验是「判定」，但没有漏检/误报的测量 |
+| [OntoDoc](../../../meta/records/audits/2026-11-11-source-purge.md#src-2611-01276) | 本体生成/文档化 | 有 OWL 生成器与文档模块；生成质量未独立评测（待核） |
+| [What Does an Ontology Catch](../../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809) | 本体作为判定器 | pyshacl 校验是「判定」，但没有漏检/误报的测量 |
 
 ## 局限
 
@@ -79,4 +79,4 @@ graph-native context / accountable AI 平台；本体模块负责生成 OWL、�
 - [x] 定位本体生成与校验入口
 - [ ] 跑 `run_shacl_validation` 最小示例
 - [x] 已完成（2026-11-12 核对：文件已存在）
-- [x] 已完成（2026-11-12 核对：文件已存在），回链 `10_topics/03-knowledge` 与 `02-judgment/checker`
+- [x] 已完成（2026-11-12 核对：文件已存在），回链 `10_topics/re-03-knowledge` 与 `re-02-judgment/checker`

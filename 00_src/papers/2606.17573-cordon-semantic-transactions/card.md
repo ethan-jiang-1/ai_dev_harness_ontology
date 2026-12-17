@@ -18,15 +18,15 @@ arxiv: "2606.17573"
 title: "Cordon: Semantic Transactions for Tool-Using LLM Agents"
 authors: "Zheng Chen, Hanqing Liu, Duling Xu, Dong Dong, Jialin Li, Bangzheng Pu, Jidong Zhai"
 pdf: 2606.17573-cordon-semantic-transactions.pdf
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: commit-gate
 also_supports: [action-gate]
 evidence_role: execution-test
 execution_form: compiled
 updates:
-  - 10_topics/01-constraint/sources.md
-  - 10_topics/01-constraint/claims.md
-  - 10_topics/01-constraint/commit-gate/mechanism.md
+  - 10_topics/re-01-constraint/sources.md
+  - 10_topics/re-01-constraint/claims.md
+  - 10_topics/re-01-constraint/commit-gate/mechanism.md
   - 10_topics/conclusions.md
   - 10_topics/evidence-anchors.md
   - 10_topics/objects.md

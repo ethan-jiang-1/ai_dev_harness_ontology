@@ -83,8 +83,8 @@ updated: 2026-11-11
 ## 5. 接到哪里
 
 - 术语表：[meta/status/term-baseline.md](../meta/status/term-baseline.md) v0（10 词）+ v1（29 词 + 06 试点 1 词）与本页对齐；K 行见 [K 页](../20_deliverables/01-capability-status/02-reference/03-k-ladder.md)。
-- 各派来源：`10_topics/<派>/sources.md` 顶部加「N/I/S 三层读法」，N 指本页，I/S 在各自表里。
-- 交付物：01/02/03/10 的定义段与边界，只引 N；效应引 I；S 不出现（原 04 已退役，见 [ADR 0015](../adr/0015-retire-04-and-renumber-05-to-10.md)）。
+- 各派来源：`10_topics/re-NN-<派>/sources.md` 顶部加「N/I/S 三层读法」，N 指本页，I/S 在各自表里。
+- 交付物：01/02/03/10 的定义段与边界，只引 N；效应引 I；S 不出现（原 04 已退役，见 [ADR 0015](../meta/adr/0015-retire-04-and-renumber-05-to-10.md)）。
 - 维护：新增标准卡必须 `admission: admitted` + `standing: normative`；厂商页、社区成熟度模型、单机构白皮书不进主干。
 
 ### 5.1 实际接线（2026-11-11，第 7 步）
@@ -104,6 +104,6 @@ updated: 2026-11-11
 | GB/T 35273-2020 | 同 GB/T 43697 的页面 |
 | ODCS v3.1.0 | [02 术语](../20_deliverables/02-engineering-playbook/04-appendices/05-glossary.md#term-sources)、[02 接口附录](../20_deliverables/02-engineering-playbook/04-appendices/01-interfaces.md) |
 
-> **接线口径**：`N:` 只出现在「定义/合格性」句；效应句仍引 E-xx。`local` 词（动作闸、commit gate、接地、记忆、读路径、六位置、执行形态等）一律首现解释，不借标准抬高。完整记录与验收命令见 [接线报告](../20_deliverables/_workpapers/2026-11-11-trunk-wiring.md)。
+> **接线口径**：`N:` 只出现在「定义/合格性」句；效应句仍引 E-xx。`local` 词（动作闸、commit gate、接地、记忆、读路径、六位置、执行形态等）一律首现解释，不借标准抬高。完整记录与验收命令见 [接线报告](../meta/records/workpapers/2026-11-11-trunk-wiring.md)。
 
 > 本页是索引，不是新 E；不改变任何已有判断，只把「词从哪来」摆清楚。

@@ -18,15 +18,15 @@ arxiv: 2606.15384
 title: "CoeusBI: A Comprehensive Interactive Business Intelligence System Powered by LLMs at Baidu"
 authors: Jinqing Lian, Chaofan Li, Yingxia Shao, Ming Wang, Yang Dong, Xinyi Liu, Wei Zhang, Chaoxian Gui, Tianqi Wan, Ming Dong
 pdf: 2606.15384-coeusbi.pdf
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: feasibility
 also_supports: []
 evidence_role: mechanism-only
 execution_form: compiled
 updates:
-  - 10_topics/06-measure/feasibility/mechanism.md
-  - 10_topics/06-measure/feasibility/findings.md
-  - 10_topics/06-measure/claims.md
+  - 10_topics/re-06-measure/feasibility/mechanism.md
+  - 10_topics/re-06-measure/feasibility/findings.md
+  - 10_topics/re-06-measure/claims.md
   - 10_topics/conclusions.md
   - 20_deliverables/10-production-landscape/01-chapters/05-china.md
   - 20_deliverables/10-production-landscape/01-chapters/08-cases.md

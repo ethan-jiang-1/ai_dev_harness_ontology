@@ -65,12 +65,12 @@ updated: 2026-11-09
 | 代码发现的性质 | 落到哪 | 格式 | 不许做什么 |
 |---|---|---|---|
 | 项目事实、调用链、证据入口 | 项目 `digest.md` | 10 段 + `文件:符号` | 不写成第二篇 README |
-| 「这个项目支撑/削弱哪条判断」 | `10_topics/<派>/sources.md` | 一行：项目 → `reading` → 支撑的 `L/F` → digest 链接 | 不把 card 当内容 |
-| 代码级新事实（接口、降级、失败模式） | `10_topics/<派>/<子主题>/findings.md` | `F-xx` + 证据 + 等级 | 不写「下一步计划」 |
-| 某条 `L-xx` 要改 | `10_topics/<派>/claims.md` | 新号或改旧号 + 证据 + 原判断哪条作废 | 不直接写进 `conclusions` |
-| 论文机制在代码里**没实现/形态不同** | `10_topics/<派>/frontier.md` | `G/N`：可验证的问题 | 不硬升成 claim |
+| 「这个项目支撑/削弱哪条判断」 | `10_topics/re-NN-<派>/sources.md` | 一行：项目 → `reading` → 支撑的 `L/F` → digest 链接 | 不把 card 当内容 |
+| 代码级新事实（接口、降级、失败模式） | `10_topics/re-NN-<派>/<子主题>/findings.md` | `F-xx` + 证据 + 等级 | 不写「下一步计划」 |
+| 某条 `L-xx` 要改 | `10_topics/re-NN-<派>/claims.md` | 新号或改旧号 + 证据 + 原判断哪条作废 | 不直接写进 `conclusions` |
+| 论文机制在代码里**没实现/形态不同** | `10_topics/re-NN-<派>/frontier.md` | `G/N`：可验证的问题 | 不硬升成 claim |
 | 跨派、且改变了对外结论 | `10_topics/conclusions.md` | `E-xx` / `C-xx` / `Q-xx` | 不跳过 `claims` |
-| 子主题 dashboard 摘要 | `10_topics/<派>/<子主题>/README.md` | 只改被 claims/findings 改动的段 | 不复制 digest 全文 |
+| 子主题 dashboard 摘要 | `10_topics/re-NN-<派>/<子主题>/README.md` | 只改被 claims/findings 改动的段 | 不复制 digest 全文 |
 
 ### 3.2 A 闸（每进一层都要过）
 
@@ -121,22 +121,22 @@ updated: 2026-11-09
 ### Wave 1：判定与读路径（01 / 02）
 
 1. **trustgraph**：追 `policy/triples/service.py → policy_filter.py` 的读路径策略链；跑 `tests/unit/test_policy`；写 digest。
-   - 进 `01-constraint`：读路径授权 vs 动作前 gate 的差别（这是本轮最可能改判断的一条）。
-   - 进 `02-judgment/checker`：策略求值算不算 checker。
+   - 进 `re-01-constraint`：读路径授权 vs 动作前 gate 的差别（这是本轮最可能改判断的一条）。
+   - 进 `re-02-judgment/checker`：策略求值算不算 checker。
 2. **收口**：只改 01/02；更新矩阵；不碰 03/04/05/06。
 
 ### Wave 2：供给（03）
 
 3. **semantica**：跑 `run_shacl_validation` 最小示例；确认 pyshacl 缺依赖时的降级。
-   - 进 `03-knowledge`（供给）+ `02/checker`（校验，只补一段，不扩写）。
+   - 进 `re-03-knowledge`（供给）+ `02/checker`（校验，只补一段，不扩写）。
 4. **ontop**：Docker 最小示例；追 `QuestQueryProcessor` 的 SPARQL→SQL 重写。
-   - 进 `03-knowledge`：OBDA 作为 LLM 工具的边界（OWL 2 QL 限制）。
+   - 进 `re-03-knowledge`：OBDA 作为 LLM 工具的边界（OWL 2 QL 限制）。
 5. **收口**：矩阵 v2；03 的改动回写一次，避免两份口径。
 
 ### Wave 3：变更与生命周期（05 / 01）
 
 6. **open-ontologies**：跑 W3C SHACL 一条用例；追 `closure_diff.rs` / `conservativity.rs` 的变更影响面。
-   - 进 `05-produce/lifecycle` + `01-constraint/commit-gate`：它到底「阻断」还是「报告」。
+   - 进 `re-05-produce/lifecycle` + `re-01-constraint/commit-gate`：它到底「阻断」还是「报告」。
 7. **收口**：矩阵 v3；01 的第二处改动要回看 Wave 1 的结论是否被推翻。
 
 ### Wave 4：对照与结论（00 / conclusions）

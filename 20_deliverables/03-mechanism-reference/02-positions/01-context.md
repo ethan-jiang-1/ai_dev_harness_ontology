@@ -69,4 +69,4 @@ evidence: [E-01, E-08, E-12, E-14, E-36, E-42]
 
 **可证伪条件**：① 对强调查者改用按需懒加载语义提示后，工具调用率不降且准确率稳定上升 → 细化静态供给粒度边界；② 跨域复现薄语义层 + 投影在答案不直接写在文本里的任务上仍有两位数增益 → 扩大投影适用域；③ 同一份约束写进上下文与编成外部硬闸在高危调用上无差异 → 推翻「供给不承担拒绝逻辑」。
 
-> 上游指针：[projection/mechanism](../../../10_topics/03-knowledge/projection/mechanism.md) · [compilation/mechanism](../../../10_topics/03-knowledge/compilation/mechanism.md) · [03-knowledge](../../../10_topics/03-knowledge/README.md) · [结论总表](../../../10_topics/conclusions.md)（E-01 / E-08 / E-12 / E-14 / E-36 / E-42） · 施工配方：[02-knowledge-r01-r03](../../02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)
+> 上游指针：[projection/mechanism](../../../10_topics/re-03-knowledge/projection/mechanism.md) · [compilation/mechanism](../../../10_topics/re-03-knowledge/compilation/mechanism.md) · [re-03-knowledge](../../../10_topics/re-03-knowledge/README.md) · [结论总表](../../../10_topics/conclusions.md)（E-01 / E-08 / E-12 / E-14 / E-36 / E-42） · 施工配方：[02-knowledge-r01-r03](../../02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)

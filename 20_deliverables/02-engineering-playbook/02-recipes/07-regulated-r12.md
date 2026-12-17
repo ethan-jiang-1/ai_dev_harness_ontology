@@ -56,6 +56,6 @@ basis: compilation 机制三（原电网锚 Grid 已移出；当前 gap）
 
 **硬停线**：无成熟求解器、法规不可版本化引用、严格重放出现漏报，或人工签核吞吐撑不住业务量 → 立刻停止扩面。
 
-**出处**：[compilation 机制](../../../10_topics/03-knowledge/compilation/mechanism.md) · [撤回清单 W-05](../04-appendices/06-canonical.md#w-table)
+**出处**：[compilation 机制](../../../10_topics/re-03-knowledge/compilation/mechanism.md) · [撤回清单 W-05](../04-appendices/06-canonical.md#w-table)
 
 > 回 [配方总览](README.md) ｜ 回 [02 目录](../README.md)

@@ -6,9 +6,9 @@ scope: 上游源头去噪提纯、准入门升级（纳入高信誉 KOL 与 AI C
 
 # 上游源头提质与高信噪比定向补搜推进计划（Phase 0–5）
 
-> **立项依据**：2026-11-28 已将下游交付物（`START / 01 / 02 / 03 / 10`）拉升至 v1.3 门槛全过、47 张分份自包含实渲 SVG、Checks 1–16 零错零告警。交付物提质反照出上游四大结构性短板：① **信噪比错配**（现有 61 源中 15 个处 `probation`〔论文占 40%〕，个别 0 实验概念文/纯模拟非顶会/AI 密集提交仓库混入，而对 **AI coding agent / agent harness 有深度实战的顶级工程团体与高信誉 KOL** 覆盖几乎为 0）；② **承重墙单腿脆弱**（32 条活跃 E 中，`E-12` / `E-15` / `E-18` 全靠单个 `probation` 源单腿撑起，尤其是 `E-12` 独自扛着全仓 A 级能力 #1 与 `THESIS` 核心命题 P1b）；③ **消化质量两极分化**（Wave-1/2 新批 15 篇论文消化偏薄且曾在冷读中暴露 3 起失真，7/10 在役标准卡停在摘要级）；④ **中游断层与旧错回灌风险**（`THESIS.md`、`01-constraint/claims.md`、`10_topics/README.md` 及 33 份子主题页落后于 `20_deliverables/`）。
+> **立项依据**：2026-11-28 已将下游交付物（`START / 01 / 02 / 03 / 10`）拉升至 v1.3 门槛全过、47 张分份自包含实渲 SVG、Checks 1–16 零错零告警。交付物提质反照出上游四大结构性短板：① **信噪比错配**（现有 61 源中 15 个处 `probation`〔论文占 40%〕，个别 0 实验概念文/纯模拟非顶会/AI 密集提交仓库混入，而对 **AI coding agent / agent harness 有深度实战的顶级工程团体与高信誉 KOL** 覆盖几乎为 0）；② **承重墙单腿脆弱**（32 条活跃 E 中，`E-12` / `E-15` / `E-18` 全靠单个 `probation` 源单腿撑起，尤其是 `E-12` 独自扛着全仓 A 级能力 #1 与 `THESIS` 核心命题 P1b）；③ **消化质量两极分化**（Wave-1/2 新批 15 篇论文消化偏薄且曾在冷读中暴露 3 起失真，7/10 在役标准卡停在摘要级）；④ **中游断层与旧错回灌风险**（`THESIS.md`、`re-01-constraint/claims.md`、`10_topics/README.md` 及 33 份子主题页落后于 `20_deliverables/`）。
 >
-> **Owner 授权与绝对红线**：本项目负责人已明确授权由本计划 owner 全权统筹推进并把控防噪标准。全过程严守 [CHARTER.md](../../../../CHARTER.md)（研究档案，不写可执行软件/脚本/仓内实验）、[ADR 0010](../../../../adr/0010-three-layer-information-flow.md)（判断顺流而下、证据逆流而上）、[ADR 0015](../../../../adr/0015-retire-04-and-renumber-05-to-10.md)（不污染 `10-production-landscape` 实证纯度）与 [品控五条](../../../rules/conventions.md#交付物内容品控五条)。
+> **Owner 授权与绝对红线**：本项目负责人已明确授权由本计划 owner 全权统筹推进并把控防噪标准。全过程严守 [CHARTER.md](../../../../CHARTER.md)（研究档案，不写可执行软件/脚本/仓内实验）、[ADR 0010](../../../adr/0010-three-layer-information-flow.md)（判断顺流而下、证据逆流而上）、[ADR 0015](../../../adr/0015-retire-04-and-renumber-05-to-10.md)（不污染 `10-production-landscape` 实证纯度）与 [品控五条](../../../rules/conventions.md#交付物内容品控五条)。
 
 ---
 
@@ -33,9 +33,9 @@ scope: 上游源头去噪提纯、准入门升级（纳入高信誉 KOL 与 AI C
 
 ### Phase 1｜现役 61 源“去伪存真”审计与 `probation` 清洗
 - [ ] **重点问题源合规裁决**（逐条核验外部引用/采用现状，决不护短）：
-  1. `00_src/papers/2610.06255-controlled-variation-space`（纯概念 0 实验，违背 §4.4(3)）：移出 `00_src/papers/`，记入 `meta/audits/2026-11-28-source-quality-audit.md` 与 `04-state/determinism/frontier.md`（`signal`），同步收缩 `E-41` 锚点并移除概念包络的活证据权重。
+  1. `00_src/papers/2610.06255-controlled-variation-space`（纯概念 0 实验，违背 §4.4(3)）：移出 `00_src/papers/`，记入 `meta/records/audits/2026-11-28-source-quality-audit.md` 与 `re-04-state/determinism/frontier.md`（`signal`），同步收缩 `E-41` 锚点并移除概念包络的活证据权重。
   2. `00_src/papers/2610.36570-casel`（纯模拟 + 非顶会 CBASE 2026 + `cited_by=0` + `E-15` 唯一锚）：上网核查截至 2026-11-28 是否出现独立顶会引用或外部采用；若仍为 0 独立信号，按 §4.3/§4.4 果断移出 `00_src/papers/` 降回 `signal`，并将 `E-15` 撤回或改写为由现有实证（如 `E-34`/`E-39` 误拦-效用权衡）重锚，同步更新受影响交付物。
-  3. `00_src/open-source/fabio-rovai-open-ontologies`（`680/1,080` 提交来自 `claude`、真实用户未核）：核查 GitHub dependents / 外部真实项目生产采用；若无独立外部采用证据，移出 `00_src/open-source/` 消除与 `deeplethe/utopia` 的双重标准，并同步更新 `E-20` 与 `05-produce/lifecycle`。
+  3. `00_src/open-source/fabio-rovai-open-ontologies`（`680/1,080` 提交来自 `claude`、真实用户未核）：核查 GitHub dependents / 外部真实项目生产采用；若无独立外部采用证据，移出 `00_src/open-source/` 消除与 `deeplethe/utopia` 的双重标准，并同步更新 `E-20` 与 `re-05-produce/lifecycle`。
 - [ ] **其余 12 个 `probation` 源转正复核**（截至 2026-11-28 实查 OpenAlex / Semantic Scholar / 会议录用 / GitHub 独立依赖 / HN 等独立信号）：
   - 重点追踪：`2607.28082-ggc`、`2608.07530-nl2shacl-bench`、`2609.12002-trust-llm-judges`、`2610.00037-guarded-commits`、`2610.01618-agents-are-systems`、`2610.11768-narrow-and-deep`、`2610.20959-same-context-data-agents`、`2611.06662-graphrail`、`acl-2026-hrkg-hd`、`emnlp-2026-indusspec-kg`、`agenttoolkit-altk-evolve`、`snowflake-context-layer-2026`、`sigma-semantic-layer-2026`。
   - 凡核实到真实第二独立信号（且 ≥1 个来自 I1–I3）→ 正式转正 `admitted` 并写入 `impact_evidence` 与 `gate_checked: 2026-11-28`；仍不足者如实记明复核日期与缺失项。
@@ -43,8 +43,8 @@ scope: 上游源头去噪提纯、准入门升级（纳入高信誉 KOL 与 AI C
 ### Phase 2｜上游 `00_src/` 消化深度补齐 + 中游 `10_topics/` & `THESIS.md` 彻底对齐
 - [ ] **2A. 立即清除中游旧错与过时脚手架（阻断旧错回灌下游）**：
   - 修正 [THESIS.md](../../../../THESIS.md#当前立场)（第 107 行）残留错述（清除「LLM Judge 非线性崩溃」，对齐 `E-38` 能力依赖宽容偏置 `r=0.83–0.98` 并同步最新 E 编号）；
-  - 修正 [10_topics/01-constraint/claims.md](../../../../10_topics/01-constraint/claims.md) 的 `01-L20`（清除 SafeMCP「静态前置裁剪/安全本体」错述，对齐 `E-40` 学习型世界模型动态过滤）；
-  - 刷新 [10_topics/README.md](../../../../10_topics/README.md)、`10_topics/02-judgment/README.md`、`10_topics/05-produce/README.md` 与 [00_src/README.md](../../../../00_src/README.md)（撤除已过时的 11-11 撤源重写横幅与 `现行 19 篇` 旧计数，反映 Wave-1/2 现役格局）；
+  - 修正 [10_topics/re-01-constraint/claims.md](../../../../10_topics/re-01-constraint/claims.md) 的 `01-L20`（清除 SafeMCP「静态前置裁剪/安全本体」错述，对齐 `E-40` 学习型世界模型动态过滤）；
+  - 刷新 [10_topics/README.md](../../../../10_topics/README.md)、`10_topics/re-02-judgment/README.md`、`10_topics/re-05-produce/README.md` 与 [00_src/README.md](../../../../00_src/README.md)（撤除已过时的 11-11 撤源重写横幅与 `现行 19 篇` 旧计数，反映 Wave-1/2 现役格局）；
   - 按需刷新核心子主题 `README.md` / `mechanism.md`（优先 `00-harness/README.md`、`01/{action-gate,commit-gate}`、`02/{checker,evidence}`、`03/{projection,querying}`、`04/{determinism,memory}`、`05/generation`、`06/failure-attribution`），清理过时 pre-purge 残留表述；
   - 补全 [10_topics/evidence-anchors.md](../../../../10_topics/evidence-anchors.md)，确保全部现役承重 `E-xx` 均有「承重数/条件 + digest 节 + 不能证明」条目。
 - [ ] **2B. 拉齐 `00_src/` 消化保真度与标准卡原文锚点**：
@@ -84,7 +84,7 @@ scope: 上游源头去噪提纯、准入门升级（纳入高信誉 KOL 与 AI C
   - 严守 `10-production-landscape` 实证纯度（仅纯企业生产实证可进 `10`，学术基准与开发工具只进 `01/02/03`）。
 
 ### Phase 5｜全仓收口验收与归档
-- [ ] 输出完整审计留痕 `meta/audits/2026-11-28-source-quality-audit.md`（逐条记录：清退/降级源与受影响 E/L、转正 `probation` 源、新入库顶级源及其信源/证据双过门依据、被拒候选及拒因）。
+- [ ] 输出完整审计留痕 `meta/records/audits/2026-11-28-source-quality-audit.md`（逐条记录：清退/降级源与受影响 E/L、转正 `probation` 源、新入库顶级源及其信源/证据双过门依据、被拒候选及拒因）。
 - [ ] 同步更新 [meta/status/state.md](../../../status/state.md)（全部计数、probation 清单、目标表）与 [meta/status/state-log.md](../../../status/state-log.md)。
 - [ ] 运行 `python3 meta/tools/check_repo.py` 直至 **Exit 0（0 errors / 0 warnings）**，核对 `git status` 与 `git diff --stat` 无临时垃圾或越界修改。
 - [ ] 将本计划改为 `plan_status: completed` 并归档至 `meta/archive/2026-11/plans/`，同步更新 [meta/plans/README.md](../../../plans/README.md)。
@@ -94,7 +94,7 @@ scope: 上游源头去噪提纯、准入门升级（纳入高信誉 KOL 与 AI C
 ## 完成验收判据（全部满足才算收口）
 
 1. **零违规噪声源**：`00_src/` 中不再存在“0 实验纯概念”或“无外部采用的 AI 刷提交壳项目”或“非顶会 0 信号纯模拟单腿源”；全部剩余 `probation` 源均完成截至 2026-11-28 的独立信号复核并留痕。
-2. **中游零旧错、零过时横幅**：`THESIS.md`、`10_topics/01-constraint/claims.md`、`10_topics/README.md`、`00_src/README.md` 及核心子主题页与 `conclusions.md` 100% 同频；`evidence-anchors.md` 覆盖全部现役承重 E。
+2. **中游零旧错、零过时横幅**：`THESIS.md`、`10_topics/re-01-constraint/claims.md`、`10_topics/README.md`、`00_src/README.md` 及核心子主题页与 `conclusions.md` 100% 同频；`evidence-anchors.md` 覆盖全部现役承重 E。
 3. **高信噪比补源落地**：成功入库一批（目标 4–8 个，宁缺毋滥）来自顶级研究机构 / 一线 AI coding agent 实战团体 / 高信誉技术 KOL 的一手硬证据源，显著降低 `E-12` / `E-18` 等承重墙的单腿脆弱性或补齐 coding agent harness 视角；且每一张新卡都带清晰的双维度防噪证据与限定边界。
 4. **交付物同步且品控不回退**：受上游变动影响的 `20_deliverables/` 章节与 SVG 全量同步，`rsvg-convert` 实渲目视零瑕疵，主章内码全线 `< 2.0/1k`，`10` 实证纯度未受污染。
 5. **机检全绿**：`python3 meta/tools/check_repo.py` 退出码 `0`（**0 errors / 0 warnings**），审计报告与 `state.md` 完整收口。

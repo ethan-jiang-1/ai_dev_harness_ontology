@@ -59,6 +59,6 @@ basis: 06/feasibility；E-08/E-12/E-14/E-37/E-38/E-39/E-42
 4. 把均值分（如 78.1% 均分）当成生产严苛通过率（可能低至 29.4%），或不区分模型层级直接为前沿强模型采购重型行为护栏；
 5. 不把「维持现状 / 先做薄层」放进立项比选的对照组。
 
-**出处**：[06/feasibility](../../../10_topics/06-measure/feasibility/mechanism.md) · [06-canonical](../04-appendices/06-canonical.md) · [结论总表](../../../10_topics/conclusions.md)（E-08 / E-12 / E-14 / E-37–E-39 / E-42）
+**出处**：[06/feasibility](../../../10_topics/re-06-measure/feasibility/mechanism.md) · [06-canonical](../04-appendices/06-canonical.md) · [结论总表](../../../10_topics/conclusions.md)（E-08 / E-12 / E-14 / E-37–E-39 / E-42）
 
 > 回 [02 目录](../README.md) ｜ 下一节 [04-rollout](04-rollout.md)

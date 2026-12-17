@@ -20,7 +20,7 @@ parent: ../README.md
 |---|---|---|---|
 | **决策者**（要不要投/选谁） | [01 一页答案](./01-overview.md) → [09 决策](./09-decision.md) 的 5 个问题 | + [07 经济](./07-economics.md) + [08 案例台账](./08-cases.md#81-主台账) 的全部 8 条 A 类主台账 | + [10 边界](./10-boundaries.md) |
 | **架构师**（底座/形态怎么选） | [03 地图](./03-map.md) | + [04 美国](./04-us.md) / [05 中国](./05-china.md) + [08 案例](./08-cases.md) | + [07 经济](./07-economics.md) 的维护成本 + [11 来源](./11-sources.md) |
-| **研究者**（证据到底多硬） | [01 §1.4 证据天花板](./01-overview.md#14-证据天花板) | + [10 边界](./10-boundaries.md) + [11 来源](./11-sources.md) | 回 `00_src/production/` / `00_src/standards/` 卡与 `10_topics/06-measure/feasibility/mechanism.md` §生产落地图景 |
+| **研究者**（证据到底多硬） | [01 §1.4 证据天花板](./01-overview.md#14-证据天花板) | + [10 边界](./10-boundaries.md) + [11 来源](./11-sources.md) | 回 `00_src/production/` / `00_src/standards/` 卡与 `10_topics/re-06-measure/feasibility/mechanism.md` §生产落地图景 |
 
 ## 2.2 四个词，先说清
 
@@ -86,7 +86,7 @@ parent: ../README.md
 
 ## 2.4 本份的“不读”清单
 
-- 不拿合成 fixture 当现状证据（原 04 的示例已退役，见 [ADR 0015](../../../adr/0015-retire-04-and-renumber-05-to-10.md)）。
+- 不拿合成 fixture 当现状证据（原 04 的示例已退役，见 [ADR 0015](../../../meta/adr/0015-retire-04-and-renumber-05-to-10.md)）。
 - 不读 `00_src/` 原文，除非你要核某个数字；主路径的数字都在正文带出处。
 - 不读厂商产品页当结论；它们只在 [11 来源](./11-sources.md) 的 C 类线索里。
 

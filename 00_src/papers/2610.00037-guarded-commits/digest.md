@@ -8,7 +8,7 @@ admission: admitted (probation)
 gate_checked: 2026-11-14
 published: 2026-09-02
 arxiv: "2610.00037"
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: commit-gate
 enabler: 将审批证据锚定为工作流内的内容寻址账本对象并由凭证隔离适配器强制核验，消除“人审 A 版、Agent 拿凭证提交 B 版或绕过闸口直接提交”的结构脱节
 ---
@@ -100,8 +100,8 @@ enabler: 将审批证据锚定为工作流内的内容寻址账本对象并由�
 
 ## 8. 与仓库判断的关系
 
-- **直接重塑 `10_topics/01-constraint/commit-gate`**：与 `Kairos` 形成精准互补——`Kairos` 解决“运行时隔离边界如何拦截非受控外部效应并在信息不全时投机暂扣”；`Guarded Commits` 解决“即便人批了，如何防止批准之后到提交之间凭证偷渡、工件漂移与绕过闸口路径”。两者同时对照 `altk-evolve` 的 `PreparedWrites` 两阶段提交模式（代码存在但未绑定跨步身份加密凭证）。
-- **呼应 `10_topics/04-state/determinism`**：指出重放校验不需要也不总能依赖模型重新采样一模一样，而是先把被批准工件快照与策略版本锚定在内容寻址哈希里（`252,386/252,386` 可核验）。
+- **直接重塑 `10_topics/re-01-constraint/commit-gate`**：与 `Kairos` 形成精准互补——`Kairos` 解决“运行时隔离边界如何拦截非受控外部效应并在信息不全时投机暂扣”；`Guarded Commits` 解决“即便人批了，如何防止批准之后到提交之间凭证偷渡、工件漂移与绕过闸口路径”。两者同时对照 `altk-evolve` 的 `PreparedWrites` 两阶段提交模式（代码存在但未绑定跨步身份加密凭证）。
+- **呼应 `10_topics/re-04-state/determinism`**：指出重放校验不需要也不总能依赖模型重新采样一模一样，而是先把被批准工件快照与策略版本锚定在内容寻址哈希里（`252,386/252,386` 可核验）。
 
 ## 9. 还没解决 / 下一步
 

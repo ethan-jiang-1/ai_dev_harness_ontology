@@ -58,7 +58,7 @@ claims: [01-L20]
 
 ## 6. 工程上怎么用（本篇主角）
 
-> SafeMCP 本身不是本体引擎，但它为本体派/策略派 `01-constraint/action-gate` 提供了两条极其重要的工程对照配方：**（1）前置工具可见性裁剪优于事后全拒绝**；**（2）护栏成本完全能被减掉的死路步数抵消**。
+> SafeMCP 本身不是本体引擎，但它为本体派/策略派 `re-01-constraint/action-gate` 提供了两条极其重要的工程对照配方：**（1）前置工具可见性裁剪优于事后全拒绝**；**（2）护栏成本完全能被减掉的死路步数抵消**。
 
 ### 6.1 复刻顺序（把"工具可见性裁剪"接进 MCP / 约束层）
 
@@ -81,7 +81,7 @@ claims: [01-L20]
 
 | 条件 | 用（工具裁剪 + 轻量前置门） | 别用（改走确定性策略引擎） |
 |---|---|---|
-| 工具参数与意图高度依赖自然语言语义 | 可作为 `01-constraint` 的前置软过滤层，防显式恶意与越权探索 | — |
+| 工具参数与意图高度依赖自然语言语义 | 可作为 `re-01-constraint` 的前置软过滤层，防显式恶意与越权探索 | — |
 | 严格监管合规 / 不可逆金融转账 / 数据主权边界 | — | 绝对不要只靠学习型护栏；必须上可验证策略语言（Cedar / MFOTL 等） |
 
 ### 6.4 照做会踩的 3 个坑 + 检测信号
@@ -110,7 +110,7 @@ claims: [01-L20]
 
 ## 8. 与仓库判断的关系
 
-- 在 [01-constraint/claims.md](../../../10_topics/01-constraint/claims.md) 记为 `01-L20`（`已核`）：证明（1）**动作空间前置裁剪（减少暴露面）能同时提安全并省总开销（-38.0%）**；（2）作为学习型护栏（`execution_form: none`）与确定性本体/时序引擎（[2610.09793](../2610.09793-formal-rv-agents/digest.md)、[cedar-for-agents](../../open-source/cedar-policy-cedar-for-agents/digest.md)）形成核心对照基线，补充 `01-constraint` 在「可逆安全护栏 vs 可验证形式契约」之间的证据标尺。
+- 在 [re-01-constraint/claims.md](../../../10_topics/re-01-constraint/claims.md) 记为 `01-L20`（`已核`）：证明（1）**动作空间前置裁剪（减少暴露面）能同时提安全并省总开销（-38.0%）**；（2）作为学习型护栏（`execution_form: none`）与确定性本体/时序引擎（[2610.09793](../2610.09793-formal-rv-agents/digest.md)、[cedar-for-agents](../../open-source/cedar-policy-cedar-for-agents/digest.md)）形成核心对照基线，补充 `re-01-constraint` 在「可逆安全护栏 vs 可验证形式契约」之间的证据标尺。
 
 ## 9. 还没解决 / 下一步
 

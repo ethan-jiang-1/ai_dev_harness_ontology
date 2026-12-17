@@ -21,15 +21,15 @@ ontology_role: core
 seam: action-gate
 execution_form: compiled
 evidence_role: execution-test
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: action-gate
 also_supports:
   - policy
 updates:
-  - 10_topics/01-constraint/claims.md
-  - 10_topics/01-constraint/sources.md
-  - 10_topics/01-constraint/action-gate/README.md
-  - 10_topics/01-constraint/policy/README.md
+  - 10_topics/re-01-constraint/claims.md
+  - 10_topics/re-01-constraint/sources.md
+  - 10_topics/re-01-constraint/action-gate/README.md
+  - 10_topics/re-01-constraint/policy/README.md
   - 10_topics/conclusions.md
 ---
 

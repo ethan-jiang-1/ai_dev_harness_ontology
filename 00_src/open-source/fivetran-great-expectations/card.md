@@ -16,11 +16,11 @@ ontology_role: adjunct
 seam: checker
 execution_form: none
 evidence_role: mechanism-only
-home: 10_topics/02-judgment
+home: 10_topics/re-02-judgment
 subtopic: checker
 also_supports: []
 updates:
-  - 10_topics/02-judgment/checker/output-validation.md
+  - 10_topics/re-02-judgment/checker/output-validation.md
 admission: admitted
 gate_checked: 2026-11-11
 impact_evidence: "I3: production adoption"

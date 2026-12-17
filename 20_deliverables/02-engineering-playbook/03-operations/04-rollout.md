@@ -85,6 +85,6 @@ basis: action-gate/commit-gate/read-path/failure-attribution 机制；E-33/E-34/
 | **提交挂起导致任务大面积失败** | 检查并发挂起数是否触达 `≥2` 红线，临时限流 | 按依赖拆分串行写步骤或转分支人工解挂 |
 | **超 40 步静默失败或跨步故障** | 导出完整执行流进离线诊断，**不自动在线重放** | 按 `AgentDebugX` 路径将异构日志归一化为统一事件与 19 类失效分类，先跑零成本启发规则拦截死循环，仅对超 40 步长轨迹开启两轮局部深调定位（精确责任代理与步号由 21.7% 升至 28.8%，单次定向重跑修回 13/73）；**定向恢复重跑前必须经过人工或外部权限审批**，严禁无审批自动回放高危写工具 |
 
-**出处**：[action-gate 机制](../../../10_topics/01-constraint/action-gate/mechanism.md) · [commit-gate 机制](../../../10_topics/01-constraint/commit-gate/mechanism.md) · [failure-attribution 机制](../../../10_topics/06-measure/failure-attribution/mechanism.md) · [结论总表](../../../10_topics/conclusions.md)（E-33 / E-34 / E-39）
+**出处**：[action-gate 机制](../../../10_topics/re-01-constraint/action-gate/mechanism.md) · [commit-gate 机制](../../../10_topics/re-01-constraint/commit-gate/mechanism.md) · [failure-attribution 机制](../../../10_topics/re-06-measure/failure-attribution/mechanism.md) · [结论总表](../../../10_topics/conclusions.md)（E-33 / E-34 / E-39）
 
 > 回 [02 目录](../README.md) ｜ 看 [01-ledger](01-ledger.md)

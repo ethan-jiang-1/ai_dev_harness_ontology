@@ -7,13 +7,13 @@ scope: 00_src/ + 10_topics/ + 20_deliverables/（外部高影响补强、probati
 
 # 内容补强与高价值素材获取计划（2026-11-14）
 
-> **一句话**：不降 [CHARTER §4](../../../../CHARTER.md#4-素材准入material-gate) 五门准入门槛，切换抓取通道（顶会录用目录 + 跨社区去 `ontology` 检索 + 开源去星数门槛 + 解除非宪章地区限制），系统性补强 `01-constraint` / `02-judgment` / `05-produce` 空心派、守住 4 篇 `probation` 锚点，并补齐 `04-state` / `06-measure` 与 `read-path` 开源代码样本。
+> **一句话**：不降 [CHARTER §4](../../../../CHARTER.md#4-素材准入material-gate) 五门准入门槛，切换抓取通道（顶会录用目录 + 跨社区去 `ontology` 检索 + 开源去星数门槛 + 解除非宪章地区限制），系统性补强 `re-01-constraint` / `re-02-judgment` / `re-05-produce` 空心派、守住 4 篇 `probation` 锚点，并补齐 `re-04-state` / `re-06-measure` 与 `read-path` 开源代码样本。
 
 ## 1. 为什么立这个计划
 
 2026-11-11 清除审计与 2026-11-12～13 治理校准后，仓库防线与信息架构已对齐，但内容底座呈现四处结构性失衡：
 
-1. **三派空心**：`02-judgment` 三个子主题的主锚全退回历史；`01-constraint` 失 `E-04`/`E-13`/`E-16`，写路径 `commit-gate` 与 `policy` 领域源仍空；`05-produce` 生成四路线与 `SFE-O` 全撤，只剩 `CASTON` 与 `FIRME`。
+1. **三派空心**：`re-02-judgment` 三个子主题的主锚全退回历史；`re-01-constraint` 失 `E-04`/`E-13`/`E-16`，写路径 `commit-gate` 与 `policy` 领域源仍空；`re-05-produce` 生成四路线与 `SFE-O` 全撤，只剩 `CASTON` 与 `FIRME`。
 2. **证据配比失衡**：现役 12 篇论文 + 8 个开源中，`mechanism-only` 占 13/20、`execution-test` 仅 3/20、`boundary-ruler` 为 0。
 3. **4 篇 `probation` 悬空**：`GGC` / `Agents Are Systems` / `Narrow and Deep` / `CASEL` 仍只靠单一 I2 信号，2027-05-11 前未补到第二独立信号将面临退场。
 4. **抓料方法错位**：早期集中扫刚挂 arXiv 预印本并死盯 `ontology` 关键词，加上 `00_src/README.md` 地区限制与 `00_src/open-source/README.md` 的 `1,000★` 临时门槛，漏掉了顶会已录用文章、相邻社区（PL/SE/Security/DB）成果以及 `sparql-llm`、`pySHACL` 等低星真执行工具。
@@ -37,10 +37,10 @@ scope: 00_src/ + 10_topics/ + 20_deliverables/（外部高影响补强、probati
 ### WP2 · 清空各派 `frontier.md` 积压强线索
 
 - **对象**：
-  - `02-judgment`：`ToolRosetta (2610.24055)`、`Can We Trust LLM Judges (2609.12002)`、`CORE-LLM-Bench (Zenodo 2026)`
-  - `06-measure`：`AgentDebugX (EMNLP 2026 demo)`
-  - `03-knowledge`：`Grep is All You Need (Zenodo 2026)`、`Same Context, Different Agents (2610.20959)`
-  - `04-state` / `05-produce` / `10`：`TRiM-KG`、`LightOL`、`Systematic Assessment of LLM-Based Ontology Learning`、`Auditable by Construction (2608.20661)`、`AstraZeneca (2608.12395)`
+  - `re-02-judgment`：`ToolRosetta (2610.24055)`、`Can We Trust LLM Judges (2609.12002)`、`CORE-LLM-Bench (Zenodo 2026)`
+  - `re-06-measure`：`AgentDebugX (EMNLP 2026 demo)`
+  - `re-03-knowledge`：`Grep is All You Need (Zenodo 2026)`、`Same Context, Different Agents (2610.20959)`
+  - `re-04-state` / `re-05-produce` / `10`：`TRiM-KG`、`LightOL`、`Systematic Assessment of LLM-Based Ontology Learning`、`Auditable by Construction (2608.20661)`、`AstraZeneca (2608.12395)`
 - **动作**：先查黑名单，再逐条核验 G1–G5（包括窄例外 §4.4）；**只凭一手页面/PDF/仓库核验，不用二手综述转述**。
 - **DoD**：上述候选 100% 定级；过门者完整走完 `原文 → card.md → 自包含 digest.md → 10_topics/ → 20_deliverables/`；不过门者在对应 `frontier.md` 写清卡在哪一门与阴性结论。
 
@@ -58,12 +58,12 @@ scope: 00_src/ + 10_topics/ + 20_deliverables/（外部高影响补强、probati
 
 - **对象**：
   - 优先评估与深读：`sib-swiss/sparql-llm`、`RDFLib/pySHACL`、`coasys/ad4m`、`dice-group/owlapy`、`zazuko/rdf-validate-shacl`；
-  - 重点补齐 `read-path` 第二独立实现（评估 `sparql-guard` 或寻找合规替代，如 OPA/Cedar 接 RDF/KG 过滤）与 `04-state` / `06-measure` 本体真执行代码样本。
+  - 重点补齐 `read-path` 第二独立实现（评估 `sparql-guard` 或寻找合规替代，如 OPA/Cedar 接 RDF/KG 过滤）与 `re-04-state` / `re-06-measure` 本体真执行代码样本。
 - **DoD**：新增 **3–5 个 pin commit 的开源项目**完成 `card.md` + `code-map.md` + `digest.md`（若 `04`/`06` 或 `read-path` 第二实现经深扫确无合格实现，写出完整扫描与排除记录），同步更新 [execution-forms](../../../../10_topics/execution-forms.md) 与各派判断。
 
 ### WP5 · 全链路回写与零报错收口
 
-- **动作**：严格按 `00_src/ → topics/sources.md → 10_topics/<派>/claims.md & 子主题 → 10_topics/conclusions.md（跨派/重立 E 时） → deliverables/01/02/03/10 → state.md & state-log.md` 顺流回写。
+- **动作**：严格按 `00_src/ → topics/sources.md → 10_topics/re-NN-<派>/claims.md & 子主题 → 10_topics/conclusions.md（跨派/重立 E 时） → deliverables/01/02/03/10 → state.md & state-log.md` 顺流回写。
 - **DoD**：
   - 所有新写 `digest.md` 自包含（含 §4/§5/§6.1–6.5 与 `enabler`）；
   - 新立/更新的 `L-xx`/`E-xx` 过 [干货五问](../../../rules/conventions.md#干货一条知识成不成入仓闸)；

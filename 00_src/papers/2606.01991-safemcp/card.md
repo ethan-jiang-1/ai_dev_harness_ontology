@@ -18,15 +18,15 @@ arxiv: 2606.01991
 title: "SafeMCP: A Stackelberg Power Game for Enhancing Agentic Safety in Tool Use"
 authors: Kaiwen Zhou, Rongwu Xu, Jiachen Li, Zhaoyi Liu, Yifan Liu, Wei Xu, et al.
 pdf: 2606.01991-safemcp.pdf
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: action-gate
 also_supports: []
 evidence_role: harness-evidence
 execution_form: none
 updates:
-  - 10_topics/01-constraint/action-gate/README.md
-  - 10_topics/01-constraint/claims.md
-  - 10_topics/01-constraint/sources.md
+  - 10_topics/re-01-constraint/action-gate/README.md
+  - 10_topics/re-01-constraint/claims.md
+  - 10_topics/re-01-constraint/sources.md
   - 10_topics/execution-forms.md
 ---
 

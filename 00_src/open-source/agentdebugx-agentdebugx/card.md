@@ -21,14 +21,14 @@ ontology_role: adjunct
 seam: none
 execution_form: context
 evidence_role: harness-evidence
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: failure-attribution
 also_supports:
   - trace
 updates:
-  - 10_topics/06-measure/claims.md
-  - 10_topics/06-measure/sources.md
-  - 10_topics/06-measure/failure-attribution/README.md
+  - 10_topics/re-06-measure/claims.md
+  - 10_topics/re-06-measure/sources.md
+  - 10_topics/re-06-measure/failure-attribution/README.md
   - 10_topics/conclusions.md
 ---
 

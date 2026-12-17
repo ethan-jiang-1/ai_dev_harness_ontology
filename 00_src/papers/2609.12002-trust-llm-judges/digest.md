@@ -7,9 +7,9 @@ based_on: card.md
 claims: [02-L11, 02-L12]
 ---
 
-# Can We Trust LLM Judges：大模型裁判系统性放水「强模型写的错答案」（$r \ge 0.83$）；为什么 `02-judgment` 必须优先依赖外部确定性引擎而非单模型绝对打分
+# Can We Trust LLM Judges：大模型裁判系统性放水「强模型写的错答案」（$r \ge 0.83$）；为什么 `re-02-judgment` 必须优先依赖外部确定性引擎而非单模型绝对打分
 
-> **自包含**：不假设读者读过论文或 `card.md`。本源当前处于 **Microsoft + MIT `<6` 月 `admitted (probation)` 试用期**，用作 `02-judgment/checker` 的 LLM 裁判边界尺。链接放最后。
+> **自包含**：不假设读者读过论文或 `card.md`。本源当前处于 **Microsoft + MIT `<6` 月 `admitted (probation)` 试用期**，用作 `re-02-judgment/checker` 的 LLM 裁判边界尺。链接放最后。
 
 ## 0. 三句话
 
@@ -19,7 +19,7 @@ claims: [02-L11, 02-L12]
 
 ## 1. 它解决什么问题
 
-此前 `10_topics/02-judgment/claims.md` 主要依赖 `pySHACL` / `TopQuadrant/shacl` 与 `Great Expectations` 支撑「输出校验需确定性语义检查与三态输出」，缺少**为什么不直接拿 LLM-as-a-Judge 当 `02-judgment/checker` 主裁判**的 2026 一手定量边界依据（此前旧裁判文献被清除后留下空洞）。同时，即使必须用 LLM 检阅非形式语义输出（例如 `R-Judge` 中的文本欺诈或语义合规，单靠 MFOTL/SHACL 覆盖不到的那部分），工程上也急需知道单模型绝对判断错在哪、多模型集成怎样才不算无效叠加。
+此前 `10_topics/re-02-judgment/claims.md` 主要依赖 `pySHACL` / `TopQuadrant/shacl` 与 `Great Expectations` 支撑「输出校验需确定性语义检查与三态输出」，缺少**为什么不直接拿 LLM-as-a-Judge 当 `re-02-judgment/checker` 主裁判**的 2026 一手定量边界依据（此前旧裁判文献被清除后留下空洞）。同时，即使必须用 LLM 检阅非形式语义输出（例如 `R-Judge` 中的文本欺诈或语义合规，单靠 MFOTL/SHACL 覆盖不到的那部分），工程上也急需知道单模型绝对判断错在哪、多模型集成怎样才不算无效叠加。
 
 ## 2. 术语
 
@@ -53,7 +53,7 @@ claims: [02-L11, 02-L12]
 
 - **不能证明裁判集成为全能安全闸**：即使最强 WMV 在困难分布上追平理想先知，本身前提是**大多数面板裁判在多数题上能判对**（论文 p. 10 自限）。如果任务超过全部面板成员验证能力上限（例如前沿领域隐晦漏洞，连 GPT-5 写错后其余小模型都看不出），「少数服从多数」会集体合法化错误。
 - **尚未包含 Claude / Gemini 家族与长视野多步智能体轨迹评测**：测试集都是单题静态问答/代码生成（QuALITY/MBPP/GSM8K/AIME），未测智能体多步状态修改中的局部合规判定。
-- **处于 `admitted (probation)` 试用期**：仅作 `02-judgment` 对「LLM 裁判上限与校准需求」的边界依据，不可单独撑跨派结论，需配确定性检查工具（如 `pySHACL`、`TopQuadrant/shacl`、`Great Expectations`）同列。
+- **处于 `admitted (probation)` 试用期**：仅作 `re-02-judgment` 对「LLM 裁判上限与校准需求」的边界依据，不可单独撑跨派结论，需配确定性检查工具（如 `pySHACL`、`TopQuadrant/shacl`、`Great Expectations`）同列。
 
 ## 6. 工程上怎么用（本篇主角）
 
@@ -107,7 +107,7 @@ claims: [02-L11, 02-L12]
 
 ## 8. 与仓库判断的关系
 
-- 补齐 `02-judgment/checker` **「为什么不能拿模型裁判替代外部本体引擎」**的反面定量依据，并填补 `02-judgment/calibration` 的校准策略：
+- 补齐 `re-02-judgment/checker` **「为什么不能拿模型裁判替代外部本体引擎」**的反面定量依据，并填补 `re-02-judgment/calibration` 的校准策略：
   1. 记入 **`02-L11`**（`已核`）：绝对打分下，LLM 裁判存在广泛「能力依赖性宽松」（所有裁判对强模型错答案的放水显著升高，$r \ge 0.83$），且即使 5 模型无权投票仍残留 `20.7–44.9%` 假阳性放水，**确定性外置检验引擎（SHACL/单测）在可结构化边界上不可被 LLM 裁判替代**。
   2. 记入 **`02-L12`**（`已核`）：若残余开放语义必须使用 LLM 裁判，应报告分拆的 `FPR / FNR` 并采用异构面板 + 基于分歧度实时校准的加权投票（追平先知 `0.5pp` 内），同时明确其前提是面板多数成员具备该任务判断力。
 

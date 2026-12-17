@@ -12,7 +12,7 @@ scope: deliverable-gap
 >
 > **这一版的目标不是「更完整」，是「更硬」。** 上一轮把结构立起来了；这一轮要决定：哪些页因为证据不够而变薄，哪些判断必须升、必须降、必须标「未测」。允许页数减少、E 减少、章节合并——**不允许为了看起来完整再加索引页**。
 >
-> **口径**：只做 desk research 与只读代码；不跑模型、不部署、不向用户要资产/人/价/签核（[ADR 0007](../../../../adr/0007-no-external-asset-gate.md)）。缺口回各派 `frontier.md` 与 [src 台账](../../../../00_src/README.md)，不在本计划里补结论。
+> **口径**：只做 desk research 与只读代码；不跑模型、不部署、不向用户要资产/人/价/签核（[ADR 0007](../../../adr/0007-no-external-asset-gate.md)）。缺口回各派 `frontier.md` 与 [src 台账](../../../../00_src/README.md)，不在本计划里补结论。
 
 ## 0. 一页结论
 
@@ -74,7 +74,7 @@ scope: deliverable-gap
 
 | 类型 | 含义 | 现场证据 | 补法 |
 |---|---|---|---|
-| **G1 L→E** | topics 有判断、src 有线索，但没升 E，交付物引不了 | 4 条招牌全是 `推测`：[06-L13](../../../../10_topics/06-measure/claims.md)（位置×成本×使能）、06-L14（能力曲线）、[03-L3](../../../../10_topics/03-knowledge/claims.md)（投影什么）、[06-L4](../../../../10_topics/06-measure/claims.md)（度量错配） | 要么凑第二来源升 E，要么在 03/01 明写「假设 + 怎么证伪」；不许两边都写 |
+| **G1 L→E** | topics 有判断、src 有线索，但没升 E，交付物引不了 | 4 条招牌全是 `推测`：[06-L13](../../../../10_topics/re-06-measure/claims.md)（位置×成本×使能）、06-L14（能力曲线）、[03-L3](../../../../10_topics/re-03-knowledge/claims.md)（投影什么）、[06-L4](../../../../10_topics/re-06-measure/claims.md)（度量错配） | 要么凑第二来源升 E，要么在 03/01 明写「假设 + 怎么证伪」；不许两边都写 |
 | **G2 单源** | E 只有 1 个 digest，交付物只能单域转述 | 17/22；5 条承重：E-01（无增益）、E-02（checker）、E-04（动作闸）、E-12（投影）、E-20（执行形态） | 找**独立**第二来源（不共作者/数据）；找不到就在 E 行加「单源」列 |
 | **G3 无出处数** | 交付物的阈值/样本量/停线是工程建议 | 13 行停线 0 出处；`5pp / FA 15% / +10pp / 90% / 20% / 60k / 2 人周 / τ=0.80` 混着论文数与自定线 | 停线表加 `出处` 列，取值只许 `E-xx` / `公式 §` / `工程建议`；后两类不进正文的「已验证」语境 |
 | **G4 无第二实现/第二域** | 机制在，但只有一个实现或一个域 | read-path 1 个实现（trustgraph）+ 1 个未入库候选；访问控制策略层 0 个领域来源（OPA 是通用引擎）；commit gate 0 实现；false-veto 0 本体闸标签（POLAR 1,745 blocked 无标签；2610.16838 的 AuthorizationPairs 有 80 lawful/80 forbidden，但不是本体闸）；M1 0 对照 | 扫开源/找已发表标签集；入库标准不降（pin commit + 调用点 + 失败模式） |
@@ -187,8 +187,8 @@ scope: deliverable-gap
 1. **必须回答「它改变哪条 E 的限定、哪行停线、哪张表」**；答不出不入档。
 2. S2 必须独立：同作者、同数据、同实验室的后续论文不算第二来源。
 3. LB 必须有标签定义；没有定义的「人工看了觉得是误拦」不算标签。
-4. **不设外部资产前置**：任何需要具名客户、真实日志、人价的订单都不下（[ADR 0007](../../../../adr/0007-no-external-asset-gate.md)）。
-5. 所有订单的产出回到 `10_topics/` 或 `00_src/`；**交付物只引 E**（[checklist](../../../workflow/checklist.md) §3）。
+4. **不设外部资产前置**：任何需要具名客户、真实日志、人价的订单都不下（[ADR 0007](../../../adr/0007-no-external-asset-gate.md)）。
+5. 所有订单的产出回到 `10_topics/` 或 `00_src/`；**交付物只引 E**（[gates](../../../rules/gates.md) §3）。
 
 ## 8. 工作包
 
@@ -211,9 +211,9 @@ scope: deliverable-gap
 
 | 判断 | 处置 | 条件 | 落点 |
 |---|---|---|---|
-| 06-L13 位置×成本×使能 | 升 E 或降为「工作判据」 | 有 ≥3 个 QP 点（位置×成本×使能）才升；否则降 | [feasibility findings](../../../../10_topics/06-measure/feasibility/findings.md)、conclusions |
+| 06-L13 位置×成本×使能 | 升 E 或降为「工作判据」 | 有 ≥3 个 QP 点（位置×成本×使能）才升；否则降 | [feasibility findings](../../../../10_topics/re-06-measure/feasibility/findings.md)、conclusions |
 | 06-L14 没有单一能力曲线 | 保持推测，但写清「已观测两条，不是所有机制」 | 无需新源 | conclusions 的 E-19 限定已有；补 03 的表述 |
-| 03-L3 投影什么决定有效 | 升 E 或降为「解释框架」 | 要有判定「答案在不在文本里」的规则（可执行）；否则只当框架 | [03 claims](../../../../10_topics/03-knowledge/claims.md)、E-12 限定 |
+| 03-L3 投影什么决定有效 | 升 E 或降为「解释框架」 | 要有判定「答案在不在文本里」的规则（可执行）；否则只当框架 | [03 claims](../../../../10_topics/re-03-knowledge/claims.md)、E-12 限定 |
 | 06-L4 度量错配 | 升 E 或写「方法论假设」 | 要 2×2 表：机制类型 × 尺子，至少一格翻转 | conclusions 的 C-03；06 metrics |
 
 **不要**：升 E 而没有第二来源或可复算表；降级后又偷偷在交付物里当结论用。
@@ -279,7 +279,7 @@ scope: deliverable-gap
 - 不把 `L-xx` 写进交付物；进交付物必须升 E。
 - 不把「工程建议」写成 E；不为填 M-table 编出处。
 - 不把同一实验室的 follow-up 当第二来源；不把综述的一句话当第二来源。
-- 不向用户要资产/人/价/签核（[ADR 0007](../../../../adr/0007-no-external-asset-gate.md)）。
+- 不向用户要资产/人/价/签核（[ADR 0007](../../../adr/0007-no-external-asset-gate.md)）。
 - 不为「补齐」再收 20 个来源；论文线仍按 04 计划的冻结规则。
 - 不在本计划里补结论；缺口回 frontier。
 - 不先做 Deck/一页图；内容不硬，包装只会放大薄弱。
@@ -300,7 +300,7 @@ scope: deliverable-gap
 ## 12. 三天动作
 
 1. **D1**：把 13 行停线抄进一张草表，逐行标出处；标不出的列成 gap 清单。不先改正文。
-2. **D2**：读 [06 feasibility findings](../../../../10_topics/06-measure/feasibility/findings.md) + [06 claims](../../../../10_topics/06-measure/claims.md)，给 4 条招牌各写「升/降 + 缺什么」；同一天决定 03-L3 的处置。
+2. **D2**：读 [06 feasibility findings](../../../../10_topics/re-06-measure/feasibility/findings.md) + [06 claims](../../../../10_topics/re-06-measure/claims.md)，给 4 条招牌各写「升/降 + 缺什么」；同一天决定 03-L3 的处置。
 3. **D3**：从 15 条边界里挑 10 条带数的，起草 R-table；同时扫 E-04 的第二来源（优先：独立复现 POLAR 的论文或不同域的动作闸评估）。
 
 > 三天后的检查点：M-table 草表能否回答「这行停线凭什么」；4 条招牌是否只剩 1 条仍未决；R-table 是否有 10 行。
@@ -311,7 +311,7 @@ scope: deliverable-gap
 
 ## 附录 A · 建议加进自检的三条只读规则
 
-> 先以 warning 起步；连续两轮 0 误报再升 error。只读，不承载研究逻辑（[ADR 0005](../../../../adr/0005-repo-self-check.md)）。
+> 先以 warning 起步；连续两轮 0 误报再升 error。只读，不承载研究逻辑（[ADR 0005](../../../adr/0005-repo-self-check.md)）。
 
 | # | 规则 | 范围 | 现状违规 |
 |---|---|---|---|

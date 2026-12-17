@@ -5,7 +5,7 @@ updated: 2026-11-13
 
 # Schema：全仓字段与枚举的唯一来源
 
-> **本页是全仓字段、枚举、证据阶梯与编号前缀的唯一权威。** [conventions](./rules/conventions.md)、[checklist](./workflow/checklist.md)、[source-types](./rules/source-types.md) 与模板只解释用法，**不重复定义枚举**。新增字段或枚举值必须先过 [ADR](../adr/README.md)，再改本页与消费者（[ADR 0012](../adr/0012-instruction-layer-single-home.md)、[ADR 0016](../adr/0016-unify-meta-structure.md)）。
+> **本页是全仓字段、枚举、证据阶梯与编号前缀的唯一权威。** [conventions](./rules/conventions.md)、[gates](rules/gates.md)、[source-types](./rules/source-types.md) 与模板只解释用法，**不重复定义枚举**。新增字段或枚举值必须先过 [ADR](adr/README.md)，再改本页与消费者（[ADR 0012](adr/0012-instruction-layer-single-home.md)、[ADR 0016](adr/0016-unify-meta-structure.md)）。
 
 ## 0. 两条硬规则
 
@@ -18,7 +18,7 @@ updated: 2026-11-13
 |---|---|---|---|
 | `status` | 所有文档（ADR 除外） | `seed` / `draft` / `stabilized` / `superseded` | 文档成熟度，不代表篇幅或完成度 |
 | `updated` | 所有文档 | `YYYY-MM-DD` | 最后一次实质修订；搬家、改链接、批量重排不算 |
-| `home` | 源卡 / digest | `10_topics/01-constraint` … `10_topics/06-measure` | 主归位派 |
+| `home` | 源卡 / digest | `10_topics/re-01-constraint` … `10_topics/re-06-measure` | 主归位派 |
 | `subtopic` | 源卡 / digest | `<子主题目录名>` | 主归位子主题 |
 | `also_supports` | 源卡 / digest | `[<子主题1>, ...]` | 一源喂多子主题时的其余支持目标 |
 | `source_type` | `00_src/` 卡片 | `paper` / `preprint` / `blog` / `engineering` / `standard` / `talk` / `survey` / `open-source` | 素材类型；证据天花板见 [source-types](./rules/source-types.md) |
@@ -86,11 +86,11 @@ updated: 2026-11-13
 | 前缀 | 含义 | 唯一落点 |
 |---|---|---|
 | `E-xx` | 跨派结论 | [10_topics/conclusions.md](../10_topics/conclusions.md) |
-| `01-L<n>` … `06-L<n>` | 派内局部判断 | `10_topics/<派>/claims.md` |
+| `01-L<n>` … `06-L<n>` | 派内局部判断 | `10_topics/re-NN-<派>/claims.md` |
 | `Q-xx` | 存疑条目 | [10_topics/conclusions.md](../10_topics/conclusions.md) |
 | `C-xx` | 冲突条目 | [10_topics/conclusions.md](../10_topics/conclusions.md) |
 | `O-<X>nn` | 证据硬对象（`C/F/T/M/N/R/P`） | [10_topics/objects.md](../10_topics/objects.md)（只作地址，不替代 E） |
-| `F<n>` / `G<n>` / `N<n>` | 子主题内发现 / 缺口 / 下一步 | `10_topics/<派>/<子主题>/findings.md` · `frontier.md`（局部唯一） |
+| `F<n>` / `G<n>` / `N<n>` | 子主题内发现 / 缺口 / 下一步 | `10_topics/re-NN-<派>/<子主题>/findings.md` · `frontier.md`（局部唯一） |
 | `EXP-xxx` | 仓库外验证指针 | 仅引用指针，仓内不建实验目录 |
 
 ## 5. 机器校验规则（由 `check_repo.py` 强制）

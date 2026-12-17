@@ -4,7 +4,7 @@ updated: 2026-11-28
 
 # 00_src/open-source：真实开源实现
 
-> 第三类源材料：不是论文（[papers](../papers/)），不是博客（[web](../manifest.md)），是**可读代码的真实项目**。
+> 第三类源材料：不是论文（[papers](../papers/)），也不是标准/生产/工程/顶会材料卡（见 [00_src/README](../README.md)）；是**可读代码的真实项目**。
 > 目的：回答「论文里的本体机制，在真实 harness 里到底怎么被用 / 被执行，还是只被塞进 prompt」。
 
 ## 目录约定
@@ -69,7 +69,7 @@ updated: 2026-11-28
 | [oxigraph/oxigraph](https://github.com/oxigraph/oxigraph) | 2,043 | Rust W3C SPARQL 1.1/1.2 + RDF 四元组存储：`Store::snapshot` 无锁一致读、`Transaction::commit` ACID 写与 CLI `read_only` 写封禁（无 OWL/SHACL 语义） | `none`（图存储与原子提交底座） | `open-ontologies` 底层存储；提供零锁读一致性与写端 HTTP 隔离，但不查语义矛盾或审批凭证 |
 | [AgentToolkit/altk-evolve](https://github.com/AgentToolkit/altk-evolve) | 138 | 记忆更新先过 `reconcile_decisions` 来源/类型校验与 `legal_hold` 继承，再封装 SHA-256 `PreparedWrites` 授权收据及 CPEX 同步钩子，然后进短 `transaction()`（`probation`） | `determinism`（状态写入对账与收据边界） | 防同进程非恶意绕过并锁死模型篡改归属；**但 `hooks/manager.py` 为进程全局单例**，第二客户端会重置合规插件 |
 
-**状态（2026-11-28）**：17 个项目已消化（本轮移除 `fabio-rovai/open-ontologies`〔AI 密集提交、缺独立外部采用，移至下方淘汰/观察并记 [审计](../../meta/audits/2026-11-28-source-quality-audit.md)〕，补入 `fluree/db` 闭合 `read-path` 权限过滤第二实现；覆盖 `01-constraint` 动作门控/ReBAC 策略/双读路径、`02-judgment` `pySHACL`+`TopQuadrant/shacl` 双参考引擎、`03-knowledge` OBDA 与 VoID/Oxigraph 存储、`04-state` 实体词表锚定与 `altk-evolve` 对账收据、`06-measure` 轨迹失败归因与 lineage）；本地均已完成代码通读（`已读代码`），单测运行时延 `未测`。`1,000★` 门槛已撤销。
+**状态（2026-11-28）**：17 个项目已消化（本轮移除 `fabio-rovai/open-ontologies`〔AI 密集提交、缺独立外部采用，移至下方淘汰/观察并记 [审计](../../meta/records/audits/2026-11-28-source-quality-audit.md)〕，补入 `fluree/db` 闭合 `read-path` 权限过滤第二实现；覆盖 `re-01-constraint` 动作门控/ReBAC 策略/双读路径、`re-02-judgment` `pySHACL`+`TopQuadrant/shacl` 双参考引擎、`re-03-knowledge` OBDA 与 VoID/Oxigraph 存储、`re-04-state` 实体词表锚定与 `altk-evolve` 对账收据、`re-06-measure` 轨迹失败归因与 lineage）；本地均已完成代码通读（`已读代码`），单测运行时延 `未测`。`1,000★` 门槛已撤销。
 
 ### 对照 / 依赖（不建目录，在 digest 里引用）
 
@@ -95,7 +95,7 @@ updated: 2026-11-28
 
 | 项目 | stars | 为什么先不进 |
 |---|---:|---|
-| [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) | 2,848 | **2026-11-28 移出（excluded）**：单人主导 + 680/1,080 提交来自 `claude` 账号、配套论文早于 2026-06、无独立外部生产采用（消除与 `utopia` 双标；[tombstone](../../meta/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)） |
+| [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) | 2,848 | **2026-11-28 移出（excluded）**：单人主导 + 680/1,080 提交来自 `claude` 账号、配套论文早于 2026-06、无独立外部生产采用（消除与 `utopia` 双标；[tombstone](../../meta/records/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)） |
 | [deeplethe/utopia](https://github.com/deeplethe/utopia) | 8,692 | `crates/utopia-ingest/src/ontology_rdf.rs` 真解析 OWL 构造；但 3 个月做到 8.7k 星、536/929 提交来自 `claude`——先看稳定性与真实用户 |
 | [HelixDB/helix-foundry](https://github.com/HelixDB/helix-foundry) | 2,082 | `backend/ontology/` 是自建 Go schema，不是 RDF/OWL；1 个月，无独立使用证据 |
 | [FengZhenfei/carrel](https://github.com/FengZhenfei/carrel) | 801 | `app/kb_pipeline/ontology.py` 是 680 行 LinkML 子集；0 个 `.ttl/.owl`，OWL/SHACL 被推到「plugin side」；2 人 |

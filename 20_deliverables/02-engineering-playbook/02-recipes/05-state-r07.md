@@ -100,4 +100,4 @@ basis: E-05/E-17/E-36/E-41/E-43；identity & memory mechanism
 4. **把跨轮一致吹成跨运行确定**：跨轮记住实体不代表同一输入重跑两次结果一致，跨运行重放仍缺端到端实证。
 
 - **生产级编码代理记忆工程纪律（Anthropic Engineering，2026-11-06）**：将常驻记忆索引严格限制在约 **200 行 / 25KB** 内可防止上下文稀释；后台定期整合（Dreaming）若仅靠二次摘要而不回溯原始对话记录，会导致幻觉被永久固化为「已确认事实」；结构化 Wiki + 检索在多轮回忆任务中达 **61%** 显著优于无结构原始记忆，且多代理场景下禁止并发覆写同一页面（须按单写者分片维护）。
-- **出处**：[identity 机制](../../../10_topics/04-state/identity/mechanism.md) · [memory 机制](../../../10_topics/04-state/memory/mechanism.md) · [结论总表](../../../10_topics/conclusions.md)（E-05 / E-17 / E-36 / E-41 / E-43）
+- **出处**：[identity 机制](../../../10_topics/re-04-state/identity/mechanism.md) · [memory 机制](../../../10_topics/re-04-state/memory/mechanism.md) · [结论总表](../../../10_topics/conclusions.md)（E-05 / E-17 / E-36 / E-41 / E-43）

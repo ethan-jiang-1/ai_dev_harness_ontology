@@ -18,18 +18,18 @@ arxiv: 2610.20959
 title: "Same Context, Different Agents: A Behavioral Study of Semantic Layers, Multi-Agent Orchestration and Memory Compaction in Data Agents"
 authors: Zhivar Sourati, Marianne Menglin Liu, Zheng Wang, Rongguang Wang, Sai Ashish Somayajula, Tao Sheng, Kyu J. Han, Sujith Ravi, Dan Roth
 pdf: 2610.20959-same-context-data-agents.pdf
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: projection
 also_supports: []
 evidence_role: harness-evidence
 execution_form: context
 updates:
-  - 10_topics/03-knowledge/projection/README.md
-  - 10_topics/03-knowledge/claims.md
-  - 10_topics/03-knowledge/sources.md
-  - 10_topics/04-state/memory/README.md
-  - 10_topics/04-state/claims.md
-  - 10_topics/04-state/sources.md
+  - 10_topics/re-03-knowledge/projection/README.md
+  - 10_topics/re-03-knowledge/claims.md
+  - 10_topics/re-03-knowledge/sources.md
+  - 10_topics/re-04-state/memory/README.md
+  - 10_topics/re-04-state/claims.md
+  - 10_topics/re-04-state/sources.md
   - 10_topics/conclusions.md
 ---
 

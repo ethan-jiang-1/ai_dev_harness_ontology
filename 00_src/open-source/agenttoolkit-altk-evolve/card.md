@@ -21,16 +21,16 @@ ontology_role: adjunct
 seam: determinism
 execution_form: compiled
 evidence_role: mechanism-only
-home: 10_topics/04-state
+home: 10_topics/re-04-state
 subtopic: determinism
 also_supports:
-  - 10_topics/04-state/memory
-  - 10_topics/01-constraint/commit-gate
+  - 10_topics/re-04-state/memory
+  - 10_topics/re-01-constraint/commit-gate
 updates:
-  - 10_topics/04-state/determinism/README.md
-  - 10_topics/04-state/memory/README.md
-  - 10_topics/04-state/sources.md
-  - 10_topics/04-state/claims.md
+  - 10_topics/re-04-state/determinism/README.md
+  - 10_topics/re-04-state/memory/README.md
+  - 10_topics/re-04-state/sources.md
+  - 10_topics/re-04-state/claims.md
 ---
 
 # AgentToolkit/altk-evolve · 来源卡

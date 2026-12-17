@@ -7,9 +7,9 @@ scope: ADR 0011 §S3 v0（10 词）+ v1（29 词 + 06 试点 1 词）
 
 # 术语差异表 v0/v1：先标来源，再谈定义
 
-> 依据 [ADR 0011](../../adr/0011-source-standing-and-term-baseline.md) 与 [基线整改计划](../archive/2026-11/plans/2026-11-11-baseline-correction-plan.md)。**本表只做判定与动作，不新增 E/L。**
+> 依据 [ADR 0011](../adr/0011-source-standing-and-term-baseline.md) 与 [基线整改计划](../archive/2026-11/plans/2026-11-11-baseline-correction-plan.md)。**本表只做判定与动作，不新增 E/L。**
 >
-> **v0 范围**：10 个高频词；**v1 范围**：GLOSSARY 里 v0 未判的其余 29 词 + 06-measure 试点发现的 1 个裸词。**未读标准正文的条款号一律写 `待核`**；`local` 不是“错”，是“本仓库自造/限定义”，必须首现解释、不得写成行业标准。
+> **v0 范围**：10 个高频词；**v1 范围**：GLOSSARY 里 v0 未判的其余 29 词 + re-06-measure 试点发现的 1 个裸词。**未读标准正文的条款号一律写 `待核`**；`local` 不是“错”，是“本仓库自造/限定义”，必须首现解释、不得写成行业标准。
 >
 > **主干索引**：N（规范性）标准与「能/不能定义什么」见 [10_topics/trunk.md](../../10_topics/trunk.md)；本表判词的来源与动作。
 
@@ -51,7 +51,7 @@ scope: ADR 0011 §S3 v0（10 词）+ v1（29 词 + 06 试点 1 词）
 | **提交边界（Commit Boundary）** | 「可推理证据」与「有权推动持久化证据」的分界 | 原论文已 `excluded` | `local` | `local` | 只作机制词；不引已删源 |
 | **确定性锚点（Determinism Anchor）** | 同一输入多次运行应收敛到的参照结构 | 无标准 | `local` | `local` | 首现解释；不与 baseline/ground truth 混 |
 | **接地等级（Grounding Level）** | 输出与本体重证据的关系强度分级 | 无标准；原 E-03 锚已撤回 | `local` | `local` | 只作机制词；不引旧效应量；等级是模型自评 |
-| **证据等级（Evidence Level）** | 本仓库置信度分级：已证/已核/推测/存疑 | 本仓库规则（conventions） | `local` | `local` | 不与 var/置信度/接地等级混 |
+| **证据等级（Evidence Level）** | 本仓库置信度分级：已证/已核/推测/存疑 | 本仓库规则（schema） | `local` | `local` | 不与 var/置信度/接地等级混 |
 | **上下文编译（Context Compilation）** | 检索前把原始材料预整理成结构化产物 | 无标准；OBDA 的 query compilation 不同义 | `local` | `local` | 首现解释「检索前预整理」；不与查询编译混 |
 | **记忆状态（Memory State）** | 长期记忆表示为事实间约束/失效/冲突 | 无标准 | `local` | `local` | 首现解释；不与「知识库」同义 |
 | **蒸馏（Distillation）** | 从既有 IT 系统/数据抽取可挂载能力单元 | ML 的 knowledge distillation（不同义） | `academic` | `divergent` | **改名或限定**：首现写「能力蒸馏（从系统抽能力）」；不写成模型蒸馏 |
@@ -63,7 +63,7 @@ scope: ADR 0011 §S3 v0（10 词）+ v1（29 词 + 06 试点 1 词）
 | **转述（Secondhand）** | 来自综述/二手介绍的表述，引用须标 `待核` | 无标准 | `local` | `local` | 首现解释；与「引用/来源」区分 |
 | **接缝权重（Seam Weight）** | 某接缝能改变多少条结论（排序用） | 无标准 | `local` | `local` | 首现解释；不是优先级/重要性 |
 | **执行形态（Execution Form）** | engine / compiled / context / label / none | 无标准；与「位置」正交 | `local` | `local` | 首现解释五种；不把 context 当 engine 低配 |
-| **证据角色（Evidence Role）** | execution-test / mechanism-only / harness-evidence / boundary-ruler | 无标准；本仓库字段 | `local` | `local` | 与「证据等级」分开；字段定义见 conventions |
+| **证据角色（Evidence Role）** | execution-test / mechanism-only / harness-evidence / boundary-ruler | 无标准；本仓库字段 | `local` | `local` | 与「证据等级」分开；字段定义见 schema |
 | **失效类别（Failure Class）** | 按坏结果类型分类（不可逆动作、语义错、错落盘…） | 无标准 | `local` | `local` | 与「失效模式」分开：类别 vs 单机制失败方式 |
 | **覆盖率（Coverage）** | 某位置能碰到的失效类别集合（`●/◐/○/?D`） | 无标准；与测试覆盖率不同义 | `local` | `local` | 只作分类，不合成百分比；不写成召回率 |
 | **执行链（Enforcement Chain）** | 求值→决策→执行→授权→审计五层工序 | 无标准 | `local` | `local` | 与「调用链」分开；见 execution-forms |
@@ -90,23 +90,23 @@ scope: ADR 0011 §S3 v0（10 词）+ v1（29 词 + 06 试点 1 词）
 ## 4. 与交付物的接口
 
 - 01 的 K0–K4 已按 `local` 处理（[K 页](../../20_deliverables/01-capability-status/02-reference/03-k-ladder.md)）；**K0–K4 本身不是术语，不列入词表**；本表「知识层级」行只用于回查旧说法。
-- 01/02/03/04 的术语页与首现定义已按 v0/v1 判定改：四个术语页都有「§0 名词从哪来（N / local）」表；正文定义句用 `（N: 标准名）` 或 `（local）` 标注。**只改定义段/首现/锚点，不重写结构。**（04 的术语页已随 [ADR 0015](../../adr/0015-retire-04-and-renumber-05-to-10.md) 退役，其余三份不变。）
+- 01/02/03/04 的术语页与首现定义已按 v0/v1 判定改：四个术语页都有「§0 名词从哪来（N / local）」表；正文定义句用 `（N: 标准名）` 或 `（local）` 标注。**只改定义段/首现/锚点，不重写结构。**（04 的术语页已随 [ADR 0015](../adr/0015-retire-04-and-renumber-05-to-10.md) 退役，其余三份不变。）
 - 标准卡 `standing` 已补到 10 张标准卡；HN 是 `engineering`，不标 `standing`。
 
-## 5. 06-measure 试点与冲突记录
+## 5. re-06-measure 试点与冲突记录
 
-> 试点对象：[06-measure README](../../10_topics/06-measure/README.md)、[claims](../../10_topics/06-measure/claims.md)、[metrics/coverage](../../10_topics/06-measure/metrics/coverage.md)。**只查术语用法，不改判断。**
+> 试点对象：[re-06-measure README](../../10_topics/re-06-measure/README.md)、[claims](../../10_topics/re-06-measure/claims.md)、[metrics/coverage](../../10_topics/re-06-measure/metrics/coverage.md)。**只查术语用法，不改判断。**
 
 | 位置 | 用法 | 判定 | 动作 |
 |---|---|---|---|
 | 06-L1 / 06-L6 | 「本体预测」「本体接地失败」 | 「接地」= `local`（无标准锚；E-03 已撤回） | 保留机制词；首现已由 03 evidence/glossary 解释；**不引旧效应量** |
 | 06-L6 / 06-L7 | 「五角色 + 七变量」 | 本仓库框架（`local`） | L6/L7 已 `withdrawn`；不得当术语或预测器 |
-| 06-L15 | 「覆盖率」按七类失效 × 八位置分类、不合成百分比 | 与 GLOSSARY 的 `local` 定义一致（`aligned`） | 保留；对外链 [coverage](../../10_topics/06-measure/metrics/coverage.md) |
+| 06-L15 | 「覆盖率」按七类失效 × 八位置分类、不合成百分比 | 与 GLOSSARY 的 `local` 定义一致（`aligned`） | 保留；对外链 [coverage](../../10_topics/re-06-measure/metrics/coverage.md) |
 | 06-L16 / 03 measurement | 「任务账 / 风险账」 | **裸词**：GLOSSARY 无此条，但 14 处使用 | **v1 补判**：`local`，无标准锚；首现解释「用任务成功率记账 vs 用 harm/风险记账」；已写入 §6 |
 | 06 README §双重身份 | 「判定器」 | 与 v1 判定一致：`narrower`（SHACL 只定图校验） | 保留；不写成「SHACL 判定器」 |
 | 06-L13 | 「落地经济学」 | 本仓库综合词（`local`） | 只在本仓库语境用；不写成学科名 |
 
-> **试点结论**：06-measure 没有把 `local` 词冒充行业标准；真正需要补的是「任务账/风险账」这条裸词（已补）。术语冲突 0 条，**不新建审计整改项**；逐条记录见 [术语审计](../audits/2026-11-11-term-baseline.md)。
+> **试点结论**：re-06-measure 没有把 `local` 词冒充行业标准；真正需要补的是「任务账/风险账」这条裸词（已补）。术语冲突 0 条，**不新建审计整改项**；逐条记录见 [术语审计](../records/audits/2026-11-11-term-baseline.md)。
 
 ## 6. 待核 / 下一版
 

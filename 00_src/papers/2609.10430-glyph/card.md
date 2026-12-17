@@ -14,12 +14,12 @@ arxiv: 2609.10430
 title: Glyph - A Multi-Strategy Agentic System for Column Description and Sensitivity-Ontology Tagging of Enterprise Data Catalogs
 authors: Kostia Kudriavtsev, Parvez Rafi, Sha Sundaram
 pdf: 2609.10430-glyph.pdf
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: access-control
 also_supports: []
 evidence_role: mechanism-only
 execution_form: label
-updates: [10_topics/01-constraint/access-control/README.md, 10_topics/01-constraint/sources.md]
+updates: [10_topics/re-01-constraint/access-control/README.md, 10_topics/re-01-constraint/sources.md]
 admission: admitted
 gate_checked: 2026-11-11
 impact_evidence: "I3: Apple production catalog; company exception"

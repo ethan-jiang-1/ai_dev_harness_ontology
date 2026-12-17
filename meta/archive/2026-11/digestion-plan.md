@@ -75,25 +75,25 @@ updated: 2026-11-07
 | 论文 | 证据类型 | 页/图 | 杠杆 | 落点 |
 |---|---|---|---|---|
 | [CAI](../../../00_src/papers/2610.41172-context-as-infrastructure/card.md) | 实证·基准 + 成本模型 | 13/2 | E-01、E-08、C-04 | 03/compilation（现挂 00，读完改 home） |
-| [Ontology Catch](../../audits/2026-11-11-source-purge.md#src-2610-37809) | 实证·基准 | 13/3 | E-02、P3 | 02/checker |
-| [POLAR](../../audits/2026-11-11-source-purge.md#src-2610-08082) | 实证·基准 | 17/4 | E-04、E-13 | 01/action-gate |
+| [Ontology Catch](../../records/audits/2026-11-11-source-purge.md#src-2610-37809) | 实证·基准 | 13/3 | E-02、P3 | 02/checker |
+| [POLAR](../../records/audits/2026-11-11-source-purge.md#src-2610-08082) | 实证·基准 | 17/4 | E-04、E-13 | 01/action-gate |
 | [Narrow & Deep](../../../00_src/papers/2610.11768-narrow-and-deep/card.md) | 实证·真实试验台 | 28/6 | E-12、C-04 | 03/projection |
-| [Diagnose the Workflow](../../audits/2026-11-11-source-purge.md#src-2610-35267) | 实证·方法论 | 16/1 | E-06、P2 | 06/failure-attribution（现挂 00，读完改 home） |
+| [Diagnose the Workflow](../../records/audits/2026-11-11-source-purge.md#src-2610-35267) | 实证·方法论 | 16/1 | E-06、P2 | 06/failure-attribution（现挂 00，读完改 home） |
 | [FIRME](../../../00_src/papers/2610.40482-firme/card.md) | 实证·基准 | 20/4 | E-05 | 04/memory |
-| [OntoAct](../../audits/2026-11-11-source-purge.md#src-2610-21983) | 实证·基准 | 49/3（另有 76 张嵌入图） | reasoning-gate | 01/reasoning-gate |
-| [CASEL](../../audits/2026-11-28-source-quality-audit.md#src-2610-36570) | 实证·模拟（已移出） | 6/3 | 原 01-L4/L5（已撤回） | 01/action-gate |
-| [Grid Agents](../../audits/2026-11-11-source-purge.md#src-2611-03534) | 实证·部署 + 基准 | 18/3 | 03/02、domains | 03（compilation 或 projection，读完定；双重 02） |
+| [OntoAct](../../records/audits/2026-11-11-source-purge.md#src-2610-21983) | 实证·基准 | 49/3（另有 76 张嵌入图） | reasoning-gate | 01/reasoning-gate |
+| [CASEL](../../records/audits/2026-11-28-source-quality-audit.md#src-2610-36570) | 实证·模拟（已移出） | 6/3 | 原 01-L4/L5（已撤回） | 01/action-gate |
+| [Grid Agents](../../records/audits/2026-11-11-source-purge.md#src-2611-03534) | 实证·部署 + 基准 | 18/3 | 03/02、domains | 03（compilation 或 projection，读完定；双重 02） |
 | [SLB](../../../00_src/papers/2611.02395-solver-like-behavior/card.md) | 实证·基准 | 28/9 | E-07、E-09 | 06/trace（现挂 04，读完改 home） |
-| [MIOE](../../audits/2026-11-11-source-purge.md#src-2610-38326) | 机制研究 | 29/17 | E-10 | 06/mechanism |
-| [OntoDoc](../../audits/2026-11-11-source-purge.md#src-2611-01276) | 实证·基准 | 33/1 | 05/03 | 05/generation |
+| [MIOE](../../records/audits/2026-11-11-source-purge.md#src-2610-38326) | 机制研究 | 29/17 | E-10 | 06/mechanism |
+| [OntoDoc](../../records/audits/2026-11-11-source-purge.md#src-2611-01276) | 实证·基准 | 33/1 | 05/03 | 05/generation |
 
 ### L2 结构读（6）
 
 | 论文 | 证据类型 | 页/图 | 杠杆 | 落点 |
 |---|---|---|---|---|
-| [OA-RAG](../../audits/2026-11-11-source-purge.md#src-2610-36335) | 实证·基准 | 13/7 | E-03 | 02/evidence |
-| [多 agent 诊断](../../audits/2026-11-11-source-purge.md#src-2610-36325) | 实证·基准 | 9/2 | 01-L3 | 01/reasoning-gate |
-| [Commit Boundary](../../audits/2026-11-11-source-purge.md#src-2610-37407) | **概念架构**（无实现/无实证） | 32/2 | commit-gate 规范 | 01/commit-gate |
+| [OA-RAG](../../records/audits/2026-11-11-source-purge.md#src-2610-36335) | 实证·基准 | 13/7 | E-03 | 02/evidence |
+| [多 agent 诊断](../../records/audits/2026-11-11-source-purge.md#src-2610-36325) | 实证·基准 | 9/2 | 01-L3 | 01/reasoning-gate |
+| [Commit Boundary](../../records/audits/2026-11-11-source-purge.md#src-2610-37407) | **概念架构**（无实现/无实证） | 32/2 | commit-gate 规范 | 01/commit-gate |
 | [EvoMemState](../../../00_src/papers/2611.03743-evomemstate/card.md) | 实证·基准 | 30/13 | 04 状态 | 04/memory |
 | [Agents are Systems](../../../00_src/papers/2610.01618-agents-are-systems/card.md) | 实证·基准 + 评测方法 | 28/8 | 06 评测 | 06/metrics |
 | [CASTON](../../../00_src/papers/2610.21466-caston-refinement/card.md) | 实证·专家评估 | 5/2 | 05 精化 | 05/refinement |
@@ -102,10 +102,10 @@ updated: 2026-11-07
 
 | 论文 | 证据类型 | 页/图 | 为什么不深读 | 落点 |
 |---|---|---|---|---|
-| [Peeling the Matryoshka](../../audits/2026-11-11-source-purge.md#src-2610-41785) | 实证·基准 | 13/6 | 嵌入分类结构，不在 harness 回路上；只值 E-11 的一次快速核验，不值档案 | 05/generation |
-| [Evontree](../../audits/2026-11-11-source-purge.md#src-2510-26683) | 实证·训练侧 | 10/2 | 训练侧自演化，摘要无数字，与「回路位置」关系弱 | 05/generation |
-| [SFE-O](../../audits/2026-11-11-source-purge.md#src-2610-37123) | 概念/域本体 | 8/0 | 域本体设计，无量化的机制证据；只取它的局限清单 | 05/representation |
-| [ReX-GG](../../audits/2026-11-11-source-purge.md#src-2610-41901) | 工程·用户研究 | 9/4 | 轻量集成流水线，工程味足但本体杠杆低 | 05/generation |
+| [Peeling the Matryoshka](../../records/audits/2026-11-11-source-purge.md#src-2610-41785) | 实证·基准 | 13/6 | 嵌入分类结构，不在 harness 回路上；只值 E-11 的一次快速核验，不值档案 | 05/generation |
+| [Evontree](../../records/audits/2026-11-11-source-purge.md#src-2510-26683) | 实证·训练侧 | 10/2 | 训练侧自演化，摘要无数字，与「回路位置」关系弱 | 05/generation |
+| [SFE-O](../../records/audits/2026-11-11-source-purge.md#src-2610-37123) | 概念/域本体 | 8/0 | 域本体设计，无量化的机制证据；只取它的局限清单 | 05/representation |
+| [ReX-GG](../../records/audits/2026-11-11-source-purge.md#src-2610-41901) | 工程·用户研究 | 9/4 | 轻量集成流水线，工程味足但本体杠杆低 | 05/generation |
 
 **为什么 05 只有 1 篇 L3**：05 的问题是「本体从哪来、多少钱」，答案分散在手工（N&D）、curated（Grid Agents）、编译（CAI）、抽象（OntoAct）与生成/精化（OntoDoc、CASTON）里。与其把 6 篇 05 都精读，不如做一次 **「本体生产成本」集群综合**，用 05 的六篇（1 L3 + 1 L2 + 4 L1）做横向对照（见 Wave 3）。06 同理，用集群而不是逐篇堆。
 
@@ -185,7 +185,7 @@ updated: 2026-11-07
 
 - 每个核心子主题 1 张，回答一个判断；≤9 个节点；中文标签。
 - 工具：Graphviz `dot` → SVG + PNG（本机已验证）；Mermaid CLI 在本机超时，不用。
-- 存：`10_topics/<派>/<子主题>/figs/fig-{slug}.svg` + `.png`；正文嵌 PNG，链 SVG。
+- 存：`10_topics/re-NN-<派>/<子主题>/figs/fig-{slug}.svg` + `.png`；正文嵌 PNG，链 SVG。
 - 图下写「这张图在说什么」，不重复 caption。
 
 ### C. 规则
@@ -200,7 +200,7 @@ updated: 2026-11-07
 
 ### Wave 0 · 样板（1 篇）
 
-**CAI**。产出：`card.md` + `digest.md` + 2 张图 + 1 张重绘表 + `03-knowledge/compilation` 机制页 + `claims.md` / `sources.md` + 复盘（哪些节有用、哪些过重、单篇耗时；直接写回本节，不另开空文件）。
+**CAI**。产出：`card.md` + `digest.md` + 2 张图 + 1 张重绘表 + `re-03-knowledge/compilation` 机制页 + `claims.md` / `sources.md` + 复盘（哪些节有用、哪些过重、单篇耗时；直接写回本节，不另开空文件）。
 
 **Gate**：你验收一页；格式不对就先改模板，不铺开。
 
@@ -242,7 +242,7 @@ Grid Agents、OntoDoc；CASTON；Peeling / Evontree / SFE-O / ReX-GG 作 L1 集�
 ### Wave 4 · 横切综合（不读新论文）
 
 - **能力梯度**：哪些机制的收益随模型能力升/降/无关；写成可判定表。
-- **落地经济学**：建设/运行/维护/人审成本 + 盈亏平衡 + 使能条件；候选新子主题 `06-measure/feasibility`。
+- **落地经济学**：建设/运行/维护/人审成本 + 盈亏平衡 + 使能条件；候选新子主题 `re-06-measure/feasibility`。
 - **问题 → 机制**目录：操作问题、对应机制、证据、成本、何时别用。
 - 更新 `conclusions` / THESIS 候选假设；重抽 deliverables 大纲。
 
@@ -258,7 +258,7 @@ Grid Agents、OntoDoc；CASTON；Peeling / Evontree / SFE-O / ReX-GG 作 L1 集�
 
 ## 8. 质量门与反幻觉
 
-每篇的完成检查（建议并入 [checklist](../../workflow/checklist.md)）：
+每篇的完成检查（建议并入 [gates](../../rules/gates.md)）：
 
 - 每个数字有页码/表号；摘要数字标 `摘要`，正文核对后改 `正文`。
 - 作者自述 vs 读者推断分开；推断句标 `推测`。
@@ -317,5 +317,5 @@ Grid Agents、OntoDoc；CASTON；Peeling / Evontree / SFE-O / ReX-GG 作 L1 集�
 
 1. **分级**：接受 12/6/4，还是想把某几篇提级/降级？（建议先按此跑 Wave 0–1，Wave 2 前再调。）
 2. **05 派**：接受「1 篇 L3 + 1 篇 L2 + 4 篇 L1 集群综合」，还是再挑 1 篇升 L3（候选：CASTON 或 ReX-GG）？
-3. **新横切**：是否同意 Wave 2 后试开 `10_topics/06-measure/feasibility/`（落地条件与成本），并把「使能条件」先作为 RQ5 的子问题、暂不写进 THESIS？还是等证据更足再说？
+3. **新横切**：是否同意 Wave 2 后试开 `10_topics/re-06-measure/feasibility/`（落地条件与成本），并把「使能条件」先作为 RQ5 的子问题、暂不写进 THESIS？还是等证据更足再说？
 4. **图规则**：接受「论文原图主要进 src 卡；topics 以自绘图为主，必要时可嵌原图（带出处/页码/看什么），且该子主题至少有一张自绘图」吗？

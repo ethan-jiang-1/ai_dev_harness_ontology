@@ -43,7 +43,7 @@ parent: ../README.md
 
 > 它不在六位置，是因为只有 1 个实现、fail-open、单侧过滤，不满足「≥2 个独立实现」的扩轴规则（[outside §3.2](../02-positions/07-outside.md#32-read-path检索返回前)）。
 
-> **read-path 不是一种机制。** 已入库代码覆盖三条子路径：post-filter（`trustgraph`，node/subject，fail-open）、图内策略账本（`fluree/db` `v4.2.9`，缺策略默认拒绝 fail-closed，但强绑专用不可变账本且缺代理端到端压测，**2026-11-28 已作为权限过滤第二独立代码实现入库**，见 [E-23](../../../10_topics/conclusions.md)）、VoID schema 路由（`sparql-llm`，按 VoID 元数据选路，见 [E-21](../../../10_topics/conclusions.md)）；另有 rewrite（sparql-guard）与 scan（holosdb）处于候选队列。**本文走查对象聚焦通用外挂式 post-filter（`trustgraph`）**：就通用图库外挂后置过滤而言，当前仍受单实现、fail-open 与主语单侧三限制约束。见 [read-path §3/§7](../../../10_topics/01-constraint/commit-gate/read-path.md)。
+> **read-path 不是一种机制。** 已入库代码覆盖三条子路径：post-filter（`trustgraph`，node/subject，fail-open）、图内策略账本（`fluree/db` `v4.2.9`，缺策略默认拒绝 fail-closed，但强绑专用不可变账本且缺代理端到端压测，**2026-11-28 已作为权限过滤第二独立代码实现入库**，见 [E-23](../../../10_topics/conclusions.md)）、VoID schema 路由（`sparql-llm`，按 VoID 元数据选路，见 [E-21](../../../10_topics/conclusions.md)）；另有 rewrite（sparql-guard）与 scan（holosdb）处于候选队列。**本文走查对象聚焦通用外挂式 post-filter（`trustgraph`）**：就通用图库外挂后置过滤而言，当前仍受单实现、fail-open 与主语单侧三限制约束。见 [read-path §3/§7](../../../10_topics/re-01-constraint/commit-gate/read-path.md)。
 
 ## 3. 成立到什么程度
 
@@ -78,8 +78,8 @@ parent: ../README.md
 | fail-closed | 异常路径的阻断测试 | [gaps §2](../04-evidence/03-gaps.md) |
 | 泄漏率/误拦率 | 实测（当前 0 个） | [measurement §2](../03-across-positions/03-measurement.md) |
 | 「敏感数据」分类 | 领域标签/策略来源（E-22：策略层无领域本体来源） | [E-22](../../../10_topics/conclusions.md) |
-| 共同 10 用例协议 | sparql-guard 已跑 10 用例（7 pass、1 alias leak、0 false-block）；trustgraph/holosdb 是复刻；还没有率 | [read-path §8](../../../10_topics/01-constraint/commit-gate/read-path.md) |
-| alias/实体解析 | 未类型化 alias 会漏（EXP-002）；前置能修 node-level、不修 predicate-level（EXP-003）；规范只强制「已断言 sameAs 则展开」，不强制「先于过滤」（read-path §9–§10） | [read-path §8–§10](../../../10_topics/01-constraint/commit-gate/read-path.md) |
+| 共同 10 用例协议 | sparql-guard 已跑 10 用例（7 pass、1 alias leak、0 false-block）；trustgraph/holosdb 是复刻；还没有率 | [read-path §8](../../../10_topics/re-01-constraint/commit-gate/read-path.md) |
+| alias/实体解析 | 未类型化 alias 会漏（EXP-002）；前置能修 node-level、不修 predicate-level（EXP-003）；规范只强制「已断言 sameAs 则展开」，不强制「先于过滤」（read-path §9–§10） | [read-path §8–§10](../../../10_topics/re-01-constraint/commit-gate/read-path.md) |
 | coverage 的失效类 | 七类（A–G）里没有「泄漏」类；不要用覆盖率矩阵替这条 claim 的证据 | [coverage §2](../03-across-positions/01-coverage.md) |
 
 ## 6. 怎么用（读者动作）
@@ -92,5 +92,5 @@ parent: ../README.md
 ## 7. 与 01 及上游的分工
 
 - 值不值得做 → [01](../../01-capability-status/README.md)：读路径在 01 是 B（可试点），不是 A。
-- 判定单位 / `skip` / 冲突次序 → [policy F4](../../../10_topics/01-constraint/policy/findings.md)：有 LEAK-T1 的构造例，明确「skip ≠ allow」；审计字段见 [output-validation §2.5](../../../10_topics/02-judgment/checker/output-validation.md)。
+- 判定单位 / `skip` / 冲突次序 → [policy F4](../../../10_topics/re-01-constraint/policy/findings.md)：有 LEAK-T1 的构造例，明确「skip ≠ allow」；审计字段见 [output-validation §2.5](../../../10_topics/re-02-judgment/checker/output-validation.md)。
 - 本文只回答：**这条 claim 成立到哪、什么条件下不成立。**

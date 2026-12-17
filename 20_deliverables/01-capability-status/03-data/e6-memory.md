@@ -7,7 +7,7 @@ target: X6 memory/identity
 
 # X6 数据表：CMR/Acc@complete 有 prior，但跨域和 false merge 没底
 
-> **工作底稿，不是交付正文。** 数字用于更新 D1 的 X6 verdict；正式引用走 E-05/E-17 与 [04/memory](../../../10_topics/04-state/memory/README.md)、[04/identity](../../../10_topics/04-state/identity/README.md)。来源为 FIRME/EvoMemState digest 与论文 Table 3/4、Table A2；不新增结论。
+> **工作底稿，不是交付正文。** 数字用于更新 D1 的 X6 verdict；正式引用走 E-05/E-17 与 [04/memory](../../../10_topics/re-04-state/memory/README.md)、[04/identity](../../../10_topics/re-04-state/identity/README.md)。来源为 FIRME/EvoMemState digest 与论文 Table 3/4、Table A2；不新增结论。
 
 ## 1. FIRME 已发表什么
 

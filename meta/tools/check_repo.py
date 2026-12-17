@@ -197,7 +197,7 @@ def main() -> int:
                 errors.append(f"plan must use plan_status instead of status: {name}")
             if fields and scalar(fields, "plan_status") == "active":
                 active_plans.append(name)
-        elif re.match(r"^20_deliverables/_workpapers/[^/]+\.md$", name):
+        elif re.match(r"^meta/records/workpapers/[^/]+\.md$", name):
             fields, _ = parse_frontmatter(text)
             if fields and scalar(fields, "plan_status"):
                 errors.append(f"workpaper must not carry plan_status: {name}")
@@ -255,8 +255,8 @@ def main() -> int:
         card, _ = parse_frontmatter(open(card_path, encoding="utf-8").read())
         if card:
             if scalar(card, "home") and scalar(card, "home") not in {
-                "10_topics/01-constraint", "10_topics/02-judgment", "10_topics/03-knowledge",
-                "10_topics/04-state", "10_topics/05-produce", "10_topics/06-measure",
+                "10_topics/re-01-constraint", "10_topics/re-02-judgment", "10_topics/re-03-knowledge",
+                "10_topics/re-04-state", "10_topics/re-05-produce", "10_topics/re-06-measure",
             }:
                 errors.append(f"bad home {scalar(card, 'home')!r}: 00_src/papers/{d}/card.md")
             home = scalar(card, "home")
@@ -416,6 +416,31 @@ def main() -> int:
                 standing = scalar(card, "standing")
                 if standing and standing not in {"normative", "informative"}:
                     errors.append(f"invalid standing {standing!r}: {rel(cpath)}")
+
+    src_manifest_path = os.path.join(ROOT, "00_src/manifest.md")
+    if src_manifest_path in texts:
+        for line in texts[src_manifest_path].splitlines():
+            if not re.match(r"^\|\s*`(?:standards|production|engineering|conferences)`\s*\|", line):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 7:
+                continue
+            manifest_adm = cells[4].strip("`")
+            m_card = re.search(r"\[card\]\(([^)]+)\)", cells[6])
+            if not m_card:
+                errors.append(f"00_src/manifest.md card row missing [card] link: {cells[1]}")
+                continue
+            card_path = os.path.normpath(os.path.join(os.path.dirname(src_manifest_path), m_card.group(1)))
+            card_text = texts.get(card_path)
+            if card_text is None:
+                errors.append(f"00_src/manifest.md card link not found: {m_card.group(1)}")
+                continue
+            card_fm, _ = parse_frontmatter(card_text)
+            card_adm = scalar(card_fm, "admission") if card_fm else None
+            if card_adm != manifest_adm:
+                errors.append(
+                    f"00_src/manifest.md admission {manifest_adm!r} != card admission {card_adm!r}: {rel(card_path)}"
+                )
 
     # 6d. 00_src/manifest.md & 00_src/README.md lane/total counts agree with filesystem (zero-drift SSOT)
     lane_actual = {
@@ -668,7 +693,7 @@ def main() -> int:
         name = rel(path)
         if not (name.startswith("10_topics/") or name.startswith("20_deliverables/")):
             continue
-        if "/_workpapers/" in name or "/_plans/" in name or "/runs/" in name:
+        if "/records/workpapers/" in name or "/_plans/" in name or "/runs/" in name:
             continue
         cleaned = strip_code(text)
         for raw_target in re.findall(r"`(00_src/(?:papers|open-source|standards|production|engineering|conferences|web)/[^`\s]+?)`", cleaned):
@@ -683,7 +708,7 @@ def main() -> int:
     )
     withdrawn_l = set()
     for path, text in texts.items():
-        if re.match(r"^10_topics/0[1-6]-[^/]+/claims\.md$", rel(path)):
+        if re.match(r"^10_topics/re-0[1-6]-[^/]+/claims\.md$", rel(path)):
             for line in text.splitlines():
                 m = re.match(r"^\|\s*(0[1-6]-L\d+)\s*\|[^|]*\|\s*(withdrawn|已撤回)\b", line)
                 if m:
@@ -720,9 +745,9 @@ def main() -> int:
     }
     for path, text in texts.items():
         name = rel(path)
-        if name in skip_e_guard or re.match(r"^10_topics/0[1-6]-[^/]+/(claims|sources)\.md$", name):
+        if name in skip_e_guard or re.match(r"^10_topics/re-0[1-6]-[^/]+/(claims|sources)\.md$", name):
             continue
-        is_work_or_data = any(s in name for s in ("/_workpapers/", "/_plans/", "/runs/", "/03-data/"))
+        is_work_or_data = any(s in name for s in ("/records/workpapers/", "/_plans/", "/runs/", "/03-data/"))
         if is_work_or_data:
             continue
         is_w_ledger = any(s in name for s in ("/02-reference/02-canonical.md", "/04-appendices/06-canonical.md", "/04-evidence/01-ledger.md"))
@@ -738,6 +763,11 @@ def main() -> int:
                 hits = sorted(set(re.findall(r"\b(E-\d+)\b", line)) & withdrawn)
                 if hits and not caveat_re.search(line):
                     errors.append(f"uncaveated withdrawn {hits} in {name}:{lineno}")
+                if "有效主力" in line:
+                    active_part = re.split(r"[（(]", line, maxsplit=1)[0]
+                    bad_active = sorted(set(re.findall(r"\b(E-\d+)\b", active_part)) & withdrawn)
+                    if bad_active:
+                        errors.append(f"withdrawn {bad_active} listed as 有效主力 in {name}:{lineno}")
                 hits_l = sorted(set(re.findall(r"\b(0[1-6]-L\d+)\b", line)) & withdrawn_l)
                 if hits_l and not caveat_re.search(line):
                     errors.append(f"uncaveated withdrawn {hits_l} in {name}:{lineno}")
@@ -794,7 +824,7 @@ def main() -> int:
     }
     for path, text in texts.items():
         name = rel(path)
-        if not name.startswith("20_deliverables/") or "/_workpapers/" in name:
+        if not name.startswith("20_deliverables/") or "/records/workpapers/" in name:
             continue
         parts = name.split("/")
         local_deliv = parts[1] if len(parts) > 2 and parts[1] in deliverable_dirs else None
@@ -961,7 +991,7 @@ def main() -> int:
             wave2_hits["03"] += sum(text.count(eid) for eid in wave2_ids)
 
         # Retired tags & deliverable leak hard guards
-        if (name == "10_topics/conclusions.md" or name.startswith("20_deliverables/")) and "/_workpapers/" not in name and "/03-data/" not in name:
+        if (name == "10_topics/conclusions.md" or name.startswith("20_deliverables/")) and "/records/workpapers/" not in name and "/03-data/" not in name:
             for lineno, line in enumerate(text.splitlines(), 1):
                 m_ret = retired_tag_re.search(line)
                 if m_ret and not re.search(r"ADR 0015|原 04 已退役|已改名", line):
@@ -1021,7 +1051,7 @@ def main() -> int:
     calendar_warns = 0
     for path, text in texts.items():
         name = rel(path)
-        if not name.startswith("20_deliverables/") or "/_workpapers/" in name or "/03-data/" in name:
+        if not name.startswith("20_deliverables/") or "/records/workpapers/" in name or "/03-data/" in name:
             continue
         bname = os.path.basename(name)
         m_grp = re.match(r"^20_deliverables/(\d{2})-", name)
@@ -1081,7 +1111,7 @@ def main() -> int:
                 name in ("AGENTS.md", "README.md")
                 or name.startswith(("20_deliverables/", "meta/workflow/", "meta/rules/", "meta/deliverables/"))
             )
-            and "/_workpapers/" not in name
+            and "/records/workpapers/" not in name
             and "/archive/" not in name
         ):
             for lineno, line in enumerate(text.splitlines(), 1):
@@ -1230,6 +1260,53 @@ def main() -> int:
                 errors.append(
                     f"stale pre-ADR-0019 pipeline path {m_old.group(0)!r} in {ag_rel}:{lineno} (use 00_src/10_topics/20_deliverables)"
                 )
+
+    # 20. Governance structure, RE line registry & hot zone (2026-12-17 framework migration)
+    for legacy in ("adr", "meta/audits", "20_deliverables/_workpapers"):
+        if os.path.exists(os.path.join(ROOT, legacy)):
+            errors.append(f"legacy structure still present: {legacy}/ (see meta/records and meta/adr)")
+    for required in (
+        "meta/adr/README.md",
+        "meta/status/current.md",
+        "meta/status/registry.md",
+        "meta/status/open-items.md",
+        "meta/records/decisions.md",
+        "meta/records/README.md",
+        "meta/rules/process.md",
+        "meta/rules/gates.md",
+    ):
+        if not os.path.exists(os.path.join(ROOT, required)):
+            errors.append(f"missing required governance file: {required}")
+    topics_root = os.path.join(ROOT, "10_topics")
+    registry_text = texts.get(os.path.join(ROOT, "meta/status/registry.md"), "")
+    for line_dir in sorted(glob_mod.glob(os.path.join(topics_root, "re-0[1-6]-*"))):
+        line_name = os.path.basename(line_dir)
+        m_line = re.match(r"re-(0[1-6])-", line_name)
+        if not m_line:
+            errors.append(f"bad RE directory name: 10_topics/{line_name}")
+            continue
+        want = f"RE-{m_line.group(1)}"
+        line_readme = os.path.join(line_dir, "README.md")
+        if not os.path.exists(line_readme):
+            errors.append(f"missing line README: 10_topics/{line_name}/README.md")
+            continue
+        fm, _ = parse_frontmatter(open(line_readme, encoding="utf-8").read())
+        if not fm or scalar(fm, "line") != want:
+            errors.append(f"line frontmatter missing/mismatched: 10_topics/{line_name}/README.md (want line: {want})")
+        if not re.search(rf"\b{re.escape(want)}\b", registry_text):
+            errors.append(f"RE registry missing {want} (10_topics/{line_name})")
+    for legacy_line in sorted(d for d in os.listdir(topics_root) if re.match(r"^0[1-6]-", d)):
+        errors.append(f"legacy RE line directory: 10_topics/{legacy_line} (use re-0N-<slug>)")
+    current_path = os.path.join(ROOT, "meta/status/current.md")
+    if current_path in texts:
+        cur_text = texts[current_path]
+        m_goal = re.search(r"^## 当前目标[^\n]*\n(.*?)(?=^## |\Z)", cur_text, re.M | re.S)
+        if not m_goal:
+            errors.append("meta/status/current.md missing '## 当前目标' section")
+        else:
+            goal_rows = [ln for ln in m_goal.group(1).splitlines() if ln.startswith("| **")]
+            if len(goal_rows) > 3:
+                errors.append(f"meta/status/current.md has {len(goal_rows)} goals; hot zone allows at most 3")
 
     # 8. summary
     print(f"md files: {len(files)}  papers: {len(paper_dirs)}  open-source: {len(oss_projects)}")

@@ -7,7 +7,7 @@ target: X7 read-path / X8 commit gate
 
 # X7/X8 代码核对：执行 ≠ 健全 ≠ 授权
 
-> **2026-11-28 同步注**：原 `open-ontologies` 已于 2026-11-28 因单人仓库无独立采用清退（见 [质量审计](../../../meta/audits/2026-11-28-source-quality-audit.md)），离线 SHACL 现役代码锚点改为 `rdflib/pySHACL` + `TopQuadrant/shacl` + `semantica`；同时已补入 **`fluree/db`** 作为读路径权限过滤第二独立实现（图内策略默认拒绝，但强绑专用账本且缺代理集成实测，见 E-23）。下表保留首轮 4 项目静态审计原始记录作历史底稿，现役 X8 落盘写闸亦已由 E-39（`KAIROS` + `oxigraph` + `altk-evolve`）接替入 B。
+> **2026-11-28 同步注**：原 `open-ontologies` 已于 2026-11-28 因单人仓库无独立采用清退（见 [质量审计](../../../meta/records/audits/2026-11-28-source-quality-audit.md)），离线 SHACL 现役代码锚点改为 `rdflib/pySHACL` + `TopQuadrant/shacl` + `semantica`；同时已补入 **`fluree/db`** 作为读路径权限过滤第二独立实现（图内策略默认拒绝，但强绑专用账本且缺代理集成实测，见 E-23）。下表保留首轮 4 项目静态审计原始记录作历史底稿，现役 X8 落盘写闸亦已由 E-39（`KAIROS` + `oxigraph` + `altk-evolve`）接替入 B。
 
 ## 1. X7 读路径
 

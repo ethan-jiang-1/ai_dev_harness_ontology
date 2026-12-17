@@ -123,6 +123,6 @@ basis: 06/feasibility、06/metrics、06/trace；E-08/E-14/E-18/E-39
 - 账本写入归平台，评测与风控读只读副本，严禁机制负责人既当运动员又当裁判员；
 - **最小落盘启动顺序（以样本达标为出口）**：锁死四个口径 → 落表接入至少 200–500 条历史轨迹或回放样本 → 跑出基线分布与五轮噪声 → 抽检 100 条放行查询与 100 条拦截决策 → 换人按同一张表复算无偏差后才准进入试点评审。
 
-**出处**：[feasibility](../../../10_topics/06-measure/feasibility/mechanism.md) · [metrics](../../../10_topics/06-measure/metrics/mechanism.md) · [trace](../../../10_topics/06-measure/trace/mechanism.md) · [结论总表](../../../10_topics/conclusions.md)（E-18 / E-39）
+**出处**：[feasibility](../../../10_topics/re-06-measure/feasibility/mechanism.md) · [metrics](../../../10_topics/re-06-measure/metrics/mechanism.md) · [trace](../../../10_topics/re-06-measure/trace/mechanism.md) · [结论总表](../../../10_topics/conclusions.md)（E-18 / E-39）
 
 > 回 [02 目录](../README.md) ｜ 下一节 [02-evaluation](02-evaluation.md)

@@ -22,7 +22,7 @@ claims: [02-L13, E-20, E-25, E-27]
 
 - 仓库：`RDFLib/pySHACL`，`Apache-2.0`，pin `df57bd4390bd397811d7c2d3b7cf0e49cd21c189`。
 - 活跃度：11+ 位活跃贡献者，374 stars，`last_push: 2026-10-28`，属 Foundation/生态核心基座设施。
-- 定位：不内置 LLM 调用或代理循环，专门给 `02-judgment/checker`、RAG 数据入库门或自动化生成套件（如 `semantica`、`NL2SHACL-Bench`）充当底层**确定性裁判发动机**。
+- 定位：不内置 LLM 调用或代理循环，专门给 `re-02-judgment/checker`、RAG 数据入库门或自动化生成套件（如 `semantica`、`NL2SHACL-Bench`）充当底层**确定性裁判发动机**。
 
 ## 2. 本体在哪
 
@@ -55,7 +55,7 @@ claims: [02-L13, E-20, E-25, E-27]
 |---|---|---|
 | 有外部判据（判据来自本体，不是模型自评） | **成立** | W3C SHACL `shacl_graph` + 可选 `ont_graph` |
 | 有阻断能力（违反可剪动作/拒输出/阻落盘） | **有条件成立（给信号不自作主张）** | 输出强确定性的 `conforms=False` 与精确到节点/谓词的 `ValidationReport`，供调用 harness 决定阻断或返工 |
-| 位置明确（能指到回路某一时刻） | **成立** | `02-judgment/checker`（输出/数据落盘前的确定性裁判引擎） |
+| 位置明确（能指到回路某一时刻） | **成立** | `re-02-judgment/checker`（输出/数据落盘前的确定性裁判引擎） |
 | 对应六时刻或轴外位置 | **`checker`** | 典型输出判定位置，补齐代码级「参考引擎行为」基准 |
 | 执行形态 | **`engine`** | 完整图内存推理与约束遍历执行器（支持 SHACL Core / AF / JS / SPARQL 模式） |
 
@@ -78,7 +78,7 @@ claims: [02-L13, E-20, E-25, E-27]
 |---|---|---|---|
 | [NL2SHACL-Bench](../../papers/2608.07530-nl2shacl-bench/digest.md) | `Spec-VR` + `Vocab-VR` + `LER` 评估 LLM 写的 SHACL | `pySHACL` 充当底层 `Validator` 执行器 | `pySHACL` 原生接口不直接向调用方汇总 `targeted_count` 或未知词表警告（需上层封装 `E-27` 的负控与三态检查） |
 | [trustgraph](../trustgraph-ai-trustgraph/digest.md) | 流式批次 SHACL-AF 读路径过滤 | `pySHACL` 有 `gather_rules` / `apply_rules` 完整 SHACL-AF 实现 | 定位不同：`pySHACL` 为全量校验器，`trustgraph` 为省流式批次代价而自研轻量求值器并引入了 fail-open 缺口 |
-| [output-validation](../../../10_topics/02-judgment/checker/output-validation.md) | 三态契约：`targeted=0` 必须是 `undetermined` | `Validator.create_validation_report` 输出规范 RDF 报告图 | 默认不输出 `targeted=0` 警告标记，需由上层检查结果集或构造正/负控制夹具补齐 |
+| [output-validation](../../../10_topics/re-02-judgment/checker/output-validation.md) | 三态契约：`targeted=0` 必须是 `undetermined` | `Validator.create_validation_report` 输出规范 RDF 报告图 | 默认不输出 `targeted=0` 警告标记，需由上层检查结果集或构造正/负控制夹具补齐 |
 
 ## 8. 接线契约
 
@@ -96,5 +96,5 @@ claims: [02-L13, E-20, E-25, E-27]
 
 ## 10. 下一步
 
-- 记入 `10_topics/02-judgment/claims.md` 为 `02-L13`（SHACL 执行引擎虽能提供确定性校验语义，但原生两态契约会掩盖「`targeted=0`/自造伪词表」错误，必须与 `E-25`/`E-27` 三态外层包装成对使用），并互证 `E-20` 与 `2608.07530`。
+- 记入 `10_topics/re-02-judgment/claims.md` 为 `02-L13`（SHACL 执行引擎虽能提供确定性校验语义，但原生两态契约会掩盖「`targeted=0`/自造伪词表」错误，必须与 `E-25`/`E-27` 三态外层包装成对使用），并互证 `E-20` 与 `2608.07530`。
 - 若做仓库外验证：构造 1 条带 `sh:condition` 的非法 SHACL + 1 条无匹配实例的合法 SHACL 验证 `Validator.run` 默认返回值与元校验差距。

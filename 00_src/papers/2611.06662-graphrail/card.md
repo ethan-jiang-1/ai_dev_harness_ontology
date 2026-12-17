@@ -18,16 +18,16 @@ arxiv: "2611.06662"
 title: "Where Search Agents Go Off the Rails: Graph-Grounded Step-Level Verification"
 authors: "Hyeseo Jeon, Seonho Yoo, Jay-Yoon Lee"
 pdf: 2611.06662-graphrail.pdf
-home: 10_topics/02-judgment
+home: 10_topics/re-02-judgment
 subtopic: evidence
 also_supports:
-  - 10_topics/02-judgment/checker
+  - 10_topics/re-02-judgment/checker
 evidence_role: execution-test
 execution_form: compiled
 updates:
-  - 10_topics/02-judgment/evidence/README.md
-  - 10_topics/02-judgment/checker/README.md
-  - 10_topics/02-judgment/claims.md
+  - 10_topics/re-02-judgment/evidence/README.md
+  - 10_topics/re-02-judgment/checker/README.md
+  - 10_topics/re-02-judgment/claims.md
 ---
 
 # GraphRail · 来源卡

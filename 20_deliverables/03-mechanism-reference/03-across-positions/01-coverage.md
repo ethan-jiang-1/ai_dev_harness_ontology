@@ -8,7 +8,7 @@ evidence: [E-01, E-05, E-12, E-17, E-20, E-34, E-35, E-36, E-37, E-38, E-39, E-4
 
 # 覆盖率：从一条强度直线到一张操作矩阵
 
-> 本页将「约束强度与覆盖率反向」这一组织假设落为可核对的「七类失效 × 八个位置」操作矩阵（定义同步自上游 [coverage.md](../../../10_topics/06-measure/metrics/coverage.md)，属于分类设计而非实测覆盖百分比）。
+> 本页将「约束强度与覆盖率反向」这一组织假设落为可核对的「七类失效 × 八个位置」操作矩阵（定义同步自上游 [coverage.md](../../../10_topics/re-06-measure/metrics/coverage.md)，属于分类设计而非实测覆盖百分比）。
 
 <img src="../_figures/constraint-spectrum-matrix.svg" alt="七类失效与八个位置覆盖矩阵" width="100%">
 
@@ -61,4 +61,4 @@ evidence: [E-01, E-05, E-12, E-17, E-20, E-34, E-35, E-36, E-37, E-38, E-39, E-4
 
 ## 6. 上游指针
 
-- 权威矩阵：[10_topics/06-measure/metrics/coverage.md](../../../10_topics/06-measure/metrics/coverage.md) · 执行形态：[02-execution-forms](02-execution-forms.md) · 证据台账：[01-ledger](../04-evidence/01-ledger.md)
+- 权威矩阵：[10_topics/re-06-measure/metrics/coverage.md](../../../10_topics/re-06-measure/metrics/coverage.md) · 执行形态：[02-execution-forms](02-execution-forms.md) · 证据台账：[01-ledger](../04-evidence/01-ledger.md)

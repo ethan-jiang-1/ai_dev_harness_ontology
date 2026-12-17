@@ -74,7 +74,7 @@ updates: []
 
 - `GLOSSARY`：本体 / 顶层本体 的 `origin: standard` 锚
 - `meta/status/term-baseline.md`：差异表 v0（本体、顶层本体、领域本体）
-- `10_topics/05-produce`：本体构建的边界（TLO vs 领域塔）
+- `10_topics/re-05-produce`：本体构建的边界（TLO vs 领域塔）
 
 ## 原文摘录
 

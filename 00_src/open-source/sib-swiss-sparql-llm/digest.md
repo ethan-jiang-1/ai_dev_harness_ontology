@@ -97,5 +97,5 @@ claims: [03-L18, E-21]
 
 ## 10. 下一步
 
-- 回写 `10_topics/03-knowledge/claims.md` 记为 `03-L18`（VoID 编译校验的读路径实现特征与缺口），并补强 `E-21` 的 `admitted` 开源锚点（使 `03-knowledge/querying` 在清源后重新具备论文 + 生产级代码的双独立支撑）。
+- 回写 `10_topics/re-03-knowledge/claims.md` 记为 `03-L18`（VoID 编译校验的读路径实现特征与缺口），并补强 `E-21` 的 `admitted` 开源锚点（使 `re-03-knowledge/querying` 在清源后重新具备论文 + 生产级代码的双独立支撑）。
 - 若需仓库外验证：可在本地构造缺前缀/错谓词 SPARQL 样例单跑 `validate_sparql_with_void` 验证零成本拦截率与误报率。

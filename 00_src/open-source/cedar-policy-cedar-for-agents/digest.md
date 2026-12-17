@@ -22,7 +22,7 @@ claims: [01-L24, E-34, E-35]
 
 - 仓库：`cedar-policy/cedar-for-agents`，`Apache-2.0`，pin `d3d320e5500d4baa946246a356c1aff7b0587f61`。
 - 活跃度：CNCF Cedar 官方组织维护，12 位贡献者，`last_push: 2026-11-13`，60 stars，属基金会级核心生态基础设施（过 CHARTER §4 I2/I3）。
-- 核心价值：直接弥补 `01-constraint/policy` 与 `action-gate` 长期缺乏的「可执行策略编译与变更验证工具」实证锚点，并与 `2610.28982`（证明模型权重拒绝不可靠）形成完整的「理论边界 → 开源确定性网关」闭环。
+- 核心价值：直接弥补 `re-01-constraint/policy` 与 `action-gate` 长期缺乏的「可执行策略编译与变更验证工具」实证锚点，并与 `2610.28982`（证明模型权重拒绝不可靠）形成完整的「理论边界 → 开源确定性网关」闭环。
 
 ## 2. 本体在哪
 
@@ -84,7 +84,7 @@ LLM 产出 MCP Tool Call 请求
 |---|---|---|---|
 | [2610.28982 Refusal Transfer](../../papers/2610.28982-refusal-transfer/digest.md) | 实证 LLM 对话安全拒绝在工具模式下系统坍塌 | 给出对应解法：`PolicyGenerator` + Cedar Engine 把拦截彻底移出 LLM 内部表征 | Cedar 需要人为事前把高危能力拆解成明确的 Action/Entity 与角色权限矩阵 |
 | [2610.09793 Formal RV](../../papers/2610.09793-formal-rv-agents/digest.md) | 带跨步因果记忆（LTL/Monitor）的动态约束引擎 | `time_window` 与 `rate_limit` 只在策略里写条件字段，状态维护在上下文输入端 | 缺失多步轨迹级自动状态维护与外部数据来源污点追踪 (`trust_boundary`) |
-| [E-24 Policy Layer](../../../10_topics/01-constraint/policy/mechanism.md) | 强调领域标准只给分类等级，映射要自写 | `CedarAgentPolicyBuilder` 承担工程映射编排，并额外给出 `analyze-policies` 检验不冲突 | 需要调用方把真实系统用户的身份/角色上下文安全写入 `RequestGenerator`（不能由 LLM 自填） |
+| [E-24 Policy Layer](../../../10_topics/re-01-constraint/policy/mechanism.md) | 强调领域标准只给分类等级，映射要自写 | `CedarAgentPolicyBuilder` 承担工程映射编排，并额外给出 `analyze-policies` 检验不冲突 | 需要调用方把真实系统用户的身份/角色上下文安全写入 `RequestGenerator`（不能由 LLM 自填） |
 
 ## 8. 接线契约
 
@@ -102,5 +102,5 @@ LLM 产出 MCP Tool Call 请求
 
 ## 10. 下一步
 
-- 记入 `10_topics/01-constraint/claims.md` 为 `01-L24`（`cedar-for-agents` 把 MCP 工具边界编译成强类型 Schema 与 Default-Deny 网关并附带 SMT 差异检验，构成 `action-gate` 的标准编译型实现），并与 `2610.28982`、`2610.09793` 共锚 `E-34`、`E-35`。
+- 记入 `10_topics/re-01-constraint/claims.md` 为 `01-L24`（`cedar-for-agents` 把 MCP 工具边界编译成强类型 Schema 与 Default-Deny 网关并附带 SMT 差异检验，构成 `action-gate` 的标准编译型实现），并与 `2610.28982`、`2610.09793` 共锚 `E-34`、`E-35`。
 - 关注跨步因果污点补强：探讨如何在 `RequestGenerator` 输入 `context` 中注入类似 `2610.09793` 的上游来源可信标记。

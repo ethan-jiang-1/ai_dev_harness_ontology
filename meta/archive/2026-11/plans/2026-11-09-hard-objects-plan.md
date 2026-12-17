@@ -10,7 +10,7 @@ scope: evidence-objects
 
 > **这不是新判断。** 它解决上一个计划 [reverse-gap-plan](./2026-11-09-reverse-gap-plan.md) 留下的问题：交付物「缺可引用的硬对象」。那份计划管**订货**（向 topics/src 要什么）；这份计划管**产线**（对象长什么样、从哪来、放哪、怎么验）。
 >
-> **口径**：desk research + 只读代码。不跑模型、不做实验、不要用户资产（[ADR 0007](../../../../adr/0007-no-external-asset-gate.md)）。对象只**定位与校准**已有 E，不新增判断；没有 E 的就标 `unbound`，不许进交付物。
+> **口径**：desk research + 只读代码。不跑模型、不做实验、不要用户资产（[ADR 0007](../../../adr/0007-no-external-asset-gate.md)）。对象只**定位与校准**已有 E，不新增判断；没有 E 的就标 `unbound`，不许进交付物。
 
 ## 0. 一页结论
 
@@ -47,7 +47,7 @@ scope: evidence-objects
 | **H1** | 带数 | 有数，但无地址或无限定 | 「5pp / FA 15%」 | 02 §5.1 |
 | **H2** | 可核对 | `path#heading` 或 `表 N/行名` + 域；能打开看见数 | airline 36.6 / retail 100 / telecom 98.7（POLAR 表 4） | 01 `data/e5-*.md`（无对象地址） |
 | **H3** | 可复算/可执行 | 公式 + 输入 + 例，或 `file:symbol`/行号；别人能算出同数或打开到那一行 | `p_min` 复算 3.08%；`policy/policy_filter.py:_triple_blocked` 只查 `triple.s` | feasibility F2（散文）/ trustgraph digest §6 |
-| **H4** | 可独立复现 | 仓库外复现记录 | 本仓库不做（[ADR 0001](../../../../adr/0001-research-repo-over-code.md)） | — |
+| **H4** | 可独立复现 | 仓库外复现记录 | 本仓库不做（[ADR 0001](../../../adr/0001-research-repo-over-code.md)） | — |
 
 ### 1.2 一条对象必须有的六件
 
@@ -133,14 +133,14 @@ status: active
 
 ## 4. 需要先定的一件事：O 能不能进交付物
 
-现在的规则是「交付物只引 `E-xx`」（[checklist](../../../workflow/checklist.md) §3）。O 层要成立，必须先回答这个。
+现在的规则是「交付物只引 `E-xx`」（[gates](../../../rules/gates.md) §3）。O 层要成立，必须先回答这个。
 
 | 方案 | 内容 | 优点 | 风险 |
 |---|---|---|---|
 | **A（推荐）** | 交付物可引 O 作为**地址**，主句仍必须落在 E | 引用变精确；读者能直接打开表/代码 | O 可能变成影子结论层 |
 | B | O 只在 10_topics/`_plans` 内用；交付物写 `E-xx + §/表` | 不动规则 | 地址靠手写，易漂移；对象层对读者不可见 |
 
-**建议走 A，并用约束防风险**（需要一条新 ADR，下一个号是 0009；索引见 [adr/README](../../../../adr/README.md)）：
+**建议走 A，并用约束防风险**（需要一条新 ADR，下一个号是 0009；索引见 [meta/adr/README](../../../adr/README.md)）：
 
 1. O 必须挂 ≥1 条 E（`unbound` 不得进交付物）。
 2. O 的 `claim` 与 E 行冲突时，以 E 为准，O 立即 `withdrawn`。
@@ -219,7 +219,7 @@ status: active
 | 对象 | 落点 | 怎么用 |
 |---|---|---|
 | C（代码锚） | [03 execution-forms](../../../../20_deliverables/03-mechanism-reference/03-across-positions/02-execution-forms.md)、[03 commit 卡](../../../../20_deliverables/03-mechanism-reference/02-positions/06-commit.md) | 每个「不保证什么」直接引 `O-xx` |
-| F（公式） | [02 §5.1](../../../../20_deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺)、[feasibility F2/F5](../../../../10_topics/06-measure/feasibility/findings.md) | 停线的 `出处` 列填 `O-xx`（公式） |
+| F（公式） | [02 §5.1](../../../../20_deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺)、[feasibility F2/F5](../../../../10_topics/re-06-measure/feasibility/findings.md) | 停线的 `出处` 列填 `O-xx`（公式） |
 | N（数值） | 01 `data/`、02 recipes、03 positions | 正文数字后加 `（O-xx）` |
 | T（停线） | 02 §5.1、01 §5.1、02 §5.3 | 三处同一机制必须同号同数 |
 | M（矩阵） | coverage / execution-forms / seams | 行级引用 `M-01#row-07` |
@@ -255,7 +255,7 @@ status: active
 
 ## 8. 不做什么
 
-- 不跑模型/实验；不要用户资产（[ADR 0007](../../../../adr/0007-no-external-asset-gate.md)）。
+- 不跑模型/实验；不要用户资产（[ADR 0007](../../../adr/0007-no-external-asset-gate.md)）。
 - 不为凑数把一句话拆成三个对象；对象数不是 KPI，硬度是。
 - 不把 H1 标成 H2；没有域的数不进 H2。
 - 不把 `derived`（自算）写成论文原数；不伪造表号/页码。
@@ -287,7 +287,7 @@ status: active
 ## 11. Progress log
 
 - 2026-11-09：盘点存量（~960 表头 / 98 F / 82 文件引用 / 6 file:symbol / 13 停线 0 出处）；确认 E 行 1/22 带表号；产出本计划。
-- 2026-11-09：首轮执行（R1–R4）：`10_topics/objects.md` 入库 **67 个对象**（C15/F7/T13/M3/N29；H3 27 / H2 40）；10 条承重 E 各 ≥3。锚点 25 处（`path#anchor`）全部打开；ADR 0009 草案入 `adr/`（状态：提议）；交付物暂不引 O（方案 B）。
+- 2026-11-09：首轮执行（R1–R4）：`10_topics/objects.md` 入库 **67 个对象**（C15/F7/T13/M3/N29；H3 27 / H2 40）；10 条承重 E 各 ≥3。锚点 25 处（`path#anchor`）全部打开；ADR 0009 草案入 `meta/adr/`（状态：提议）；交付物暂不引 O（方案 B）。
 - 2026-11-09：执行偏差 1：F 未全 H3。F01/F02/F07 能复算（H3）；F03–F06 缺 γ/单价/样本量实测，只能 H2——不硬升。
 - 2026-11-09：执行偏差 2：类型分布未达计划目标。R（反例）与 P（协议）本轮为 0；用 C/F/N 超额补足。W3/W4 的 R/P 留待下一轮。
 - 2026-11-09：补完轮（R5）：+F6（可复算）+R12（反例）+P6（协议）→ 91 个对象、H3 33；E 级 H3 从 2/10 到 8/10；E-03/E-12 保持 H2（无可复算量）。
@@ -343,11 +343,11 @@ status: active
 | 5 | **冷读**：10 分钟从 01/02 走到「先做什么、量什么、何时停」 | 验证对象是否真的降低了阅读成本 | 2–4 |
 | 6 | **E-03/E-12 的 H3** | 2026-11-10 已补：F14（E-12 边际分解）、F15（E-03 token 效率），均 `derived`；不是新证据 | 已完成 |
 | 7 | **C-03 的 2×2** | 2026-11-10 已建：M04 + 06-L16 + [03 measurement §2.5](../../../../20_deliverables/03-mechanism-reference/03-across-positions/03-measurement.md#25-机制类型与尺子分派)；逐格已核，翻转仍是综合 | 已完成 |
-| 8 | **阶段盘点** | 看「走到哪」：见 [stage-review](../../../../20_deliverables/_workpapers/2026-11-10-stage-review.md) | — |
+| 8 | **阶段盘点** | 看「走到哪」：见 [stage-review](../../../records/workpapers/2026-11-10-stage-review.md) | — |
 
 ## 附录 A · 已加进自检的 O 规则（warn-only）
 
-> 已在 `check_repo.py` 落地（2026-11-09），当前 warn-only：67 对象、25 个 `path#anchor` 全部通过、0 warning；连续两轮 0 误报再升 error。只读（[ADR 0005](../../../../adr/0005-repo-self-check.md)）。
+> 已在 `check_repo.py` 落地（2026-11-09），当前 warn-only：67 对象、25 个 `path#anchor` 全部通过、0 warning；连续两轮 0 误报再升 error。只读（[ADR 0005](../../../adr/0005-repo-self-check.md)）。
 
 | # | 规则 | 检查方式 |
 |---|---|---|

@@ -14,13 +14,13 @@ arxiv: 2607.28082
 title: GGC - Selective Query Correction for Reliable Text-to-SPARQL Generation
 authors: Yang Ziyi, Thanh-Son Nguyen, Nguyen Tuan Anh, Lihui Chen
 pdf: 2607.28082-ggc.pdf
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: querying
 also_supports: []
 evidence_role: mechanism-only
 execution_form: none
 updates:
-  - 10_topics/03-knowledge/querying/README.md
+  - 10_topics/re-03-knowledge/querying/README.md
   - 10_topics/execution-forms.md
 admission: admitted (probation)
 gate_checked: 2026-11-28

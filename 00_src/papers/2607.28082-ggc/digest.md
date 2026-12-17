@@ -222,7 +222,7 @@ g    = Gate(q, s(0))             # 二元判定，g ∈ {0,1}
 
 - **配对转移矩阵**：fixed / damaged / unchanged 各多少？按 Gate 分数分桶画一遍，就能回答「阈值该定在哪」而不是只看 F1。
 - **跨生成器迁移**：把 3B 换成 7B/API 模型后，Gate 的 FPR 与 recall 掉多少？标签能否用「执行结果 + 弱监督」自动造，成本多高？这是能否工程化的分水岭。
-- **跨 KG / ID-based SPARQL**：作者自己说需要实体链接、schema 对齐、关系 grounding——这三件在本仓库属 `03-knowledge` 的供给问题，值得单独看一篇。
+- **跨 KG / ID-based SPARQL**：作者自己说需要实体链接、schema 对齐、关系 grounding——这三件在本仓库属 `re-03-knowledge` 的供给问题，值得单独看一篇。
 - **空结果与超时**：应不应该进 Gate 特征？现在只有「abnormal」这个含糊说法，没有数。
 - **结构编辑 vs 整条重写**：C.3 说明逻辑组合错误修不动；作者引的 Text-to-SQL 方向有 clause-level 编辑，SPARQL 上还没试。
 - **判等口径**：答案集严格相等会不会把「等价但不同写法」判错？需要人工核多少条才能估这个偏差？

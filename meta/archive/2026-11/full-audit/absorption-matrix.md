@@ -7,28 +7,28 @@
 
 | D-ID | digest | 工程发现（E3/E4 新增） | 被哪些 topic 吸收 | 状态 | 动作 |
 |---|---|---|---|---|---|
-| D-01 | MIOE | 接口/训练参数/数据 pair/成本/stop/first sprint/V3 | [06/mechanism](../../../../10_topics/06-measure/mechanism/README.md) 的 F1–F5；成本/stop 未进 topic | G-X pass | G-X pass |
-| D-02 | CAI | 工具 schema/topN/k/p_h 分离/c/φ 测法/stop/sprint/V3 | [03/compilation](../../../../10_topics/03-knowledge/compilation/README.md) 的成本/盈亏；00/context | G-X pass | 补接口/参数/φ 到 compilation 的 mechanism |
-| D-03 | POLAR | Layer A/B、反向搜索、成本/stop/shadow/V3 | [01/action-gate](../../../../10_topics/01-constraint/action-gate/mechanism.md) 实施/客户价值 | G-X pass | 补 E4 成本/ESCALATE 人时到 findings |
-| D-04 | N&D | 投影序列化/工具接口/rubric/stop/sprint/V3 | [03/projection](../../../../10_topics/03-knowledge/projection/README.md) 机制/发现 | G-X pass | G-X pass |
-| D-05 | Ontology Catch | checker 接口/参数/成本/stop/部署度量/V3 | [02/checker](../../../../10_topics/02-judgment/checker/mechanism.md) 实施/客户价值 | G-X pass | G-X pass |
-| D-06 | CASEL | 控制器/γ 标定/校准/c_base/stop/E4 公式/V3 | [01/action-gate](../../../../10_topics/01-constraint/action-gate/mechanism.md) 实施 | G-X pass | 把 γ_m 标定/审批成本写进 findings |
-| D-07 | FIRME | registry/edge schema/match 契约/$100K/stop/冷启动/V3 | [04/memory](../../../../10_topics/04-state/memory/README.md)、[04/identity](../../../../10_topics/04-state/identity/README.md) | G-X pass | G-X pass |
-| D-08 | OntoAct | condition/axiom/hypothesis/verify/stop/sprint/V3 | [01/reasoning-gate](../../../../10_topics/01-constraint/reasoning-gate/mechanism.md) 实施 | G-X pass | 补覆盖率/stop 到 findings |
-| D-09 | SLB | placeholders 契约/codebook/样本量/stop/V3 | [06/trace](../../../../10_topics/06-measure/trace/README.md) 机制/发现 | G-X pass | 把 codebook/placeholders 写进 mechanism |
-| D-10 | Grid | citation/study/strict-pass/memory/pause/stop/V3 | [03/compilation](../../../../10_topics/03-knowledge/compilation/mechanism.md) 受监管段 | G-X pass | 补接口/参数/stop 到 compilation |
-| D-11 | Diagnose | case table/repair trace/intent gate/stop/sprint/V3 | [06/failure-attribution](../../../../10_topics/06-measure/failure-attribution/README.md) | G-X pass | 把 schema/stop 写进 mechanism |
-| D-12 | OntoDoc | prompt/ASK 校验/schema/发布闸门/stop/V3 | [05/generation](../../../../10_topics/05-produce/generation/README.md) | G-X pass | 把 ASK/发布闸门写进 mechanism |
-| D-13 | OA-RAG | concept card/工具/预算/stop/sprint/V3 | [02/evidence](../../../../10_topics/02-judgment/evidence/mechanism.md) 实施 | G-X pass | 补预算/stop 到 findings |
-| D-14 | Commit Boundary | mutation/q_m/promotion/两阶段/失败表/stop | [01/commit-gate](../../../../10_topics/01-constraint/commit-gate/mechanism.md) 实施 | G-X pass | 补 false-defer 到 findings |
-| D-15 | Multi-agent | 确定性评分/角色/追问/stop | [01/reasoning-gate](../../../../10_topics/01-constraint/reasoning-gate/README.md)、06/failure | G-X pass | 把评分/追问接口写进 reasoning mechanism |
-| D-16 | EvoMemState | facts/relational/reasoning schema/GRPO/stop | [04/memory](../../../../10_topics/04-state/memory/README.md) | G-X pass | 把 schema/GRPO/stop 写进 mechanism |
-| D-17 | Agents | 五轴/54% 方差/GAP_CLOSED/验证工具 | [06/metrics](../../../../10_topics/06-measure/metrics/README.md) | G-X pass | 把配置轴/方差写进 metrics mechanism |
-| D-18 | CASTON | 两阶段/embedding/confidence/stop | [05/refinement](../../../../10_topics/05-produce/refinement/README.md) | G-X pass | 把阈值/召回边界写进 findings |
-| D-19 | Peeling | 编码器/探针/DAG I/O/stop | [05/generation](../../../../10_topics/05-produce/generation/README.md) | G-X pass | 把参数/I/O 写进 mechanism |
-| D-20 | Evontree | 3.1/3.7%、ConfirmValue/τ*/规则/LoRA/安全 | [05/generation](../../../../10_topics/05-produce/generation/README.md)、[05/lifecycle](../../../../10_topics/05-produce/lifecycle/README.md) | G-X pass | 重写 generation 的 Evontree 段与 lifecycle 证据 |
-| D-21 | SFE-O | schema/SHACL/外部服务/stop | [05/representation](../../../../10_topics/05-produce/representation/README.md) | G-X pass | 把 schema/SHACL 写进 representation |
-| D-22 | ReX-GG | JSON schema/匿名互评/去偏/stop | [05/generation](../../../../10_topics/05-produce/generation/README.md) | G-X pass | 把互评算法写进 generation mechanism |
+| D-01 | MIOE | 接口/训练参数/数据 pair/成本/stop/first sprint/V3 | [06/mechanism](../../../../10_topics/re-06-measure/mechanism/README.md) 的 F1–F5；成本/stop 未进 topic | G-X pass | G-X pass |
+| D-02 | CAI | 工具 schema/topN/k/p_h 分离/c/φ 测法/stop/sprint/V3 | [03/compilation](../../../../10_topics/re-03-knowledge/compilation/README.md) 的成本/盈亏；00/context | G-X pass | 补接口/参数/φ 到 compilation 的 mechanism |
+| D-03 | POLAR | Layer A/B、反向搜索、成本/stop/shadow/V3 | [01/action-gate](../../../../10_topics/re-01-constraint/action-gate/mechanism.md) 实施/客户价值 | G-X pass | 补 E4 成本/ESCALATE 人时到 findings |
+| D-04 | N&D | 投影序列化/工具接口/rubric/stop/sprint/V3 | [03/projection](../../../../10_topics/re-03-knowledge/projection/README.md) 机制/发现 | G-X pass | G-X pass |
+| D-05 | Ontology Catch | checker 接口/参数/成本/stop/部署度量/V3 | [02/checker](../../../../10_topics/re-02-judgment/checker/mechanism.md) 实施/客户价值 | G-X pass | G-X pass |
+| D-06 | CASEL | 控制器/γ 标定/校准/c_base/stop/E4 公式/V3 | [01/action-gate](../../../../10_topics/re-01-constraint/action-gate/mechanism.md) 实施 | G-X pass | 把 γ_m 标定/审批成本写进 findings |
+| D-07 | FIRME | registry/edge schema/match 契约/$100K/stop/冷启动/V3 | [04/memory](../../../../10_topics/re-04-state/memory/README.md)、[04/identity](../../../../10_topics/re-04-state/identity/README.md) | G-X pass | G-X pass |
+| D-08 | OntoAct | condition/axiom/hypothesis/verify/stop/sprint/V3 | [01/reasoning-gate](../../../../10_topics/re-01-constraint/reasoning-gate/mechanism.md) 实施 | G-X pass | 补覆盖率/stop 到 findings |
+| D-09 | SLB | placeholders 契约/codebook/样本量/stop/V3 | [06/trace](../../../../10_topics/re-06-measure/trace/README.md) 机制/发现 | G-X pass | 把 codebook/placeholders 写进 mechanism |
+| D-10 | Grid | citation/study/strict-pass/memory/pause/stop/V3 | [03/compilation](../../../../10_topics/re-03-knowledge/compilation/mechanism.md) 受监管段 | G-X pass | 补接口/参数/stop 到 compilation |
+| D-11 | Diagnose | case table/repair trace/intent gate/stop/sprint/V3 | [06/failure-attribution](../../../../10_topics/re-06-measure/failure-attribution/README.md) | G-X pass | 把 schema/stop 写进 mechanism |
+| D-12 | OntoDoc | prompt/ASK 校验/schema/发布闸门/stop/V3 | [05/generation](../../../../10_topics/re-05-produce/generation/README.md) | G-X pass | 把 ASK/发布闸门写进 mechanism |
+| D-13 | OA-RAG | concept card/工具/预算/stop/sprint/V3 | [02/evidence](../../../../10_topics/re-02-judgment/evidence/mechanism.md) 实施 | G-X pass | 补预算/stop 到 findings |
+| D-14 | Commit Boundary | mutation/q_m/promotion/两阶段/失败表/stop | [01/commit-gate](../../../../10_topics/re-01-constraint/commit-gate/mechanism.md) 实施 | G-X pass | 补 false-defer 到 findings |
+| D-15 | Multi-agent | 确定性评分/角色/追问/stop | [01/reasoning-gate](../../../../10_topics/re-01-constraint/reasoning-gate/README.md)、06/failure | G-X pass | 把评分/追问接口写进 reasoning mechanism |
+| D-16 | EvoMemState | facts/relational/reasoning schema/GRPO/stop | [04/memory](../../../../10_topics/re-04-state/memory/README.md) | G-X pass | 把 schema/GRPO/stop 写进 mechanism |
+| D-17 | Agents | 五轴/54% 方差/GAP_CLOSED/验证工具 | [06/metrics](../../../../10_topics/re-06-measure/metrics/README.md) | G-X pass | 把配置轴/方差写进 metrics mechanism |
+| D-18 | CASTON | 两阶段/embedding/confidence/stop | [05/refinement](../../../../10_topics/re-05-produce/refinement/README.md) | G-X pass | 把阈值/召回边界写进 findings |
+| D-19 | Peeling | 编码器/探针/DAG I/O/stop | [05/generation](../../../../10_topics/re-05-produce/generation/README.md) | G-X pass | 把参数/I/O 写进 mechanism |
+| D-20 | Evontree | 3.1/3.7%、ConfirmValue/τ*/规则/LoRA/安全 | [05/generation](../../../../10_topics/re-05-produce/generation/README.md)、[05/lifecycle](../../../../10_topics/re-05-produce/lifecycle/README.md) | G-X pass | 重写 generation 的 Evontree 段与 lifecycle 证据 |
+| D-21 | SFE-O | schema/SHACL/外部服务/stop | [05/representation](../../../../10_topics/re-05-produce/representation/README.md) | G-X pass | 把 schema/SHACL 写进 representation |
+| D-22 | ReX-GG | JSON schema/匿名互评/去偏/stop | [05/generation](../../../../10_topics/re-05-produce/generation/README.md) | G-X pass | 把互评算法写进 generation mechanism |
 
 ## 反向检查（Phase 2.5 填）
 

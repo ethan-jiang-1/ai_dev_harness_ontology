@@ -81,4 +81,4 @@ evidence: [E-34, E-35, E-40, E-42]
 
 **可证伪条件**：① 新一代工具调用模型在业务施压下工具越权率稳定低于 1% 且良性调用无损 → 收窄「必须外置硬闸」的普遍性；② 形式时序叠加语义分类器在内容欺诈基准检出率跃升且误报低于 10% → 扩大动作前协同覆盖面；③ 真实生产接入后因前提字段不全致误拦超 20% 且无法通过参数细化压低 → 须先补事件日志与审批底座再切硬阻断。
 
-> 上游指针：[action-gate/mechanism](../../../10_topics/01-constraint/action-gate/mechanism.md) · [policy/mechanism](../../../10_topics/01-constraint/policy/mechanism.md) · [01-constraint](../../../10_topics/01-constraint/README.md) · 结论：[conclusions](../../../10_topics/conclusions.md)（E-34 / E-35 / E-40 / E-42） · 施工：[04-constraint-r06-r08-r09](../../02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md)
+> 上游指针：[action-gate/mechanism](../../../10_topics/re-01-constraint/action-gate/mechanism.md) · [policy/mechanism](../../../10_topics/re-01-constraint/policy/mechanism.md) · [re-01-constraint](../../../10_topics/re-01-constraint/README.md) · 结论：[conclusions](../../../10_topics/conclusions.md)（E-34 / E-35 / E-40 / E-42） · 施工：[04-constraint-r06-r08-r09](../../02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md)

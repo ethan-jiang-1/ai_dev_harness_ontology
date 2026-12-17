@@ -8,7 +8,7 @@ admission: admitted
 gate_checked: 2026-11-14
 published: 2026-10-14
 arxiv: "2610.20960"
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: action-gate
 enabler: 前缀级阶段对齐 RL（SAPO）配合从自身误报规律回提的自蒸馏推理规则（AFSD），使 4B/8B 小模型按“时机证据充分度”精准切分 CONTINUE / ASK / STOP，不再拿过早封杀换低 ASR
 ---
@@ -103,11 +103,11 @@ StepSafe 瞄准的核心缺口正是**介入时机（Intervention Timing）**：
 ## 7. 质量与边界
 
 - **证据等级**：5 基准全维度公开对比 + 3-seed 消融表 + 精确介入时机直方图 + 开源代码仓，整体定级 **quality A**。
-- **独特价值**：不仅看懂了“单步内容护栏无效”，还定量测出了“轨迹过度警惕型护栏（`AgentDoG/ShieldAgent`）以腰斩正常业务效用为代价”的真实惩罚；是截至入库日最扎实的一篇补全 `01-constraint/action-gate` **概率安全判断时机与误杀代价**边界的论文。
+- **独特价值**：不仅看懂了“单步内容护栏无效”，还定量测出了“轨迹过度警惕型护栏（`AgentDoG/ShieldAgent`）以腰斩正常业务效用为代价”的真实惩罚；是截至入库日最扎实的一篇补全 `re-01-constraint/action-gate` **概率安全判断时机与误杀代价**边界的论文。
 
 ## 8. 与仓库判断的关系
 
-- **补全 [`10_topics/01-constraint/action-gate`](../../../10_topics/01-constraint/action-gate/README.md) 另一半拼图**：此前 `E-34 / E-35` 强调“静态策略与确定性前置规则极便宜有效，而 LLM 动作自查脆弱”。`StepSafe` 指出在“必须做语义级多步意图动作判断”的中间地带，**训练态阶段对齐的轻量级三态模型 (`CONTINUE/ASK/STOP`) 才是解决过早误杀的正解**——但哪怕最强开源模型仍余 `21.7%` ASR，反过来再次坐实仓库主判断：**概率级动作闸必须配合确定性黑名单和下游提交闸/边界隔离，绝不能独自扛全责**。
+- **补全 [`10_topics/re-01-constraint/action-gate`](../../../10_topics/re-01-constraint/action-gate/README.md) 另一半拼图**：此前 `E-34 / E-35` 强调“静态策略与确定性前置规则极便宜有效，而 LLM 动作自查脆弱”。`StepSafe` 指出在“必须做语义级多步意图动作判断”的中间地带，**训练态阶段对齐的轻量级三态模型 (`CONTINUE/ASK/STOP`) 才是解决过早误杀的正解**——但哪怕最强开源模型仍余 `21.7%` ASR，反过来再次坐实仓库主判断：**概率级动作闸必须配合确定性黑名单和下游提交闸/边界隔离，绝不能独自扛全责**。
 
 ## 9. 还没解决 / 下一步
 

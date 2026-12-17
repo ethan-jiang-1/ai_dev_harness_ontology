@@ -4,9 +4,9 @@ updated: 2026-12-17
 
 # 20_deliverables：交付（索引与维护规则）
 
-> **两页分工**：首次读者请走 5 分钟叙事入口 [START.md](./START.md)；Agent 改/建交付物前必先读本目录 **[20_deliverables/AGENTS.md](./AGENTS.md)**（只抽不增红线、品控五条实操核对单与四步收口）；本页是四份总索引与结构契约（[CHARTER](../CHARTER.md)：交付物是文档而非软件；定位权威以各份 `SCOPE.md` 为准，见 [ADR 0014](../adr/0014-deliverable-scope-single-home.md)）。
+> **两页分工**：首次读者请走 5 分钟叙事入口 [START.md](./START.md)；Agent 改/建交付物前必先读本目录 **[20_deliverables/AGENTS.md](./AGENTS.md)**（只抽不增红线、品控五条实操核对单与四步收口）；本页是四份总索引与结构契约（[CHARTER](../CHARTER.md)：交付物是文档而非软件；定位权威以各份 `SCOPE.md` 为准，见 [ADR 0014](../meta/adr/0014-deliverable-scope-single-home.md)）。
 
-流水线的第三个工位：把 `10_topics/` 里已站得住的判断重组为**对外可用的成品**。`01–03` 谈「你的项目」，`10` 谈「业界真实落地」（纯实证，两组分架，不排成第 4 步）；2026-11-11 撤回清单见 [清查审计](../meta/audits/2026-11-11-source-purge.md)，收口记录见 [_workpapers 索引](./_workpapers/README.md)。
+流水线的第三个工位：把 `10_topics/` 里已站得住的判断重组为**对外可用的成品**。`01–03` 谈「你的项目」，`10` 谈「业界真实落地」（纯实证，两组分架，不排成第 4 步）；2026-11-11 撤回清单见 [清查审计](../meta/records/audits/2026-11-11-source-purge.md)，收口记录见 [工作底稿索引](../meta/records/workpapers/README.md)。
 
 ## 0. 读者与写法：20_deliverables 是给人的成品
 
@@ -25,14 +25,14 @@ updated: 2026-12-17
 3. **每条可反查。** 交付物的每个要点都要能指回主题文档或结论编号。做不到，说明它还没被消化。
 4. **标注可信度。** 已核与推测必须区分开——对外物最容易犯的错是把推测写成既成事实。
 5. **定义引 N，效应引 I，线索只进 frontier。** 规范主干（标准能定义什么/不能定义什么）见 [10_topics/trunk.md](../10_topics/trunk.md)；交付物首现的定义要指 N 或标 `local`。
-6. **只抽 admitted 源支撑的判断。** 每个要点必须沿 E/L → digest 追到 `admission: admitted`（含 probation）的材料；追不到的删掉或标 `推测`，不能靠“行业普遍认为”补位。源被撤回的，对应段落同步失效；撤回与清退的原始依据是 [2026-11-11 清除审计](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/audits/2026-11-28-source-quality-audit.md)，当前计数以 [state](../meta/status/state.md) 为准。
+6. **只抽 admitted 源支撑的判断。** 每个要点必须沿 E/L → digest 追到 `admission: admitted`（含 probation）的材料；追不到的删掉或标 `推测`，不能靠“行业普遍认为”补位。源被撤回的，对应段落同步失效；撤回与清退的原始依据是 [2026-11-11 清除审计](../meta/records/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/records/audits/2026-11-28-source-quality-audit.md)，当前计数以 [state](../meta/status/state.md) 为准。
 7. **正文遵守交付物内容品控五条。** 零顶层免责墙 + **前浅后深（硬核置尾）**、禁补丁横幅叠僵尸正文、反脱牙与正文内码 `< 2.0/1k`、`CHARTER §8` 合规非可执行正式规格 + 零保姆日历排期、核心主体章配经实渲目视核验的真图表 SVG——细则见 [conventions 交付物内容品控五条](../meta/rules/conventions.md#交付物内容品控五条)。
 
 ## 子目录：01–03 = 3 层（判断 / 操作 / 依据）；10 = 落地现状（实证）
 
 前三层回答「判断 / 操作 / 依据」，谈的是**你的项目**；10 回答「业界真实落地怎么样」，谈的是**世界**。两组的视角不同，不排成一条阅读序列。另有共用的 10 分钟入口 [START.md](./START.md)（不属于任何一组，四份都从它进门）。
 
-> 原 04（合成走查）已退役：它教人从「建塔」那一步开始，而 01/10 都说那一步不是起点。判据打捞进 `10_topics` 与 02 附录 D，见 [ADR 0015](../adr/0015-retire-04-and-renumber-05-to-10.md)。
+> 原 04（合成走查）已退役：它教人从「建塔」那一步开始，而 01/10 都说那一步不是起点。判据打捞进 `10_topics` 与 02 附录 D，见 [ADR 0015](../meta/adr/0015-retire-04-and-renumber-05-to-10.md)。
 
 | 子目录 | 回答什么 | 形态 | 状态 | 依据 |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ updated: 2026-12-17
 | [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 七张位置卡 + 三张横切页 + 证据台账（旧长版已迁入 `meta/archive/2026-11/`） | draft | 活跃跨派结论 + [10_topics/README](../10_topics/README.md)（见 [03 台账](./03-mechanism-reference/04-evidence/01-ledger.md)） |
 | [10-production-landscape](./10-production-landscape/README.md) | 业界真实落地现状、成本收益、靠谱与否有无证据 | 实证现状（**8 条 A 类 admitted/probation 生产证据 + 15+ 条 C/signal 线索；五类价 + 两条客户自述投入；五平台外部采用、失败率、TCO 配对仍缺**） | draft | 真实生产/业界证据（CHARTER §4.4）+ Google OKF 格式卡 |
 
-> **实证与合成分界**：10 只收真实生产证据（CHARTER §4），缺证据标 gap；合成示例已退役（ADR 0015），仓库内不再有「照着建一遍」的样例。`_workpapers/` 是[工作底稿](./_workpapers/README.md)，推进计划在 [meta/plans/](../meta/plans/README.md)。定位详见 [meta/deliverable-scope](../meta/deliverables/scope.md)。
+> **实证与合成分界**：10 只收真实生产证据（CHARTER §4），缺证据标 gap；合成示例已退役（ADR 0015），仓库内不再有「照着建一遍」的样例。工作底稿在 [meta/records/workpapers/](../meta/records/workpapers/README.md)，推进计划在 [meta/plans/](../meta/plans/README.md)。定位详见 [meta/deliverable-scope](../meta/deliverables/scope.md)。
 
 ## 导读：先读哪份、按什么顺序
 
@@ -75,7 +75,7 @@ updated: 2026-12-17
 
 ## 统一阅读结构
 
-01–03 内容不同，但**对读者的骨架是同一套**；全仓交付物内部实行**零跳号 `01..N` 连续编号**（[ADR 0017](../adr/0017-deliverable-structural-slimming.md)），主线章节统一在 `01-chapters/`，查阅参考独立成目录。10 是实证报告，用 `01-chapters/01..11` 单线性问题链，不套 01–03 的条目骨架。
+01–03 内容不同，但**对读者的骨架是同一套**；全仓交付物内部实行**零跳号 `01..N` 连续编号**（[ADR 0017](../meta/adr/0017-deliverable-structural-slimming.md)），主线章节统一在 `01-chapters/`，查阅参考独立成目录。10 是实证报告，用 `01-chapters/01..11` 单线性问题链，不套 01–03 的条目骨架。
 
 | 节 | 回答什么 | 01 现状 | 02 工程 | 03 机制 |
 |---|---|---|---|---|
@@ -116,12 +116,12 @@ updated: 2026-12-17
 **维护规则（01–03、10 共用）：**
 
 - 新判断先回 `10_topics/` 的 claims/E，再改交付物；交付物不新增判断。结构性修改后跑 `python3 meta/tools/check_repo.py`。
-- 01：A/B/C/D 是交付层排序，不是 E；`03-data/` 与 `_workpapers/` 是工作底稿，不构成稳定判断。
+- 01：A/B/C/D 是交付层排序，不是 E；`03-data/` 与 `meta/records/workpapers/` 是工作底稿，不构成稳定判断。
 - 02：先改 `02-recipes/`，再回 README 与 `04-approach.md` 索引；02 不新增 E。
 - 03：canonical 在 `02-positions/` 与 `03-across-positions/`；旧长版约束强度谱已归档至 `meta/archive/2026-11/03-constraint-spectrum-legacy.md`；`H`/`D` 必须始终带标记。
 - 10：只收 admitted 生产证据（CHARTER §4）；C/signal 只进 `01-chapters/11-sources.md` 与案例台账的「线索」列，不撑结论。
 
-**规则**：README 只做索引；全层级目录与文件实行零跳号 `01..N` 连续编号（见 [ADR 0017](../adr/0017-deliverable-structural-slimming.md)）。图件按归属存放在共享 [`_figures/`](./_figures/README.md) 或各份交付物自己的 `_figures/` 下，统一用 SVG；鼓励在 `START.md` 与各份核心正文/配方/位置卡直接嵌入高可读性机制图与数据对照图（禁止孤儿图、禁文字溢出，由 `check_repo.py` Check 11 守门）。
+**规则**：README 只做索引；全层级目录与文件实行零跳号 `01..N` 连续编号（见 [ADR 0017](../meta/adr/0017-deliverable-structural-slimming.md)）。图件按归属存放在共享 [`_figures/`](./_figures/README.md) 或各份交付物自己的 `_figures/` 下，统一用 SVG；鼓励在 `START.md` 与各份核心正文/配方/位置卡直接嵌入高可读性机制图与数据对照图（禁止孤儿图、禁文字溢出，由 `check_repo.py` Check 11 守门）。
 
 ## 期待 → 数据（验收规格）
 
@@ -143,9 +143,9 @@ updated: 2026-12-17
 
 ## 质量评估（维护者用）
 
-评估 01–03 与 10 时**只用一套口径**：[交付物质量评分卡](../meta/deliverables/quality.md)（十二维 + 五条硬门槛 + 测量协议 + 使用纪律；维度定义不在本页复述）。评分不自动改 `status`；报告落 `_workpapers/YYYY-MM-DD-quality-review.md`，同维度比上次 ±1 才写 delta。
+评估 01–03 与 10 时**只用一套口径**：[交付物质量评分卡](../meta/deliverables/quality.md)（十二维 + 五条硬门槛 + 测量协议 + 使用纪律；维度定义不在本页复述）。评分不自动改 `status`；报告落 `meta/records/workpapers/YYYY-MM-DD-quality-review.md`，同维度比上次 ±1 才写 delta。
 
-**现行分（唯一口径）**：2026-11-28 Phase 0–3 提质后代理复评（[rubric v1.3 复评](./_workpapers/2026-11-28-quality-review.md)，G1–G5 全过、12 项 D2 全核）：`01=86.4` / `02=87.8` / `03=84.8`（较 2026-11-11 历史独立基准 `77/77/73` 分别 `+9.4/+10.8/+11.8`）；`10=91.0` 单独一表（较 2026-11-12 自评 `88.8` 升 `+2.2`），不与前三份同表排序。仍待外部独立真人冷读后再议 `deliverable_status: stable`。
+**现行分（唯一口径）**：2026-11-28 Phase 0–3 提质后代理复评（[rubric v1.3 复评](../meta/records/workpapers/2026-11-28-quality-review.md)，G1–G5 全过、12 项 D2 全核）：`01=86.4` / `02=87.8` / `03=84.8`（较 2026-11-11 历史独立基准 `77/77/73` 分别 `+9.4/+10.8/+11.8`）；`10=91.0` 单独一表（较 2026-11-12 自评 `88.8` 升 `+2.2`），不与前三份同表排序。仍待外部独立真人冷读后再议 `deliverable_status: stable`。
 
 ## 待做
 
@@ -163,7 +163,7 @@ updated: 2026-12-17
 | `stable` | 结构冻结，可对外 |
 | `frozen` | 内容冻结，仅随新证据被动修订 |
 
-文档本身的 `status` 仍用 `seed / draft / stabilized / superseded`；`deliverable_status` 只表示交付阶段。见 [conventions](../meta/schema.md#1-文档与来源字段)。
+文档本身的 `status` 仍用 `seed / draft / stabilized / superseded`；`deliverable_status` 只表示交付阶段。见 [schema](../meta/schema.md#1-文档与来源字段)。
 
 ## 一条判据
 

@@ -6,7 +6,7 @@ updated: 2026-12-17
 
 > **Agent 入库操作规程**：改动 `00_src/` 前必先读本目录 **[`00_src/AGENTS.md`](./AGENTS.md)**（入库三道门、六条 lane 路由、红线与收口四步）。
 
-流水线的第一个工位。按 **[ADR 0018](../adr/0018-src-epistemic-lanes.md)**，全仓源材料按**认知分工与证据天花板**分为 6 条 lane（原 `web` lane 已按认知角色拆分），统一总账见 **[`00_src/manifest.md`](./manifest.md)**：
+流水线的第一个工位。按 **[ADR 0018](../meta/adr/0018-src-epistemic-lanes.md)**，全仓源材料按**认知分工与证据天花板**分为 6 条 lane（原 `web` lane 已按认知角色拆分），统一总账见 **[`00_src/manifest.md`](./manifest.md)**：
 
 | Lane | 落点 | 认知角色 / 证据天花板 | 目录粒度 & 原文形态 |
 |---|---|---|---|
@@ -73,7 +73,7 @@ updated: 2026-12-17
 
 `card.md` 与 `digest.md` 都从原文来，但**不是上下游关系**：card 是来源登记，digest 是消化正文。下游不需要先读 card；**没有 digest 的源材料，不算进过流水线**。
 
-**反向加载（从交付物倒查）**：不要从 `papers/manifest.md` 顺读。走 `conclusions` 的 E 行 → 该 E 链的 `digest.md` §4/§5 → 只有 digest 不够时才回 `paper.md` 的指定表/节。`card.md` 只在需要 provenance 时读；`references.md` / `appendix.md` 默认不读。三条交付物的具体反向链见 [meta/loading](../meta/workflow/loading.md#从交付物倒查反向加载)。
+**反向加载（从交付物倒查）**：不要从 `papers/manifest.md` 顺读。走 `conclusions` 的 E 行 → 该 E 链的 `digest.md` §4/§5 → 只有 digest 不够时才回 `paper.md` 的指定表/节。`card.md` 只在需要 provenance 时读；`references.md` / `appendix.md` 默认不读。各交付物的具体反向链见 [meta/loading](../meta/workflow/loading.md#从交付物倒查反向加载)。
 
 **反向阅读锚点（digest 契约）**：§4「结果：数字与条件」、§5「这些数字不能说明什么」、§6「工程上怎么用」（**本篇价值主体**）、§8「与仓库判断的关系」——这四节编号固定，不重排；新增内容放 §9/§10。§6 必含 6.1 复刻顺序 / 6.2 成本与使能 / 6.3 何时用 / 6.4 三个坑+检测信号 / 6.5 工程配方；frontmatter 必填 `enabler`（为什么以前不行、现在行）。反向读不到 §4/§5 时，才回 `paper.md` 的指定表/节。
 
@@ -91,14 +91,14 @@ updated: 2026-12-17
 | G4 来源 | 组织/社区优先；公司过 §4.4 | 同左；厂商文只作 signal | 基金会/社区/标准组织优先；公司项目要有独立采用 |
 | G5 可核验 | arXiv/DOI + 日期 + 机构 | URL + 日期 + 作者/机构 + 快照 | commit + license + `file:symbol` |
 
-- `admission: admitted` 才能建卡；`signal` 只进对应派 `frontier.md` 候选队列；`excluded` 不建目录，已入库的移出。
+- `admission: admitted` 才能建卡；`signal` 只进对应派 `frontier.md` 候选队列（唯一留痕例外：CHARTER §5 EX-02）；`excluded` 不建目录，已入库的移出。
 - 卡必填：`admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；论文卡另有 `published` / `venue` / `reliability` / `impact` / `region`。
 - **区域 scope（2026-11-14 解除限制）**：新入档论文与开源项目不再受 `US / China / Germany / Singapore` 地区限制（面向全球顶会与高影响开源项目开放），仍严格执行 [CHARTER §4](../CHARTER.md#4-素材准入material-gate) 五门与时间窗（`≥ 2026-06-01`）。
-- **旧口径作废**：2026-07-01 起点、“`batch: 补给` 才查新鲜度”、“历史语料不回填”——全部由本节替代。回溯审计见 [来源清除审计](../meta/audits/2026-11-11-source-purge.md)。
+- **旧口径作废**：2026-07-01 起点、“`batch: 补给` 才查新鲜度”、“历史语料不回填”——全部由本节替代。回溯审计见 [来源清除审计](../meta/records/audits/2026-11-11-source-purge.md)。
 
 ## 0.3 准入字段与复审
 
-字段定义以 [conventions §字段与词汇](../meta/schema.md#1-文档与来源字段) 为唯一出处。卡必填 `admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；写不出两条独立信号就不要写 `admitted`。复审周期、probation 与窄例外以 [CHARTER §4.3/§4.4](../CHARTER.md#43-回溯与退出无-grandfathering) 为准，不另开口子。
+字段定义以 [schema §字段与词汇](../meta/schema.md#1-文档与来源字段) 为唯一出处。卡必填 `admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；写不出两条独立信号就不要写 `admitted`。复审周期、probation 与窄例外以 [CHARTER §4.3/§4.4](../CHARTER.md#43-回溯与退出无-grandfathering) 为准，不另开口子。
 
 ## 1. 论文的规则（`papers/`）
 
@@ -179,7 +179,7 @@ open-source/{org}-{repo}/
 
 ## 4. 字段
 
-字段与取值以 [conventions §字段与词汇](../meta/schema.md#1-文档与来源字段) 为唯一出处（含开源卡的 commit/seam/ontology_role 三组与 `seam` 取值说明）；`seam` 的时刻/轴外位置定义见 [10_topics/seams.md](../10_topics/seams.md)。正文推断句至少标一次 `已核` / `推测` / `存疑`；没有标的按 `推测`。
+字段与取值以 [schema §字段与词汇](../meta/schema.md#1-文档与来源字段) 为唯一出处（含开源卡的 commit/seam/ontology_role 三组与 `seam` 取值说明）；`seam` 的时刻/轴外位置定义见 [10_topics/seams.md](../10_topics/seams.md)。正文推断句至少标一次 `已核` / `推测` / `存疑`；没有标的按 `推测`。
 
 ## 5. 新建的流程
 
@@ -193,7 +193,7 @@ open-source/{org}-{repo}/
 4. **写 digest**：用 [paper-digest](../meta/templates/src/paper-digest.md)，按 §3 骨架；先写「三句话」，再补术语/方法/数字/边界/工程。
 5. **抽图**：2–3 张承载机制/结果的图；带页码、出处、「看什么」。
 6. **落 10_topics**：更新派 `sources.md`（内容链 digest）→ `claims.md` / 子主题 dashboard；跨派才动 conclusions。
-7. **自检**：过 [checklist](../meta/workflow/checklist.md) 与 [digest 模板](../meta/templates/src/paper-digest.md) 的自包含要求；长度目标见 [schema](../meta/schema.md#32-阅读深度l1l2l3)。
+7. **自检**：过 [gates](../meta/rules/gates.md) 与 [digest 模板](../meta/templates/src/paper-digest.md) 的自包含要求；长度目标见 [schema](../meta/schema.md#32-阅读深度l1l2l3)。
 
 ### 5.2 开源项目
 
@@ -204,11 +204,19 @@ open-source/{org}-{repo}/
 5. **写 code-map**：3–10 个文件/符号，一条调用链；不贴代码。
 6. **写 digest**：按 [open-source-digest](../meta/templates/src/open-source-digest.md) 的 10 段；每个判断带 `已核/已证/推测/存疑`。
 7. **落 10_topics**：只在改变判断时动 `claims.md`；只是「论文机制没找到实现」→ 写进 `frontier.md` 的 G/N。
-8. **自检**：过 [checklist](../meta/workflow/checklist.md)。
+8. **自检**：过 [gates](../meta/rules/gates.md)。
 
-### 5.3 两类共同
+### 5.3 材料卡（标准 / 生产 / 工程 / 顶会）
 
-- 入库后更新 [meta/state](../meta/status/state.md) 的计数与 [execution-forms](../10_topics/execution-forms.md) 的形态分布。
+1. **先选 lane**：按 [standards](./standards/README.md) / [production](./production/README.md) / [engineering](./engineering/README.md) / [conferences](./conferences/README.md) 各自的准入门槛与红牌，并先查 [排除源](../meta/rules/excluded-sources.md)。
+2. **建目录**：`00_src/<lane>/{slug}/`，落原文快照/PDF + `<stem>.card.md`（模板 [material-card](../meta/templates/src/material-card.md)；标准/生产/工程/顶会各自适用 §4.4 例外）。
+3. **填字段**：`admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；`admitted` 至少两条独立信号；材料卡不另建 `digest.md`。
+4. **双账登记**：在 [00_src/manifest.md](./manifest.md) 与对应 lane README 登记；再更新对应 RE 派 `sources.md`（必要时 `claims.md` / 子主题）。
+5. **自检**：过 [gates](../meta/rules/gates.md) 与 `python3 meta/tools/check_repo.py`；失败不提交。
+
+### 5.4 各类共同
+
+- 入库后更新 [state](../meta/status/state.md) 的计数与 [execution-forms](../10_topics/execution-forms.md) 的形态分布。
 - 改判断：先本派 `claims.md`，跨派才 [conclusions](../10_topics/conclusions.md)；来源只进 `sources.md`。
 - 自检 `check_repo`；失败不提交。
 
@@ -224,7 +232,7 @@ open-source/{org}-{repo}/
 | EMNLP 2026 IndusSpec-KG（2026-10-24） | [card](./conferences/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) | 精读 / EMNLP 正文 PDF | 05/generation（05-L13）与 03；probation |
 | UniDataAgent（中国联通，2026-09-23） | [card](./papers/2609.27257-unidataagent/card.md) / [digest](./papers/2609.27257-unidataagent/digest.md) | 已消化 / 原文正文 | 10 中国；E-28/E-30/E-31 |
 | CoeusBI（百度，VLDB 2026，2026-06-13） | [card](./papers/2606.15384-coeusbi/card.md) / [digest](./papers/2606.15384-coeusbi/digest.md) | 已消化 / 原文正文 | 10 中国；E-28/E-30/E-31 |
-| 20 篇移出论文 + 1 开源移出 | [2026-11-11 审计](../meta/audits/2026-11-11-source-purge.md) · [2026-11-28 审计](../meta/audits/2026-11-28-source-quality-audit.md) | — | E-02/03/04/06/10/11/13/15/16/26 已撤回；主题页已同步 |
+| 20 篇移出论文 + 1 开源移出 | [2026-11-11 审计](../meta/records/audits/2026-11-11-source-purge.md) · [2026-11-28 审计](../meta/records/audits/2026-11-28-source-quality-audit.md) | — | E-02/03/04/06/10/11/13/15/16/26 已撤回；主题页已同步 |
 | HN · Netflix ontology-driven observability（2026-10-19） | [card](./production/hn-netflix-ontology-observability/hn-netflix-ontology-observability.card.md) | 已消化 / thread 原文 | 10 06.1 与 90.2 的 signal；不升 E |
 | 中泰证券 QCon 2026（2026-09-02） | [card](./production/qcon-2026-zhongtai-ontology/qcon-2026-zhongtai-ontology.card.md) | 摘要级 / 议题页 | 10 中国；E-28/E-29/E-30 |
 | 中泰证券 CCSA TC601（2026-10-15） | [card](./production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 已消化 / 报道正文 | 10 中国、OKF；E-28/E-29/E-31/E-32 |
@@ -242,10 +250,10 @@ open-source/{org}-{repo}/
 | W3C SHACL-AF | [card](./standards/w3c-shacl-af/w3c-shacl-af.card.md) | 精读 / 原文正文 | read-path fail-open 的标准边界；02 R8、03 claim 走查 |
 | ISO/IEC 21838（顶层本体） | [card](./standards/iso-iec-21838/iso-iec-21838.card.md) | 摘要级 / 原文摘要 | 05/representation；TLO 与领域本体边界 |
 | OMG Commons 1.3 | [card](./standards/omg-commons/omg-commons.card.md) | 摘要级 / 原文摘要 | 05/representation；可复用模块与最小承诺 |
-| 开源项目 | 状态与进度见 [open-source/README](./open-source/README.md) | 17 个已消化（本轮移除 `open-ontologies`，补入 `fluree/db` 闭合读路径双实现） | `10_topics/01-constraint`、`02-judgment`、`03-knowledge`、`04-state`、`05-produce`、`06-measure` |
+| 开源项目 | 状态与进度见 [open-source/README](./open-source/README.md) | 17 个已消化（本轮移除 `open-ontologies`，补入 `fluree/db` 闭合读路径双实现） | `10_topics/re-01-constraint`、`re-02-judgment`、`re-03-knowledge`、`re-04-state`、`re-05-produce`、`re-06-measure` |
 
 > 论文按篇记；开源按项目记在 `open-source/README`；其余四条材料卡 lane 统一索引见 [00_src/manifest.md](./manifest.md)。**一处明细，一处总账（总计数见 [state.md](../meta/status/state.md)）。**
-> 2026-11-28 审计清退 2 篇违规论文 + 1 开源项目并按 [ADR 0018](../adr/0018-src-epistemic-lanes.md) 拆分为 6 条 lane；2026-11-29 工作流验证再增补 `2606.17573`（Cordon，EuroSys '27）与 `2609.20804`（Harness Design，probation），全仓现行 **28 篇论文 + 17 开源 + 22 材料卡（67 份）**。
+> 2026-11-28 审计清退 2 篇违规论文 + 1 开源项目并按 [ADR 0018](../meta/adr/0018-src-epistemic-lanes.md) 拆分为 6 条 lane；2026-11-29 工作流验证再增补 `2606.17573`（Cordon，EuroSys '27）与 `2609.20804`（Harness Design，probation），全仓现行 **28 篇论文 + 17 开源 + 22 材料卡（67 份）**。
 
 ## 7. 已知缺口
 

@@ -8,7 +8,7 @@ scope: portfolio-content-lift
 
 # 总体提拉计划：01/02/03 的内容质量再上一档
 
-> 依据 [content-audit §11](../../../../20_deliverables/_workpapers/2026-11-11-content-audit.md)。**只提内容层，不碰证据层**（M1、citation 人评、alias 产品测仍是上限）。
+> 依据 [content-audit §11](../../../records/workpapers/2026-11-11-content-audit.md)。**只提内容层，不碰证据层**（M1、citation 人评、alias 产品测仍是上限）。
 >
 > 三个分计划已经存在：[01](./2026-11-11-01-lift-plan.md)、[02](./2026-11-11-02-lift-plan.md)、[03](./2026-11-11-03-lift-plan.md)。本页只管**顺序、共同 DoD、停止线**，不重复 WBS。
 
@@ -57,7 +57,7 @@ scope: portfolio-content-lift
 
 - **机器**：`check_repo` 0 坏链；`grep` 同页同数 ≤1；meta 句 ≤60（当前页，不含 appendix；不许换词规避）；表数 =1。
 - **人读**：每份抽 1 页（01 `capabilities/knowledge`、02 `recipes/judgment`、03 `positions/action`），看「为什么」能否在 3 句内回答，且不把解释写成证据。
-- **回看**：重跑 [content-audit §11](../../../../20_deliverables/_workpapers/2026-11-11-content-audit.md) 的硬句/锐句/soft；若硬密度没涨、soft 继续涨，**停止补 why**，转证据层。
+- **回看**：重跑 [content-audit §11](../../../records/workpapers/2026-11-11-content-audit.md) 的硬句/锐句/soft；若硬密度没涨、soft 继续涨，**停止补 why**，转证据层。
 
 ## 6. 风险与停止线
 

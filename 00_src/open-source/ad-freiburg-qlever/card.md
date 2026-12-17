@@ -16,13 +16,13 @@ ontology_role: none
 seam: none
 execution_form: none
 evidence_role: mechanism-only
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: querying
 also_supports: []
 updates:
-  - 10_topics/03-knowledge/querying/README.md
-  - 10_topics/03-knowledge/claims.md
-  - 10_topics/03-knowledge/sources.md
+  - 10_topics/re-03-knowledge/querying/README.md
+  - 10_topics/re-03-knowledge/claims.md
+  - 10_topics/re-03-knowledge/sources.md
 admission: admitted
 gate_checked: 2026-11-11
 impact_evidence: "I3: Text2SPARQL/QRAKEN adoption"

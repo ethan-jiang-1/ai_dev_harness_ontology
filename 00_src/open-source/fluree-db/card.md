@@ -16,12 +16,12 @@ ontology_role: core
 seam: read-path
 execution_form: engine
 evidence_role: mechanism-only
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: commit-gate
-also_supports: [01-constraint/policy, 02-judgment/checker]
+also_supports: [re-01-constraint/policy, re-02-judgment/checker]
 updates:
-  - 10_topics/01-constraint/commit-gate/read-path.md
-  - 10_topics/01-constraint/claims.md
+  - 10_topics/re-01-constraint/commit-gate/read-path.md
+  - 10_topics/re-01-constraint/claims.md
   - 10_topics/execution-forms.md
   - 10_topics/conclusions.md
 admission: admitted

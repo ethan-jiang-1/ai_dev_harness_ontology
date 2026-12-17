@@ -5,7 +5,7 @@ quality: B
 based_on: card.md
 commit: 8e4909c4ac5aa53f1915383713c07416280a7449
 claims:
-  - 01-constraint/claims
+  - re-01-constraint/claims
   - 10_topics/conclusions#e-24
 ---
 
@@ -16,7 +16,7 @@ claims:
 ## 0. 三句话
 
 1. **它是什么**：CNCF 托管的 Zanzibar 风格 ReBAC（关系图访问控制）授权服务，通过不可变 `AuthorizationModel` 类型系统与关系元组（tuples）执行 `Check`、`Expand` 和 `ListObjects`。
-2. **本体怎么被用**：**不使用 W3C OWL / RDF / SHACL 本体**；策略 schema 依赖自带类型图 `typesystem.TypeSystem`（Schema `1.1` / `1.2`），在检查时编译求值关系路径，归位 `01-constraint/policy` 参照工具（`seam: none`、`execution_form: compiled`）。
+2. **本体怎么被用**：**不使用 W3C OWL / RDF / SHACL 本体**；策略 schema 依赖自带类型图 `typesystem.TypeSystem`（Schema `1.1` / `1.2`），在检查时编译求值关系路径，归位 `re-01-constraint/policy` 参照工具（`seam: none`、`execution_form: compiled`）。
 3. **证据到哪**：已完整核对 `Check`、图求值深度/环路防护与 `ListObjects` 代码路径（`已核`）；测试与吞吐基准在本次只读审计中`未测`。
 
 ## 1. 项目与维护状态
@@ -42,7 +42,7 @@ claims:
 |---|---|---|
 | 有外部判据（判据来自外部策略模型） | 是，策略与元组独立于 LLM 与 Prompt | `pkg/typesystem/typesystem.go`、`check_command.go:validateCheckRequest` |
 | 有阻断能力 | 只返 `Allowed: true/false` 决策信号；实际阻断靠上游网关强制拦截 | `check_command.go:CheckResult` |
-| 位置明确 | 是，属于外部策略求值服务（`01-constraint/policy` 邻接参照） | 与 `E-24` 策略层定位一致 |
+| 位置明确 | 是，属于外部策略求值服务（`re-01-constraint/policy` 邻接参照） | 与 `E-24` 策略层定位一致 |
 | 对应接缝 | `none`（策略求值器 adjunct；需与动作网关或存储拦截器联动才成闸门） | — |
 | 执行形态 | `compiled`（Authorization Model 编译成关系图并可缓存） | `internal/graph/check.go` |
 

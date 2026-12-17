@@ -22,13 +22,13 @@ rq: [RQ2, RQ3]
 
 | 部件 | 一句话失效 | 接哪一派 | 对应时刻 |
 |---|---|---|---|
-| [context](./context.md) 供给 | 压缩会先杀死语义（判据和冗余长得一样） | [03 知识](../03-knowledge/README.md) | 供给（无时刻） |
-| [memory](./memory.md) 留存 | 状态比事实更接近记忆的本质 | [04 状态](../04-state/README.md) | 5 / 6 |
+| [context](./context.md) 供给 | 压缩会先杀死语义（判据和冗余长得一样） | [03 知识](../re-03-knowledge/README.md) | 供给（无时刻） |
+| [memory](./memory.md) 留存 | 状态比事实更接近记忆的本质 | [04 状态](../re-04-state/README.md) | 5 / 6 |
 | [orchestration](./orchestration.md) 分工 | 并行不省总上下文，只挪瓶颈位置 | **无**（见下） | 无 |
-| [tools-and-sandbox](./tools-and-sandbox.md) 施力 | 能力面与权限面必须分开设计 | [01 约束](../01-constraint/README.md) | 1 |
-| [verification](./verification.md) 判定 | 判定器与被判对象必须不同源 | [02 判定](../02-judgment/README.md) | 3 |
-| [observability](./observability.md) 看见 | 只记结果不记中间，等于没有观测 | [02 判定](../02-judgment/README.md) | 2 / 3（观测面） |
-| [governance](./governance.md) 授权 | 粗粒度审批会退化成橡皮图章 | [01 约束](../01-constraint/README.md) | 4 |
+| [tools-and-sandbox](./tools-and-sandbox.md) 施力 | 能力面与权限面必须分开设计 | [01 约束](../re-01-constraint/README.md) | 1 |
+| [verification](./verification.md) 判定 | 判定器与被判对象必须不同源 | [02 判定](../re-02-judgment/README.md) | 3 |
+| [observability](./observability.md) 看见 | 只记结果不记中间，等于没有观测 | [02 判定](../re-02-judgment/README.md) | 2 / 3（观测面） |
+| [governance](./governance.md) 授权 | 粗粒度审批会退化成橡皮图章 | [01 约束](../re-01-constraint/README.md) | 4 |
 
 > **「分工」是唯一没有对应流派的部件。** 多智能体协作中的共享本体，目前只有零散的「协作契约」提法，缺可判定的设计与证据。这是本仓库记录的一个空白，不是遗漏。
 
@@ -46,7 +46,7 @@ rq: [RQ2, RQ3]
 两条推论：
 
 1. **强度与覆盖率反向。** 强端管得硬但管得少；弱端管得广但什么都管不住。中间空档（大量中间产物）是研究不足区。
-2. **「本体提升准确率」的说法几乎都发生在弱端。** 用准确率量强端机制，必然得出「无增益」——见 [度量错配](../06-measure/metrics/README.md)。
+2. **「本体提升准确率」的说法几乎都发生在弱端。** 用准确率量强端机制，必然得出「无增益」——见 [度量错配](../re-06-measure/metrics/README.md)。
 
 ## 阅读顺序
 

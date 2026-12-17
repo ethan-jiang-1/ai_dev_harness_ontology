@@ -14,7 +14,7 @@ impact_evidence: "I2/I3/I5 (CHARTER §4.4.4 practitioner-evidence): Stripe 支�
 liveness: "published 2026-11-19 + public GitHub stripe/forge"
 provenance_type: practitioner-team
 updates:
-  - 10_topics/06-measure/claims.md
+  - 10_topics/re-06-measure/claims.md
   - 10_topics/conclusions.md
   - 10_topics/evidence-anchors.md
   - 10_topics/objects.md

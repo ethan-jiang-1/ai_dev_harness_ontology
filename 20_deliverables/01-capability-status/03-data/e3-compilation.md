@@ -7,7 +7,7 @@ target: X3 compilation economics
 
 # X3 数据表：`p_h` 能算，但不能从论文抄
 
-> **工作底稿，不是交付正文。** 数字用于更新 D1 的 X3 verdict；正式引用走 E-08/E-14 与 [03/compilation](../../../10_topics/03-knowledge/compilation/README.md)。来源为 CAI digest 与论文 §4.4/§8.6；不新增结论。
+> **工作底稿，不是交付正文。** 数字用于更新 D1 的 X3 verdict；正式引用走 E-08/E-14 与 [03/compilation](../../../10_topics/re-03-knowledge/compilation/README.md)。来源为 CAI digest 与论文 §4.4/§8.6；不新增结论。
 
 ## 1. 已发表什么
 
@@ -26,7 +26,7 @@ target: X3 compilation economics
 | φ（false-accept） | Eq(11)：`φ=(a_T−a_A)/(a_T−a_F)`；论文**没有报 φ**；100–400 条审计只设计、未跑 | 100 labels 区间约 4–16%；400 labels 约 7–13% |
 | 样本量 | 100–200 问只够 smoke；判 `p_h` 约需 1,600–2,000 条 shadow 查询（±0.7–0.8pp） | digest 推算；不是论文数 |
 
-> 判门口径：`p_h` 的 95% CI 下界 > `p_min`，不看点估计；标定协议见 [compilation mechanism §p_h 标定](../../../10_topics/03-knowledge/compilation/mechanism.md#p_h-calibration)。
+> 判门口径：`p_h` 的 95% CI 下界 > `p_min`，不看点估计；标定协议见 [compilation mechanism §p_h 标定](../../../10_topics/re-03-knowledge/compilation/mechanism.md#p_h-calibration)。
 
 ## 2. 缺什么
 

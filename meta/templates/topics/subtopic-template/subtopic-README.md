@@ -39,6 +39,6 @@ evidence: []
 
 ## 关联
 
-- 派：`10_topics/<派>/README.md`
+- 派：`10_topics/re-NN-<派>/README.md`
 - 结论：`10_topics/conclusions.md`
 - 卡片：`00_src/...`

@@ -14,7 +14,7 @@ rq: [RQ1, RQ2, RQ5]
 
 这根轴也是论文与开源项目的接点：论文常停在「提出机制」，代码能回答「机器到底跑没跑」。开源卡的 `execution_form` 是第一次把这个区分落到字段上；本页把它扩展到全部来源。
 
-**一个换词检查（2026-11-09 历史快照，purge 前 26 来源，不是元分析）**：当时 26 个里 15 个的结论把「本体」换成「任意结构化上下文」仍然成立（`推测`，分类判断）；只有 3 个（MIOE、Ontology Catch、OA-RAG）的结论依赖 OWL/DL 语义。**这三篇已于 2026-11-11 移出**（[审计](../meta/audits/2026-11-11-source-purge.md)），此配比只作历史观察，现行配比按下表 18 来源重算。形态轴就是把「结构化上下文 + harness 位置」与「本体形态」说清楚。
+**一个换词检查（2026-11-09 历史快照，purge 前 26 来源，不是元分析）**：当时 26 个里 15 个的结论把「本体」换成「任意结构化上下文」仍然成立（`推测`，分类判断）；只有 3 个（MIOE、Ontology Catch、OA-RAG）的结论依赖 OWL/DL 语义。**这三篇已于 2026-11-11 移出**（[审计](../meta/records/audits/2026-11-11-source-purge.md)），此配比只作历史观察，现行配比按下表 18 来源重算。形态轴就是把「结构化上下文 + harness 位置」与「本体形态」说清楚。
 
 ## 五档
 
@@ -33,7 +33,7 @@ rq: [RQ1, RQ2, RQ5]
 
 ## 45 个来源的判定（2026-11-29 对账：28 论文 + 17 开源）
 
-计数：`engine` 9（2 论文 + 7 开源） / `compiled` 15（10 论文 + 5 开源） / `context` 5（4 论文 + 1 开源） / `label` 1 / `none` 15（11 论文 + 4 开源）。与 [meta/state](../meta/status/state.md) 一致。注：非 arXiv 顶会与一线工程实证卡（`00_src/conferences/` 与 `00_src/engineering/`：`IndusSpec-KG`、`HRKG-HD`、`MartinFowler`、`Anthropic`、`Stripe Evals` 等）属材料卡 lane，未单列在本 45 篇 `execution_form` 字段内；2026-11-11 与 2026-11-28 移出源的形态判定随源撤回，见 [2026-11-11 清除审计](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/audits/2026-11-28-source-quality-audit.md)，不再列。
+计数：`engine` 9（2 论文 + 7 开源） / `compiled` 15（10 论文 + 5 开源） / `context` 5（4 论文 + 1 开源） / `label` 1 / `none` 15（11 论文 + 4 开源）。与 [state](../meta/status/state.md) 一致。注：非 arXiv 顶会与一线工程实证卡（`00_src/conferences/` 与 `00_src/engineering/`：`IndusSpec-KG`、`HRKG-HD`、`MartinFowler`、`Anthropic`、`Stripe Evals` 等）属材料卡 lane，未单列在本 45 篇 `execution_form` 字段内；2026-11-11 与 2026-11-28 移出源的形态判定随源撤回，见 [2026-11-11 清除审计](../meta/records/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/records/audits/2026-11-28-source-quality-audit.md)，不再列。
 
 | 来源 | 形态 | 依据（digest） | 备注 |
 |---|---|---|---|
@@ -43,7 +43,7 @@ rq: [RQ1, RQ2, RQ5]
 | rdflib-pyshacl | `engine` | `Validator.run()` 执行 W3C SHACL Core/SPARQL/AF | `checker` 底座；`targeted=0` 仍默认 pass |
 | topoteretes/cognee | `engine` | `RDFLibOntologyResolver` + `construct_data_points_and_edges_with_ontology` | `memory` 写入实体词表过滤（`strict` 不验边/公理） |
 | Formal RV (2610.09793) | `engine` | `MonPoly`/`VeriMon` 执行 MFOTL 时序监视规格 | `action-gate`；需 `call ∧ answer` 绑定与时间戳 |
-| NL2SHACL-Bench (2608.07530) | `engine` | `SHACL-SHACL` + `RDFGraphGen` + `SHACL2FOL` 验生成 SHACL | `05-produce`（`probation`）；验收生成物可执行性 |
+| NL2SHACL-Bench (2608.07530) | `engine` | `SHACL-SHACL` + `RDFGraphGen` + `SHACL2FOL` 验生成 SHACL | `re-05-produce`（`probation`）；验收生成物可执行性 |
 | TopQuadrant/shacl | `engine` | Jena ARQ `ValidationUtil.validateModel` / `ValidationEngine` | `checker` 第二开源引擎；`focusNodes` 空默认跳过且 `DASH.FailureResult` 不进 `conforms` |
 | oxigraph/oxigraph | `engine` | Rust RDF 1.1/1.2 + SPARQL 引擎，含 `Store::snapshot()` 与 ACID 事务 | `03/querying` & `04/determinism`；无 OWL/SHACL 推理 |
 | Text2SQL Logical Design (2606.03145) | `compiled` | 语义等价逻辑视图（`+A`）/分区（`+P`）/描述性重命名（`+R`）薄逻辑层 | `03/projection`（`probation`）；BIRD/Spider-Union 最高 `+4.2pp` |
@@ -70,8 +70,8 @@ rq: [RQ1, RQ2, RQ5]
 | SWE-Explore (2606.07297) | `none` | 848 issues / 203 仓 / 10 语言代码仓探索基准（文件命中 vs 行召回） | `03/querying` & `06/metrics` harness 证据 |
 | Harness Design (2609.20804) | `none` | 176 组受控编码 harness 部件消融（上下文管理 / 规划 / 动作空间），无本体变量 | `06/feasibility`（`probation`）harness 部件角色翻转实证 |
 | SafeMCP (2606.01991) | `none` | `Qwen3-8B` 学习型世界模型动态工具裁剪（非符号本体契约） | 仿真安全对照基线 |
-| Trust LLM Judges (2609.12002) | `none` | 测 LLM 裁判对强模型错案的能力依赖性放水（`r=0.83–0.98`）与 12 周漂移 | `02-judgment`（`probation`）边界证据 |
-| Refusal Transfer (2610.28982) | `none` | 测文本拒答向工具模式迁移的系统失败 | `01-constraint` 存在论证标尺 |
+| Trust LLM Judges (2609.12002) | `none` | 测 LLM 裁判对强模型错案的能力依赖性放水（`r=0.83–0.98`）与 12 周漂移 | `re-02-judgment`（`probation`）边界证据 |
+| Refusal Transfer (2610.28982) | `none` | 测文本拒答向工具模式迁移的系统失败 | `re-01-constraint` 存在论证标尺 |
 | StepSafe (2610.20960) | `none` | RL 训练的 `4B/8B` 神经前缀风险分类器（无外部形式规则求值） | `01/action-gate` 时机补位；`10.9%` 危害轨迹全程漏检 |
 | CAI | `none` | Table 1 ontology 是 `not measured` | 边界证据 |
 | SLB | `none` | 「本体」是标注体系，不是域本体 | harness 证据 |

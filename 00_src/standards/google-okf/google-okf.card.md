@@ -59,7 +59,7 @@ updates: ["2026-11-12 补 gate 字段：按 CHARTER §4.4.1 在役例外记录�
 
 ## 喂到哪个主题
 
-- `10_topics/06-measure/feasibility/mechanism.md` §OKF / Wiki 底座选项
+- `10_topics/re-06-measure/feasibility/mechanism.md` §OKF / Wiki 底座选项
 - `20_deliverables/10-production-landscape/01-chapters/06-okf-wiki.md`
 
 ## 原文摘录

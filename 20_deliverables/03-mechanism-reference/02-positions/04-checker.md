@@ -66,4 +66,4 @@ evidence: [E-20, E-25, E-27, E-38]
 
 **可证伪条件**：① 主流 SHACL 引擎升级后默认把「0 个目标命中」判为未判定或失败，且失败节点强制反转总结果 → 收窄空目标静默放行警告；② 低成本语义核查器在长依赖基准上保持 75+ F1 且跨强被测模型假阳性放水低于 5% → 扩大语义校验进在线热路径的可行性；③ 结构校验在真实生产流中误报改坏正确产出的比例高于捕获真实错误的比例 → 退回纯旁路告警。
 
-> 上游指针：[checker/mechanism](../../../10_topics/02-judgment/checker/mechanism.md) · [output-validation](../../../10_topics/02-judgment/checker/output-validation.md) · [02-judgment](../../../10_topics/02-judgment/README.md) · [conclusions](../../../10_topics/conclusions.md)（E-20 / E-25 / E-27 / E-38） · 施工配方：[03-judgment-r04-r05](../../02-engineering-playbook/02-recipes/03-judgment-r04-r05.md)
+> 上游指针：[checker/mechanism](../../../10_topics/re-02-judgment/checker/mechanism.md) · [output-validation](../../../10_topics/re-02-judgment/checker/output-validation.md) · [re-02-judgment](../../../10_topics/re-02-judgment/README.md) · [conclusions](../../../10_topics/conclusions.md)（E-20 / E-25 / E-27 / E-38） · 施工配方：[03-judgment-r04-r05](../../02-engineering-playbook/02-recipes/03-judgment-r04-r05.md)

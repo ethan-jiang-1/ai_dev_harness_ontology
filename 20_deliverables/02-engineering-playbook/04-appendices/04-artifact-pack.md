@@ -331,7 +331,7 @@ when {
 
 - 判断值不值得投入 → [01 现状](../../01-capability-status/README.md)。
 - 查清六位置分类轴与证据边界 → [03 机制参考](../../03-mechanism-reference/README.md)。
-- 查访问控制链的策略判定细节 → [policy F4](../../../10_topics/01-constraint/policy/findings.md)。
+- 查访问控制链的策略判定细节 → [policy F4](../../../10_topics/re-01-constraint/policy/findings.md)。
 - 本页只回答：**一条现役防线做完，拿去架构评审时手上该有哪些非可执行契约与未测账。**
 
 ---
@@ -352,7 +352,7 @@ when {
 
 ## 10. 附：另一条链（访问控制）的产物清单（ADR 0015 打捞留存）
 
-> 来源：原 04 合成走查已按 [ADR 0015](../../../adr/0015-retire-04-and-renumber-05-to-10.md) 退役，本节永久保留从中打捞的**访问控制链产物清单与五组门槛**（不保留编造 fixture 数字）；相关判据同步存档于 [policy F4](../../../10_topics/01-constraint/policy/findings.md) 与 [output-validation §2.5](../../../10_topics/02-judgment/checker/output-validation.md)。
+> 来源：原 04 合成走查已按 [ADR 0015](../../../meta/adr/0015-retire-04-and-renumber-05-to-10.md) 退役，本节永久保留从中打捞的**访问控制链产物清单与五组门槛**（不保留编造 fixture 数字）；相关判据同步存档于 [policy F4](../../../10_topics/re-01-constraint/policy/findings.md) 与 [output-validation §2.5](../../../10_topics/re-02-judgment/checker/output-validation.md)。
 
 <a id="101-消费者契约-6-项"></a>
 ### 10.1 消费者契约 6 项

@@ -6,10 +6,10 @@ updated: 2026-12-17
 # 10_topics：六派与四轴
 
 > **Agent 写入门禁**：在 `10_topics/` 新增或修订判断前，必先读本目录 **[10_topics/AGENTS.md](./AGENTS.md)**（合格判断定义、归派三问、N/I/S 隔离与 L→E 五件套同步纪律）。
-> **当前底座口径**：经 2026-11-11 清除与 2026-11-28 源头质量审计，全仓最新源材料与 `E/L/O` 精确计数以 [state.md](../meta/status/state.md) 与 [00_src/manifest.md](../00_src/manifest.md) 为唯一权威（本页不重复抄数；审计见 [2026-11-11](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28](../meta/audits/2026-11-28-source-quality-audit.md)）。
+> **当前底座口径**：经 2026-11-11 清除与 2026-11-28 源头质量审计，全仓最新源材料与 `E/L/O` 精确计数以 [state.md](../meta/status/state.md) 与 [00_src/manifest.md](../00_src/manifest.md) 为唯一权威（本页不重复抄数；审计见 [2026-11-11](../meta/records/audits/2026-11-11-source-purge.md) 与 [2026-11-28](../meta/records/audits/2026-11-28-source-quality-audit.md)）。
 
 
-流水线的第二个工位。材料在 `00_src/` 里被读懂，在这里被综合成**可引用的判断**。
+流水线的第二个工位。材料在 `00_src/` 里被读懂，在这里被综合成**可引用的判断**。六派的结构主键是 `RE-01..RE-06`，目录为 `10_topics/re-NN-<派>/`；线索引见 [meta/status/registry.md](../meta/status/registry.md)。
 
 分类轴是**本体凭什么起作用**，不是主题。每一派回答一个工程问题，流派差异在目录名上就能看出来。
 
@@ -27,21 +27,21 @@ updated: 2026-12-17
 
 | 轴 | 问什么 | 载体 |
 |---|---|---|
-| 派轴 | 本体凭什么起作用 | `01-06/` |
+| 派轴 | 本体凭什么起作用 | `re-01..re-06/` |
 | 部件轴 | 本体接在机器的哪里 | [`00-harness/`](./00-harness/README.md) |
 | 时刻轴 | 本体在哪个时刻介入 | [`seams.md`](./seams.md) |
 | 形态轴 | 机器拿本体做了什么（引擎/编译/上下文/标签） | [`execution-forms.md`](./execution-forms.md) |
 
 另有四个横切索引：[conclusions](./conclusions.md)（证据）、[objects](./objects.md)（地址/数）、[evidence-anchors](./evidence-anchors.md)（E 的承重数/条件 + digest 节）、[domains](./domains.md)（领域）。形态轴不是索引，是第四根轴。
 
-派轴内部还可以再分**子主题**（`10_topics/<派>/<子主题>/README.md`）；那不是第四条轴，是派轴的第二层。派 README 只做地图，详细机制在子主题。
+派轴内部还可以再分**子主题**（`10_topics/re-NN-<派>/<子主题>/README.md`）；那不是第四条轴，是派轴的第二层。派 README 只做地图，详细机制在子主题。
 
 六派不是六个等价的桶，而是 **4+1+1**：
 
 - `00-harness`：回路本身（七个部件）
 - `01-04`：回路内的四个介入点（约束 / 判定 / 知识 / 状态）
-- `05-produce`：回路前（本体从哪来、怎么修）
-- `06-measure`：回路外（有没有用、用哪把尺）
+- `re-05-produce`：回路前（本体从哪来、怎么修）
+- `re-06-measure`：回路外（有没有用、用哪把尺）
 
 所以归派一句话是：**01-04 问时刻，05 问来源，06 问尺子；跨派按主效应归派并标双重身份。**
 
@@ -63,12 +63,12 @@ updated: 2026-12-17
 
 | 派 | 回答的问题 | 核心工程思想 | 介入时刻 | 约束强度 | 代表 |
 |---|---|---|---|---|---|
-| [05 生产](./05-produce/README.md) | 本体从哪来、怎么修 | 语法合格 ≠ 语义可执行；规则图须作用域+逻辑组成对构建；精化比新建常见（推测） | 本体未存在时 | — | CASTON、NL2SHACL-Bench、IndusSpec-KG |
-| [03 知识](./03-knowledge/README.md) | 怎么让它知道得对 | 薄语义层先起量但非普适；静态总结会诱导强模型停查；编译只省预算；配置防 Lint Leakage | 供给时 | 弱 | N&D、2606.03145、CAI、Same Context、AGENTS.md Smells、SWE-Explore、sparql-llm |
-| [01 约束](./01-constraint/README.md) | 怎么不让它做错事 | 对话拒答在工具模式坍塌，必须由外置确定性闸门 + 因果源绑定 + 进程外延迟提交兜底 | 动作前 / 落盘前 / 读路径 | **强** | Refusal Transfer、Formal RV、KAIROS、StepSafe、Cedar、Fluree、TrustGraph、Glyph |
-| [02 判定](./02-judgment/README.md) | 怎么知道它做错了 | 判据必须外部且可度量；双 SHACL 引擎防空靶/错码；运行期证据图配轨迹监督；LLM 裁判有能力依赖放水 | 输出时 / 输出后 | 强 | VeriGraph、GraphRail、pySHACL、TopQuadrant/shacl、Trust LLM Judges、HRKG-HD |
-| [04 状态](./04-state/README.md) | 怎么让它记得对 | 记忆是状态不是集合；入口限体积、离线回溯轨迹验毒、Wiki+Search 协同、多写者分片 | 跨轮 / 跨运行 | 中 | EvoMemState、FIRME、Anthropic Agent Memory、cognee、oxigraph、altk-evolve |
-| [06 测量](./06-measure/README.md) | 它到底有没有用 | 54% 方差来自重复运行噪声；只看终态漏掉 SLB 与过程错；护栏 ROI 随模型层级翻转 | 旁路 | 元 | SLB、Agents Are Systems、AgentDebugX、MartinFowler Harness ROI、SWE-Explore |
+| [RE-05 生产](./re-05-produce/README.md) | 本体从哪来、怎么修 | 语法合格 ≠ 语义可执行；规则图须作用域+逻辑组成对构建；精化比新建常见（推测） | 本体未存在时 | — | CASTON、NL2SHACL-Bench、IndusSpec-KG |
+| [RE-03 知识](./re-03-knowledge/README.md) | 怎么让它知道得对 | 薄语义层先起量但非普适；静态总结会诱导强模型停查；编译只省预算；配置防 Lint Leakage | 供给时 | 弱 | N&D、2606.03145、CAI、Same Context、AGENTS.md Smells、SWE-Explore、sparql-llm |
+| [RE-01 约束](./re-01-constraint/README.md) | 怎么不让它做错事 | 对话拒答在工具模式坍塌，必须由外置确定性闸门 + 因果源绑定 + 进程外延迟提交兜底 | 动作前 / 落盘前 / 读路径 | **强** | Refusal Transfer、Formal RV、KAIROS、StepSafe、Cedar、Fluree、TrustGraph、Glyph |
+| [RE-02 判定](./re-02-judgment/README.md) | 怎么知道它做错了 | 判据必须外部且可度量；双 SHACL 引擎防空靶/错码；运行期证据图配轨迹监督；LLM 裁判有能力依赖放水 | 输出时 / 输出后 | 强 | VeriGraph、GraphRail、pySHACL、TopQuadrant/shacl、Trust LLM Judges、HRKG-HD |
+| [RE-04 状态](./re-04-state/README.md) | 怎么让它记得对 | 记忆是状态不是集合；入口限体积、离线回溯轨迹验毒、Wiki+Search 协同、多写者分片 | 跨轮 / 跨运行 | 中 | EvoMemState、FIRME、Anthropic Agent Memory、cognee、oxigraph、altk-evolve |
+| [RE-06 测量](./re-06-measure/README.md) | 它到底有没有用 | 54% 方差来自重复运行噪声；只看终态漏掉 SLB 与过程错；护栏 ROI 随模型层级翻转 | 旁路 | 元 | SLB、Agents Are Systems、AgentDebugX、MartinFowler Harness ROI、SWE-Explore |
 
 底座另置于 [00-harness](./00-harness/README.md)：控制回路的七个部件，01-04 都是往这些部件上接。
 
@@ -148,7 +148,7 @@ updated: 2026-12-17
 - 一条判断的唯一支撑被降级/移出 → 该判断同步降为 `推测` 或撤回；**不许“结论保留、出处换掉”**。
 - 多源支撑里有一源不合格 → 先看剩下的是否还够；不够就降级，并在 `claims.md` 记一条。
 - 交付物里的判断必须能追到 admitted 源；追不到的按 `推测` 处理或删。
-- 撤回清单以 [2026-11-11 来源清除审计](../meta/audits/2026-11-11-source-purge.md) 与 [2026-11-28 源头质量审计](../meta/audits/2026-11-28-source-quality-audit.md) 为唯一出处，本页不维护副本。
+- 撤回清单以 [2026-11-11 来源清除审计](../meta/records/audits/2026-11-11-source-purge.md) 与 [2026-11-28 源头质量审计](../meta/records/audits/2026-11-28-source-quality-audit.md) 为唯一出处，本页不维护副本。
 
 ## 三层来源：N 主干 / I 补充 / S 线索
 
@@ -175,12 +175,12 @@ updated: 2026-12-17
 
 答不出来，说明它还没被消化。
 
-每派根目录有四个文件：`README.md`（地图与硬证据，只在判断被改变时改写）、`frontier.md`（活页：前沿问题、信号源、检索式、候选队列、入档判据）、`claims.md`（本派局部结论 `L-xx`）、`sources.md`（本派卡片索引）。方法见 [meta/workflow/topic-research-protocol.md](../meta/workflow/topic-research-protocol.md)。
+每派根目录有四个文件：`README.md`（地图与硬证据，只在判断被改变时改写）、`frontier.md`（活页：前沿问题、信号源、检索式、候选队列、入档判据）、`claims.md`（本派局部结论 `L-xx`）、`sources.md`（本派卡片索引）。方法见 [meta/rules/process.md](../meta/rules/process.md)。
 
-派内可以再有**子主题目录**：`10_topics/<派>/<子主题>/README.md`。派 README 只做地图与硬证据；子主题 README 放详细机制。子主题按子机制/子问题命名，不按来源类型；成立条件与素材类型规则见 [ADR 0003](../adr/0003-subtopics-and-source-types.md)。
+派内可以再有**子主题目录**：`10_topics/re-NN-<派>/<子主题>/README.md`。派 README 只做地图与硬证据；子主题 README 放详细机制。子主题按子机制/子问题命名，不按来源类型；成立条件与素材类型规则见 [ADR 0003](../meta/adr/0003-subtopics-and-source-types.md)。
 
 **本页只做索引**：各派内部结构见各派 README 的「本目录怎么长」。新增子主题只改该派目录，不要求改本页；只有新派/跨派关系变化才动这里。
 
-子主题的薄页合并门槛见 [ADR 0008](../adr/0008-thin-subtopics-merge-audit.md)。
+子主题的薄页合并门槛见 [ADR 0008](../meta/adr/0008-thin-subtopics-merge-audit.md)。
 
-新派不轻易开——先在 [conclusions](./conclusions.md#悬空结论未归派) 记为「悬空结论」，累积三条以上再立派。横切的领域差异集中在 [domains](./domains.md)，不单独成派。
+新派不轻易开——先在 [conclusions](./conclusions.md#悬空结论未归派) 记为「悬空结论」，累积三条以上再按 [process](../meta/rules/process.md) 走 ADR + [registry](../meta/status/registry.md) 立 RE 线。横切的领域差异集中在 [domains](./domains.md)，不单独成派。

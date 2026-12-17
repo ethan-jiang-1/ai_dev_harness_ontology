@@ -21,13 +21,13 @@ ontology_role: core
 seam: read-path
 execution_form: compiled
 evidence_role: execution-test
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: querying
 also_supports: []
 updates:
-  - 10_topics/03-knowledge/claims.md
-  - 10_topics/03-knowledge/sources.md
-  - 10_topics/03-knowledge/querying/README.md
+  - 10_topics/re-03-knowledge/claims.md
+  - 10_topics/re-03-knowledge/sources.md
+  - 10_topics/re-03-knowledge/querying/README.md
   - 10_topics/conclusions.md
 ---
 

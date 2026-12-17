@@ -60,6 +60,6 @@ basis: E-08/E-14/E-18/E-33；06/metrics；06/trace
 4. 把证据命中率当成回答正确率，把未判定状态混进通过率；
 5. 由机制开发负责人独自兼任评测与抽检裁判。
 
-**出处**：[06/metrics](../../../10_topics/06-measure/metrics/mechanism.md) · [06/feasibility](../../../10_topics/06-measure/feasibility/mechanism.md) · [06/failure-attribution](../../../10_topics/06-measure/failure-attribution/mechanism.md) · [结论总表](../../../10_topics/conclusions.md)（E-18 / E-33）
+**出处**：[06/metrics](../../../10_topics/re-06-measure/metrics/mechanism.md) · [06/feasibility](../../../10_topics/re-06-measure/feasibility/mechanism.md) · [06/failure-attribution](../../../10_topics/re-06-measure/failure-attribution/mechanism.md) · [结论总表](../../../10_topics/conclusions.md)（E-18 / E-33）
 
 > 回 [02 目录](../README.md) ｜ 下一节 [03-cost](03-cost.md)

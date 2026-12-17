@@ -4,7 +4,7 @@ updated: 2026-11-28
 
 # 00_src/AGENTS.md — 来源层质量定义与入库操作门禁
 
-> **裁决顺序（[ADR 0012](../adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [source-types](../meta/rules/source-types.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各 lane README。本页是进入 `00_src/` 写入、核验或清退时的**薄门禁卡**，不复制上游规则表与计数，冲突一律以高位为准。
+> **裁决顺序（[ADR 0012](../meta/adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [source-types](../meta/rules/source-types.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各 lane README。本页是进入 `00_src/` 写入、核验或清退时的**薄门禁卡**，不复制上游规则表与计数，冲突一律以高位为准。
 
 ## 1. 什么叫「高质量源」（Q1–Q4 定义 + 四张即刻拒入红牌）
 
@@ -21,7 +21,7 @@ updated: 2026-11-28
 3. **无锚观点帖与二手综述**：没有可核代码、基准数字、生产规模或失败披露的个人随笔、社媒热帖、转述合集。
 4. **改不动判断的无关噪声**：过不了 [黑名单](../meta/rules/excluded-sources.md)（命中即禁读禁引），或说不清「将改变/补强/反驳 `10_topics/` 哪条 `L/E` 或关闭哪个 gap」的素材（未过门线索只记对应派 `frontier.md`，不建 `00_src/` 目录）。
 
-## 2. 按认知分工落唯一 Lane（[ADR 0018](../adr/0018-src-epistemic-lanes.md)，严禁再建 `00_src/web/`）
+## 2. 按认知分工落唯一 Lane（[ADR 0018](../meta/adr/0018-src-epistemic-lanes.md)，严禁再建 `00_src/web/`）
 
 | 材料性质 | 唯一落点 | 证据天花板 | 必备产物 |
 |---|---|---|---|
@@ -32,9 +32,11 @@ updated: 2026-11-28
 | 一线工程实证博客 | `00_src/engineering/{org}-{slug}/` | 工程实测/失败复盘，不因名气升档 | **原文完整快照** + `<stem>.card.md`（必过 §4.4.4 二维防噪门与 [engineering/README](./engineering/README.md) 红牌） |
 | 非 arXiv 顶会论文 | `00_src/conferences/{conf}-{slug}/` | `已核（论文）` | 原文 PDF + 正文 MD + `<stem>.card.md`（卡即完整消化） |
 
-模板统一取自 [meta/templates/src/](../meta/templates/src/paper-card.md)；详细书写骨架见 [00_src/README.md](./README.md)。
+模板按材料类型取自 [meta/templates/src/](../meta/templates/src/)（论文 `paper-card`/`paper-digest`；材料卡 `material-card`；开源 `open-source-card`/`digest`/`code-map`）；详细书写骨架见 [00_src/README.md](./README.md)。
 
 ## 3. 写卡与消化硬底线
+
+> 准入五门与 `signal` 规则见 [CHARTER §4](../CHARTER.md#4-素材准入material-gate)；唯一 signal 留痕例外见 [CHARTER §5 EX-02](../CHARTER.md#5-唯一例外)。
 
 - **原文只读、文体纯干货**：严禁改写已落盘的 `*.pdf`、`paper.md` 或网页原文快照；本层服务 Agent 检索与事实取用，不写面向终端读者的导读、故事或建议。
 - **准入五字段齐备**：每张入库卡必须写满 `admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；`status` 等字段枚举严守 [meta/schema](../meta/schema.md)（禁用自造枚举值）。
@@ -43,6 +45,6 @@ updated: 2026-11-28
 ## 4. 改完 `00_src/` 必做的四步收口
 
 1. **双账同步**：登记全仓总目录 [00_src/manifest.md](./manifest.md) 与对应 lane 索引（`papers/manifest.md`、`open-source/README.md` 或 `00_src/README.md`）。
-2. **单向顺流**：更新对应派 `10_topics/<派>/sources.md`（论文/开源链 `digest.md`，材料卡 lane 链 `.card.md`）；仅当改变判断时再顺流推进 `claims.md (L)` → `conclusions.md (E)` → `evidence-anchors` / `objects` / `execution-forms`，**不在 `00_src/` 里越层改交付物**。
-3. **清退留墓碑**：淘汰不合规或未转正源时严禁静默删除，须在 `meta/audits/` 建 tombstone、写入 [excluded-sources.md](../meta/rules/excluded-sources.md) 并清零全仓无 caveat 旧引用。
+2. **单向顺流**：更新对应派 `10_topics/re-NN-<派>/sources.md`（论文/开源链 `digest.md`，材料卡 lane 链 `.card.md`）；仅当改变判断时再顺流推进 `claims.md (L)` → `conclusions.md (E)` → `evidence-anchors` / `objects` / `execution-forms`，**不在 `00_src/` 里越层改交付物**。
+3. **清退留墓碑**：淘汰不合规或未转正源时严禁静默删除，须在 `meta/records/audits/` 建 tombstone、写入 [excluded-sources.md](../meta/rules/excluded-sources.md) 并清零全仓无 caveat 旧引用。
 4. **门禁验证**：运行 `python3 meta/tools/check_repo.py`，达到 **Exit 0（0 errors / 0 warnings）** 方可收口。

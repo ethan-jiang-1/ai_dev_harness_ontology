@@ -16,14 +16,14 @@ reliability: high
 impact: medium
 source: https://github.com/Ontology-KG/ontology_based_kg_paper
 author: Jiin Park, Hyuna Jeon, Yoonseo Lee, Misuk Kim (Hanyang University)
-home: 10_topics/05-produce
+home: 10_topics/re-05-produce
 subtopic: generation
 updates:
-  - 10_topics/05-produce/generation/README.md
-  - 10_topics/05-produce/claims.md
-  - 10_topics/05-produce/sources.md
-  - 10_topics/03-knowledge/compilation/README.md
-  - 10_topics/03-knowledge/claims.md
+  - 10_topics/re-05-produce/generation/README.md
+  - 10_topics/re-05-produce/claims.md
+  - 10_topics/re-05-produce/sources.md
+  - 10_topics/re-03-knowledge/compilation/README.md
+  - 10_topics/re-03-knowledge/claims.md
 ---
 
 # Ontology-Based Knowledge Graphs for Industrial Standards with Scope-Aware Logical Rule Structuring · 材料卡
@@ -52,7 +52,7 @@ updates:
   2. 抽取端使用 LLM（`GPT-5-mini`）建图，建图准确率受模型抽取波动影响，本文未单独报人工抽样三元组抽取准确率；
   3. 本论文构建的 Graph 是自定义节点模型（`section concept + case + logic_group + entity`），**并非 W3C OWL/SHACL 形式推理或算术比较器**——它防止跨章节「规则串台（scope mixing）」（Table 4 中无本体 KG 把 S8 错连成 S9 返回 `10mm` 而非 `22mm`），但不做数值大小比较、单位换算自动求解。
   4. **基准指标限制**：主评价指标是带 `BERTScore/BLEU/ROUGE` 的 token F1，并非可执行的工单/合规模态判准。
-- **工程可复用配方（`05-produce/generation` & `03-knowledge`）**：
+- **工程可复用配方（`re-05-produce/generation` & `re-03-knowledge`）**：
   - **第一招**：抽工业规范/制度文件/合规政策进 KG 时，绝对禁止无作用域地抽裸三元组 `(Grade 50, has_CE_max, 0.39)`；每条规则必须连到根节点起的 `scope_path` 与 `case`/`logic_group`（保留 `A ∧ (B ∨ C)` 嵌套层级）。
   - **第二招**：先看 `+Ontology` 消融教训——**只画目录树/分类层不建规则单元，在检索问答上零正收益甚至反跌（`0.447 → 0.421`）**。
-- **与本仓判断关系**：支撑 `05-produce/claims.md` 记入 **`05-L13`**（规则与表格类复杂文档入图必须以「作用域路径 + `case/logic_group` 条件组」成对生成，单独章节本体或普通 Document-to-Graph RAG 在多条件表规则上显著低于结构化规则图），并喂入 `03-knowledge` 说明作用域限定检索防串台价值。
+- **与本仓判断关系**：支撑 `re-05-produce/claims.md` 记入 **`05-L13`**（规则与表格类复杂文档入图必须以「作用域路径 + `case/logic_group` 条件组」成对生成，单独章节本体或普通 Document-to-Graph RAG 在多条件表规则上显著低于结构化规则图），并喂入 `re-03-knowledge` 说明作用域限定检索防串台价值。

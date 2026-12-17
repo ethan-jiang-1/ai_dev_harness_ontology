@@ -18,14 +18,14 @@ arxiv: "2606.15828"
 title: "Configuration Smells in AGENTS.md Files: Common Mistakes in Configuring Coding Agents"
 authors: "Hélio Victor F. dos Santos, Vitor Costa, João Eduardo Montandon, Luciana Lourdes Silva, Marco Tulio Valente"
 pdf: 2606.15828-agents-md-smells.pdf
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: projection
 also_supports: []
 evidence_role: harness-evidence
 execution_form: context
 updates:
-  - 10_topics/03-knowledge/claims.md
-  - 10_topics/03-knowledge/projection/mechanism.md
+  - 10_topics/re-03-knowledge/claims.md
+  - 10_topics/re-03-knowledge/projection/mechanism.md
   - 10_topics/conclusions.md
 ---
 

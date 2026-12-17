@@ -18,17 +18,17 @@ arxiv: 2607.18754
 title: "AgentDebugX: An Open-Source System for Closed-Loop Agent Failure Attribution and Recovery"
 authors: Haofei Yu, Kunlun Zhu, Jiaxuan You, et al.
 pdf: 2607.18754-agentdebugx.pdf
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: failure-attribution
 also_supports: [trace]
 evidence_role: harness-evidence
 execution_form: context
 updates:
-  - 10_topics/06-measure/failure-attribution/README.md
-  - 10_topics/06-measure/trace/README.md
-  - 10_topics/06-measure/claims.md
-  - 10_topics/06-measure/sources.md
-  - 10_topics/04-state/README.md
+  - 10_topics/re-06-measure/failure-attribution/README.md
+  - 10_topics/re-06-measure/trace/README.md
+  - 10_topics/re-06-measure/claims.md
+  - 10_topics/re-06-measure/sources.md
+  - 10_topics/re-04-state/README.md
   - 10_topics/conclusions.md
 ---
 

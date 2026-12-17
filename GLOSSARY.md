@@ -86,8 +86,8 @@ _origin_: `local`（原 E-03 锚已撤回）｜ _anchor_: —｜ _scope_: 只作
 _Avoid_: 证据等级（与仓库的置信度分级混淆）、置信度、准确率
 
 **证据等级（Evidence Level）**:
-本仓库对一条主张的置信度分级：已证 / 已核 / 推测 / 存疑。定义见 [conventions](./meta/schema.md#31-证据等级四档)。
-_origin_: `local`（本仓库规则）｜ _anchor_: meta/conventions#证据等级｜ _scope_: 不与 var/置信度/接地等级混。
+本仓库对一条主张的置信度分级：已证 / 已核 / 推测 / 存疑。定义见 [schema](./meta/schema.md#31-证据等级四档)。
+_origin_: `local`（本仓库规则）｜ _anchor_: meta/schema#31-证据等级四档｜ _scope_: 不与 var/置信度/接地等级混。
 _Avoid_: 接地等级、置信度
 
 **上下文编译（Context Compilation）**:
@@ -136,7 +136,7 @@ _Avoid_: 反向加载（那是阅读路径）、回改（那只指判断变更�
 
 **交付物定位（Deliverable Scope / SCOPE.md）**:
 每份交付物的初心 / 定性 / 回答的问题 / in-scope / out-of-scope / 红线 / 发挥空间的定位契约，权威在该份交付物根目录的 `SCOPE.md`；[meta/deliverable-scope](./meta/deliverables/scope.md) 是四份总索引 + 共用规矩。改/建交付物前先读；答不了初心问题就标 gap，不偷换成更容易的问题。
-_origin_: `local`（本仓库治理，ADR 0014）｜ _anchor_: 各份 SCOPE.md / meta/deliverable-scope / adr/0014｜ _scope_: 定性分判断/做法/机制/示例/现状；原 04 合成示例已退役，10 是实证现状；check_repo 强制每份有 SCOPE.md。
+_origin_: `local`（本仓库治理，ADR 0014）｜ _anchor_: 各份 SCOPE.md / meta/deliverable-scope / meta/adr/0014｜ _scope_: 定性分判断/做法/机制/示例/现状；原 04 合成示例已退役，10 是实证现状；check_repo 强制每份有 SCOPE.md。
 _Avoid_: 质量评分（那是打分）、加载集（那是读什么）
 
 **台账（Ledger）**:
@@ -171,11 +171,11 @@ _Avoid_: 执行方式、接入方式
 
 **证据角色（Evidence Role）**:
 一个来源对中心问题提供哪类证据：真的测了本体被执行（execution-test）、只提机制（mechanism-only）、提供 harness 证据（harness-evidence）、只做边界与尺子（boundary-ruler）。
-_origin_: `local`（本仓库字段）｜ _anchor_: meta/conventions｜ _scope_: 与「证据等级」分开。
+_origin_: `local`（本仓库字段）｜ _anchor_: meta/schema｜ _scope_: 与「证据等级」分开。
 _Avoid_: 证据等级（那是置信度）、来源类型
 
 **失效类别（Failure Class）**:
-按坏结果的类型划分的类（如不可逆动作、语义错误产出、错误落盘），不按机制、来源或论文。用于把「覆盖率」拆成可逐格反驳的分类，而不是合成百分比。见 [coverage](./10_topics/06-measure/metrics/coverage.md)。
+按坏结果的类型划分的类（如不可逆动作、语义错误产出、错误落盘），不按机制、来源或论文。用于把「覆盖率」拆成可逐格反驳的分类，而不是合成百分比。见 [coverage](./10_topics/re-06-measure/metrics/coverage.md)。
 _origin_: `local`｜ _anchor_: —｜ _scope_: 类别 vs 单机制失败方式；不合成百分比。
 _Avoid_: 失效模式（那是单个机制的失败方式）、错误类型（太泛）
 
@@ -212,7 +212,7 @@ _Avoid_: 命中率、准确率
 
 **证据锚（Evidence anchor）**:
 `E-xx` 行之外的「承重数/条件 + digest 节」地址，集中放 [10_topics/evidence-anchors](./10_topics/evidence-anchors.md)。它不产生结论；用途是让交付物引 E 时能落到具体节，而不是只写 `E-xx`。EXP-004b：只引 E 行时 citation strict support 25%，加锚后 55–65%。
-_origin_: `local`（本仓库机制，ADR 0009）｜ _anchor_: adr/0009-object-layer.md｜ _scope_: 不产生结论；只让引用落节。
+_origin_: `local`（本仓库机制，ADR 0009）｜ _anchor_: meta/adr/0009-object-layer.md｜ _scope_: 不产生结论；只让引用落节。
 _Avoid_: 新 E、digest 摘要
 
 **任务账 / 风险账（Task ledger / Risk ledger）**:

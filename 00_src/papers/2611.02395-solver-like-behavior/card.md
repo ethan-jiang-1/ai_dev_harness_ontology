@@ -8,15 +8,15 @@ arxiv: 2611.02395
 title: Solver-Like Behavior in Large Language Models as Formalizers
 authors: Rikhil Amonkar, Stuti Mohan, Kevin Nguyen, Ceyhun Efe Kayan, Ronan Le Bras, Li Zhang（Drexel / AI2）
 pdf: 2611.02395-solver-like-behavior.pdf
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: trace
 also_supports: []
 evidence_role: harness-evidence
 execution_form: none
 updates:
-  - 10_topics/06-measure/trace/README.md
-  - 10_topics/06-measure/claims.md
-  - 10_topics/06-measure/sources.md
+  - 10_topics/re-06-measure/trace/README.md
+  - 10_topics/re-06-measure/claims.md
+  - 10_topics/re-06-measure/sources.md
   - 10_topics/conclusions.md
 published: 2026-11
 admission: admitted

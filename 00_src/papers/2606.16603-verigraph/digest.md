@@ -5,7 +5,7 @@ quality: A
 enabler: "原生 `bind` 运行时环境变量锚定 + 冷启动 36K 图扩展轨迹蒸馏与带小推理器边的 DAPO 复合奖励（训练展开约 1.3× outcome-only 开销）"
 based_on: card.md
 claims:
-  - 02-judgment/claims
+  - re-02-judgment/claims
   - 10_topics/conclusions#e-37
 ---
 
@@ -96,7 +96,7 @@ claims:
 
 ## 8. 与仓库判断的关系
 
-- 记入 `02-judgment/claims.md` 与跨派 **`E-37`**（闭合原 `W-02` / `02/evidence` `#4`/`R4` 空白，推入受控 `B 可试点`）：证明运行期类型化证据 DAG（`compute`/`bind`/`infer`）与过程轨迹 SFT 监督可摆脱模型自评标签幻觉，但必须用 `Task Score ∧ GR` 双尺联合验收防 `95% GR / 6% 任务分` 刷榜。
+- 记入 `re-02-judgment/claims.md` 与跨派 **`E-37`**（闭合原 `W-02` / `02/evidence` `#4`/`R4` 空白，推入受控 `B 可试点`）：证明运行期类型化证据 DAG（`compute`/`bind`/`infer`）与过程轨迹 SFT 监督可摆脱模型自评标签幻觉，但必须用 `Task Score ∧ GR` 双尺联合验收防 `95% GR / 6% 任务分` 刷榜。
 
 ## 9. 原文与代码
 

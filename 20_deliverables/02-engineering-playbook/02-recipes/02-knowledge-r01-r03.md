@@ -186,4 +186,4 @@ basis: E-08/E-12/E-14/E-36/E-42；projection & compilation mechanism
 3. **跳过薄层直接建塔，或向强模型硬塞说明书**：先对齐字段名与单位，并按模型行为画像决定投影轻重。
 4. **源本体变更却不重算版本号**：投影与编译索引必须与源版本严格同步，否则模型会稳定输出过时规则。
 
-**出处**：[projection 机制](../../../10_topics/03-knowledge/projection/mechanism.md) · [compilation 机制](../../../10_topics/03-knowledge/compilation/mechanism.md#p_h-calibration) · [05-produce 规则图判断](../../../10_topics/05-produce/claims.md) · [结论总表](../../../10_topics/conclusions.md)（E-08 / E-12 / E-14 / E-36 / E-42）
+**出处**：[projection 机制](../../../10_topics/re-03-knowledge/projection/mechanism.md) · [compilation 机制](../../../10_topics/re-03-knowledge/compilation/mechanism.md#p_h-calibration) · [re-05-produce 规则图判断](../../../10_topics/re-05-produce/claims.md) · [结论总表](../../../10_topics/conclusions.md)（E-08 / E-12 / E-14 / E-36 / E-42）

@@ -18,17 +18,17 @@ arxiv: 2610.09793
 title: "Formal Runtime Verification for Tool-Using LLM Agents"
 authors: Nikolaos Kekatos, Panagiotis Katsaros, Alexios Lekidis, et al.
 pdf: 2610.09793-formal-rv-agents.pdf
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: action-gate
 also_supports: [policy]
 evidence_role: execution-test
 execution_form: engine
 updates:
-  - 10_topics/01-constraint/action-gate/README.md
-  - 10_topics/01-constraint/policy/README.md
-  - 10_topics/01-constraint/claims.md
-  - 10_topics/01-constraint/sources.md
-  - 10_topics/06-measure/trace/README.md
+  - 10_topics/re-01-constraint/action-gate/README.md
+  - 10_topics/re-01-constraint/policy/README.md
+  - 10_topics/re-01-constraint/claims.md
+  - 10_topics/re-01-constraint/sources.md
+  - 10_topics/re-06-measure/trace/README.md
   - 10_topics/conclusions.md
   - 10_topics/execution-forms.md
 ---

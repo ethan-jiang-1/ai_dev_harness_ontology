@@ -18,14 +18,14 @@ arxiv: "2606.07297"
 title: "SWE-Explore: Benchmarking How Coding Agents Explore Repositories"
 authors: "Shaoqiu Zhang, Yuhang Wang, Jialiang Liang, Yuling Shi, Wenhao Zeng, Maoquan Wang, Shilin He, Ningyuan Xu, Siyu Ye, Kai Cai, Xiaodong Gu"
 pdf: 2606.07297-swe-explore.pdf
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: querying
 also_supports: []
 evidence_role: harness-evidence
 execution_form: none
 updates:
-  - 10_topics/03-knowledge/claims.md
-  - 10_topics/06-measure/claims.md
+  - 10_topics/re-03-knowledge/claims.md
+  - 10_topics/re-06-measure/claims.md
   - 10_topics/conclusions.md
 ---
 

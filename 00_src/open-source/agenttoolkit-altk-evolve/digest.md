@@ -5,7 +5,7 @@ quality: B
 based_on: card.md
 commit: 2c285478aec8941a2d707d60217f47daa6fc53dc
 claims:
-  - 04-state/claims
+  - re-04-state/claims
   - 10_topics/execution-forms#代码级核对2026-11-14
 ---
 
@@ -16,7 +16,7 @@ claims:
 ## 0. 三句话
 
 1. **它是什么**：开源多后端（Filesystem/Postgres/Milvus）Agent 自演进与长期记忆框架（138★、19 forks、9 contributors、PyPI `altk-evolve-core` v1.8.0），用于把反复失败或波动的运行轨迹提炼为结构化准则并安全回写记忆库。
-2. **状态/契约怎么被用**：虽不消费 OWL/SHACL 本体，但实现了极严格的**写前状态保护链**：LLM 冲突消解结果必须通过类型/ID 对账，绑定来源证据与 `legal_hold`，生成带 SHA-256 摘要的 `PreparedWrites` 授权收据并过同步钩子闸门后，才能进入后端 `transaction()` 落盘（归位 `04-state/determinism` & `memory`，`execution_form: compiled`）。
+2. **状态/契约怎么被用**：虽不消费 OWL/SHACL 本体，但实现了极严格的**写前状态保护链**：LLM 冲突消解结果必须通过类型/ID 对账，绑定来源证据与 `legal_hold`，生成带 SHA-256 摘要的 `PreparedWrites` 授权收据并过同步钩子闸门后，才能进入后端 `transaction()` 落盘（归位 `re-04-state/determinism` & `memory`，`execution_form: compiled`）。
 3. **证据到哪**：已完整核对 `PreparedWrites`、`reconcile_decisions` 与 `hooks/manager.py` 的代码路径与注释自述边界（`已核`）；本地 `pytest` 与一致性实验效果待独立复现。
 
 ## 1. 项目与维护状态
@@ -42,7 +42,7 @@ claims:
 |---|---|---|
 | 有外部判据 | 有结构/来源/合规插件三重外部约束，但非 OWL/SHACL 本体语言 | `reconciliation.py`、`writes.py`、`hooks/manager.py` |
 | 有阻断能力 | 是：类型篡改、伪造 source ID、摘要串改、并发变更或插件拒批均抛异常阻断写入 | `EvolveException`、`MemoryPolicyViolation`、`ConcurrentEntityUpdate` |
-| 位置明确 | 是，位于状态/记忆持久化边界（兼供 `04-state/determinism`、`memory` 与 `01-constraint/commit-gate` 实现参照） | `BaseEntityBackend.transaction` |
+| 位置明确 | 是，位于状态/记忆持久化边界（兼供 `re-04-state/determinism`、`memory` 与 `re-01-constraint/commit-gate` 实现参照） | `BaseEntityBackend.transaction` |
 | 对应接缝 | `determinism` / 记忆写入边界 | — |
 | 执行形态 | `compiled`（规则化的收据哈希 + 策略钩子管线，无外部独立推理机） | `PreparedWrites` |
 

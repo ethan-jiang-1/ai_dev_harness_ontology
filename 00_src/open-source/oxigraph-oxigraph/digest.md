@@ -5,8 +5,8 @@ quality: B
 based_on: card.md
 commit: 78734be853a4bec714ba09bbfad790e64f3a1150
 claims:
-  - 03-knowledge/claims
-  - 01-constraint/claims
+  - re-03-knowledge/claims
+  - re-01-constraint/claims
   - 10_topics/execution-forms#代码级核对2026-11-14
 ---
 
@@ -17,7 +17,7 @@ claims:
 ## 0. 三句话
 
 1. **它是什么**：开源 Rust RDF 1.1/1.2 + SPARQL 1.1/1.2 图存储引擎（2,043★，Apache-2.0/MIT，自带 Rust/Python/JS/CLI 绑定）。
-2. **本体怎么被用**：本身**仅执行 RDF quad 存储与 SPARQL 1.1/1.2 代数求值（adjunct）**；提供确定性快照 `Store::snapshot()`、写事务 `Store::start_transaction()`→`commit()` 和 CLI `read_only` 写端口封锁，但不执行 OWL 公理推理或 SHACL 校验（归位 `03-knowledge/querying` 执行底座参照，`seam: none`）。
+2. **本体怎么被用**：本身**仅执行 RDF quad 存储与 SPARQL 1.1/1.2 代数求值（adjunct）**；提供确定性快照 `Store::snapshot()`、写事务 `Store::start_transaction()`→`commit()` 和 CLI `read_only` 写端口封锁，但不执行 OWL 公理推理或 SHACL 校验（归位 `re-03-knowledge/querying` 执行底座参照，`seam: none`）。
 3. **证据到哪**：已核实 `Store` 事务生命周期、无锁快照隔离和 CLI `read_only` HTTP 拦截实现（`已核`）；大规模图写并发吞吐 `未测`。
 
 ## 1. 项目与维护状态
@@ -60,7 +60,7 @@ claims:
 |---|---|
 | `ad-freiburg/qlever` | Qlever 侧重超大规模只读/批加载查询性能；Oxigraph 强调嵌入式单进程多语言绑定、原生 ACID 更新事务与低门槛无锁 `Snapshot`（刚好匹配 `Guarded Commits` 所要求的写路径可原子提交存储后端）。 |
 | `fluree/db`（`BUSL-1.1`） | `fluree/db` 将 W3C SHACL 校验与内核级 per-flake Deny-Overrides 策略评估内建于图存储层；Oxigraph 只提供存储事务与整体 `read_only` 物理开关（历史参照 `open-ontologies` 已于 2026-11-28 审计移出 `00_src/`）。 |
-| `04-state/determinism` / 读稳定性 | Agent 多跳推理时共用一个 `Store::snapshot()`，可把「并发写干扰导致的查询非确定性」降为零。 |
+| `re-04-state/determinism` / 读稳定性 | Agent 多跳推理时共用一个 `Store::snapshot()`，可把「并发写干扰导致的查询非确定性」降为零。 |
 
 ## 8. 接线契约
 
@@ -78,4 +78,4 @@ claims:
 
 ## 10. 下一步
 
-- 作为 `03-knowledge/querying` 的快照一致性对照底座，及 `01-constraint/commit-gate` 中「物理只读隔离 vs 事务提交边界」的真实存储参考实现写入对应派别文档。
+- 作为 `re-03-knowledge/querying` 的快照一致性对照底座，及 `re-01-constraint/commit-gate` 中「物理只读隔离 vs 事务提交边界」的真实存储参考实现写入对应派别文档。

@@ -8,7 +8,7 @@ admission: admitted
 gate_checked: 2026-11-14
 published: 2026-10-13
 arxiv: "2610.18457"
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: commit-gate
 enabler: 系统调用/文件系统与HTTP代理隔离边界结合确定性来源追踪，使闭源 Agent 的外溢副作用可像事务一样被“先暂扣、待证据齐全再提交/中止”
 ---
@@ -118,7 +118,7 @@ KAIROS 的核心直觉是把数据库/系统安全中的**“系统边界完全�
 
 ## 8. 与仓库判断的关系
 
-- **主归派与重塑判断**：支撑并显著强化 [`10_topics/01-constraint/commit-gate`](../../../10_topics/01-constraint/commit-gate/README.md)（此前 `Commit Boundary 2610.37407` 被删后几乎空缺）：给出了**系统边界延迟提交闸（Transactional Boundary Deferral）**的一手机制与跨模型实证，证明提交闸不必强绑框架代码，也可在不毁掉良性效用的前提下大幅降低注入风险。
+- **主归派与重塑判断**：支撑并显著强化 [`10_topics/re-01-constraint/commit-gate`](../../../10_topics/re-01-constraint/commit-gate/README.md)（此前 `Commit Boundary 2610.37407` 被删后几乎空缺）：给出了**系统边界延迟提交闸（Transactional Boundary Deferral）**的一手机制与跨模型实证，证明提交闸不必强绑框架代码，也可在不毁掉良性效用的前提下大幅降低注入风险。
 - **与 `action-gate` 的接缝**：用实验数据反证了“只做单步即刻 Allow/Deny”（纯 action-gate）在长轨迹多步潜伏攻击下的结构性局限，明确需要“action-gate 即时分流/拦截显式违禁 + commit-gate 延迟暂扣合并裁决”的双层分工。
 - **对 `policy` 的回喂**：策略无需包揽所有语义判断，只需用确定性规则覆盖高确定信任流（放掉 ~72%–83% 请求），把真正需要上下文推理的模糊边缘留给后段有界 Oracle。
 

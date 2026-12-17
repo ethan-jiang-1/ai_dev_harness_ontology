@@ -5,7 +5,7 @@ quality: B
 based_on: card.md
 commit: 6687b48bd2c81eda369f224598061f87dce0d425
 claims:
-  - 02-judgment/claims
+  - re-02-judgment/claims
   - 10_topics/conclusions#e-20
   - 10_topics/conclusions#e-27
 ---
@@ -17,7 +17,7 @@ claims:
 ## 0. 三句话
 
 1. **它是什么**：TopQuadrant 开源、基于 Apache Jena ARQ 的 W3C SHACL 与 SHACL-AF Java 参考引擎（248★，Apache-2.0，最近提交 `2026-06-30`）。
-2. **本体怎么被用**：`ValidationUtil.validateModel` 注入 SHACL/DASH/TOSH 系统元图并编译 `ShapesGraph`，再对目标节点逐约束执行 Core 与 `sh:sparql` 检验（归位 `02-judgment/checker`，`execution_form: engine`）。
+2. **本体怎么被用**：`ValidationUtil.validateModel` 注入 SHACL/DASH/TOSH 系统元图并编译 `ShapesGraph`，再对目标节点逐约束执行 Core 与 `sh:sparql` 检验（归位 `re-02-judgment/checker`，`execution_form: engine`）。
 3. **证据到哪**：已完整核对从入口 `ValidationUtil` 到 `ValidationEngine.updateConforms` 与异常分派的代码（`已核`）；但 `mvn test` 实测耗时与大规模图内存占用 `未测`。
 
 ## 1. 项目与维护状态
@@ -44,7 +44,7 @@ claims:
 |---|---|---|
 | 有外部判据 | 是，判据完全由 W3C SHACL `shapesModel` 与系统三元组定义 | `ValidationUtil.java:58-76` |
 | 有阻断能力 | 输出标准 RDF `sh:ValidationReport`；阻断由外围网关消费报告执行 | `ValidationEngine.java:430-458` |
-| 位置明确 | 是，`02-judgment/checker`（输出/发布后校验）或 `01-constraint/reasoning-gate` | 同 `E-20` 校验栈 |
+| 位置明确 | 是，`re-02-judgment/checker`（输出/发布后校验）或 `re-01-constraint/reasoning-gate` | 同 `E-20` 校验栈 |
 | 对应接缝 | `checker` | — |
 | 执行形态 | `engine`（图约束引擎直接遍历并运行 ARQ `sh:sparql`） | `ValidationEngine.java`、`SPARQLConstraintExecutor.java` |
 
@@ -84,4 +84,4 @@ claims:
 
 ## 10. 下一步
 
-- 作为 `checker`（R5）与离线/CI（R10）的第二工业引擎锚点进入 `02-judgment/claims.md` 与 `10_topics/execution-forms.md`。
+- 作为 `checker`（R5）与离线/CI（R10）的第二工业引擎锚点进入 `re-02-judgment/claims.md` 与 `10_topics/execution-forms.md`。

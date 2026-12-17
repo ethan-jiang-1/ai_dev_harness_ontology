@@ -8,7 +8,7 @@ scope: remediation
 
 # 整改计划：按 02 → 01 → 03 把三份交付物补到可达的 L2
 
-> 依据 [差距评估报告](../../../../20_deliverables/_workpapers/2026-11-10-gap-assessment-report.md)。受 [CHARTER](../../../../CHARTER.md) 约束：**只做文档层的读、消化、组织、写**；不新增 E/L、不做实验、不写代码、不跑示例。示例与数字只从 `10_topics/` / `00_src/` 已有材料里取；取不到就标 `gap` / `untested`。
+> 依据 [差距评估报告](../../../records/workpapers/2026-11-10-gap-assessment-report.md)。受 [CHARTER](../../../../CHARTER.md) 约束：**只做文档层的读、消化、组织、写**；不新增 E/L、不做实验、不写代码、不跑示例。示例与数字只从 `10_topics/` / `00_src/` 已有材料里取；取不到就标 `gap` / `untested`。
 
 ## 0. 一页结论
 
@@ -64,7 +64,7 @@ scope: remediation
 | 2.5 | 对账：false-veto 5%、R1 0.90 vs +10pp、162 vs 149 | `recipes/constraint.md`、`operations/cost.md`、`sections/acceptance.md`、`appendices/case.md` | 三处只剩一个现役写法，另加「历史口径」注 |
 | 2.6 | 修悬空锚；README/GUIDE 接入新页 | `sections/boundaries.md`、`README.md`、`GUIDE.md` | `check_repo` 0 断链 |
 
-**162 的事实**：`10_topics/03-knowledge/projection/mechanism.md:104` 与 `00_src/papers/2610.11768-narrow-and-deep/digest.md:66` 都写 42 tags + 34 assumptions + 33 bindings + 24 knowledge + 16 derivations + **13 plant elements** = 162。`case.md:18` 漏了 13 plant elements，相加 149。改 case 补上，不改 162。
+**162 的事实**：`10_topics/re-03-knowledge/projection/mechanism.md:104` 与 `00_src/papers/2610.11768-narrow-and-deep/digest.md:66` 都写 42 tags + 34 assumptions + 33 bindings + 24 knowledge + 16 derivations + **13 plant elements** = 162。`case.md:18` 漏了 13 plant elements，相加 149。改 case 补上，不改 162。
 
 ## 4. 01 的工作包
 

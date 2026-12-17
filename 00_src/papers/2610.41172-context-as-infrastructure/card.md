@@ -8,17 +8,17 @@ arxiv: 2610.41172
 title: Context as Infrastructure - Knowledge Compilation for Retrieval in Agentic Systems with Harnesses
 authors: Zhichang Yu, Baining Cao, Sbaaoui Idriss, et al.（infiniflow / RAGFlow）
 pdf: 2610.41172-context-as-infrastructure.pdf
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: compilation
 also_supports: []
 evidence_role: harness-evidence
 execution_form: none
 updates:
-  - 10_topics/03-knowledge/compilation/README.md
-  - 10_topics/03-knowledge/compilation/findings.md
-  - 10_topics/03-knowledge/compilation/frontier.md
-  - 10_topics/03-knowledge/claims.md
-  - 10_topics/03-knowledge/sources.md
+  - 10_topics/re-03-knowledge/compilation/README.md
+  - 10_topics/re-03-knowledge/compilation/findings.md
+  - 10_topics/re-03-knowledge/compilation/frontier.md
+  - 10_topics/re-03-knowledge/claims.md
+  - 10_topics/re-03-knowledge/sources.md
   - 10_topics/00-harness/context.md
 published: 2026-10
 admission: admitted

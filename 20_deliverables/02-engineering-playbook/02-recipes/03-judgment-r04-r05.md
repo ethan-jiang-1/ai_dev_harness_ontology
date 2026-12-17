@@ -214,11 +214,11 @@ ex:NegCtrlBadOrder01 a ex:TransferOrder ;
 | 双 SHACL 引擎空靶与 FailureResult 暗坑 | [E-20/E-25/E-27/E-38](../../../10_topics/conclusions.md) · `O-C17` / `O-C18` / `O-T16` | `已核（代码）` | 仓内均为只读源码核验，本地测试与大图吞吐 `未测`；不自动修复输出 |
 | HRKG-HD 长依赖超关系检测 | [E-38](../../../10_topics/conclusions.md) · `O-N36` | `已核（ACL 2026 Findings，probation）` | 单样本 `1+5` 采样开销高，不适合实时在线；代码开源实态待复核 |
 | 大模型裁判能力依赖性放水 | [E-38](../../../10_topics/conclusions.md) · `O-N36` | `已核（probation）` | WMV 前提是多数裁判具备判断力，全员看不出的前沿隐晦错仍会一致放水 |
-| 引用存在性 vs 正确性边界 | [exp-004 审计](../../_workpapers/2026-11-11-exp-004-citation-audit.md) | 仓内审计 / 工程建议 | 「有引用」不等于「引用支持结论」；开放域引用正确性仍需人工抽检标定 |
+| 引用存在性 vs 正确性边界 | [exp-004 审计](../../../meta/records/workpapers/2026-11-11-exp-004-citation-audit.md) | 仓内审计 / 工程建议 | 「有引用」不等于「引用支持结论」；开放域引用正确性仍需人工抽检标定 |
 
 ### 3.2 词源与上游机制链接
 
 - **规范词源**：图约束、校验报告与三态接口语义参照 `N: W3C SHACL` 与 `N: W3C SHACL-AF`（标准只定词，不保证效应量）；「证据 DAG / 接地可恢复率 / 净修复 / 三态解包」为本仓工作词（`local`）。
-- **上游详细程序（路线 B）**：[evidence 机制](../../../10_topics/02-judgment/evidence/mechanism.md) · [checker 机制](../../../10_topics/02-judgment/checker/mechanism.md) · [output-validation 六类三态](../../../10_topics/02-judgment/checker/output-validation.md) · [W-01 / W-02 历史表](../04-appendices/06-canonical.md#w-table)
+- **上游详细程序（路线 B）**：[evidence 机制](../../../10_topics/re-02-judgment/evidence/mechanism.md) · [checker 机制](../../../10_topics/re-02-judgment/checker/mechanism.md) · [output-validation 六类三态](../../../10_topics/re-02-judgment/checker/output-validation.md) · [W-01 / W-02 历史表](../04-appendices/06-canonical.md#w-table)
 
 > 回 [recipes 索引](README.md) ｜ 看 [约束配方（R6/R8/R9）](04-constraint-r06-r08-r09.md) ｜ 看 [2026 契约包](../04-appendices/04-artifact-pack.md)

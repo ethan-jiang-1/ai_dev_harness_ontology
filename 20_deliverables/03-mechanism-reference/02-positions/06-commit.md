@@ -65,4 +65,4 @@ evidence: [E-20, E-39]
 
 **可证伪条件**：① 引入依赖感知重排或分支沙箱后，并发挂起 `≥2` 实用率仍稳居 85% 以上 → 放宽并发挂起停线；② 生产流 20–50 条写样本实测误挂起率超 30% 且人工延迟高于错写损失 → 退回只读审计或收窄拦截粒度；③ 叠加污点追踪仍无法以可接受误报拦截混淆外传 → 改由网络出口白名单与物理隔离兜底。
 
-> 上游指针：[commit-gate/mechanism](../../../10_topics/01-constraint/commit-gate/mechanism.md) · 执行链：[execution-forms](../../../10_topics/execution-forms.md#执行链求值决策执行授权审计) · 结论：[conclusions](../../../10_topics/conclusions.md)（E-20 / E-39） · 施工：[04-constraint-r06-r08-r09](../../02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md)
+> 上游指针：[commit-gate/mechanism](../../../10_topics/re-01-constraint/commit-gate/mechanism.md) · 执行链：[execution-forms](../../../10_topics/execution-forms.md#执行链求值决策执行授权审计) · 结论：[conclusions](../../../10_topics/conclusions.md)（E-20 / E-39） · 施工：[04-constraint-r06-r08-r09](../../02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md)

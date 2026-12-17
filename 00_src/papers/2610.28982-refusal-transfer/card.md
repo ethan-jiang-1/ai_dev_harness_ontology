@@ -18,16 +18,16 @@ arxiv: 2610.28982
 title: "Behavior Beyond Text: Evaluating Refusal Transfer Failure"
 authors: Arda Gul, et al.
 pdf: 2610.28982-refusal-transfer.pdf
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: action-gate
 also_supports: [reasoning-gate]
 evidence_role: boundary-ruler
 execution_form: none
 updates:
-  - 10_topics/01-constraint/action-gate/README.md
-  - 10_topics/01-constraint/reasoning-gate/README.md
-  - 10_topics/01-constraint/claims.md
-  - 10_topics/01-constraint/sources.md
+  - 10_topics/re-01-constraint/action-gate/README.md
+  - 10_topics/re-01-constraint/reasoning-gate/README.md
+  - 10_topics/re-01-constraint/claims.md
+  - 10_topics/re-01-constraint/sources.md
   - 10_topics/conclusions.md
   - THESIS.md
 ---

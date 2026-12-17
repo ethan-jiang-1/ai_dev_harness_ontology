@@ -7,7 +7,7 @@ deliverable: 10
 # 10 · production-landscape — SCOPE（定位契约）
 
 > **改/建本交付物前必读。** 本页是 10 定位的唯一权威；四份的总索引与共用规矩见 [meta/deliverable-scope](../../meta/deliverables/scope.md)。
-> 本份承接 04（已退役，[ADR 0015](../../adr/0015-retire-04-and-renumber-05-to-10.md)）原来想答、却答偏了的问题：**业界真实落地现状 + 靠谱与否的证据**。
+> 本份承接 04（已退役，[ADR 0015](../../meta/adr/0015-retire-04-and-renumber-05-to-10.md)）原来想答、却答偏了的问题：**业界真实落地现状 + 靠谱与否的证据**。
 
 ## 初心（为什么有这份）
 回答用户真正的问题——本体在业界真实落地到什么程度？有没有可靠证据说它靠谱 / 不靠谱？

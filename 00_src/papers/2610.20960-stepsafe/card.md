@@ -18,17 +18,17 @@ arxiv: "2610.20960"
 title: "StepSafe: Learning Timely Intervention with Context-Aware Safety Reasoning"
 authors: "Siyi Gu, Kunhan Gao, Chao Peter Yang, Sukanta Ganguly, Rex Ying, Arman Cohan"
 pdf: 2610.20960-stepsafe.pdf
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: action-gate
 also_supports:
-  - 10_topics/02-judgment/checker
-  - 10_topics/06-measure/failure-attribution
+  - 10_topics/re-02-judgment/checker
+  - 10_topics/re-06-measure/failure-attribution
 evidence_role: execution-test
 execution_form: none
 updates:
-  - 10_topics/01-constraint/action-gate/README.md
-  - 10_topics/01-constraint/sources.md
-  - 10_topics/01-constraint/claims.md
+  - 10_topics/re-01-constraint/action-gate/README.md
+  - 10_topics/re-01-constraint/sources.md
+  - 10_topics/re-01-constraint/claims.md
 ---
 
 # StepSafe · 来源卡

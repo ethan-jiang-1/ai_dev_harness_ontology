@@ -114,6 +114,6 @@ RQ1 与 RQ5 是同一问题的两面：前者问机制，后者问阈值。
 
 在库过门论文与开源代码读码沉淀为六派——派的分法本身就是一条结论：**同一份本体的效果，取决于它被放在回路的哪一格、以什么形态被执行**（现行在库计数见 [state.md](./meta/status/state.md)）。地图见 [10_topics/README](./10_topics/README.md)；形态轴见 [execution-forms](./10_topics/execution-forms.md)。
 
-**横切判断（E-19，`推测`）**：机制是否值得落地，取决于「位置 × 成本 × 使能条件」，不是本体质量；没有一条适用于所有机制的能力曲线。它把 RQ5 从「有没有用」推进到「在什么条件下、付多少成本」。见 [06-measure/feasibility](./10_topics/06-measure/feasibility/README.md)。
+**横切判断（E-19，`推测`）**：机制是否值得落地，取决于「位置 × 成本 × 使能条件」，不是本体质量；没有一条适用于所有机制的能力曲线。它把 RQ5 从「有没有用」推进到「在什么条件下、付多少成本」。见 [re-06-measure/feasibility](./10_topics/re-06-measure/feasibility/README.md)。
 
 下一个里程碑：追踪 `probation` 条目满 6 月转正，按 [state.md](./meta/status/state.md) 推进开放域 `02` 证据图跨领域复现、`04` 多轮重放对比实验、推理期条件验证（`W-05`）与 `05` 消费闭环基准补证。外部客户试点线已于 2026-11-09 删除。三条伞假设要升「已证」，需要独立复现（需仓外 `EXP-xxx` 验证，须用户同意）。

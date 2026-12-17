@@ -32,7 +32,7 @@ parent: ../README.md
 | 12 | **蚂蚁 TuGraph** | 中国 | 图数据库/GraphRAG | last push 2026-05-11 | 1,768 stars；42 contributors；Apache-2.0 | G1 超窗；图库≠本体平台 | **C/背景** | 蚂蚁有图底座与金融风控背景 | 2026-06 后生产使用、本体采用 |
 | 13 | **腾讯 Topbase** | 中国 | 内部超大规模 KG | 2025-12-02 | 226 类概念；1 亿+实体；22 亿三元组；微信搜一搜/信息流/问答 | G1 超窗；无成本/失败；二手技术文 | **C/背景** | 腾讯内部有超大规模知识图谱 | 2026 现状、本体平台、外部采用 |
 
-> **口径注（3 条 probation）**：Snowflake 与 Sigma 为源卡 `probation`；Apple Glyph 源卡按 [CHARTER §4.4 公司例外](../../../CHARTER.md#44-三个窄例外) 记 `admitted`（只有 I3），但 10 的 A 级要求独立信号，因此本表同样按 **A（probation）** 记——两处口径清晰对应，共 **3 条 probation**。
+> **口径注（3 条 probation）**：Snowflake 与 Sigma 为源卡 `probation`；Apple Glyph 源卡按 [CHARTER §4.4 公司例外](../../../CHARTER.md#44-四个窄例外) 记 `admitted`（只有 I3），但 10 的 A 级要求独立信号，因此本表同样按 **A（probation）** 记——两处口径清晰对应，共 **3 条 probation**。
 >
 > 表里只有 1–8（覆盖 **7 家组织**）能进「发现」；9–13 只作线索。**不要把 9–13 的数字/客户名单拼成“行业现状”。**
 > **Atlan 的“<15% 过 pilot”已从本表撤下**：追到 Improvado 2025-09-29 的原文，只有一句没有 survey 名/样本/日期的 “industry surveys suggested”，原始统计不可核；只能当“某厂商博客的说法”，不能当分母（见 [10 边界 §10.3](./10-boundaries.md#103-反例与冲突不要调和)）。

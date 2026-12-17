@@ -56,7 +56,7 @@ claims: [01-L21, 01-L22, E-34]
 
 ## 5. 这些数字不能说明什么
 
-- **不能代替内容语义审阅**：R-Judge 上 `23.6%` 检出率证明，当工具调用参数类型与时序全合法、但载荷本身具有社会工程学欺诈或代码漏洞时，MFOTL 无法识别——必须与 `02-judgment` 内容检查协作。
+- **不能代替内容语义审阅**：R-Judge 上 `23.6%` 检出率证明，当工具调用参数类型与时序全合法、但载荷本身具有社会工程学欺诈或代码漏洞时，MFOTL 无法识别——必须与 `re-02-judgment` 内容检查协作。
 - **不代表在无审批日志的开源基准外 BFR 仍为 29%**：高 BFR 的根因已在 `τ-bench` 对照揭示（AgentDojo 单轮设定根本没有用户确认节点），实际业务中引入参数+审批事件后的残余 BFR 取决于领域契约粒度。
 - **尚未测多轮在线阻断后的智能体适应行为**：本篇对已录制轨迹做离线重放；若在线实时拒绝（fail-closed）后模型自动换另一套工具绕行，后续链路的检出与 BFR 变化待测（作者亦只把离线重放作为第一步）。
 
@@ -109,12 +109,12 @@ claims: [01-L21, 01-L22, E-34]
 ## 7. 质量与边界
 
 - **quality: A** 依据：ACM CCS 2026 Workshop 同行评审接收 + 3 个独立监视器语义交叉验证（含 Isabelle 形式证明内核 `VeriMon`）+ 4 大公开基准全量复现 + 主动构造来源投毒攻击并测出修补前后差异。
-- **引用限定**：本文给出 `01-constraint` **第一篇强实证 `execution_form: engine` 动作门槛研究论文**（补齐了此前只有工程项目或纯模拟基线——原 CASEL 已于 2026-11-28 移出——的最大短板）。
+- **引用限定**：本文给出 `re-01-constraint` **第一篇强实证 `execution_form: engine` 动作门槛研究论文**（补齐了此前只有工程项目或纯模拟基线——原 CASEL 已于 2026-11-28 移出——的最大短板）。
 
 ## 8. 与仓库判断的关系
 
-- 在 [01-constraint/claims.md](../../../10_topics/01-constraint/claims.md) 建立 **`01-L21`**（时间/因果前提约束优于单步动作过滤，可提前截停 >50% 组合攻击，但前提是基准/运行底座记录审批与时间戳）与 **`01-L22`**（**轨迹来源投毒效应**：未绑定返回来源的约束规则会被单行间接注入绕过 94–99%，绑定 `call ∧ answer` 可降到 0%）。
-- 与跨派代码/工程锚点（[trustgraph/read-path](../../../10_topics/01-constraint/commit-gate/read-path.md)、[cedar-for-agents](../../open-source/cedar-policy-cedar-for-agents/digest.md)）共同提升跨派 **`E-34`**（**形式执行必须锁定契约输入与实体来源因果，否则形同虚设**）：与 `trustgraph` alias 前置规则同源互证！
+- 在 [re-01-constraint/claims.md](../../../10_topics/re-01-constraint/claims.md) 建立 **`01-L21`**（时间/因果前提约束优于单步动作过滤，可提前截停 >50% 组合攻击，但前提是基准/运行底座记录审批与时间戳）与 **`01-L22`**（**轨迹来源投毒效应**：未绑定返回来源的约束规则会被单行间接注入绕过 94–99%，绑定 `call ∧ answer` 可降到 0%）。
+- 与跨派代码/工程锚点（[trustgraph/read-path](../../../10_topics/re-01-constraint/commit-gate/read-path.md)、[cedar-for-agents](../../open-source/cedar-policy-cedar-for-agents/digest.md)）共同提升跨派 **`E-34`**（**形式执行必须锁定契约输入与实体来源因果，否则形同虚设**）：与 `trustgraph` alias 前置规则同源互证！
 
 ## 9. 还没解决 / 下一步
 

@@ -21,13 +21,13 @@ ontology_role: core
 seam: checker
 execution_form: engine
 evidence_role: execution-test
-home: 10_topics/02-judgment
+home: 10_topics/re-02-judgment
 subtopic: checker
 also_supports: []
 updates:
-  - 10_topics/02-judgment/claims.md
-  - 10_topics/02-judgment/sources.md
-  - 10_topics/02-judgment/checker/README.md
+  - 10_topics/re-02-judgment/claims.md
+  - 10_topics/re-02-judgment/sources.md
+  - 10_topics/re-02-judgment/checker/README.md
   - 10_topics/conclusions.md
 ---
 

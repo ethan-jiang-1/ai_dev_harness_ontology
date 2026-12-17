@@ -16,11 +16,11 @@ ontology_role: adjunct
 seam: none
 execution_form: none
 evidence_role: mechanism-only
-home: 10_topics/06-measure
+home: 10_topics/re-06-measure
 subtopic: metrics
 also_supports: []
 updates:
-  - 10_topics/06-measure/metrics/propagation.md
+  - 10_topics/re-06-measure/metrics/propagation.md
 admission: admitted
 gate_checked: 2026-11-11
 impact_evidence: "I1+I3: LF AI & Data, production adoption"

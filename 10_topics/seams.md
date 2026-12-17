@@ -24,12 +24,12 @@ rq: [RQ2, RQ3]
 
 | # | 时刻 | 文档 | 本体角色 | 违反的后果 | 对应派 / 部件 |
 |---|---|---|---|---|---|
-| 1 | 动作执行**前** | [action-gate](./01-constraint/action-gate/README.md) | 可逆性分级、参数合法性 | 不可逆动作被执行 | 01 / tools |
-| 2 | 输出**时** | [evidence](./02-judgment/evidence/README.md) | 强制附带依据与 Typed DAG / 三元组可追溯锚点 | 无根据的结论流出 | 02 / observability |
-| 3 | 输出**后** | [checker](./02-judgment/checker/README.md) | 判定器：双 SHACL 引擎防空靶/错码 + 长依赖语义旁路校验 | 不合格产出被放行 | 02 / verification |
-| 4 | 持久化**前** | [commit-gate](./01-constraint/commit-gate/README.md) | OS/HTTP 边界延迟提交、摘要收据与 `entity_type`/来源和解 | 错误变更落盘 | 01 / governance |
-| 5 | 跨**轮** | [memory](./04-state/memory/README.md) | 状态结构：约束、失效、冲突 | 后续判断被污染 | 04 / memory |
-| 6 | 跨**运行** | [determinism](./04-state/determinism/README.md) | `Store::snapshot()` 读隔离 + 和解与确定性事务边界 | 同一输入得出不同结论 | 04 / memory |
+| 1 | 动作执行**前** | [action-gate](./re-01-constraint/action-gate/README.md) | 可逆性分级、参数合法性 | 不可逆动作被执行 | 01 / tools |
+| 2 | 输出**时** | [evidence](./re-02-judgment/evidence/README.md) | 强制附带依据与 Typed DAG / 三元组可追溯锚点 | 无根据的结论流出 | 02 / observability |
+| 3 | 输出**后** | [checker](./re-02-judgment/checker/README.md) | 判定器：双 SHACL 引擎防空靶/错码 + 长依赖语义旁路校验 | 不合格产出被放行 | 02 / verification |
+| 4 | 持久化**前** | [commit-gate](./re-01-constraint/commit-gate/README.md) | OS/HTTP 边界延迟提交、摘要收据与 `entity_type`/来源和解 | 错误变更落盘 | 01 / governance |
+| 5 | 跨**轮** | [memory](./re-04-state/memory/README.md) | 状态结构：约束、失效、冲突 | 后续判断被污染 | 04 / memory |
+| 6 | 跨**运行** | [determinism](./re-04-state/determinism/README.md) | `Store::snapshot()` 读隔离 + 和解与确定性事务边界 | 同一输入得出不同结论 | 04 / memory |
 
 ## 轴外位置（可记录，但不是六时刻）
 
@@ -102,7 +102,7 @@ rq: [RQ2, RQ3]
 
 ## 阅读顺序
 
-先读 [action-gate](./01-constraint/action-gate/README.md)（最硬的时刻）→ [commit-gate](./01-constraint/commit-gate/README.md)（最值得研究的治理问题）→ [evidence](./02-judgment/evidence/README.md)（输出契约）→ [checker](./02-judgment/checker/README.md)（判定器质量）→ [memory](./04-state/memory/README.md)（状态）→ [determinism](./04-state/determinism/README.md)（锚点）。
+先读 [action-gate](./re-01-constraint/action-gate/README.md)（最硬的时刻）→ [commit-gate](./re-01-constraint/commit-gate/README.md)（最值得研究的治理问题）→ [evidence](./re-02-judgment/evidence/README.md)（输出契约）→ [checker](./re-02-judgment/checker/README.md)（判定器质量）→ [memory](./re-04-state/memory/README.md)（状态）→ [determinism](./re-04-state/determinism/README.md)（锚点）。
 
 ## 开放问题
 

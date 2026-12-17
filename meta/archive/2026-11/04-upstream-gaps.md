@@ -37,11 +37,11 @@ type: upstream-gap-analysis
 
 ## 3. 推荐只补 5 个来源
 
-1. **2512.05594**（公理识别 benchmark）→ `05-produce/refinement` 或新 `evaluation`；
-2. **2507.14552**（LLM 本体评估）→ `05-produce/evaluation` / `06-measure`；
-3. **CK25 + GGC**（企业 Text2SPARQL + 选择性纠错）→ 新 `03-knowledge/querying`；
-4. **VAULT**（访问控制）→ 新 `01-constraint/access-control`；
-5. **2609.06391**（graph-agentic 失败传播）→ `06-measure/failure-attribution`。
+1. **2512.05594**（公理识别 benchmark）→ `re-05-produce/refinement` 或新 `evaluation`；
+2. **2507.14552**（LLM 本体评估）→ `re-05-produce/evaluation` / `re-06-measure`；
+3. **CK25 + GGC**（企业 Text2SPARQL + 选择性纠错）→ 新 `re-03-knowledge/querying`；
+4. **VAULT**（访问控制）→ 新 `re-01-constraint/access-control`；
+5. **2609.06391**（graph-agentic 失败传播）→ `re-06-measure/failure-attribution`。
 
 **2604.00555 与 AWS 指南先留作 signal**：前者是预印本+厂商系统声明，后者是厂商指南；不急着升 E。
 
@@ -49,11 +49,11 @@ type: upstream-gap-analysis
 
 | 落点 | 类型 | 成立理由 | 最小产出 |
 |---|---|---|---|
-| `03-knowledge/querying/` | 新子主题 | CK25+GGC（≥2 来源），有独立 frontier | README + findings + frontier + mechanism |
-| `05-produce/evaluation/` 或 refinement 内页 | 新页/新节 | 2512.05594+2507.14552（≥2） | CQ/公理评估的 findings/claim |
-| `01-constraint/access-control/` | 新子主题 | VAULT+trustgraph（≥2） | 读/写/节点级权限的 findings/frontier |
-| `06-measure/failure-attribution` | 加 finding | 2609.06391 一条 | graph-agentic 失败链 finding |
-| `00-harness/context` / `03-knowledge/compilation` | 加注 | AWS 指南 | MCP/A2A/语义层边界注 |
+| `re-03-knowledge/querying/` | 新子主题 | CK25+GGC（≥2 来源），有独立 frontier | README + findings + frontier + mechanism |
+| `re-05-produce/evaluation/` 或 refinement 内页 | 新页/新节 | 2512.05594+2507.14552（≥2） | CQ/公理评估的 findings/claim |
+| `re-01-constraint/access-control/` | 新子主题 | VAULT+trustgraph（≥2） | 读/写/节点级权限的 findings/frontier |
+| `re-06-measure/failure-attribution` | 加 finding | 2609.06391 一条 | graph-agentic 失败链 finding |
+| `00-harness/context` / `re-03-knowledge/compilation` | 加注 | AWS 指南 | MCP/A2A/语义层边界注 |
 
 ## 5. 什么 src 补不了
 

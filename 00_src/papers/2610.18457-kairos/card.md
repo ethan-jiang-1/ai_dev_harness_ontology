@@ -18,17 +18,17 @@ arxiv: "2610.18457"
 title: "KAIROS: Transactional Security Enforcement at the System Boundary for LLM Agents"
 authors: "Kristoffer Hempel, Nils Loose, Lorenzo Cavallaro, Thomas Eisenbarth"
 pdf: 2610.18457-kairos.pdf
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: commit-gate
 also_supports:
-  - 10_topics/01-constraint/policy
-  - 10_topics/01-constraint/action-gate
+  - 10_topics/re-01-constraint/policy
+  - 10_topics/re-01-constraint/action-gate
 evidence_role: execution-test
 execution_form: compiled
 updates:
-  - 10_topics/01-constraint/commit-gate/README.md
-  - 10_topics/01-constraint/sources.md
-  - 10_topics/01-constraint/claims.md
+  - 10_topics/re-01-constraint/commit-gate/README.md
+  - 10_topics/re-01-constraint/sources.md
+  - 10_topics/re-01-constraint/claims.md
 ---
 
 # KAIROS · 来源卡

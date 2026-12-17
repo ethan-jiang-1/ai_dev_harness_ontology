@@ -18,19 +18,19 @@ arxiv: 2608.07530
 title: "NL2SHACL-Bench: A Benchmark Suite for Natural Language to SHACL Translation"
 authors: Yuchen Zhou, Niels Bobet, Maribel Acosta
 pdf: 2608.07530-nl2shacl-bench.pdf
-home: 10_topics/05-produce
+home: 10_topics/re-05-produce
 subtopic: generation
 also_supports: [representation]
 evidence_role: harness-evidence
 execution_form: engine
 updates:
-  - 10_topics/05-produce/generation/README.md
-  - 10_topics/05-produce/representation/README.md
-  - 10_topics/05-produce/representation/consumability.md
-  - 10_topics/05-produce/claims.md
-  - 10_topics/05-produce/sources.md
-  - 10_topics/02-judgment/checker/README.md
-  - 10_topics/02-judgment/claims.md
+  - 10_topics/re-05-produce/generation/README.md
+  - 10_topics/re-05-produce/representation/README.md
+  - 10_topics/re-05-produce/representation/consumability.md
+  - 10_topics/re-05-produce/claims.md
+  - 10_topics/re-05-produce/sources.md
+  - 10_topics/re-02-judgment/checker/README.md
+  - 10_topics/re-02-judgment/claims.md
   - 10_topics/execution-forms.md
 ---
 

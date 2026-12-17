@@ -13,11 +13,11 @@ updated: 2026-11-13
 
 | 领域 | 决定性约束 | 主要落在哪派 | 代表工作 |
 |---|---|---|---|
-| 工业设备 | 知识窄而深，参数来源必须可追 | [03 知识](./03-knowledge/README.md) + [05 生产](./05-produce/README.md) | Narrow & Deep（本体塔，admitted） |
-| 电网规划 | 法规与标准是硬约束，数字必须由求解器算 | [03 知识](./03-knowledge/README.md) + [02 判定](./02-judgment/README.md) | Grid Agents（已移出，仅留三原则设计占位） |
-| 金融投研 | 实体跨期身份漂移，来源与时效必须保留 | [04 状态](./04-state/README.md) | FIRME（admitted） |
-| 医学诊断 | 缺证据时要主动追问，推理要可审计 | [01 约束](./01-constraint/README.md) + [02 判定](./02-judgment/README.md) | 多 agent 差分诊断、OA-RAG（均已移出，待新源） |
-| 生物医学 / 农业 KG | 资源描述缺失，术语与自然语言不匹配 | [05 生产](./05-produce/README.md) | OntoDoc（已移出，待新源） |
+| 工业设备 | 知识窄而深，参数来源必须可追 | [03 知识](./re-03-knowledge/README.md) + [05 生产](./re-05-produce/README.md) | Narrow & Deep（本体塔，admitted） |
+| 电网规划 | 法规与标准是硬约束，数字必须由求解器算 | [03 知识](./re-03-knowledge/README.md) + [02 判定](./re-02-judgment/README.md) | Grid Agents（已移出，仅留三原则设计占位） |
+| 金融投研 | 实体跨期身份漂移，来源与时效必须保留 | [04 状态](./re-04-state/README.md) | FIRME（admitted） |
+| 医学诊断 | 缺证据时要主动追问，推理要可审计 | [01 约束](./re-01-constraint/README.md) + [02 判定](./re-02-judgment/README.md) | 多 agent 差分诊断、OA-RAG（均已移出，待新源） |
+| 生物医学 / 农业 KG | 资源描述缺失，术语与自然语言不匹配 | [05 生产](./re-05-produce/README.md) | OntoDoc（已移出，待新源） |
 
 ## 跨域的共同点
 
@@ -27,7 +27,7 @@ updated: 2026-11-13
 
 ## 两个值得单独记的域内工程判断
 
-**电网**（`推测`，原 Grid Agents 已于 2026-11-11 移出，原数字停用）：三条原则作为设计结构仍清晰——答案必须引用证据、数字必须来自成熟求解器、人做最终决策，是「模型不下最终判断」的完整形态。**工具必须到达研究**：原报告的 PowerMCP 低调用率与 optimizer 加固降本只作历史问题线索（[tombstone](../meta/audits/2026-11-11-source-purge.md#src-2611-03534)），待过门新源复测。
+**电网**（`推测`，原 Grid Agents 已于 2026-11-11 移出，原数字停用）：三条原则作为设计结构仍清晰——答案必须引用证据、数字必须来自成熟求解器、人做最终决策，是「模型不下最终判断」的完整形态。**工具必须到达研究**：原报告的 PowerMCP 低调用率与 optimizer 加固降本只作历史问题线索（[tombstone](../meta/records/audits/2026-11-11-source-purge.md#src-2611-03534)），待过门新源复测。
 
 **工业设备**：Narrow & Deep 的塔是 162 节点 / 217 边，投影约 45k 字符；K0→K1（命名+单位）+54.6pp，K1→K2（投影文本）+19.8pp；9B 带投影 0.737 > 750B 不带 0.672。作者自述局限：增益是在「答案基本就写在文本里」的任务上测得的。域内知识越像操作手册，投影越有效；越像需要现场推理，越不可靠。安全层必须独立于 agent：25/61 命令被拒，24–68% 事实主张无证据支持。
 

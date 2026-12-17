@@ -18,17 +18,17 @@ arxiv: 2609.12002
 title: "Can We Trust LLM Judges: A Study of Capability-Dependent Biases and Multi-Judge Ensemble for Bias Calibration"
 authors: Gemma Zhang, Prachi Badarayani, Asmi Kumar, Sadid Hasan, Sulaiman Vesal
 pdf: 2609.12002-trust-llm-judges.pdf
-home: 10_topics/02-judgment
+home: 10_topics/re-02-judgment
 subtopic: checker
 also_supports: [calibration]
 evidence_role: boundary-ruler
 execution_form: none
 updates:
-  - 10_topics/02-judgment/checker/README.md
-  - 10_topics/02-judgment/calibration/README.md
-  - 10_topics/02-judgment/claims.md
-  - 10_topics/02-judgment/sources.md
-  - 10_topics/06-measure/metrics/README.md
+  - 10_topics/re-02-judgment/checker/README.md
+  - 10_topics/re-02-judgment/calibration/README.md
+  - 10_topics/re-02-judgment/claims.md
+  - 10_topics/re-02-judgment/sources.md
+  - 10_topics/re-06-measure/metrics/README.md
 ---
 
 # Can We Trust LLM Judges · 来源卡

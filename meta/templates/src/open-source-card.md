@@ -21,7 +21,7 @@ ontology_role: unclear  # core | adjunct | none | unclear（初判，定级在 d
 seam: none              # 六时刻 | read-path | supply | reasoning | training | none
 execution_form: unknown # engine | compiled | context | label | none | unknown（初判，定级在 digest）
 evidence_role: mechanism-only  # execution-test | mechanism-only | harness-evidence | boundary-ruler
-home:                   # 归位：10_topics/<派>
+home:                   # 归位：10_topics/re-NN-<派>
 subtopic:
 also_supports: []
 updates: []             # 本卡修正后需要回改的 10_topics 文档

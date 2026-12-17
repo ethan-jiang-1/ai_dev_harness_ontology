@@ -4,7 +4,9 @@ updated: 2026-11-28
 
 # 10_topics/AGENTS.md — 判断层综合、归派与升级门禁
 
-> **裁决顺序（[ADR 0012](../adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [conventions](../meta/rules/conventions.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各派与子主题 README。本页是进入 `10_topics/` 写入判断时的**薄门禁卡**，不复制上游规则表与动态计数。
+> **裁决顺序（[ADR 0012](../meta/adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [conventions](../meta/rules/conventions.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各派与子主题 README。本页是进入 `10_topics/` 写入判断时的**薄门禁卡**，不复制上游规则表与动态计数。
+> **结构主键**：六派 = `RE-01..RE-06`；目录 `10_topics/re-NN-<派>/`；索引 [registry](../meta/status/registry.md)。新开线按 [process](../meta/rules/process.md) 走 ADR + registry。
+> **改判边界**：改已有 E/L 的方向/证据等级或撤回按根 AGENTS §2 归 owner；本页的 L→E 是证据/结构升格，按路线 B 的证据门槛执行。
 
 ## 1. 什么叫「合格判断」（干货三本质 + 长期质量三测试）
 
@@ -16,7 +18,7 @@ updated: 2026-11-28
 
 ## 2. 归派边界与 N / I / S 三层严隔离
 
-- **归派三问（4+1+1）**：`01-04` 问介入时刻（约束/判定/知识/状态），`05` 问本体来源与演化，`06` 问测量尺子与可行性；底座放 `00-harness/`。跨派按**主效应**归派并标双重身份；子主题一律按**子机制**命名，不按素材类型分目录（[ADR 0003](../adr/0003-subtopics-and-source-types.md)），原始 PDF/网页不进 `10_topics/`。
+- **归派三问（4+1+1）**：`01-04` 问介入时刻（约束/判定/知识/状态），`05` 问本体来源与演化，`06` 问测量尺子与可行性；底座放 `00-harness/`。跨派按**主效应**归派并标双重身份；子主题一律按**子机制**命名，不按素材类型分目录（[ADR 0003](../meta/adr/0003-subtopics-and-source-types.md)），原始 PDF/网页不进 `10_topics/`。
 - **N 规范层（[trunk.md](./trunk.md)）**：只定词与合格性，**绝不拿标准证效果**；无 N 锚的工作词一律标 `local` 并首现解释。
 - **I 资料层**：论文/开源一律引 `00_src/.../digest.md`（不引 `card.md` 当内容）；材料卡四条 lane 引 `.card.md`。反例与正例同权，冲突保留在 `C-xx` 不做虚假平均。
 - **S 线索层**：未过准入的 `signal` 锁死在对应派 `frontier.md` 候选队列，**绝不进入 `claims.md`、`conclusions.md`、派 README 或交付物**。

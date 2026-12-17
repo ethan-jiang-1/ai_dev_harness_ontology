@@ -16,13 +16,13 @@ ontology_role: none
 seam: none
 execution_form: none
 evidence_role: mechanism-only
-home: 10_topics/01-constraint
+home: 10_topics/re-01-constraint
 subtopic: access-control
 also_supports: []
 updates:
-  - 10_topics/01-constraint/access-control/README.md
-  - 10_topics/01-constraint/claims.md
-  - 10_topics/01-constraint/sources.md
+  - 10_topics/re-01-constraint/access-control/README.md
+  - 10_topics/re-01-constraint/claims.md
+  - 10_topics/re-01-constraint/sources.md
 admission: admitted
 gate_checked: 2026-11-11
 impact_evidence: "I1+I3: CNCF graduated, production adoption"

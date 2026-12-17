@@ -61,7 +61,7 @@ scope: content-supply
 |---|---|---|
 | 04 全部 md | 17,045 字符；build 2,620 / consume 3,239 / govern 4,566 | govern 最长，因为它花篇幅解释三层为何不能互推 |
 | 标记密度 | `模板` 24 / `gap` 26 / `signal` 5 / `已核` 7 | 免责词是证据的约 7 倍 |
-| E 来源 | 19/22 条 ≤1 个来源 | 交付物能引的 E 多数只有 1 个 digest（[阶段盘点](../../../../20_deliverables/_workpapers/2026-11-10-stage-review.md)） |
+| E 来源 | 19/22 条 ≤1 个来源 | 交付物能引的 E 多数只有 1 个 digest（[阶段盘点](../../../records/workpapers/2026-11-10-stage-review.md)） |
 | 对象 | 94（H3 36） | E 级 H3 10/10，但 E-03/E-12 的 H3 是 `derived`；对象增长没有带来新来源 |
 
 ### 1.2 形状错配（核心）
@@ -111,8 +111,8 @@ topics 现有的三件套回答的是「这篇说了什么」：
 | # | 04 要能说的句子 | 现在 | topics 挖出的形状 | src 要准备的 | 落点 |
 |---|---|---|---|---|---|
 | **A1** | 契约五格写不出的项目，失败可以归到 `build_report` 的 parsed / violations / missing_fields 三类；10 个坏样本各对应一类 | 模板：契约表 5 格无来源，`build_report` 是示例 | 字段映射表 + 10 个坏样本（缺 principal / moment / refuse / load / version） | M9 ODCS；M8 SHACL test suite | build A.1/A.5 |
-| **A2** | 三档表示（词表/结构/逻辑）的能力差可按消费位置判定；薄层优先在「答案不在文本」时失效 | 推测（[05/representation](../../../../10_topics/05-produce/representation/README.md) 自认无测量；E-12 单工厂） | 3 档 × 4 消费位置（load / validate / query / explain）能力矩阵；E-12 的边界条件 | M10 LinkML；M8 SHACL；E-12 已有 | build A.2 |
-| **A3** | 生成物可消费性必须分 load / validate / answer 三关；只测文档质量会把不可加载的产物判为合格 | gap（[05-L7](../../../../10_topics/05-produce/claims.md)） | 评测协议 + 在 CASTON/OntoDoc 产物上的试跑（仓库外 EXP，或新论文） | P5（N）；CASTON/OntoDoc 已有 | build A.5 / evidence |
+| **A2** | 三档表示（词表/结构/逻辑）的能力差可按消费位置判定；薄层优先在「答案不在文本」时失效 | 推测（[05/representation](../../../../10_topics/re-05-produce/representation/README.md) 自认无测量；E-12 单工厂） | 3 档 × 4 消费位置（load / validate / query / explain）能力矩阵；E-12 的边界条件 | M10 LinkML；M8 SHACL；E-12 已有 | build A.2 |
+| **A3** | 生成物可消费性必须分 load / validate / answer 三关；只测文档质量会把不可加载的产物判为合格 | gap（[05-L7](../../../../10_topics/re-05-produce/claims.md)） | 评测协议 + 在 CASTON/OntoDoc 产物上的试跑（仓库外 EXP，或新论文） | P5（N）；CASTON/OntoDoc 已有 | build A.5 / evidence |
 | **B1** | 三条路线按「你手上有什么资产」选，不按总分排；每条分支有默认、有反例、有停 | E-21 明确不能排序 | `compare.md` 4×8 矩阵 + 4 分支决策树 | P1 头对头（M，找不到则降级）；现有三篇 | consume B.1 |
 | **B2** | 空结果先分因（覆盖 / 数据 / 查询），再决定重试、补数据还是改 query；0 行不是错 | 模板（B.2 有 5 条 ASK，无分布） | 分因决策表 + 失败目录（≥12 类） | P2（N）；现有三篇 failure 段 | consume B.2 |
 | **B3** | 选择性纠错的增益来自「选择性」，不是「纠错本身」；全量纠错低于选择性，净收益必须用 2×2 配对测 | E-21 子集级，无 2×2 | 2×2 协议 + 若论文有矩阵则抄；否则明写「未测」 | P1/P2（N）；GGC 已有 | consume B.3 |
@@ -150,7 +150,7 @@ topics 现有的三件套回答的是「这篇说了什么」：
 
 ### 3.0 新页型：`compare.md`
 
-- **位置**：`10_topics/<派>/<子主题>/compare.md`，与 `findings.md` / `mechanism.md` / `frontier.md` 并列。
+- **位置**：`10_topics/re-NN-<派>/<子主题>/compare.md`，与 `findings.md` / `mechanism.md` / `frontier.md` 并列。
 - **结构**：决定 / 维度 / 矩阵 / 空单元 / 决策规则 / 反例 / 停。
 - **规则**：不把不同数据集、不同指标的数放同一列比较；「不可比」要写理由，不是空白。
 - **验收**：≥60% 单元格有内容；每个空单元有一条订单或一条 stop；≥1 条决策规则能直接写进 04。
@@ -158,7 +158,7 @@ topics 现有的三件套回答的是「这篇说了什么」：
 
 ### T1 可消费性
 
-- **落点**：`10_topics/05-produce/representation/consumability.md`（加页，不新子主题）。
+- **落点**：`10_topics/re-05-produce/representation/consumability.md`（加页，不新子主题）。
 - **回答**：什么叫「能被消费」；三档表示在四类消费上的能力；契约字段与 `build_report` 的映射；生成物过不过得了前三关。
 - **产物**：3×4 能力矩阵（四类消费按 04 的 load / validate / query / explain，不用 representation 页的四位置）；契约字段映射表；10 个坏样本（每个带失败类型与复现步骤）。
 - **验收**：每格有标准条款/代码锚；≥2 格来自标准/代码而非推测；坏样本可复现；E-12 的边界条件写清。
@@ -168,7 +168,7 @@ topics 现有的三件套回答的是「这篇说了什么」：
 
 ### T2 查询对照与失败目录
 
-- **落点**：`10_topics/03-knowledge/querying/compare.md`（加页）。
+- **落点**：`10_topics/re-03-knowledge/querying/compare.md`（加页）。
 - **回答**：三路线 + OBDA 在 8 个维度上的可比性；每条路线的失败类型；空结果怎么分因；选择性纠错的净收益缺什么。
 - **产物**：4×8 矩阵（见下方示例）；4 分支决策树；≥12 类失败目录；空结果分因表。
 - **验收**：每格有 digest 锚；决策树每支有反例；失败目录 ≥8 类来自原文、≥4 类为综合；≥1 条「不可比」有理由。
@@ -192,8 +192,8 @@ topics 现有的三件套回答的是「这篇说了什么」：
 
 ### T3 策略层（唯一新子主题）
 
-- **落点**：`10_topics/01-constraint/policy/`（新子主题）。
-- **为什么新开**：策略判定是独立子机制——标签生产（access-control/F1）、策略判定（本页）、读路径执行（commit-gate/F5–F7）。access-control 的 F3 已把策略层标成空白，但它的页在讲三层对照，长不出策略语义；按 [ADR 0003](../../../../adr/0003-subtopics-and-source-types.md)，单独成子主题。
+- **落点**：`10_topics/re-01-constraint/policy/`（新子主题）。
+- **为什么新开**：策略判定是独立子机制——标签生产（access-control/F1）、策略判定（本页）、读路径执行（commit-gate/F5–F7）。access-control 的 F3 已把策略层标成空白，但它的页在讲三层对照，长不出策略语义；按 [ADR 0003](../../../adr/0003-subtopics-and-source-types.md)，单独成子主题。
 - **成立条件**：≥2 个独立来源；M1 + M3/M4 + M5/M6 已够，不靠单一厂商。
 - **回答**：标签/属性 → 策略 → 决定 → 审计的链路；策略语言怎么表达冲突/默认/义务；领域标准怎么给等级与处置。
 - **产物**：policy schema（principal / action / resource_kind / condition / effect / obligation / version）；冲突消解表；7–10 条测试（输入 → 期望 decision）；标签→level 映射表。
@@ -204,17 +204,17 @@ topics 现有的三件套回答的是「这篇说了什么」：
 
 ### T4 读路径第二实现
 
-- **落点**：`10_topics/01-constraint/commit-gate/read-path.md`（加页）。
+- **落点**：`10_topics/re-01-constraint/commit-gate/read-path.md`（加页）。
 - **回答**：第二实现是否存在；object / 异常 / fail-open 的行为；两实现差异；修法有没有已测。
 - **产物**：10 条用例 × 2 实现矩阵；最小可移植策略；修法清单（已测 / 未测）。
 - **验收**：第二实现 pin commit + `file:symbol`；10 条有期望；≥1 条修法有代码锚；不把「有实现」当「安全」。
 - **服务**：C3 / C4。
-- **来源**：N4 第二实现；`AuthorizationPairs`（[2610.16838](../../../audits/2026-11-11-source-purge.md#src-2610-16838)，已有）作合法/禁止样本；trustgraph 已有。
+- **来源**：N4 第二实现；`AuthorizationPairs`（[2610.16838](../../../records/audits/2026-11-11-source-purge.md#src-2610-16838)，已有）作合法/禁止样本；trustgraph 已有。
 - **等级**：`已核（代码）`，不外推。
 
 ### T5 输出校验
 
-- **落点**：`10_topics/02-judgment/checker/output-validation.md`（加页，不新子主题）。
+- **落点**：`10_topics/re-02-judgment/checker/output-validation.md`（加页，不新子主题）。
 - **为什么加页**：checker 已是「输出后判定」的家；输出校验是同一时刻的不同判据——结果对象（schema / cardinality / provenance / plausibility）而不是本体判据。加页，避免薄页。
 - **回答**：查询结果/生成结果在输出侧能查什么；与输入侧 shape 的分工；三态（pass / violation / undetermined）；与 expectations 的映射。
 - **产物**：6 类校验表（schema / cardinality / provenance / freshness / cross-field / plausibility）+ 接口 + 误报/成本列。
@@ -225,7 +225,7 @@ topics 现有的三件套回答的是「这篇说了什么」：
 
 ### T6 跨段传播
 
-- **落点**：`10_topics/06-measure/metrics/propagation.md`（加页）。
+- **落点**：`10_topics/re-06-measure/metrics/propagation.md`（加页）。
 - **为什么加页**：`metrics` 已有 coverage / 机制分派，但没有「跨段传播」的注入矩阵；`failure-attribution` 管的是单任务内的归因，不是 build→query→govern 的跨段。
 - **回答**：哪些故障跨段、在哪看得见、检测点、成本量级。
 - **产物**：故障矩阵（≥10 类 × 3 段 × 观测信号）+ 传播路径 + 成本模型（公式 + 参数区间，标实测/估算/未知）。
@@ -266,10 +266,10 @@ topics 现有的三件套回答的是「这篇说了什么」：
 
 | 已有资产 | 里面有什么 | 现在用在哪 | 还能填哪格 |
 |---|---|---|---|
-| [AuthorizationPairs 2610.16838](../../../audits/2026-11-11-source-purge.md#src-2610-16838) | 80 lawful / 80 forbidden、同操作不同权限 | 01 的 P0 扫描；04 未用 | C3/C4 的「合法/禁止」测试样本 |
+| [AuthorizationPairs 2610.16838](../../../records/audits/2026-11-11-source-purge.md#src-2610-16838) | 80 lawful / 80 forbidden、同操作不同权限 | 01 的 P0 扫描；04 未用 | C3/C4 的「合法/禁止」测试样本 |
 | [Glyph 2609.10430](../../../../00_src/papers/2609.10430-glyph/digest.md) | 275-leaf 分类本体、列级标签、约 72% NON_SENSITIVE | C.1 标签层（E-22） | C1 的「标签→level」类别表 |
-| [E-06 Diagnose](../../../../10_topics/06-measure/failure-attribution/README.md) | 五角色 + 七变量、工作流失败 | 04 的边界一句话 | D1 的失败目录骨架 |
-| [DBLP-QuAD 3.1（NLKGQ）](../../../audits/2026-11-11-source-purge.md#src-2609-14652) | 1,000 题、确定性参考、Match/Exact | B.1/B.2 | B1 矩阵的「问题量/指标」列 |
+| [E-06 Diagnose](../../../../10_topics/re-06-measure/failure-attribution/README.md) | 五角色 + 七变量、工作流失败 | 04 的边界一句话 | D1 的失败目录骨架 |
+| [DBLP-QuAD 3.1（NLKGQ）](../../../records/audits/2026-11-11-source-purge.md#src-2609-14652) | 1,000 题、确定性参考、Match/Exact | B.1/B.2 | B1 矩阵的「问题量/指标」列 |
 | [Ontop](../../../../00_src/open-source/ontop-ontop/digest.md) | TBox 饱和 + SPARQL→SQL、最小命令 | B.4 一句 | B4 消融协议 + 成本量级 |
 
 ### 4.1 三条准入（现有规则 + 两条修正）
@@ -307,7 +307,7 @@ topics 现有的三件套回答的是「这篇说了什么」：
 
 - 它们是 **adjunct/实现例**，不承载 04 主句；策略层主句已由 6 个标准卡 + E-22/E-24 + OPA 支撑，A2 的结构表主句已由 SHACL/ODCS 支撑。
 - 没有它们，04 仍能写「标签 ≠ 策略 ≠ 执行」「三档 × 四位置」「10 条测试」；有它们只是多一列实现对照。
-- 若未来要写「策略执行/轻 schema 的代码级对照」，再从 [frontier](../../../../10_topics/01-constraint/policy/frontier.md) 升 M；不现在硬凑 pin commit。
+- 若未来要写「策略执行/轻 schema 的代码级对照」，再从 [frontier](../../../../10_topics/re-01-constraint/policy/frontier.md) 升 M；不现在硬凑 pin commit。
 
 **source gate 关闭口径**：6 标准卡 + Great Expectations + OpenLineage 两个 OSS digest + 4 个候选（M5–M7/M10）；候选在 `frontier` 里留位置，不写进 04 主句。
 
@@ -524,7 +524,7 @@ X.4 证据边界（1 段，不解释「为什么没有」）
 | [04-worked-example.md](./04-worked-example.md) | 其 P1/P2 两条新 E 的范围被本计划扩展；「论文线冻结」改为「只补 5 个槽位」 |
 | [2026-11-10-04-deep-plan.md](./2026-11-10-04-deep-plan.md) | D1–D6 保留（单读者 / fixture / 三链 / 预算 / 验收）；D3 的证据策略从「有什么引什么」改为「缺什么补什么」 |
 | [2026-11-09-hard-objects-plan.md](./2026-11-09-hard-objects-plan.md) | 保留；O 仍是地址层，不替代本计划的矩阵，也不因为矩阵新增对象 |
-| [2026-11-10-stage-review.md](../../../../20_deliverables/_workpapers/2026-11-10-stage-review.md) | 背景不变：单源、无同数据集两把尺子、机制缺口；本计划不解决独立复现，只解决 04 的决策密度 |
+| [2026-11-10-stage-review.md](../../../records/workpapers/2026-11-10-stage-review.md) | 背景不变：单源、无同数据集两把尺子、机制缺口；本计划不解决独立复现，只解决 04 的决策密度 |
 | [2026-11-10-wiring-plan.md](./2026-11-10-wiring-plan.md) | 不动；M/R/X 接线仍是已完成状态 |
 
 ## 12. 执行进度（2026-11-10）
@@ -532,9 +532,9 @@ X.4 证据边界（1 段，不解释「为什么没有」）
 | 项 | 状态 |
 |---|---|
 | W0 | 完成：12 条承重句 + 12 张表骨架（[matrix-skeletons](./2026-11-10-04-matrix-skeletons.md)） |
-| W1 | 完成：T2 [compare](../../../../10_topics/03-knowledge/querying/compare.md)、T5 [output-validation](../../../../10_topics/02-judgment/checker/output-validation.md)、consume v2 |
-| W2 | 完成：T3 [policy](../../../../10_topics/01-constraint/policy/README.md)、T4 [read-path](../../../../10_topics/01-constraint/commit-gate/read-path.md)、govern v2；**第二实现否决**（sparql-guard 不够、Jena 退役） |
-| W3 | 完成：T1 [consumability](../../../../10_topics/05-produce/representation/consumability.md)、T6 [propagation](../../../../10_topics/06-measure/metrics/propagation.md)、build v2 |
+| W1 | 完成：T2 [compare](../../../../10_topics/re-03-knowledge/querying/compare.md)、T5 [output-validation](../../../../10_topics/re-02-judgment/checker/output-validation.md)、consume v2 |
+| W2 | 完成：T3 [policy](../../../../10_topics/re-01-constraint/policy/README.md)、T4 [read-path](../../../../10_topics/re-01-constraint/commit-gate/read-path.md)、govern v2；**第二实现否决**（sparql-guard 不够、Jena 退役） |
+| W3 | 完成：T1 [consumability](../../../../10_topics/re-05-produce/representation/consumability.md)、T6 [propagation](../../../../10_topics/re-06-measure/metrics/propagation.md)、build v2 |
 | 来源 | 6 个标准卡 + Great Expectations digest + OpenLineage digest；M5–M7/M10 按 D7 降为候选 |
 | E | E-23（读路径）、E-24（策略层）、E-25（可消费性）、E-26（路线）、E-27（输出/传播）全部已升 |
 | 04 | 9 件产物；body 14.9k（修订 ≤15k）；`模板/gap` 6（修订 ≤30）；`已核` 11 |

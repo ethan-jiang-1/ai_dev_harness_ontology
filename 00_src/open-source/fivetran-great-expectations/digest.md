@@ -86,7 +86,7 @@ ExpectationSuite（JSON/Python）
 |---|---|---|---|
 | [E-02](../../../10_topics/conclusions.md)（Ontology Catch；**已撤回，历史**） | 本体当 checker，报 catch/FA | GE 是数据断言，不是本体检查 | 本体判据、catch/FA |
 | [E-27](../../../10_topics/conclusions.md)（输出校验/传播） | 六类 + 三态 | GE 可覆盖 schema/cardinality；无三态 | cross-field/语义、undetermined |
-| [output-validation](../../../10_topics/02-judgment/checker/output-validation.md) | 6 类 + 三态 | GE 的 expectation 可映射前两类 | 需外层包装三态与 coverage |
+| [output-validation](../../../10_topics/re-02-judgment/checker/output-validation.md) | 6 类 + 三态 | GE 的 expectation 可映射前两类 | 需外层包装三态与 coverage |
 
 ## 8. 工程含义
 
@@ -104,4 +104,4 @@ ExpectationSuite（JSON/Python）
 
 - 读 `validator/validator.py:Validator.validate` 与 `expectations/expectation.py:BatchExpectation`，确认 `success` 与 `exception_info` 的合并逻辑。
 - 在仓库外跑 3 条 expectation（row_count / not_null / in_set），记录 `row_condition`/`mostly`/`catch_exceptions` 的实际分母。
-- 回 [output-validation](../../../10_topics/02-judgment/checker/output-validation.md) 的 GE 映射表，把 `待核` 改成实测/代码锚。
+- 回 [output-validation](../../../10_topics/re-02-judgment/checker/output-validation.md) 的 GE 映射表，把 `待核` 改成实测/代码锚。

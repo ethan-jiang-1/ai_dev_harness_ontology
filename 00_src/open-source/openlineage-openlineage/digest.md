@@ -81,7 +81,7 @@ instrumented job（Spark/Airflow/dbt…）
 |---|---|---|---|
 | [E-06](../../../10_topics/conclusions.md)（workflow 失败；**已撤回，历史**） | 五角色/七变量 | OpenLineage 记录 run/job/dataset 事件 | 失败归因、角色 |
 | [E-27](../../../10_topics/conclusions.md)（输出/传播） | 跨段故障换形态 | `ParentRunFacet`/`SymlinksDatasetFacet` 可追跨段 | 本体语义、注入实验 |
-| [audit 字段清单](../../../10_topics/02-judgment/checker/output-validation.md#25-audit-record-的字段provenance-类校验的落地清单) | 审计最小单元 | `run_id`/`parent run`/`dataset version`/`test status` | 与该字段清单的映射未做 |
+| [audit 字段清单](../../../10_topics/re-02-judgment/checker/output-validation.md#25-audit-record-的字段provenance-类校验的落地清单) | 审计最小单元 | `run_id`/`parent run`/`dataset version`/`test status` | 与该字段清单的映射未做 |
 
 ## 8. 工程含义
 
@@ -99,4 +99,4 @@ instrumented job（Spark/Airflow/dbt…）
 
 - 读 `spec/OpenLineage.json` 与 `spec/facets/ParentRunFacet.json`，确认 `RunEvent` 必填字段与 parent run 结构。
 - 在仓库外发一条 `RunEvent`（不接 Marquez），看 `TestRunFacet.status/severity` 的校验行为。
-- 回 [propagation](../../../10_topics/06-measure/metrics/propagation.md) 与 04 C.4，把 `run_id/parent/version` 映射进 audit schema。
+- 回 [propagation](../../../10_topics/re-06-measure/metrics/propagation.md) 与 04 C.4，把 `run_id/parent/version` 映射进 audit schema。

@@ -16,13 +16,13 @@ claims: [06-L25, E-33]
 
 1. **它是什么**：`AgentDebugX/AgentDebugX` 是 EMNLP 2026 Demos 论文（`2607.18754`）的配套开源工程，构建了「轨迹规范化 Schema + 19 类失效分类学 + 检测/归因/修复三段管线 + 脱敏 Error Hub + 可控重跑器」。
 2. **本体怎么被用**：**结构化分类体系与上下文（`adjunct` / `context`）**。它不用本体校验数据公理，而是用刚性的 `AgentTrajectory`/`AgentEvent` 与枚举失效分类表（`taxonomy.py`）规范杂乱的智能体日志和 LLM 裁判输出，防止「模型写一段模糊总结就当根因」，再配合局部证据切片喂给归因器（启发式、二分查找、SBFL 或反事实重放）。
-3. **证据到哪**：`DiagnosePipeline`、`HeuristicAnalyzer`、`HeuristicAttributor`/`BinarySearchAttributor`/`CounterfactualAttributor`/`SBFLAttributor`、`DeepDebugRecovery`、`RerunWorkflow` 与 `Scrubber` 已代码定位（`已核`）；测试文件齐全但未在本仓运行（`reading: 已读代码`）。与论文结合，直接填补 `06-measure/failure-attribution` 因撤源留下的实证空缺（`06-L25`, `E-33`）。
+3. **证据到哪**：`DiagnosePipeline`、`HeuristicAnalyzer`、`HeuristicAttributor`/`BinarySearchAttributor`/`CounterfactualAttributor`/`SBFLAttributor`、`DeepDebugRecovery`、`RerunWorkflow` 与 `Scrubber` 已代码定位（`已核`）；测试文件齐全但未在本仓运行（`reading: 已读代码`）。与论文结合，直接填补 `re-06-measure/failure-attribution` 因撤源留下的实证空缺（`06-L25`, `E-33`）。
 
 ## 1. 项目与维护状态
 
 - 仓库：`AgentDebugX/AgentDebugX`，`MIT` 协议，pin `2437c73c3183e6b6495259dfbb12464a7f07f6b8`。
 - 活跃度：UIUC/Toronto/Google/Stanford 团队维护，5 贡献者，72 stars，`last_push: 2026-10-20`，论文获 10 次引用（过 CHARTER §4 I1–I3）。
-- 架构定位：`seam: none`——它是面向「事后可观测与失败归因（`06-measure/failure-attribution` & `trace`）」的**外围评测与恢复底座**，而非推理/动作执行前拦门器。
+- 架构定位：`seam: none`——它是面向「事后可观测与失败归因（`re-06-measure/failure-attribution` & `trace`）」的**外围评测与恢复底座**，而非推理/动作执行前拦门器。
 
 ## 2. 本体在哪
 
@@ -57,8 +57,8 @@ claims: [06-L25, E-33]
 |---|---|---|
 | 有外部判据（判据来自本体，不是模型自评） | **部分（属度量分类法，非领域真值判据）** | `taxonomy.py` 与 `core/rules.py` 提供规则和分类结构，但语义对错归因仍靠 LLM Judge 或回放验证 |
 | 有阻断能力（违反可剪动作/拒输出/阻落盘） | **不适用于首轮执行（仅管控重跑审批与脱敏）** | 仅在 `RerunWorkflow` 内评估重跑边界，不阻断原线上代理循环 |
-| 位置明确（能指到回路某一时刻） | **事后观测回路外** | 工作于轨迹落盘之后（`06-measure/failure-attribution`） |
-| 对应六时刻或轴外位置 | **`none`（评测/归因度量设施）** | 不属于 `action-gate` 等六时刻，属 `06-measure` |
+| 位置明确（能指到回路某一时刻） | **事后观测回路外** | 工作于轨迹落盘之后（`re-06-measure/failure-attribution`） |
+| 对应六时刻或轴外位置 | **`none`（评测/归因度量设施）** | 不属于 `action-gate` 等六时刻，属 `re-06-measure` |
 | 执行形态 | **`context`**（局部确定规则检测 + 分类法结构化提示 LLM 归因） | 检测/归因主要用分类表引导提示与结构扫描；`core/rules.py` 为辅助启发式规则 |
 
 ## 5. 证据与最小复现
@@ -66,12 +66,12 @@ claims: [06-L25, E-33]
 - **已有测试集**：40+ 单测/集成测试文件，包括 `tests/test_diagnose_attribute.py`、`tests/test_hub.py`、`tests/test_rerun.py`、`tests/test_taxonomy_manifest.py`、`tests/test_trajdebug_pipeline.py`。
 - **本地核验状态**：已完成核心代码、数据模型与多归因策略定位核对（`已核`）；本仓无 `pytest` 环境未运行测试套件（**各归因策略本地实跑耗时/token 花费标 `未测`**，实验数字引自配对论文 `2607.18754`）。
 - **可撑 / 不可撑**：
-  - 可撑：证明存在把异构多智能体轨迹标准化并对接「启发规则扫描 + 二分/反事实归因 + 重跑审批隔离」的成熟代码体系，与论文 `2607.18754` 共同构成 `06-measure/failure-attribution` 的双锚点实证（`E-33`）。
+  - 可撑：证明存在把异构多智能体轨迹标准化并对接「启发规则扫描 + 二分/反事实归因 + 重跑审批隔离」的成熟代码体系，与论文 `2607.18754` 共同构成 `re-06-measure/failure-attribution` 的双锚点实证（`E-33`）。
   - 不可撑：不证明单靠内置启发规则能独立覆盖语义型错判；也不证明托管前沿强模型开启多轮 `DeepDebug` 比单遍划算（论文反例显示 `gemini-3.5-flash` 单遍更优）。
 
 ## 6. 不能证明什么
 
-- **把失败贴上 19 类标签之一 ≠ 模型能力之外的原因已被完全修复**：分类标签解决的是「结构化归纳与路由去向」，若环境本身缺少外部权限隔离或确定性校验，归因再准仍需要上游修复 `01-constraint` / `02-judgment`。
+- **把失败贴上 19 类标签之一 ≠ 模型能力之外的原因已被完全修复**：分类标签解决的是「结构化归纳与路由去向」，若环境本身缺少外部权限隔离或确定性校验，归因再准仍需要上游修复 `re-01-constraint` / `re-02-judgment`。
 - **存在 `NoFallback` 与 `RerunWorkflow` ≠ 生产安全隔离完整**：重跑时的 `_requires_approval` 能否真正拦住危险工具取决于下游 `LiveRunner` 是否接入权限闸门。
 
 ## 7. 与论文/开源 digest 对照
@@ -97,5 +97,5 @@ claims: [06-L25, E-33]
 
 ## 10. 下一步
 
-- 回写 `10_topics/06-measure/claims.md` 记为 `06-L25`，与 [2607.18754 digest](../../papers/2607.18754-agentdebugx/digest.md) 共同升华跨派结论 **`E-33`**（彻底填补 `06-measure/failure-attribution` 因原 E-06 撤回产生的长期研究空白）。
+- 回写 `10_topics/re-06-measure/claims.md` 记为 `06-L25`，与 [2607.18754 digest](../../papers/2607.18754-agentdebugx/digest.md) 共同升华跨派结论 **`E-33`**（彻底填补 `re-06-measure/failure-attribution` 因原 E-06 撤回产生的长期研究空白）。
 - 若要在仓库外复现单测：安装包依赖后执行 `pytest tests/test_diagnose_attribute.py tests/test_hub.py tests/test_rerun.py`。

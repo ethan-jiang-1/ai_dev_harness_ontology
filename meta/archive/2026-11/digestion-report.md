@@ -31,7 +31,7 @@ updated: 2026-11-07
 3. **闸门的形态决定代价。** POLAR 二值 veto 的收益可能主要来自「保守拒绝」（T1-only ≈ blanket veto）；CASEL 多模式分配的价值是 harm–approval–cost 前沿，不是最低 HSR；推理期**验证条件**（OntoAct 三值逻辑）不一定封顶，**限制知识源**（multi-agent curated KG）才封顶（E-16）。
 4. **记忆的关键是身份与状态，不是检索更多。** FIRME：alias memory +7.8–12.1 pp CMR，false merge 会长期污染；EvoMemState：Complete Retrieval 85.6% 与最好 baseline 相当，但 Acc@complete 70.8/68.5（E-17）。
 5. **度量必须能读中间。** SLB：85% 轨迹有 solver-like behavior、24% token，输出评估区分不出 hardcoded 与 independent；Agents are Systems：54% 方差是 run-to-run 噪声，信息轴影响 > 模型/预算；验证靠工具不靠 prompt（E-09/E-18）。
-6. **落地经济学。** 值不值得 = 位置 × 成本 × 使能条件；三个可算盈亏平衡（编译/分配/能力）；见 [feasibility](../../../10_topics/06-measure/feasibility/README.md)。
+6. **落地经济学。** 值不值得 = 位置 × 成本 × 使能条件；三个可算盈亏平衡（编译/分配/能力）；见 [feasibility](../../../10_topics/re-06-measure/feasibility/README.md)。
 
 ## 3. 各派更新
 

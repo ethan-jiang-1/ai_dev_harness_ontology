@@ -58,7 +58,7 @@ provenance_type: standard-body
 
 ## 喂到哪个主题
 
-- `10_topics/01-constraint/commit-gate/read-path.md` §9（alias 前置）
+- `10_topics/re-01-constraint/commit-gate/read-path.md` §9（alias 前置）
 - `20_deliverables/03-mechanism-reference/05-reference/05-claim-walkthrough.md`
 - `20_deliverables/02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md` R8
 

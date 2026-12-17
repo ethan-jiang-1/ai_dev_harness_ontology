@@ -58,7 +58,7 @@ updates: []
 
 ## 喂到哪个主题
 
-- `10_topics/06-measure/feasibility/mechanism.md` §生产落地图景
+- `10_topics/re-06-measure/feasibility/mechanism.md` §生产落地图景
 - `20_deliverables/10-production-landscape/01-chapters/05-china.md`
 - `20_deliverables/10-production-landscape/01-chapters/07-economics.md`
 

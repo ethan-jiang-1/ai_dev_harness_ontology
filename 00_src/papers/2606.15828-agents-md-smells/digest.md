@@ -91,7 +91,7 @@ claims: [03-L19]
 - **quality: A**（IEEE SCAM 2026 同行评审 Research Track + 知名实证 SE 团队 UFMG Marco Tulio Valente + 100 个真实高星开源仓 + 人工逐条核验精确率 + 公开 Zenodo 数据包）。
 
 ## 8. 与仓库判断的关系
-- 写入 `10_topics/03-knowledge/claims.md`（`03-L19`）并共同撑起 **`E-42`**：从真实开源 coding agent 生态直接印证了本仓 `P1a`（确定性约束不应留在被动上下文散文里）与 `E-36` / `E-43`（常驻上下文膨胀必然导致遵循衰减与规则冲突）。
+- 写入 `10_topics/re-03-knowledge/claims.md`（`03-L19`）并共同撑起 **`E-42`**：从真实开源 coding agent 生态直接印证了本仓 `P1a`（确定性约束不应留在被动上下文散文里）与 `E-36` / `E-43`（常驻上下文膨胀必然导致遵循衰减与规则冲突）。
 
 ## 9. 还没解决 / 下一步
 - 量化逐项消除 6 类异味在受控 SWE 基准上对 token 消耗、首次通过率与合规率的因果净收益。

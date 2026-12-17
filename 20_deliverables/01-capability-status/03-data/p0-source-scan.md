@@ -7,7 +7,7 @@ target: X5 false-veto / X7 read-path / X8 commit gate
 
 # P0 源扫描：false-veto 与 commit gate
 
-> **2026-11-11 素材重置注（历史扫描工作底稿）**：本页提到的 `2607.22868`（What Can Be Enforced?）、`2610.16838`（Same Operation, Different Permission）、`2610.08082`（POLAR）与 `2610.37407`（Commit Boundary）均因未过 [CHARTER §4](../../../CHARTER.md#4-素材准入material-gate) 准入门于 2026-11-11 移出（见 [黑名单](../../../meta/rules/excluded-sources.md) 与 [审计](../../../meta/audits/2026-11-11-source-purge.md)）。本页仅保留为检索方法与问题定义参考，不再作入档/定锚证据。
+> **2026-11-11 素材重置注（历史扫描工作底稿）**：本页提到的 `2607.22868`（What Can Be Enforced?）、`2610.16838`（Same Operation, Different Permission）、`2610.08082`（POLAR）与 `2610.37407`（Commit Boundary）均因未过 [CHARTER §4](../../../CHARTER.md#4-素材准入material-gate) 准入门于 2026-11-11 移出（见 [黑名单](../../../meta/rules/excluded-sources.md) 与 [审计](../../../meta/records/audits/2026-11-11-source-purge.md)）。本页仅保留为检索方法与问题定义参考，不再作入档/定锚证据。
 >
 > **工作底稿，不是交付正文。** 外部来源只作候选，不把摘要当结论。
 
@@ -33,7 +33,7 @@ target: X5 false-veto / X7 read-path / X8 commit gate
 
 **为什么重要**：它把「false-veto」从「没有标签所以不可测」推进到「有 false-block/miss 前沿与校准证书」。如果成立，D1 的 X5 不应只写 `unknown`，而应写「可校准，但需要策略表示与 oracle 谓词；POLAR 没有这些」。
 
-**go/no-go**：**已于 2026-11-11 随准入门移出**（原 2026-11-09 曾入档 L2，现见 [tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2607-22868)）；仅保留其「miss–false-block 前沿」问题框架，不可引用为现行证据。
+**go/no-go**：**已于 2026-11-11 随准入门移出**（原 2026-11-09 曾入档 L2，现见 [tombstone](../../../meta/records/audits/2026-11-11-source-purge.md#src-2607-22868)）；仅保留其「miss–false-block 前沿」问题框架，不可引用为现行证据。
 
 **入档判据**：报告 false-block/miss 前沿或校准协议，且能映射到 POLAR 的 blocked log；否则只进 `frontier`。
 
@@ -48,7 +48,7 @@ target: X5 false-veto / X7 read-path / X8 commit gate
 
 **为什么重要**：这正是 X5 的 false-veto 与 X8 的 authorization 的交集；它提供了「同操作、不同权限」的评估设计，能补 POLAR 的「block log 无授权标签」。如果它的数据/代码公开，可作为 X5/X8 的实证来源。
 
-**go/no-go**：**已于 2026-11-11 随准入门移出**（原 2026-11-09 曾入档 L2，现见 [tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-16838)）；§3.1 摘要数字仅作撤源前历史备份，不可引用为现行证据。
+**go/no-go**：**已于 2026-11-11 随准入门移出**（原 2026-11-09 曾入档 L2，现见 [tombstone](../../../meta/records/audits/2026-11-11-source-purge.md#src-2610-16838)）；§3.1 摘要数字仅作撤源前历史备份，不可引用为现行证据。
 
 ### 3.1 具体数字（摘要 + HTML 正文，2026-11-09）
 
@@ -79,8 +79,8 @@ target: X5 false-veto / X7 read-path / X8 commit gate
 
 ## 5. 下一步
 
-1. 原 `2610.16838` 已于 2026-11-11 移出（见 [tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2610-16838)）；按五门重找带权限标签的 guardrail 过门新源。
-2. 原 `2607.22868` 已于 2026-11-11 移出（见 [tombstone](../../../meta/audits/2026-11-11-source-purge.md#src-2607-22868)）；保留「miss–false-block 前沿」问题定义，等待过门新源。
+1. 原 `2610.16838` 已于 2026-11-11 移出（见 [tombstone](../../../meta/records/audits/2026-11-11-source-purge.md#src-2610-16838)）；按五门重找带权限标签的 guardrail 过门新源。
+2. 原 `2607.22868` 已于 2026-11-11 移出（见 [tombstone](../../../meta/records/audits/2026-11-11-source-purge.md#src-2607-22868)）；保留「miss–false-block 前沿」问题定义，等待过门新源。
 3. 继续扫第二个 read-path 实现（P1）；没有就保持 `unknown`。
 4. 把本页结论回写 [plan](../../../meta/archive/2026-11/plans/01-capability-status.md) §4 的 P0 行与 D1 §9 的 verdict。
 

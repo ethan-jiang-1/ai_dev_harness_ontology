@@ -18,14 +18,14 @@ arxiv: "2606.03145"
 title: "The Case for Text-to-SQL Friendly Logical Database Design"
 authors: "Shi Heng Zhang, Zhengjie Miao, Jiannan Wang"
 pdf: 2606.03145-text2sql-friendly-logical-design.pdf
-home: 10_topics/03-knowledge
+home: 10_topics/re-03-knowledge
 subtopic: projection
 also_supports: [querying]
 evidence_role: execution-test
 execution_form: compiled
 updates:
-  - 10_topics/03-knowledge/claims.md
-  - 10_topics/03-knowledge/projection/mechanism.md
+  - 10_topics/re-03-knowledge/claims.md
+  - 10_topics/re-03-knowledge/projection/mechanism.md
   - 10_topics/conclusions.md
 ---
 
