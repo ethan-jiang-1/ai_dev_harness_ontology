@@ -17,7 +17,7 @@
   <!-- Header -->
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
     <text x="36" y="42" font-size="22" font-weight="700" fill="#0f172a">两条反直觉实测数据：先做薄层，别盲塞强模型</text>
-    <text x="36" y="66" font-size="13" fill="#475569">左图证明「把字段名和单位对齐」就能吃掉大部分收益（E-12）；右图证明「整篇静态说明书塞给强模型反会帮倒忙」（E-36）。</text>
+    <text x="36" y="66" font-size="13" fill="#475569">左图证明「把字段名和单位对齐」带来最大单层增量 +54.6pp（E-12，单工厂 9 任务，probation）；右图证明「整篇静态说明书塞给强模型反会帮倒忙」（E-36）。</text>
   </g>
 
   <!-- LEFT CHART: Narrow & Deep Bar Ladder (x=36..574, y=88..452) -->

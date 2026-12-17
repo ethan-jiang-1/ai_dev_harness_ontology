@@ -48,6 +48,7 @@ class SeededFaultTests(unittest.TestCase):
             ignore=shutil.ignore_patterns(".git", "__pycache__", ".DS_Store"),
         )
         cls._clean = {}
+        cls._created = []
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -59,6 +60,7 @@ class SeededFaultTests(unittest.TestCase):
         return self._clean[rel]
 
     def _mutate(self, rel: str, old: str, new: str) -> None:
+        self._original(rel)
         p = self.copy / rel
         text = p.read_text(encoding="utf-8")
         self.assertIn(old, text, f"fixture text missing in {rel}")
@@ -77,9 +79,30 @@ class SeededFaultTests(unittest.TestCase):
         # Restore every file seeded by a test before the next test runs.
         for rel, text in self._clean.items():
             p = self.copy / rel
-            if p.read_text(encoding="utf-8") != text:
+            if p.exists() and p.read_text(encoding="utf-8") != text:
                 _atomic_write(p, text)
+        for p in self._created:
+            if p.exists():
+                p.unlink()
+        self._created.clear()
         self._clean.clear()
+
+    def _bump_state_md_count(self, delta: int) -> None:
+        rel = "meta/status/state.md"
+        self._original(rel)
+        p = self.copy / rel
+        text = p.read_text(encoding="utf-8")
+        m = re.search(r"（(\d+) 个 md；", text)
+        self.assertIsNotNone(m)
+        n = int(m.group(1)) + delta
+        _atomic_write(p, text[:m.start(1)] + str(n) + text[m.end(1):])
+
+    def _add_md(self, rel: str, text: str) -> None:
+        p = self.copy / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+        self._created.append(p)
+        self._bump_state_md_count(1)
 
     def test_re04_thin_page_not_self_marked(self) -> None:
         rel = "10_topics/re-04-state/identity/README.md"
@@ -91,6 +114,7 @@ class SeededFaultTests(unittest.TestCase):
 
     def test_main_chapter_density_threshold(self) -> None:
         rel = "20_deliverables/01-capability-status/01-chapters/01-overview.md"
+        self._original(rel)
         p = self.copy / rel
         text = p.read_text(encoding="utf-8")
         _atomic_write(p, text + ("\n\n" + " ".join(["`E-01`"] * 400) + "\n"))
@@ -101,6 +125,7 @@ class SeededFaultTests(unittest.TestCase):
 
     def test_withdrawn_id_needs_caveat_in_each_sentence_segment(self) -> None:
         rel = "20_deliverables/START.md"
+        self._original(rel)
         p = self.copy / rel
         text = p.read_text(encoding="utf-8")
         _atomic_write(p, text + "\n\n测试种子：旧结论 E-15。该旧结论已撤回，仅作历史。\n")
@@ -110,6 +135,7 @@ class SeededFaultTests(unittest.TestCase):
 
     def test_state_md_count_mismatch(self) -> None:
         rel = "meta/status/state.md"
+        self._original(rel)
         p = self.copy / rel
         text = p.read_text(encoding="utf-8")
         m = re.search(r"（(\d+) 个 md；", text)
@@ -126,6 +152,36 @@ class SeededFaultTests(unittest.TestCase):
         proc = self._run()
         self.assertNotEqual(proc.returncode, 0, proc.stdout)
         self.assertIn("probation card missing first_admitted", proc.stdout + proc.stderr)
+
+    def test_withdrawn_claim_ascii_sentence_needs_caveat(self) -> None:
+        rel = "10_topics/re-06-measure/claims.md"
+        p = self.copy / rel
+        self._original(rel)
+        _atomic_write(p, p.read_text(encoding="utf-8") + "\n测试：背景见 E-15. 此条已撤回。\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("uncaveated withdrawn ['E-15']", proc.stdout + proc.stderr)
+
+    def test_quality_review_requires_v13_table(self) -> None:
+        rel = "meta/records/workpapers/2026-12-17-quality-review-seed.md"
+        self._add_md(rel, "# seed quality review\n\nNo score table here.\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("quality review missing v1.3 score table", proc.stdout + proc.stderr)
+
+    def test_quality_review_mismatch_is_error(self) -> None:
+        rel = "meta/records/workpapers/2026-12-17-quality-review-mismatch.md"
+        rows = [
+            ("A1", 11), ("A2", 10), ("A3", 9), ("B1", 9), ("B2", 8), ("B3", 8),
+            ("C1", 7), ("C2", 7), ("C3", 6), ("D1", 10), ("D2", 8), ("D3", 7),
+        ]
+        table = ["| 维度 | 权重 | 01 |", "|---|---:|---:|"]
+        table += [f"| {name} | {w} | 4 |" for name, w in rows]
+        table.append("| 总分 | 100 | 99.0 |")
+        self._add_md(rel, "# seed\n\n### 测试\n" + "\n".join(table) + "\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("quality score table not reproducible", proc.stdout + proc.stderr)
 
 
 if __name__ == "__main__":

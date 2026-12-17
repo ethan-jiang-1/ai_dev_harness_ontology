@@ -9,6 +9,7 @@ source: https://stripe.dev/blog/stripe-integration-evals-methodology
 author: Kiran Prasad, Yiing Chau Mak, Manish Kurse (Stripe Engineering)
 published: 2026-11-19
 admission: admitted (probation)
+gate: practitioner-evidence
 gate_checked: 2026-11-28
 first_admitted: 2026-11-28
 impact_evidence: "I5: stripe/forge 公开基准（机构自有；外部采用未证）；原 I2/I3 同机构/自产自用；I4 未文档化；G3 重裁 2026-12-17 → admitted (probation)，2027-05-28 前补第二独立信号"

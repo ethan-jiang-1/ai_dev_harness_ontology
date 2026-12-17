@@ -65,7 +65,7 @@
     <text x="544" y="203" font-size="10" fill="#475569">  （折算 ≈ 2–3 次/人·工作日）</text>
     <text x="544" y="222" font-size="10.5" fill="#b91c1c">• 坑：十亿行视图延迟 + 预聚合爆炸</text>
     <text x="544" y="240" font-size="10.2" fill="#334155">• 做法：版本/CI/eval/物化当软件养</text>
-    <text x="544" y="276" font-size="9.5" fill="#64748b">单公司自述 · 无美元成本 · 2027-02 到期</text>
+    <text x="544" y="276" font-size="9.5" fill="#64748b">单公司自述 · 无美元成本 · 2027-05-11 到期</text>
 
     <!-- Card 2: Sigma -->
     <rect x="836" y="142" width="292" height="148" rx="9" fill="#f0fdf4" stroke="#6ee7b7"/>
@@ -76,7 +76,7 @@
     <text x="850" y="203" font-size="10" fill="#475569">  覆盖 6 个数据 region 持续部署</text>
     <text x="850" y="222" font-size="10.5" fill="#b91c1c">• 限制：需 PII 与列级暴露控制</text>
     <text x="850" y="240" font-size="10.2" fill="#334155">• 做法：编译落 Snowflake + Cortex</text>
-    <text x="850" y="276" font-size="9.5" fill="#64748b">厂商自用 · dbt Labs 报道 · 2027-04 到期</text>
+    <text x="850" y="276" font-size="9.5" fill="#64748b">厂商自用 · dbt Labs 报道 · 2027-05-11 到期</text>
 
     <!-- Card 3: Netflix -->
     <rect x="530" y="302" width="292" height="156" rx="9" fill="#eff6ff" stroke="#3b82f6"/>
@@ -98,7 +98,7 @@
     <text x="850" y="363" font-size="10.2" fill="#475569">  6 周 ~24,000 判定（接受 63→99.8%）</text>
     <text x="850" y="382" font-size="10.5" fill="#b91c1c">• 坑：权限前置禁读值 · 对漏标 FN 盲</text>
     <text x="850" y="400" font-size="10.2" fill="#334155">• 形态：长在数据目录上的治理标签层</text>
-    <text x="850" y="444" font-size="9.5" fill="#64748b">源卡 §4.4 admitted · 缺独立信号 · 2027-03</text>
+    <text x="850" y="444" font-size="9.5" fill="#64748b">源卡 §4.4 admitted · 缺独立信号 · 2027-05-11 到期</text>
   </g>
 
   <!-- Bottom Banner -->

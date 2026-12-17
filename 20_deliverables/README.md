@@ -38,7 +38,7 @@ updated: 2026-12-17
 |---|---|---|---|---|
 | [01-capability-status](./01-capability-status/README.md) | 哪些能落地、哪些能试点、哪些只能设计；距离多远 | 判断 + 能力矩阵（现行计数见 [01 概览](./01-capability-status/01-chapters/01-overview.md)） | draft | 活跃跨派结论（见 [01 canonical](./01-capability-status/02-reference/02-canonical.md)） |
 | [02-engineering-playbook](./02-engineering-playbook/README.md) | 选位置/形态、R0 准入 + 12 条配方（R1–R12）、契约包、运维与停线 | 步骤 + 接口 + 验收（现行计数见 [02 概览](./02-engineering-playbook/01-chapters/01-overview.md)） | draft | 活跃跨派结论 + 各派 mechanism（见 [02 追溯表](./02-engineering-playbook/04-appendices/02-traceability.md)） |
-| [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 七张位置卡 + 三张横切页 + 证据台账（旧长版已迁入 `meta/archive/2026-11/`） | draft | 活跃跨派结论 + [10_topics/README](../10_topics/README.md)（见 [03 台账](./03-mechanism-reference/04-evidence/01-ledger.md)） |
+| [03-mechanism-reference](./03-mechanism-reference/README.md) | 为什么是六个位置、三根分类轴怎么分、15 条边界 | 入口 + 六张位置卡 + 谱外卡 + 三张横切页 + 证据台账（旧长版已迁入 `meta/archive/2026-11/`） | draft | 活跃跨派结论 + [10_topics/README](../10_topics/README.md)（见 [03 台账](./03-mechanism-reference/04-evidence/01-ledger.md)） |
 | [10-production-landscape](./10-production-landscape/README.md) | 业界真实落地现状、成本收益、靠谱与否有无证据 | 实证现状（**8 条 A 类 admitted/probation 生产证据 + 15+ 条 C/signal 线索；五类价 + 两条客户自述投入；五平台外部采用、失败率、TCO 配对仍缺**） | draft | 真实生产/业界证据（CHARTER §4.4）+ Google OKF 格式卡 |
 
 > **实证与合成分界**：10 只收真实生产证据（CHARTER §4），缺证据标 gap；合成示例已退役（ADR 0015），仓库内不再有「照着建一遍」的样例。工作底稿在 [meta/records/workpapers/](../meta/records/workpapers/README.md)，推进计划在 [meta/plans/](../meta/plans/README.md)。定位详见 [meta/deliverable-scope](../meta/deliverables/scope.md)。
@@ -145,7 +145,7 @@ updated: 2026-12-17
 
 - [EXECUTIVE-BRIEF.md](./EXECUTIVE-BRIEF.md)：两页决策简报；owner / 许可 / 外部验证状态均为 TBD。
 - [OWNER-VALIDATION-PACK.md](./OWNER-VALIDATION-PACK.md)：外部冷读 10 题、反馈表、outcome 指标与外部验证待办。
-- [PILOT-CHARTER.md](./PILOT-CHARTER.md)：窄试点章程（R1 + R10 优先，R5/R6/R9 只 shadow），含 1–2 人周估算、宿主集成 checklist 与停线。
+- [PILOT-CHARTER.md](./PILOT-CHARTER.md)：窄试点章程（R1 + R10 优先，R5/R6/R9 只 shadow），含 9–15 人日、宿主集成 checklist、样本量下限与停线。
 
 > 这三个文件是 owner 发起的验证/试点工具，不进入四份手册的编号结构；不代表已有人类验证或真实试点。
 

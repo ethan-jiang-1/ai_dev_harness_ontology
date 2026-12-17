@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
   <title id="title">K0–K4 累积知识条件阶梯与边际收益实测（非行业标准）</title>
-  <desc id="desc">左右对照图：左侧以五级阶梯展示论文Narrow and Deep(arXiv:2610.11768, probation)的五个累积实验条件K0到K4及其单厂9任务实测效应，突出K0到K1(+54.6pp)吃掉大部分收益、K1到K2(+19.8pp)次之、而K3流程摘要(-0.025)与K4运行日志检索(仅调4/80次)边际衰减且不进01主路径；右侧列出三条防误读红线，区分论文操纵与工程扩展，澄清非ISA-95/DIKW/本体成熟度标准。</desc>
+  <desc id="desc">左右对照图：左侧以五级阶梯展示论文Narrow and Deep(arXiv:2610.11768, probation)的五个累积实验条件K0到K4及其单厂9任务实测效应，突出K0到K1(+54.6pp)是最大单层增量、K1到K2(+19.8pp)次之；端点差不可直接相加、而K3流程摘要(-0.025)与K4运行日志检索(仅调4/80次)边际衰减且不进01主路径；右侧列出三条防误读红线，区分论文操纵与工程扩展，澄清非ISA-95/DIKW/本体成熟度标准。</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">

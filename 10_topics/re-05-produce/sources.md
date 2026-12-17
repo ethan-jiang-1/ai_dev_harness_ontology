@@ -11,8 +11,8 @@ updated: 2026-11-28
 | 来源（digest） | 类型 | 阅读 | 支撑 | 备注 |
 |---|---|---|---|---|
 | [CASTON digest](../../00_src/papers/2610.21466-caston-refinement/digest.md) | preprint | 精读 | 05-L2 / 05-L5 / 05-L9 | [card](../../00_src/papers/2610.21466-caston-refinement/card.md)（provenance）；精化；high 6/6、pretrained 4/7、GPT-4o mini 5/16；medium 0/2、1/4、1/5 |
-| [SFE-O digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37123) | preprint | 摘要级 | 05-L4 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37123)（provenance）；表示≠执行；三处数据矛盾（第三处 `possible`） |
-| [OntoDoc digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2611-01276) | preprint | 精读 | 05-L6 / 05-L7 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2611-01276)（provenance）；假设层；completeness 3.43→3.84；无下游 |
+| [SFE-O digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37123) | preprint | 摘要级 | 05-L4 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37123)（provenance）；表示≠执行；三处数据矛盾（第三处 `possible`）（已撤回） |
+| [OntoDoc digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2611-01276) | preprint | 精读 | 05-L6 / 05-L7 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2611-01276)（provenance）；假设层；completeness 3.43→3.84；无下游（已撤回） |
 | [Peeling digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-41785) | preprint | 摘要级 | 05-L3 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-41785)（provenance）；表征挖掘；只在 MRL 嵌入、未测下游 |
 | [Evontree digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2510-26683) | preprint | 摘要级 | 05-L3 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2510-26683)（provenance）；规则引导自演化；gap 1,396；增益仅报告值（`存疑`） |
 | [ReX-GG digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-41901) | preprint | 摘要级 | 05-L3 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-41901)（provenance）；关系抽取；本体只当标签表（4 种关系） |

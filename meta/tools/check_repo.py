@@ -124,7 +124,7 @@ def caveat_per_segment(line: str, ids: set[str], id_pattern: str, caveat_re) -> 
     Table rows are treated as one segment (their status column is the unit); prose is split
     at sentence boundaries so a caveat in another sentence cannot mask an active reference.
     """
-    segments = [line] if line.lstrip().startswith("|") else re.split(r"[。；;]", line)
+    segments = [line] if line.lstrip().startswith("|") else re.split(r"[。；;]|(?<=[.!?])\s+", line)
     for segment in segments:
         if set(re.findall(id_pattern, segment)) & ids and not caveat_re.search(segment):
             return False
@@ -783,7 +783,7 @@ def main() -> int:
     }
     for path, text in texts.items():
         name = rel(path)
-        if name in skip_e_guard or re.match(r"^10_topics/re-0[1-6]-[^/]+/(claims|sources)\.md$", name):
+        if name in skip_e_guard:
             continue
         is_work_or_data = any(s in name for s in ("/records/workpapers/", "/_plans/", "/runs/", "/03-data/"))
         if is_work_or_data:
@@ -1013,12 +1013,16 @@ def main() -> int:
     # Quality-review score tables must be reproducible; historical 2026-11 reports are exempt
     # after the append-only correction.  New reports (2026-12 onward) are gated.
     if quality_check_file is not None:
+        qreview_re = re.compile(r"^meta/records/workpapers/(20\d{2}-\d{2}-\d{2})-quality-review(?:-.+)?\.md$")
         for path in sorted(texts):
             name = rel(path)
-            if not (name.startswith("meta/records/workpapers/2026-12-") and "quality-review" in os.path.basename(name)):
+            mq = qreview_re.match(name)
+            if not mq or mq.group(1) < "2026-12-01":
                 continue
-            _, mismatch = quality_check_file(Path(path))
-            if mismatch:
+            qlines, mismatch = quality_check_file(Path(path))
+            if not qlines:
+                errors.append(f"quality review missing v1.3 score table: {name}")
+            elif mismatch:
                 errors.append(f"quality score table not reproducible: {name} (run meta/tools/quality_score.py)")
 
     # 13. Patchwork-banner rot, cross-deliverable Wave sync & retired tag residue

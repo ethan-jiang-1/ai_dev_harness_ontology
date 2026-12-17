@@ -10,8 +10,8 @@ updated: 2026-11-28
 
 | 来源（digest） | 类型 | 阅读 | 支撑 | 备注 |
 |---|---|---|---|---|
-| [What Does an Ontology Catch digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809) | preprint | 精读 | 02-L1 / 02-L5 / 02-L6 / 02-L7 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809)（provenance）；三源 FP/FN；空结果基线 |
-| [OA-RAG digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-36335) | preprint | 精读 | 02-L2 / 02-L8 / 02-L9 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-36335)（provenance）；接地等级自评；检索瓶颈 |
+| [What Does an Ontology Catch digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809) | preprint | 精读 | 02-L1 / 02-L5 / 02-L6 / 02-L7 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809)（provenance）；三源 FP/FN；空结果基线（已撤回） |
+| [OA-RAG digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-36335) | preprint | 精读 | 02-L2 / 02-L8 / 02-L9 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-36335)（provenance）；接地等级自评；检索瓶颈（已撤回） |
 | [MIOE digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-38326) | preprint | 精读 | 02-L4 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-38326)（provenance）；主归 06，与 06 共享 |
 | [open-ontologies digest（已移出）](../../meta/records/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies) | open-source（已移出） | 已读代码 | 原 checker F7/F8（历史对照） | [tombstone](../../meta/records/audits/2026-11-28-source-quality-audit.md#src-oss-open-ontologies)；2026-11-28 审计移出；确定性 SHACL 双引擎现锚定 `pySHACL` + `TopQuadrant/shacl` |
 | [Great Expectations digest](../../00_src/open-source/fivetran-great-expectations/digest.md) | open-source | 已读代码（一个 core expectation；未跑） | output-validation；02-L10 | [card](../../00_src/open-source/fivetran-great-expectations/card.md)（provenance）；无本体；`success` 布尔、无三态；只作输出校验 adjunct |

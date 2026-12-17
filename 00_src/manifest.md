@@ -19,7 +19,7 @@ updated: 2026-11-29
 
 ## 2. 四条材料卡 Lane 逐项台账（22 张 `.card.md`）
 
-> 2026-12-17 G3 重裁：engineering 3 张卡由 `admitted` 降为 `admitted (probation)`（2027-05-28 到期）；其他材料卡 admission 不变。材料卡构成：14 `admitted` + 7 `admitted (probation)` + 1 `signal`。
+> 2026-12-17 G3 重裁：engineering 3 张卡由 `admitted` 降为 `admitted (probation)`（2027-05-28 到期）；其他材料卡 admission 不变。材料卡构成：14 `admitted` + 7 `admitted (probation)` + 1 `signal`。\n>\n> `first_admitted` 取自历史 manifest/审计/轮次记录，而非首次 git 提交日期；`gate_checked` 只是最后一次过门日。D-09 为三张工程卡记录一次性例外，见 [decisions](../meta/records/decisions.md) D-08/D-09。
 
 | Lane | 来源 | 日期 | `source_type` | 准入 | 落点 | 卡 |
 |---|---|---|---|---|---|---|

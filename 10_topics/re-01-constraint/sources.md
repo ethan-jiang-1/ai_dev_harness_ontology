@@ -10,14 +10,14 @@ updated: 2026-11-29
 
 | 来源（digest） | 类型 | 阅读 | 支撑 | 备注 |
 |---|---|---|---|---|
-| [POLAR digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082) | preprint | 精读 | 01-L1, 01-L2, 01-L6, 01-L7 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082)（provenance）；T1-only ≈ blanket veto；false-veto 未测；retail 回退不能归因误拦 |
-| [Commit Boundary digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37407) | preprint | 精读 | 01-L13 / 01-L14 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37407)（provenance）；概念架构，无实现；未升 E；**不要挂 E-05**（E-05 = FIRME） |
-| [OntoAct digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-21983) | preprint | 精读 | 01-L3 / 01-L11 / 01-L12 / 01-L15 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-21983)（provenance）；三值条件 + 假设 revision；Tacit-FLE 三个规模；elimination 上 IfR 匹配/超过 |
-| [多 agent 差分诊断 digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-36325) | preprint | 精读 | 01-L3 / 01-L15 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-36325)（provenance）；Q4DX 单基准；curated KG 未覆盖诊断恒 0 |
+| [POLAR digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082) | preprint | 精读 | 01-L1, 01-L2, 01-L6, 01-L7 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082)（provenance）；T1-only ≈ blanket veto；false-veto 未测；retail 回退不能归因误拦（已撤回） |
+| [Commit Boundary digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37407) | preprint | 精读 | 01-L13 / 01-L14 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37407)（provenance）；概念架构，无实现；未升 E；**不要挂 E-05**（E-05 = FIRME）（已撤回） |
+| [OntoAct digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-21983) | preprint | 精读 | 01-L3 / 01-L11 / 01-L12 / 01-L15 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-21983)（provenance）；三值条件 + 假设 revision；Tacit-FLE 三个规模；elimination 上 IfR 匹配/超过（已撤回） |
+| [多 agent 差分诊断 digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-36325) | preprint | 精读 | 01-L3 / 01-L15 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-36325)（provenance）；Q4DX 单基准；curated KG 未覆盖诊断恒 0（已撤回） |
 | [CASEL digest（已移出）](../../meta/records/audits/2026-11-28-source-quality-audit.md#src-2610-36570) | paper（已移出） | 精读 | 原 01-L4/L5/L8/L9/L10（已撤回） | [tombstone](../../meta/records/audits/2026-11-28-source-quality-audit.md#src-2610-36570)；2026-11-28 审计因非顶会纯合成模拟且 0 引用移出 `00_src/` |
 | [Same Operation, Different Permission digest（已移出）](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-16838) | preprint | 精读 | —（原 E-04 边界，已移出） | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-16838)（tombstone）；同操作/不同权限 guardrail 评测；无本体、非 commit gate；不升 E |
 | [What Can Be Enforced? digest（已移出）](../../meta/records/audits/2026-11-11-source-purge.md#src-2607-22868) | preprint | 精读 | —（原 E-04 边界，已移出） | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2607-22868)（tombstone）；false-block/miss 前沿 + conformal 校准；无本体；不升 E |
-| [trustgraph digest](../../00_src/open-source/trustgraph-ai-trustgraph/digest.md) | open-source | 已读代码 | 01-L13 / 01-L18 / commit-gate F5 | [card](../../00_src/open-source/trustgraph-ai-trustgraph/card.md)（provenance）；读路径 SHACL-AF 策略过滤，31 条单测已跑；写路径 commit gate 未定位 |
+| [trustgraph digest](../../00_src/open-source/trustgraph-ai-trustgraph/digest.md) | open-source | 已读代码 | 01-L13 / 01-L18 / commit-gate F5 | [card](../../00_src/open-source/trustgraph-ai-trustgraph/card.md)（provenance）；读路径 SHACL-AF 策略过滤，31 条单测已跑；写路径 commit gate 未定位（已撤回） |
 | [Glyph digest](../../00_src/papers/2609.10430-glyph/digest.md) | preprint | 精读 | 01-L16 / 01-L17 | [card](../../00_src/papers/2609.10430-glyph/card.md)（provenance）；Apple 单企业；标签层，不产策略/不执行；NDCG/MAP 是检索指标、生产接受率对 FN 盲 |
 | [OPA digest](../../00_src/open-source/open-policy-agent-opa/digest.md) | open-source | 已读代码 | 01-L16（策略层候选） | [card](../../00_src/open-source/open-policy-agent-opa/card.md)（provenance）；Rego/decision API/bundle/logs；不解析 OWL/SHACL；不消费 Glyph 标签；未与 trustgraph 集成 |
 | [SafeMCP digest](../../00_src/papers/2606.01991-safemcp/digest.md) | paper | 精读 | 01-L20, E-40 | [card](../../00_src/papers/2606.01991-safemcp/card.md)（provenance）；ACL 2026 Long Main（admitted）；`Qwen3-8B` 学习型世界模型动态 MCP `tools/list` 裁剪；-38.0% 总开销但 Claude-3.5 效用 -12pp（`execution_form: none`） |
@@ -32,9 +32,9 @@ updated: 2026-11-29
 | [fluree/db digest](../../00_src/open-source/fluree-db/digest.md) | open-source (`BUSL-1.1`) | 已读代码 | 01-L29, E-20, E-23 | [card](../../00_src/open-source/fluree-db/card.md)（provenance）；`admitted`（v4.2.9, pin `9c67894264`）；Rust 内核级 per-flake Deny-Overrides（绑 subject/object/op/identity，fail-closed）+ W3C SHACL；`is_schema_flake` 读路径默认放行，未跑 `cargo test` |
 | [Cordon digest](../../00_src/papers/2606.17573-cordon-semantic-transactions/digest.md) | paper (EuroSys 2027) | 精读 | 01-L30, E-39 | [card](../../00_src/papers/2606.17573-cordon-semantic-transactions/card.md)（provenance）；`admitted`（EuroSys '27 + 清华/上交/人大/AetherHeart 4 机构）；任务级语义事务（派生血缘 + Shadow-State 4.17ms 零残留回滚 + Effect Outbox）；45/45 提交前拦截 vs 14/45 适配器；未开源代码 |
 
-> **本派没有 Commit Boundary 的 E-xx**：`01-L13/L14` 只在派内使用。`conclusions` 的 E-05 是 FIRME；Commit Boundary digest 的 `claims: [E-05]` 与 §8 的 E-05 回链都是错挂，**2026-11-09 已回改**（`claims: []`，§8 改为“不挂 E-xx”）。
+> **本派没有 Commit Boundary 的 E-xx**：`01-L13（已撤回）/01-L14（已撤回）` 只在派内使用。`conclusions` 的 E-05 是 FIRME；Commit Boundary digest 的 `claims: [E-05]` 与 §8 的 E-05 回链都是错挂，**2026-11-09 已回改**（`claims: []`，§8 改为“不挂 E-xx”）。
 >
-> **数字口径**：01-L11 用 OntoAct digest 的 78.6/83.3/90.0%（IfR 64.3/66.7/65.0%）、SI `1.6–2.4`；`conclusions` 的 E-16 与 01-L11/L15 均已随 2026-11-11 撤源撤回，此处仅作历史校准注记。CASEL 主表是 `τ̂=∞`，不要把 7.02% 当阈值开启后的结果。
+> **数字口径**：01-L11（已撤回） 用 OntoAct digest 的 78.6/83.3/90.0%（IfR 64.3/66.7/65.0%）、SI `1.6–2.4`；`conclusions` 的 E-16 与 01-L11（已撤回）/L15 均已随 2026-11-11 撤源撤回，此处仅作历史校准注记。CASEL 主表是 `τ̂=∞`，不要把 7.02% 当阈值开启后的结果。
 
 ## 策略层来源（2026-11-10）
 

@@ -10,8 +10,8 @@ updated: 2026-11-29
 
 | 来源（digest） | 类型 | 阅读 | 支撑 | 备注 |
 |---|---|---|---|---|
-| [MIOE digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-38326) | preprint | 精读 | 06-L1 / 06-L10 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-38326)（provenance）；MDAS；部分分离 |
-| [Diagnose digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-35267) | preprint | 精读 | 06-L2 / 06-L6 / 06-L7 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-35267)（provenance）；五角色/七变量；position paper |
+| [MIOE digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-38326) | preprint | 精读 | 06-L1 / 06-L10 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-38326)（provenance）；MDAS；部分分离（已撤回） |
+| [Diagnose digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-35267) | preprint | 精读 | 06-L2 / 06-L6 / 06-L7 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-35267)（provenance）；五角色/七变量；position paper（已撤回） |
 | [SLB digest](../../00_src/papers/2611.02395-solver-like-behavior/digest.md) | preprint | 精读 | 06-L3 / 06-L8 / 06-L9 | [card](../../00_src/papers/2611.02395-solver-like-behavior/card.md)（provenance）；SLB 本体；placeholders |
 | [CAI digest](../../00_src/papers/2610.41172-context-as-infrastructure/digest.md) | preprint | 精读 | 06-L4 | [card](../../00_src/papers/2610.41172-context-as-infrastructure/card.md)（provenance）；过程指标 |
 | [Ontology Catch digest](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809) | preprint | 精读 | 06-L4 | [card](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37809)（provenance）；FP/FN 曲线 |

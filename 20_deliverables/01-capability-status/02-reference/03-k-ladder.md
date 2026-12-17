@@ -11,7 +11,7 @@ parent: ../README.md
 
 <img src="../_figures/k-ladder-marginal-curve.svg" alt="K0–K4 累积知识条件阶梯与边际收益实测" width="100%">
 
-<sub>图注：左侧呈现 Narrow &amp; Deep 单工厂 9 任务的五级实测边际变化（K0→K1 吃掉主要收益，K3/K4 衰减且不进 01 主路径）；右侧列出三条对外沟通防误读红线。</sub>
+<sub>图注：左侧呈现 Narrow &amp; Deep 单工厂 9 任务的五级实测边际变化（K0→K1 是最大单层增量，K3/K4 衰减且不进 01 主路径）；右侧列出三条对外沟通防误读红线。</sub>
 
 ## 1. 谁定义的，有没有共识
 
