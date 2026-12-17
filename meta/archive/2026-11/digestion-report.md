@@ -8,19 +8,19 @@ updated: 2026-11-07
 
 # 论文消化验收报告（2026-11-07）
 
-> 对应计划：[digestion-plan](./digestion-plan.md)。范围：`src/papers/` 22 篇（20 基础 + 2 扫描）。
+> 对应计划：[digestion-plan](./digestion-plan.md)。范围：`00_src/papers/` 22 篇（20 基础 + 2 扫描）。
 
 ## 1. 完成了什么
 
 | 项 | 数量 | 说明 |
 |---|---|---|
-| 论文目录 | 22 | `src/papers/{arxiv_id}-{slug}/` |
+| 论文目录 | 22 | `00_src/papers/{arxiv_id}-{slug}/` |
 | PDF → MD | 22 × 3 | `paper.md`（正文）/ `references.md` / `appendix.md`（无附录写说明） |
 | 分解卡 | 22 | `card.md`；`reading`/`provenance` 已更新 |
 | 消化卡 | 22 | `digest.md`；自包含，下游唯一入口；L3 12、L2 6、L1 4 |
 | 论文图 | 35 | 18 篇有图；`figures/`；带出处/页码/看什么 |
 | 自绘/综合图 | 0（本阶段） | 图主要集中在论文原图；综合图在 Wave 4 未单独绘制，文字表格替代 |
-| 结论 | 17 已核 / 2 推测 / 3 存疑 / 4 冲突 | E-01…E-19；见 [conclusions](../../../topics/conclusions.md) |
+| 结论 | 17 已核 / 2 推测 / 3 存疑 / 4 冲突 | E-01…E-19；见 [conclusions](../../../10_topics/conclusions.md) |
 
 **证据升级**：E-09（SLB 数字）与 E-10（MIOE 机制）从「综述转述/推测」升为「已核」；新增 E-14（编译盈亏平衡）、E-15（harm–approval–cost 前沿）、E-16（推理期约束形式）、E-17（记忆是状态）、E-18（agent 配置方差）、E-19（落地经济学，`推测`）。
 
@@ -31,7 +31,7 @@ updated: 2026-11-07
 3. **闸门的形态决定代价。** POLAR 二值 veto 的收益可能主要来自「保守拒绝」（T1-only ≈ blanket veto）；CASEL 多模式分配的价值是 harm–approval–cost 前沿，不是最低 HSR；推理期**验证条件**（OntoAct 三值逻辑）不一定封顶，**限制知识源**（multi-agent curated KG）才封顶（E-16）。
 4. **记忆的关键是身份与状态，不是检索更多。** FIRME：alias memory +7.8–12.1 pp CMR，false merge 会长期污染；EvoMemState：Complete Retrieval 85.6% 与最好 baseline 相当，但 Acc@complete 70.8/68.5（E-17）。
 5. **度量必须能读中间。** SLB：85% 轨迹有 solver-like behavior、24% token，输出评估区分不出 hardcoded 与 independent；Agents are Systems：54% 方差是 run-to-run 噪声，信息轴影响 > 模型/预算；验证靠工具不靠 prompt（E-09/E-18）。
-6. **落地经济学。** 值不值得 = 位置 × 成本 × 使能条件；三个可算盈亏平衡（编译/分配/能力）；见 [feasibility](../../../topics/06-measure/feasibility/README.md)。
+6. **落地经济学。** 值不值得 = 位置 × 成本 × 使能条件；三个可算盈亏平衡（编译/分配/能力）；见 [feasibility](../../../10_topics/06-measure/feasibility/README.md)。
 
 ## 3. 各派更新
 

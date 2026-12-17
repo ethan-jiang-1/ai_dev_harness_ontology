@@ -8,10 +8,10 @@ updated: 2026-11-07
 
 # 论文消化计划：从摘要级卡片到工程级判断
 
-> 本计划只管一件事：把 `src/papers/` 里的 22 篇从「摘要级卡片」推进到「可被 topics 引用的工程判断」，并把图、成本、使能条件一起留下。
+> 本计划只管一件事：把 `00_src/papers/` 里的 22 篇从「摘要级卡片」推进到「可被 topics 引用的工程判断」，并把图、成本、使能条件一起留下。
 > 它不改变 [AGENTS](../../../AGENTS.md) 的落点规则；与 AGENTS 冲突时，以 AGENTS 为准。
 
-> **执行状态（2026-11-07）**：22 篇全部有 `card.md` + `digest.md`（L3 12、L2 6、L1 4）；`paper.md` / `references.md` / `appendix.md` 全部生成；E-01…E-19 见 [conclusions](../../../topics/conclusions.md)。
+> **执行状态（2026-11-07）**：22 篇全部有 `card.md` + `digest.md`（L3 12、L2 6、L1 4）；`paper.md` / `references.md` / `appendix.md` 全部生成；E-01…E-19 见 [conclusions](../../../10_topics/conclusions.md)。
 
 ## 0. 一句话
 
@@ -24,7 +24,7 @@ updated: 2026-11-07
 现状（2026-11-07）：
 
 - 22 个论文目录（各含 PDF + `card.md`）+ 1 张材料卡；起步时全部 `reading: 摘要级`；**CAI 已精读**（card + digest + 2 图）。
-- `topics/` 六派已成型，E-01…E-14 有等级、有冲突；但 3 条仍是综述转述（E-09/10/11），C-04 靠一篇论文的边界解释。
+- `10_topics/` 六派已成型，E-01…E-14 有等级、有冲突；但 3 条仍是综述转述（E-09/10/11），C-04 靠一篇论文的边界解释。
 - 起步时全仓库没有一张图；没有「成本 / 使能条件 / 盈亏平衡」字段（CAI 正在补）；部分细节数字只存在于 `frontier.md`，回查不到卡（例：CASEL 的 14.75%→7.02%、15.53%；APEX-MEM 的 88.88%）。
 - `card.md` 起步时擅长「做了什么 / 结果 / 没测什么」，不擅长「具体怎么做 / 参数是多少 / 为什么现在能做 / 复刻要花多少」。
 
@@ -74,16 +74,16 @@ updated: 2026-11-07
 
 | 论文 | 证据类型 | 页/图 | 杠杆 | 落点 |
 |---|---|---|---|---|
-| [CAI](../../../src/papers/2610.41172-context-as-infrastructure/card.md) | 实证·基准 + 成本模型 | 13/2 | E-01、E-08、C-04 | 03/compilation（现挂 00，读完改 home） |
+| [CAI](../../../00_src/papers/2610.41172-context-as-infrastructure/card.md) | 实证·基准 + 成本模型 | 13/2 | E-01、E-08、C-04 | 03/compilation（现挂 00，读完改 home） |
 | [Ontology Catch](../../audits/2026-11-11-source-purge.md#src-2610-37809) | 实证·基准 | 13/3 | E-02、P3 | 02/checker |
 | [POLAR](../../audits/2026-11-11-source-purge.md#src-2610-08082) | 实证·基准 | 17/4 | E-04、E-13 | 01/action-gate |
-| [Narrow & Deep](../../../src/papers/2610.11768-narrow-and-deep/card.md) | 实证·真实试验台 | 28/6 | E-12、C-04 | 03/projection |
+| [Narrow & Deep](../../../00_src/papers/2610.11768-narrow-and-deep/card.md) | 实证·真实试验台 | 28/6 | E-12、C-04 | 03/projection |
 | [Diagnose the Workflow](../../audits/2026-11-11-source-purge.md#src-2610-35267) | 实证·方法论 | 16/1 | E-06、P2 | 06/failure-attribution（现挂 00，读完改 home） |
-| [FIRME](../../../src/papers/2610.40482-firme/card.md) | 实证·基准 | 20/4 | E-05 | 04/memory |
+| [FIRME](../../../00_src/papers/2610.40482-firme/card.md) | 实证·基准 | 20/4 | E-05 | 04/memory |
 | [OntoAct](../../audits/2026-11-11-source-purge.md#src-2610-21983) | 实证·基准 | 49/3（另有 76 张嵌入图） | reasoning-gate | 01/reasoning-gate |
 | [CASEL](../../audits/2026-11-28-source-quality-audit.md#src-2610-36570) | 实证·模拟（已移出） | 6/3 | 原 01-L4/L5（已撤回） | 01/action-gate |
 | [Grid Agents](../../audits/2026-11-11-source-purge.md#src-2611-03534) | 实证·部署 + 基准 | 18/3 | 03/02、domains | 03（compilation 或 projection，读完定；双重 02） |
-| [SLB](../../../src/papers/2611.02395-solver-like-behavior/card.md) | 实证·基准 | 28/9 | E-07、E-09 | 06/trace（现挂 04，读完改 home） |
+| [SLB](../../../00_src/papers/2611.02395-solver-like-behavior/card.md) | 实证·基准 | 28/9 | E-07、E-09 | 06/trace（现挂 04，读完改 home） |
 | [MIOE](../../audits/2026-11-11-source-purge.md#src-2610-38326) | 机制研究 | 29/17 | E-10 | 06/mechanism |
 | [OntoDoc](../../audits/2026-11-11-source-purge.md#src-2611-01276) | 实证·基准 | 33/1 | 05/03 | 05/generation |
 
@@ -94,9 +94,9 @@ updated: 2026-11-07
 | [OA-RAG](../../audits/2026-11-11-source-purge.md#src-2610-36335) | 实证·基准 | 13/7 | E-03 | 02/evidence |
 | [多 agent 诊断](../../audits/2026-11-11-source-purge.md#src-2610-36325) | 实证·基准 | 9/2 | 01-L3 | 01/reasoning-gate |
 | [Commit Boundary](../../audits/2026-11-11-source-purge.md#src-2610-37407) | **概念架构**（无实现/无实证） | 32/2 | commit-gate 规范 | 01/commit-gate |
-| [EvoMemState](../../../src/papers/2611.03743-evomemstate/card.md) | 实证·基准 | 30/13 | 04 状态 | 04/memory |
-| [Agents are Systems](../../../src/papers/2610.01618-agents-are-systems/card.md) | 实证·基准 + 评测方法 | 28/8 | 06 评测 | 06/metrics |
-| [CASTON](../../../src/papers/2610.21466-caston-refinement/card.md) | 实证·专家评估 | 5/2 | 05 精化 | 05/refinement |
+| [EvoMemState](../../../00_src/papers/2611.03743-evomemstate/card.md) | 实证·基准 | 30/13 | 04 状态 | 04/memory |
+| [Agents are Systems](../../../00_src/papers/2610.01618-agents-are-systems/card.md) | 实证·基准 + 评测方法 | 28/8 | 06 评测 | 06/metrics |
+| [CASTON](../../../00_src/papers/2610.21466-caston-refinement/card.md) | 实证·专家评估 | 5/2 | 05 精化 | 05/refinement |
 
 ### L1 轻消化（4）
 
@@ -117,7 +117,7 @@ updated: 2026-11-07
 
 ## 4. 消化单位：`card.md`（分解）+ `digest.md`（消化）
 
-每篇论文一个目录：`src/papers/{arxiv_id}-{slug}/`。里面固定四样：PDF、`card.md`、`digest.md`、`figures/`。
+每篇论文一个目录：`00_src/papers/{arxiv_id}-{slug}/`。里面固定四样：PDF、`card.md`、`digest.md`、`figures/`。
 
 **`card.md` 只记论文说了什么**（L3/L2 都写，L1 保留现有卡）：
 
@@ -177,7 +177,7 @@ updated: 2026-11-07
 
 - 只选承载机制或关键结果的 2–3 张；不搬装饰图。
 - 工具：PyMuPDF 定位 `Figure N` caption，先判单栏/双栏，再裁图区，300 dpi PNG；人工目检。
-- 存：`src/papers/{arxiv_id}-{slug}/figures/fig-{n}-{slug}.png`。
+- 存：`00_src/papers/{arxiv_id}-{slug}/figures/fig-{n}-{slug}.png`。
 - 卡片里写：原 caption（或缩短）+ 页码 + 「看什么」+ 出处/版权。
 - 一张图配一句判断；没有判断的图不贴。
 
@@ -185,7 +185,7 @@ updated: 2026-11-07
 
 - 每个核心子主题 1 张，回答一个判断；≤9 个节点；中文标签。
 - 工具：Graphviz `dot` → SVG + PNG（本机已验证）；Mermaid CLI 在本机超时，不用。
-- 存：`topics/<派>/<子主题>/figs/fig-{slug}.svg` + `.png`；正文嵌 PNG，链 SVG。
+- 存：`10_topics/<派>/<子主题>/figs/fig-{slug}.svg` + `.png`；正文嵌 PNG，链 SVG。
 - 图下写「这张图在说什么」，不重复 caption。
 
 ### C. 规则
@@ -317,5 +317,5 @@ Grid Agents、OntoDoc；CASTON；Peeling / Evontree / SFE-O / ReX-GG 作 L1 集�
 
 1. **分级**：接受 12/6/4，还是想把某几篇提级/降级？（建议先按此跑 Wave 0–1，Wave 2 前再调。）
 2. **05 派**：接受「1 篇 L3 + 1 篇 L2 + 4 篇 L1 集群综合」，还是再挑 1 篇升 L3（候选：CASTON 或 ReX-GG）？
-3. **新横切**：是否同意 Wave 2 后试开 `topics/06-measure/feasibility/`（落地条件与成本），并把「使能条件」先作为 RQ5 的子问题、暂不写进 THESIS？还是等证据更足再说？
+3. **新横切**：是否同意 Wave 2 后试开 `10_topics/06-measure/feasibility/`（落地条件与成本），并把「使能条件」先作为 RQ5 的子问题、暂不写进 THESIS？还是等证据更足再说？
 4. **图规则**：接受「论文原图主要进 src 卡；topics 以自绘图为主，必要时可嵌原图（带出处/页码/看什么），且该子主题至少有一张自绘图」吗？

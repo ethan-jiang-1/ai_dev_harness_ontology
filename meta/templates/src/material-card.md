@@ -12,7 +12,7 @@ provenance_type: individual # standard-body | academic | foundation | community 
 source:                 # 同目录原文或 URL
 author:
 published:              # G1：首次发表 ≥ 2026-06-01
-updates: []             # 本卡修正后需要回改的 topics 文档
+updates: []             # 本卡修正后需要回改的 10_topics 文档
 ---
 
 # {材料标题}
@@ -53,7 +53,7 @@ updates: []             # 本卡修正后需要回改的 topics 文档
 
 ## 喂到哪个主题
 
-- `topics/…`
+- `10_topics/…`
 
 ## 原文摘录
 

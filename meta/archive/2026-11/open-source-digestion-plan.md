@@ -5,7 +5,7 @@ updated: 2026-11-09
 
 # 开源项目消化计划：从代码证据到 topics 判断
 
-> 本计划只管一件事：把 `src/open-source/` 里**已建卡的项目**推进到「可被 topics 引用」，并把信息按现有 promote 路径送进 `topics/`。
+> 本计划只管一件事：把 `00_src/open-source/` 里**已建卡的项目**推进到「可被 topics 引用」，并把信息按现有 promote 路径送进 `10_topics/`。
 > 它不改变 [AGENTS](../../../AGENTS.md) 的落点规则；与 AGENTS 冲突时，以 AGENTS 为准。
 
 ## 0. 一句话
@@ -36,7 +36,7 @@ updated: 2026-11-09
 | ontodev/robot | 329 | **已删除**（<1,000★） | OBO 生命周期对照 |
 | sib-swiss/sparql-llm | 130† | **已删除**（<1,000★） | 最贴回路内，但样本太小 |
 
-> 低于门槛的项目**已从磁盘删除**；只在 [`_scan-2026-11-09.md`](../../../src/open-source/_scan-2026-11-09.md) 保留元数据。撤销门槛时重新建卡，不默认恢复。
+> 低于门槛的项目**已从磁盘删除**；只在 [`_scan-2026-11-09.md`](../../../00_src/open-source/_scan-2026-11-09.md) 保留元数据。撤销门槛时重新建卡，不默认恢复。
 
 **代价要说清**：把 pyshacl / ROBOT / sparql-llm 拿掉后，本轮没有「十分钟能跑通」的基线；剩下四个的运行成本分别是 Rust（392MB）、Python 微服务、Java（Ontop）、Python（Semantica），**Wave 1 要先算环境预算**，不要默认都能当天跑。
 
@@ -65,12 +65,12 @@ updated: 2026-11-09
 | 代码发现的性质 | 落到哪 | 格式 | 不许做什么 |
 |---|---|---|---|
 | 项目事实、调用链、证据入口 | 项目 `digest.md` | 10 段 + `文件:符号` | 不写成第二篇 README |
-| 「这个项目支撑/削弱哪条判断」 | `topics/<派>/sources.md` | 一行：项目 → `reading` → 支撑的 `L/F` → digest 链接 | 不把 card 当内容 |
-| 代码级新事实（接口、降级、失败模式） | `topics/<派>/<子主题>/findings.md` | `F-xx` + 证据 + 等级 | 不写「下一步计划」 |
-| 某条 `L-xx` 要改 | `topics/<派>/claims.md` | 新号或改旧号 + 证据 + 原判断哪条作废 | 不直接写进 `conclusions` |
-| 论文机制在代码里**没实现/形态不同** | `topics/<派>/frontier.md` | `G/N`：可验证的问题 | 不硬升成 claim |
-| 跨派、且改变了对外结论 | `topics/conclusions.md` | `E-xx` / `C-xx` / `Q-xx` | 不跳过 `claims` |
-| 子主题 dashboard 摘要 | `topics/<派>/<子主题>/README.md` | 只改被 claims/findings 改动的段 | 不复制 digest 全文 |
+| 「这个项目支撑/削弱哪条判断」 | `10_topics/<派>/sources.md` | 一行：项目 → `reading` → 支撑的 `L/F` → digest 链接 | 不把 card 当内容 |
+| 代码级新事实（接口、降级、失败模式） | `10_topics/<派>/<子主题>/findings.md` | `F-xx` + 证据 + 等级 | 不写「下一步计划」 |
+| 某条 `L-xx` 要改 | `10_topics/<派>/claims.md` | 新号或改旧号 + 证据 + 原判断哪条作废 | 不直接写进 `conclusions` |
+| 论文机制在代码里**没实现/形态不同** | `10_topics/<派>/frontier.md` | `G/N`：可验证的问题 | 不硬升成 claim |
+| 跨派、且改变了对外结论 | `10_topics/conclusions.md` | `E-xx` / `C-xx` / `Q-xx` | 不跳过 `claims` |
+| 子主题 dashboard 摘要 | `10_topics/<派>/<子主题>/README.md` | 只改被 claims/findings 改动的段 | 不复制 digest 全文 |
 
 ### 3.2 A 闸（每进一层都要过）
 

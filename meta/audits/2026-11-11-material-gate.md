@@ -24,10 +24,10 @@ scope: 2026-11-11 新增的 4 个 web/talk 材料
 
 | 材料 | 动作 | 去向 |
 |---|---|---|
-| Eifrem | 删除 `src/web/aie-2026-eifrem-ontology-layer/`；撤回 原 03 知识派第 17 条、03 README signal、03 context signal、04 A.1/A.3 signal、04 sources 行 | 候选队列：`topics/03-knowledge/frontier.md`（只作线索） |
-| ZS | 删除 `src/web/aie-2026-zs-multi-agent/`；撤回 06 失败归因 signal、02 反模式 #18、04 B.0 signal、04 sources 行 | 候选队列：`topics/06-measure/frontier.md`（只作线索） |
-| 叶小钗 | 删除 `src/web/woshipm-ontology-cost-2026/`；撤回 原 05 生产派第 11 条、01 验收成本 signal、02 成本 signal、04 decision 成本 signal、04 sources 行 | 候选队列：`topics/05-produce/frontier.md`（只作线索） |
-| EKGF | 删除 `src/web/ekgf-ekg-maturity/`；从 `src/README` 台账移除；k-ladder 只保留官网 URL 作外部对照，不引卡 | 不建卡；不升 L/E |
+| Eifrem | 删除 `src/web/aie-2026-eifrem-ontology-layer/`；撤回 原 03 知识派第 17 条、03 README signal、03 context signal、04 A.1/A.3 signal、04 sources 行 | 候选队列：`10_topics/03-knowledge/frontier.md`（只作线索） |
+| ZS | 删除 `src/web/aie-2026-zs-multi-agent/`；撤回 06 失败归因 signal、02 反模式 #18、04 B.0 signal、04 sources 行 | 候选队列：`10_topics/06-measure/frontier.md`（只作线索） |
+| 叶小钗 | 删除 `src/web/woshipm-ontology-cost-2026/`；撤回 原 05 生产派第 11 条、01 验收成本 signal、02 成本 signal、04 decision 成本 signal、04 sources 行 | 候选队列：`10_topics/05-produce/frontier.md`（只作线索） |
+| EKGF | 删除 `src/web/ekgf-ekg-maturity/`；从 `00_src/README` 台账移除；k-ladder 只保留官网 URL 作外部对照，不引卡 | 不建卡；不升 L/E |
 
 ## 3. 受影响判断
 

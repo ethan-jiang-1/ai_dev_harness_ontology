@@ -39,7 +39,7 @@ updated: 2026-11-08
 
 ## 关键产物
 
-- 来源层：[src/README](../../../src/README.md) 定义 card=来源卡、digest=自包含正文；22 篇目录齐 PDF/MD 三件套/card/digest/figures。
+- 来源层：[00_src/README](../../../00_src/README.md) 定义 card=来源卡、digest=自包含正文；22 篇目录齐 PDF/MD 三件套/card/digest/figures。
 - 来源卡：[card-audit](./card-audit.md)，22/22，56–72 行。
 - digest：[digest-audit](./digest-audit.md)，22/22；深打磨见 [digest-polish-audit](./digest-polish-audit.md)，22/22 有 why/逻辑段 + 最小落地段。
 - 子主题：20/20 dashboard；重页有 findings/frontier/mechanism，薄页只做 dashboard，不建空文件。
@@ -70,4 +70,4 @@ updated: 2026-11-08
 1. 用 `experiments/` 做 EXP-001/002/003：投影 vs 查询 vs 检索；判定器漏检/误报；按机制分派指标。
 2. 补 G7：独立 critic 抽样；若 subagent 仍不可用，用人工第二读者。
 3. 补部署指标与 false-veto/false-defer 标注。
-4. 在 digest 深打磨基础上，再决定是否进 `deliverables/`。
+4. 在 digest 深打磨基础上，再决定是否进 `20_deliverables/`。

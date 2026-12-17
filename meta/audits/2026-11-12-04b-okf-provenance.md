@@ -2,7 +2,7 @@
 status: draft
 type: provenance-audit
 updated: 2026-11-12
-target: deliverables/10-production-landscape/01-chapters/06-okf-wiki.md
+target: 20_deliverables/10-production-landscape/01-chapters/06-okf-wiki.md
 plan: deliverables/_plans/2026-11-12-04b-okf-strict-plan.md
 ---
 
@@ -16,7 +16,7 @@ plan: deliverables/_plans/2026-11-12-04b-okf-strict-plan.md
 
 | 类 | 含义 | 处置 |
 |---|---|---|
-| `无源` | `src/`、`topics/`、`frontier` 都找不到；或只有记忆/推断 | P0：补 admitted 源，或删/降 `推测` |
+| `无源` | `00_src/`、`10_topics/`、`frontier` 都找不到；或只有记忆/推断 | P0：补 admitted 源，或删/降 `推测` |
 | `越级` | 用 `signal`/C 当交付物证据；或把作者主张写成观测 | P0：移出正文，或降为线索 |
 | `伪精度` | 看起来像实测的阈值/比例，没有观测或来源 | P0：删数字，或标“示例、未验证” |
 | `越界` | 05（现状·实证）写了 recipe/判据 | P1：移 mechanism/07，4b 只留指针 |
@@ -27,8 +27,8 @@ plan: deliverables/_plans/2026-11-12-04b-okf-strict-plan.md
 
 | # | 行 | 原文（缩写） | 上游 | 判定 | 改法 |
 |---|---|---|---|---|---|
-| P0-1 | 54 | “**京东海博**…AB 实验 542 秒 vs 967 秒…” | 仅 [frontier](../../topics/06-measure/feasibility/frontier.md) `signal`；原文 5 次 OKF 未展开 | **越级** | 移出 4b 正文；90.2c 留一行“signal 线索，不撑采用”；4b 只说“另有未经准入的中文线索，见 90” |
-| P0-2 | 72–74 | “**SCIMIN** 更典型：SCIMIN CRM ontology 先有，wiki 是标注界面，LLM 只做候选标注，专家复核…” | **无源**（审计时 `src/`/`topics/`/frontier 均无） | **无源** | 新建 SEMANTiCS 2026 论文卡+digest；改写为“本体先行、SMW 作标注界面、LLM 候选+自动校验+专家 HITL、受控发布”；**CRM = critical raw materials，不是客户关系管理** |
+| P0-1 | 54 | “**京东海博**…AB 实验 542 秒 vs 967 秒…” | 仅 [frontier](../../10_topics/06-measure/feasibility/frontier.md) `signal`；原文 5 次 OKF 未展开 | **越级** | 移出 4b 正文；90.2c 留一行“signal 线索，不撑采用”；4b 只说“另有未经准入的中文线索，见 90” |
+| P0-2 | 72–74 | “**SCIMIN** 更典型：SCIMIN CRM ontology 先有，wiki 是标注界面，LLM 只做候选标注，专家复核…” | **无源**（审计时 `00_src/`/`10_topics/`/frontier 均无） | **无源** | 新建 SEMANTiCS 2026 论文卡+digest；改写为“本体先行、SMW 作标注界面、LLM 候选+自动校验+专家 HITL、受控发布”；**CRM = critical raw materials，不是客户关系管理** |
 | P0-3 | 72 | “Kunstenpunt…**本体驱动的 wiki**…一步到位” | 原文是 2024 **数据标准**先行（兼容 CIDOC CRM/schema.org），不是 OWL 本体；“一步到位”无原文 | **措辞过强/无源** | 改“数据标准先行的 wiki”；删“一步到位”；标 `signal`（不撑结论） |
 | P0-4 | 99 | “Linked.Archi（2026-07-17）…可双向投影/上提…‘关系定型缺口’” | 页面真实、日期属实；但**无卡、无 frontier、单项目** | **越级**（C 当证据） | 保留论断但降为 C 级佐证；进 mechanism 的 C 证据表 + frontier；4b 只写“一个开源 EA 本体项目的实践文档（C）与另外两份实现互证” |
 | P0-5 | 119 | “**建议阈值（推测）**：≥2 跳/反向查询 >20%；…语料 >10^4…” | **无源**；上游 mechanism 只有 6 条定性信号，没有这 6 个数 | **伪精度** | 删除整段数字；如需保留，写“示例阈值，未经验证，不作为判据” |
@@ -101,8 +101,8 @@ plan: deliverables/_plans/2026-11-12-04b-okf-strict-plan.md
 
 | 项 | 处置 |
 |---|---|
-| P0-1 京东海博越级 | 移出 4b 正文，只留 [90.2c](../../deliverables/10-production-landscape/01-chapters/11-sources.md#902c-okf--wiki-底座选项定义产品案例) 的 `signal` 行与 frontier |
-| P0-2 SCIMIN 无源 | 先建卡判 `admitted`，**复核后降 `signal` 并移出 `src/`**（承建方自述、G3 无独立信号）；4b 只留线索、标“不撑任何判断”；正名 `CRM = Critical Raw Materials` |
+| P0-1 京东海博越级 | 移出 4b 正文，只留 [90.2c](../../20_deliverables/10-production-landscape/01-chapters/11-sources.md#902c-okf--wiki-底座选项定义产品案例) 的 `signal` 行与 frontier |
+| P0-2 SCIMIN 无源 | 先建卡判 `admitted`，**复核后降 `signal` 并移出 `00_src/`**（承建方自述、G3 无独立信号）；4b 只留线索、标“不撑任何判断”；正名 `CRM = Critical Raw Materials` |
 | P0-3 Kunstenpunt 措辞过强 | 改“数据标准先行（兼容 CIDOC CRM/schema.org）”，删“一步到位”，降 `signal`，只留一句 |
 | P0-4 Linked.Archi 越级 | 与 Atlas、GMEOW 一起作 C 级实现互证；入 frontier；不进 05 结论 |
 | P0-5 伪阈值 | 整段删除；4b.6 只留 3 条可观测信号，完整判据回 mechanism |

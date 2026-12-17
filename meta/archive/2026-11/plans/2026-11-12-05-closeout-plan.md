@@ -2,13 +2,13 @@
 status: draft
 type: execution-plan
 updated: 2026-11-12
-scope: deliverables/05 + src/papers + topics
+scope: deliverables/05 + 00_src/papers + topics
 current: false
 ---
 
 # 05 收口计划（2026-11-12，第三轮：把新发现的内缺口做完）
 
-> 现行计划（[_plans 至多一份](../../../../deliverables/_workpapers/README.md)）。前两轮（[缺口补齐](./2026-11-12-05-gap-closure-plan.md)、[证据池修复](./2026-11-12-05-evidence-pool-plan.md)）已执行。
+> 现行计划（[_plans 至多一份](../../../../20_deliverables/_workpapers/README.md)）。前两轮（[缺口补齐](./2026-11-12-05-gap-closure-plan.md)、[证据池修复](./2026-11-12-05-evidence-pool-plan.md)）已执行。
 > 本计划只处理 2026-11-12 复评发现的**内部可修**六条；外部八条不在此列（见 05 的 8.2）。
 
 ## 0. 要修什么
@@ -68,7 +68,7 @@ current: false
 ## 2. 收口
 
 - `check_repo` 0 error；state/state-log/_plans 更新；质量评估写「六期」delta 与主路径口径。
-- 判断有变的先改 `topics/` 再改 05。
+- 判断有变的先改 `10_topics/` 再改 05。
 
 ## 3. 不做
 

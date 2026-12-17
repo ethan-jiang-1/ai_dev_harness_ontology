@@ -93,7 +93,7 @@ id: O-N17
 type: N            # N 数值 / F 公式 / C 代码 / M 矩阵 / T 阈值 / R 反例 / P 协议 / L 标签
 claim: 动作闸在 τ=0.80 下的保留率按域差异极大，不能跨域照搬
 value: airline 36.6% / retail 100% / telecom 98.7%
-address: src/papers/2610.08082-polar/digest.md#43-阈值保留率 表 4
+address: 00_src/papers/2610.08082-polar/digest.md#43-阈值保留率 表 4
 domain: τ=0.80；POLAR 三域六模型；主实验 18 格
 provenance: E-04；POLAR 原文表 4
 hardness: H2
@@ -120,7 +120,7 @@ status: active
 
 ### 3.3 注册表
 
-**位置**：`topics/objects.md`（与 `conclusions.md`、`seams.md`、`execution-forms.md` 同级；跨派账本放这里）。
+**位置**：`10_topics/objects.md`（与 `conclusions.md`、`seams.md`、`execution-forms.md` 同级；跨派账本放这里）。
 
 **结构**：
 
@@ -138,7 +138,7 @@ status: active
 | 方案 | 内容 | 优点 | 风险 |
 |---|---|---|---|
 | **A（推荐）** | 交付物可引 O 作为**地址**，主句仍必须落在 E | 引用变精确；读者能直接打开表/代码 | O 可能变成影子结论层 |
-| B | O 只在 topics/`_plans` 内用；交付物写 `E-xx + §/表` | 不动规则 | 地址靠手写，易漂移；对象层对读者不可见 |
+| B | O 只在 10_topics/`_plans` 内用；交付物写 `E-xx + §/表` | 不动规则 | 地址靠手写，易漂移；对象层对读者不可见 |
 
 **建议走 A，并用约束防风险**（需要一条新 ADR，下一个号是 0009；索引见 [adr/README](../../../../adr/README.md)）：
 
@@ -218,8 +218,8 @@ status: active
 
 | 对象 | 落点 | 怎么用 |
 |---|---|---|
-| C（代码锚） | [03 execution-forms](../../../../deliverables/03-mechanism-reference/03-across-positions/02-execution-forms.md)、[03 commit 卡](../../../../deliverables/03-mechanism-reference/02-positions/06-commit.md) | 每个「不保证什么」直接引 `O-xx` |
-| F（公式） | [02 §5.1](../../../../deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺)、[feasibility F2/F5](../../../../topics/06-measure/feasibility/findings.md) | 停线的 `出处` 列填 `O-xx`（公式） |
+| C（代码锚） | [03 execution-forms](../../../../20_deliverables/03-mechanism-reference/03-across-positions/02-execution-forms.md)、[03 commit 卡](../../../../20_deliverables/03-mechanism-reference/02-positions/06-commit.md) | 每个「不保证什么」直接引 `O-xx` |
+| F（公式） | [02 §5.1](../../../../20_deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺)、[feasibility F2/F5](../../../../10_topics/06-measure/feasibility/findings.md) | 停线的 `出处` 列填 `O-xx`（公式） |
 | N（数值） | 01 `data/`、02 recipes、03 positions | 正文数字后加 `（O-xx）` |
 | T（停线） | 02 §5.1、01 §5.1、02 §5.3 | 三处同一机制必须同号同数 |
 | M（矩阵） | coverage / execution-forms / seams | 行级引用 `M-01#row-07` |
@@ -277,7 +277,7 @@ status: active
 
 ## 10. 起手动作（D1–D5）
 
-1. **D1**：定 schema（§3）+ 建 `topics/objects.md` 骨架（先 10 行）+ 起草 ADR 0009（O 能不能进交付物）。
+1. **D1**：定 schema（§3）+ 建 `10_topics/objects.md` 骨架（先 10 行）+ 起草 ADR 0009（O 能不能进交付物）。
 2. **D2**：从 4 个开源 digest 抽 12 个 C；从 feasibility/CASEL/CAI 抽 6 个 F，每个写 worked example。
 3. **D3**：把 13 行停线做成 13 个 T，逐行标出处；把 coverage/execution/measurement 三个矩阵加行 ID。
 4. **D4–D5**：前 6 条承重 E 各抽 3 个 N（18 个），全部带表号/节号。
@@ -287,7 +287,7 @@ status: active
 ## 11. Progress log
 
 - 2026-11-09：盘点存量（~960 表头 / 98 F / 82 文件引用 / 6 file:symbol / 13 停线 0 出处）；确认 E 行 1/22 带表号；产出本计划。
-- 2026-11-09：首轮执行（R1–R4）：`topics/objects.md` 入库 **67 个对象**（C15/F7/T13/M3/N29；H3 27 / H2 40）；10 条承重 E 各 ≥3。锚点 25 处（`path#anchor`）全部打开；ADR 0009 草案入 `adr/`（状态：提议）；交付物暂不引 O（方案 B）。
+- 2026-11-09：首轮执行（R1–R4）：`10_topics/objects.md` 入库 **67 个对象**（C15/F7/T13/M3/N29；H3 27 / H2 40）；10 条承重 E 各 ≥3。锚点 25 处（`path#anchor`）全部打开；ADR 0009 草案入 `adr/`（状态：提议）；交付物暂不引 O（方案 B）。
 - 2026-11-09：执行偏差 1：F 未全 H3。F01/F02/F07 能复算（H3）；F03–F06 缺 γ/单价/样本量实测，只能 H2——不硬升。
 - 2026-11-09：执行偏差 2：类型分布未达计划目标。R（反例）与 P（协议）本轮为 0；用 C/F/N 超额补足。W3/W4 的 R/P 留待下一轮。
 - 2026-11-09：补完轮（R5）：+F6（可复算）+R12（反例）+P6（协议）→ 91 个对象、H3 33；E 级 H3 从 2/10 到 8/10；E-03/E-12 保持 H2（无可复算量）。
@@ -296,7 +296,7 @@ status: active
 
 ## 12. 执行对比：六轮，以及「达到目的」是什么意思
 
-> 数据来自 [objects.md](../../../../topics/objects.md)。每一轮只加一类对象，观察「数量/硬度/覆盖」三条线是否同步。R1–R4 是首轮记录；R5 是补完轮；R6 是两个剩余 H3 与 C-03 2×2。
+> 数据来自 [objects.md](../../../../10_topics/objects.md)。每一轮只加一类对象，观察「数量/硬度/覆盖」三条线是否同步。R1–R4 是首轮记录；R5 是补完轮；R6 是两个剩余 H3 与 C-03 2×2。
 
 | 轮次 | 新增 | 累计对象 | H3 | H2 | 10 条承重 E 中 ≥3 个对象 | 判断 |
 |---|---|---:|---:|---:|---:|---|
@@ -342,8 +342,8 @@ status: active
 | 4 | **X 接线**：03 `across-positions/execution-forms.md` 每行加 `O-Cxx` 与「不保证什么」 | 工程可抄的部分要能点开代码锚 | 1 |
 | 5 | **冷读**：10 分钟从 01/02 走到「先做什么、量什么、何时停」 | 验证对象是否真的降低了阅读成本 | 2–4 |
 | 6 | **E-03/E-12 的 H3** | 2026-11-10 已补：F14（E-12 边际分解）、F15（E-03 token 效率），均 `derived`；不是新证据 | 已完成 |
-| 7 | **C-03 的 2×2** | 2026-11-10 已建：M04 + 06-L16 + [03 measurement §2.5](../../../../deliverables/03-mechanism-reference/03-across-positions/03-measurement.md#25-机制类型与尺子分派)；逐格已核，翻转仍是综合 | 已完成 |
-| 8 | **阶段盘点** | 看「走到哪」：见 [stage-review](../../../../deliverables/_workpapers/2026-11-10-stage-review.md) | — |
+| 7 | **C-03 的 2×2** | 2026-11-10 已建：M04 + 06-L16 + [03 measurement §2.5](../../../../20_deliverables/03-mechanism-reference/03-across-positions/03-measurement.md#25-机制类型与尺子分派)；逐格已核，翻转仍是综合 | 已完成 |
+| 8 | **阶段盘点** | 看「走到哪」：见 [stage-review](../../../../20_deliverables/_workpapers/2026-11-10-stage-review.md) | — |
 
 ## 附录 A · 已加进自检的 O 规则（warn-only）
 
@@ -351,7 +351,7 @@ status: active
 
 | # | 规则 | 检查方式 |
 |---|---|---|
-| 1 | 任何 `O-[CFTMN]\d\d` 引用必须在 `topics/objects.md` 有定义 | 正则 + 主表 ID 集合 |
+| 1 | 任何 `O-[CFTMN]\d\d` 引用必须在 `10_topics/objects.md` 有定义 | 正则 + 主表 ID 集合 |
 | 2 | 每个 O 必须字段齐全；`hardness` ∈ {H1,H2,H3}；`falsifier` 非空 | 表列非空 |
 | 3 | H2 的地址必须含 `#` 或 `表`；H3 必须含 `:symbol`/`#row` 或 `例` 字段 | 字符串规则 |
 | 4 | 地址里的文件必须存在；`#heading` 必须能匹配到标题 | 复用链接检查的锚点逻辑 |

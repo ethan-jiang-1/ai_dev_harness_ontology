@@ -10,13 +10,13 @@ evidence: [E-01, E-02, E-03, E-04, E-05, E-12, E-13, E-14, E-15, E-16, E-17, E-2
 
 # 附录 · 约束强度谱
 
-> **2026-11-11 证据重置**：E-02/E-03/E-04/E-13/E-16 撤回（W 表见 [evidence/ledger §2.5](../../../deliverables/03-mechanism-reference/04-evidence/01-ledger.md#w-table)）；本附录的长版论证只作历史，位置细节以位置卡为准。
+> **2026-11-11 证据重置**：E-02/E-03/E-04/E-13/E-16 撤回（W 表见 [evidence/ledger §2.5](../../../20_deliverables/03-mechanism-reference/04-evidence/01-ledger.md#w-table)）；本附录的长版论证只作历史，位置细节以位置卡为准。
 
-> **2026-11-09**：本文件是 [03 机制参考](../../../deliverables/03-mechanism-reference/README.md) 的长版附录（原书稿第三章）；书稿计划已废弃，没有独立 handbook。章节号、图表编号保留原样，只作历史对照。
+> **2026-11-09**：本文件是 [03 机制参考](../../../20_deliverables/03-mechanism-reference/README.md) 的长版附录（原书稿第三章）；书稿计划已废弃，没有独立 handbook。章节号、图表编号保留原样，只作历史对照。
 >
-> **2026-11-09 起，位置细节以 [positions/](../../../deliverables/03-mechanism-reference/02-positions/01-context.md) 的六张卡为准**；本附录保留长版论证、边界与证据表，不再作为唯一入口。两者冲突时，以位置卡/横切页为准，并回改本附录。
+> **2026-11-09 起，位置细节以 [positions/](../../../20_deliverables/03-mechanism-reference/02-positions/01-context.md) 的六张卡为准**；本附录保留长版论证、边界与证据表，不再作为唯一入口。两者冲突时，以位置卡/横切页为准，并回改本附录。
 >
-> 本章只从 [topics/](../../../topics/README.md) 抽取判断：不新增结论，不引局部判断编号，不设实验。核心图「强度–覆盖率反向」是**组织假设（非 E）**；E-01 在图上是边界证据；E-04 已撤回，不再作边界证据。
+> 本章只从 [10_topics/](../../../10_topics/README.md) 抽取判断：不新增结论，不引局部判断编号，不设实验。核心图「强度–覆盖率反向」是**组织假设（非 E）**；E-01 在图上是边界证据；E-04 已撤回，不再作边界证据。
 >
 > 原大纲与规划已删除（git 历史保留）；证据表见 §3.8。
 
@@ -137,11 +137,11 @@ E-04 撤回（W-03）。保留的方法论提醒是「reward 不是 harm 的直�
 - 从「准确率涨没涨」换成「这个位置该量什么」；
 - 从「要不要上本体」换成「这个错误值不值得为它加一道闸」。
 
-图的合法性来自**派谱**（[topics/README.md](../../../topics/README.md#强度与覆盖率反向)），不是新建第四张分类谱。六个位置是派谱下的展开刻度：`context` 对应 03 知识的供给面，`memory` 对应 04 状态，`evidence`/`checker` 对应 02 判定的两个时刻，`action`/`commit` 对应 01 约束的两个时刻。分类仍以派轴/时刻轴为准；反向关系本身仍是组织假设，不是 E。
+图的合法性来自**派谱**（[10_topics/README.md](../../../10_topics/README.md#强度与覆盖率反向)），不是新建第四张分类谱。六个位置是派谱下的展开刻度：`context` 对应 03 知识的供给面，`memory` 对应 04 状态，`evidence`/`checker` 对应 02 判定的两个时刻，`action`/`commit` 对应 01 约束的两个时刻。分类仍以派轴/时刻轴为准；反向关系本身仍是组织假设，不是 E。
 
-也要说清**六个位置不是 seams 的六个时刻**：`determinism`（跨运行一致性）不在这条强度谱上；`orchestration`（分工）是唯一没有对应流派的部件，本章不单列。它们重要，但不属于「约束强度」这条线。见 [seams.md](../../../topics/seams.md)。
+也要说清**六个位置不是 seams 的六个时刻**：`determinism`（跨运行一致性）不在这条强度谱上；`orchestration`（分工）是唯一没有对应流派的部件，本章不单列。它们重要，但不属于「约束强度」这条线。见 [seams.md](../../../10_topics/seams.md)。
 
-> **2026-11-09 补充**：本图的「位置」在 [coverage 矩阵](../../../deliverables/03-mechanism-reference/03-across-positions/01-coverage.md) 里被拆成七类失效 × 八位置；矩阵显示位置是专门化的，不能排成一条强度线。图保留为摘要（H），矩阵是操作定义（D）。两者都不是测量。
+> **2026-11-09 补充**：本图的「位置」在 [coverage 矩阵](../../../20_deliverables/03-mechanism-reference/03-across-positions/01-coverage.md) 里被拆成七类失效 × 八位置；矩阵显示位置是专门化的，不能排成一条强度线。图保留为摘要（H），矩阵是操作定义（D）。两者都不是测量。
 
 ### 3.2.4 什么会推翻它
 
@@ -182,7 +182,7 @@ E-04 撤回（W-03）。保留的方法论提醒是「reward 不是 harm 的直�
 - `label`：只当标签表/schema/分类，不参与判定；
 - `none`：没有执行，或本体不是被测变量。
 
-`compiled` 与 `engine` 的差别是「有没有一个显式的编译步骤」；`context` 不是「弱执行」，是「不执行，只供给」。形态轴见 [execution-forms.md](../../../topics/execution-forms.md)。
+`compiled` 与 `engine` 的差别是「有没有一个显式的编译步骤」；`context` 不是「弱执行」，是「不执行，只供给」。形态轴见 [execution-forms.md](../../../10_topics/execution-forms.md)。
 
 ### 3.3.4 限定与用法
 
@@ -194,10 +194,10 @@ E-04 撤回（W-03）。保留的方法论提醒是「reward 不是 harm 的直�
 
 先给读法：
 
-- 六个位置按**强度**排，不按时间排。时间顺序见 [seams.md](../../../topics/seams.md)：动作前 → 输出时 → 输出后 → 落盘前 → 跨轮 → 跨运行。`context` 没有对应时刻（它是供给），所以不在这条时间线上。
+- 六个位置按**强度**排，不按时间排。时间顺序见 [seams.md](../../../10_topics/seams.md)：动作前 → 输出时 → 输出后 → 落盘前 → 跨轮 → 跨运行。`context` 没有对应时刻（它是供给），所以不在这条时间线上。
 - 每节一张位置卡 + 解释 + 「什么会改变这条判断」。位置卡里的「能否阻断」是机制属性，不代表已经实现。
 - 六节不是六篇综述：能拦/拦不住/代价/证据等级四件事写清，就够了；写不动的地方留显式 gap。
-- **查位置细节先看卡**：[context](../../../deliverables/03-mechanism-reference/02-positions/01-context.md) · [memory](../../../deliverables/03-mechanism-reference/02-positions/02-memory.md) · [evidence](../../../deliverables/03-mechanism-reference/02-positions/03-evidence.md) · [checker](../../../deliverables/03-mechanism-reference/02-positions/04-checker.md) · [action](../../../deliverables/03-mechanism-reference/02-positions/05-action.md) · [commit](../../../deliverables/03-mechanism-reference/02-positions/06-commit.md)。本附录的六节保留为长版论证，字段与判据以卡为准。
+- **查位置细节先看卡**：[context](../../../20_deliverables/03-mechanism-reference/02-positions/01-context.md) · [memory](../../../20_deliverables/03-mechanism-reference/02-positions/02-memory.md) · [evidence](../../../20_deliverables/03-mechanism-reference/02-positions/03-evidence.md) · [checker](../../../20_deliverables/03-mechanism-reference/02-positions/04-checker.md) · [action](../../../20_deliverables/03-mechanism-reference/02-positions/05-action.md) · [commit](../../../20_deliverables/03-mechanism-reference/02-positions/06-commit.md)。本附录的六节保留为长版论证，字段与判据以卡为准。
 
 一张表先看全貌（详表见各节）：
 
@@ -233,7 +233,7 @@ E-01 与 E-12 不矛盾：一个是强检索 harness 下的证据工件，一个
 
 **何时用**：封闭域、操作手册型知识、答案基本写在文本里；需要模型照着规则做时，硬执行另进 01/02。
 
-**何时别用**：开放域检索、多跳问答——如果目标是准确率增益，此时该投资的是检索 harness 本身，而不是工件；编译只在算过 `p_h` 的 95% CI 下界 > `p_min` 后才买（[标定](../../../topics/03-knowledge/compilation/mechanism.md#p_h-calibration)）；投影不承担拒绝逻辑。
+**何时别用**：开放域检索、多跳问答——如果目标是准确率增益，此时该投资的是检索 harness 本身，而不是工件；编译只在算过 `p_h` 的 95% CI 下界 > `p_min` 后才买（[标定](../../../10_topics/03-knowledge/compilation/mechanism.md#p_h-calibration)）；投影不承担拒绝逻辑。
 
 供给形态不止一种；选错形态，会把「知识问题」误当成「检索问题」：
 
@@ -243,7 +243,7 @@ E-01 与 E-12 不矛盾：一个是强检索 harness 下的证据工件，一个
 | 编译 | 预整理成 claim–leaf/树/图/wiki | 语料大、需要反复检索 |
 | 集成 | 知识并入既有系统（法规库、工单） | 有存量系统、需要治理（暂无专文） |
 
-> 这是 03 知识派的供给形态分类，不是本章新判断；「集成」目前没有专文，是显式 gap。见 [03-knowledge](../../../topics/03-knowledge/README.md)。
+> 这是 03 知识派的供给形态分类，不是本章新判断；「集成」目前没有专文，是显式 gap。见 [03-knowledge](../../../10_topics/03-knowledge/README.md)。
 
 ### 3.4.2 memory：状态，不是事实集合
 
@@ -333,7 +333,7 @@ E-17 把「记忆是状态」说得更完整：Persistent Facts + Relational Sta
 | 证据 | E-20 `已核（代码）`；设计提案是概念架构，非 E |
 | 什么会改变 | 写路径实现；false-defer 率；scope/version 失效的实测 |
 
-落盘前是变更真的发生的那一刻：前面都是推理/预览，这里是持久化或写入外部系统。按 [commit-gate](../../../topics/01-constraint/commit-gate/README.md) 的定义，这里问的不是「结论能不能推出来」，而是「什么证据才有权推动持久化」。
+落盘前是变更真的发生的那一刻：前面都是推理/预览，这里是持久化或写入外部系统。按 [commit-gate](../../../10_topics/01-constraint/commit-gate/README.md) 的定义，这里问的不是「结论能不能推出来」，而是「什么证据才有权推动持久化」。
 
 这一节必须诚实：**它是六个位置里证据最薄的一格。**
 
@@ -349,10 +349,10 @@ E-17 把「记忆是状态」说得更完整：Persistent Facts + Relational Sta
 
 | 位置 | 为什么不放进谱 | 去哪看 |
 |---|---|---|
-| `determinism` | 跨运行一致性，不是单次路径上的施力点 | [seams](../../../topics/seams.md) · [04-state/determinism](../../../topics/04-state/determinism/README.md) |
-| `orchestration` | 唯一没有对应流派的部件；多智能体共享本体缺可判定设计 | [00-harness](../../../topics/00-harness/README.md) |
-| `reasoning-gate` | 与 action-gate 的边界未稳定；同一时刻的另一种判据 | [reasoning-gate](../../../topics/01-constraint/reasoning-gate/README.md) |
-| `read-path` / `supply` | 轴外位置；read-path 只有 1 个独立实现，supply 是供给内部执行 | [execution-forms](../../../topics/execution-forms.md) · [seams](../../../topics/seams.md) |
+| `determinism` | 跨运行一致性，不是单次路径上的施力点 | [seams](../../../10_topics/seams.md) · [04-state/determinism](../../../10_topics/04-state/determinism/README.md) |
+| `orchestration` | 唯一没有对应流派的部件；多智能体共享本体缺可判定设计 | [00-harness](../../../10_topics/00-harness/README.md) |
+| `reasoning-gate` | 与 action-gate 的边界未稳定；同一时刻的另一种判据 | [reasoning-gate](../../../10_topics/01-constraint/reasoning-gate/README.md) |
+| `read-path` / `supply` | 轴外位置；read-path 只有 1 个独立实现，supply 是供给内部执行 | [execution-forms](../../../10_topics/execution-forms.md) · [seams](../../../10_topics/seams.md) |
 
 这四类重要，但把它们塞进强度谱会让「强度」变成「所有东西」；本章按「能否改变走向 + 覆盖」只收六个。`推测`（分类边界，不是 E）
 
@@ -374,7 +374,7 @@ E-17 把「记忆是状态」说得更完整：Persistent Facts + Relational Sta
 
 为什么它是空档：强端（action/commit）只管最终动作/落盘；弱端（context/memory）只管「看到什么/记得什么」；中间那层「这一步的结论能不能当下一步的输入」没有对应的闸。E-02 的 checker 管产出，但通常只管最终答案；E-03 的证据契约管输出，但不阻断；E-04 的 action gate 管工具调用，不管计划文本。
 
-01 派有一个子主题叫 `reasoning-gate`（推理期条件验证），但它与 action-gate 的边界尚未稳定，本章不把它单列。见 [reasoning-gate](../../../topics/01-constraint/reasoning-gate/README.md)。要补这个空档，需要 case-level 的失败数据；本章没有，也不新开实验。
+01 派有一个子主题叫 `reasoning-gate`（推理期条件验证），但它与 action-gate 的边界尚未稳定，本章不把它单列。见 [reasoning-gate](../../../10_topics/01-constraint/reasoning-gate/README.md)。要补这个空档，需要 case-level 的失败数据；本章没有，也不新开实验。
 
 ## 3.6 选择规则
 
@@ -392,7 +392,7 @@ E-17 把「记忆是状态」说得更完整：Persistent Facts + Relational Sta
 | 会污染后续轮次 | memory | 状态结构先对齐；跨轮一致 | E-05/E-17；文本/训练信号限定 |
 | 不可撤销、对外 | action | 问题定位；action 现为 **gap** | E-04/E-13/E-16 withdrawn；E-15 参照 |
 | 不可撤销、持久化 | commit | 授权判据；scope/version；不跨 mutation 继承 | E-20 仅代码级；写路径无实现 |
-| 要求可复现 | determinism | 跨运行锚点 | 不在本章；见 [seams](../../../topics/seams.md) |
+| 要求可复现 | determinism | 跨运行锚点 | 不在本章；见 [seams](../../../10_topics/seams.md) |
 
 > **这是组织建议（非 E）**；E-02/E-03/E-04/E-13/E-16 已撤回，只剩 E-05/E-15/E-17/E-20 等仍 admitted。不是已验证的决策模型，也不是“还能照做”的路线。
 
@@ -401,7 +401,7 @@ E-17 把「记忆是状态」说得更完整：Persistent Facts + Relational Sta
 - 每个位置量的是不同的东西：token、catch/FA、审批量、false-defer、伤害率。合成一个分数会丢掉「代价/误拦/审批」。
 - 同一场景可能要叠加多个位置；表里的「优先」不是优先级排序，是**错误传播路径**上的先后。
 - 强端不是默认答案：E-04 的 retail/强模型回退、E-13 的能力梯度都说明，强端在高基线下可能只剩代价。
-- 成本数据不全：本章不给单价、不给阈值；可行性页有公式，但单位价格/审批基线仍是空的（`推测`/gap）。见 [feasibility](../../../topics/06-measure/feasibility/README.md)。
+- 成本数据不全：本章不给单价、不给阈值；可行性页有公式，但单位价格/审批基线仍是空的（`推测`/gap）。见 [feasibility](../../../10_topics/06-measure/feasibility/README.md)。
 
 成本横向看（只列 E 里已有的口径；没有数字的写 gap）：
 
@@ -462,7 +462,7 @@ E-17 把「记忆是状态」说得更完整：Persistent Facts + Relational Sta
 
 ## 3.8 证据表
 
-> 读表警告：E-01/E-14/E-15 是 harness/度量证据，不是本体专属；E-20 是代码级形态分类。C-03 是冲突/方法论条目，不是证据等级。出处一律链 [conclusions.md](../../../topics/conclusions.md)；digest 只在核数字时打开。
+> 读表警告：E-01/E-14/E-15 是 harness/度量证据，不是本体专属；E-20 是代码级形态分类。C-03 是冲突/方法论条目，不是证据等级。出处一律链 [conclusions.md](../../../10_topics/conclusions.md)；digest 只在核数字时打开。
 
 等级图例：`已核` = 读过一手原文/摘要；`已核（代码）` = 读过 pin commit 的代码、未跑测试；`已核（概念架构）` = 读过设计文档/概念论文、无实现；`推测` = 有线索但未核；`存疑` = 有反例/证据矛盾；`冲突` = 方法论/结论冲突，不是等级。本仓库没有独立复现，所以最高等级是已核。E-04/E-13/E-16 已 `withdrawn`；E-15 是 `contested`（模拟、非本体）；E-12 的分数级是已核、排序级是存疑。
 
@@ -482,6 +482,6 @@ E-17 把「记忆是状态」说得更完整：Persistent Facts + Relational Sta
 | E-20 | 已核（代码） | `engine` 至少四种语义；执行 ≠ 健全；执行 ≠ 授权；三态在 shell 退出码被折叠 | §3.3、§3.4.4、§3.4.6 | 效应量；形态改变行为；所有实现 |
 | C-03 | 冲突（非等级） | 用准确率/reward 量控制类机制会得出错误结论；按机制类型选尺 | §3.1、§3.5、§3.7 | 不是新证据；不能替代机制级测量 |
 
-> commit 小节没有效应量：只有 E-20 的代码级否定证据和 [commit-gate](../../../topics/01-constraint/commit-gate/README.md) 的概念架构。不要把概念架构读成已落地机制。
+> commit 小节没有效应量：只有 E-20 的代码级否定证据和 [commit-gate](../../../10_topics/01-constraint/commit-gate/README.md) 的概念架构。不要把概念架构读成已落地机制。
 >
 > C-04 只在 §3.4.1 出现，用于说明 E-01 与 E-12 不矛盾；它不是新证据，也不改变本章结论。

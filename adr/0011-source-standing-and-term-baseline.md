@@ -9,14 +9,14 @@
 三件事暴露的是同一个错误——**先有词，后有源**：
 
 1. `GLOSSARY.md` 30 个词，没有一条标「借来的还是自造的」。「本体」「接地」「成熟度」看起来像行业词，定义却是本仓库私义。
-2. `K0–K4` 把一篇论文的五个实验条件写成「知识层级」，还叠加了论文没测的扩展（[provenance 笔记](../deliverables/_workpapers/2026-11-11-k-ladder-provenance.md)）。
+2. `K0–K4` 把一篇论文的五个实验条件写成「知识层级」，还叠加了论文没测的扩展（[provenance 笔记](../20_deliverables/_workpapers/2026-11-11-k-ladder-provenance.md)）。
 3. EKGF 成熟度模型：组织是真的（OMG 社区），材料不是标准，讨论时却按「行业标准」对待。
 
 结构可以留（六派、子主题、`E-xx` / `L-xx` 编号、四个交付目录都不动），要换的是**定义、锚点，以及被标准推翻的局部判断**。
 
 ## 决策
 
-1. **新增源位阶字段** `standing: normative | informative`，只用于 `src/` 卡。
+1. **新增源位阶字段** `standing: normative | informative`，只用于 `00_src/` 卡。
    - `normative`（规范性）：可以定义术语、定合格性、定「什么算对」。标准、规范、权威本体。
    - `informative`（资料性）：只能举例、给数据、给反例；不能定义词，不能单独撑跨组织 `E`。
    - `signal` 不作为 standing 取值，仍由 `admission` 管（只进 `frontier`）。
@@ -30,7 +30,7 @@
 
 3. **术语条目加三字段**：`origin`（`standard` / `academic` / `local`）、`anchor`（URL#条款；local 写 `—`）、`scope`（能推什么、不能推什么）。
 
-4. **可见的分层**：`topics/<派>/sources.md` 分 N（规范性）/ I（资料性）/ S（线索）三段；claims 编号不变，但定义性表述必须指到 N 源。
+4. **可见的分层**：`10_topics/<派>/sources.md` 分 N（规范性）/ I（资料性）/ S（线索）三段；claims 编号不变，但定义性表述必须指到 N 源。
 
 5. **偏移判定**：30 词差异表，判定分 `aligned` / `narrower` / `broader` / `divergent` / `local`。`divergent` 与「冒充行业词的 local」合计超过 1/3，就停，回到重定基调，而不是继续补卡。
 
@@ -45,7 +45,7 @@
 ## 后果
 
 - 30 个词要重审；部分 `L` / `E` 换锚、降级或撤回。
-- 交付物置换延后到并行整改落地后；先动 `src/`、`meta/`、`GLOSSARY`。
+- 交付物置换延后到并行整改落地后；先动 `00_src/`、`meta/`、`GLOSSARY`。
 - 成本：A 批 3 张卡 + 差异表 v0；B 批 5 张卡 + 差异表 v1。
 - `check_repo` 后续可加 `standing` 缺失检查（本轮不加，避免与并行整改冲突）。
 

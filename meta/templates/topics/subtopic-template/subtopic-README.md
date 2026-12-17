@@ -31,7 +31,7 @@ evidence: []
 | 机制怎么跑 | [mechanism](./mechanism.md) |
 | 有哪些证据/数字 | [findings](./findings.md) |
 | 还缺什么 / 下一步 | [frontier](./frontier.md) |
-| 原始材料 | `src/...` |
+| 原始材料 | `00_src/...` |
 
 ## 边界
 
@@ -39,6 +39,6 @@ evidence: []
 
 ## 关联
 
-- 派：`topics/<派>/README.md`
-- 结论：`topics/conclusions.md`
-- 卡片：`src/...`
+- 派：`10_topics/<派>/README.md`
+- 结论：`10_topics/conclusions.md`
+- 卡片：`00_src/...`

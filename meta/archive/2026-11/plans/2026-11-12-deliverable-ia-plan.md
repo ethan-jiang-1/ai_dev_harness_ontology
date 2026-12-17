@@ -13,7 +13,7 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 
 | 诉求 | 现象 | 根因 |
 |---|---|---|
-| **README 应该是索引** | 01 README 同时承担案例、三条判断、A/B/C/D 表、阅读路径、数据表 | 违反仓库自己的契约：「README 只做索引；不把长文塞回 README」（[deliverables/README.md:143](../../../../deliverables/README.md)） |
+| **README 应该是索引** | 01 README 同时承担案例、三条判断、A/B/C/D 表、阅读路径、数据表 | 违反仓库自己的契约：「README 只做索引；不把长文塞回 README」（[20_deliverables/README.md:143](../../../../20_deliverables/README.md)） |
 | **目录没有顺序** | 文件树按字母排：acceptance、boundaries、canonical…；读者不知道先读哪个 | 章号只存在于正文标题（「§4 边界」），没有进入文件名；目录按「类型」而非「阅读顺序」命名 |
 | **阅读体验差** | 故事化第二人称（「你带 3 个人」「先看一个决定」）；内码前置；相对链接在部分查看器里点不开 | 把 explanation/tutorial 的语气混进 reference；链接依赖查看器的 base path，没有纯文本兜底 |
 
@@ -43,8 +43,8 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 
 ### 2.4 链接
 
-- 正文用**相对链接**；目录表加「路径」列，值为仓库相对路径（纯文本，`deliverables/…`）。
-- 关键首现链接后附 `（路径：…）`，例：链接文字「K0–K4 来源说明」+ 目标 `02-sections/92-k-ladder.md` + 括注 `路径：deliverables/01-capability-status/02-sections/92-k-ladder.md`。
+- 正文用**相对链接**；目录表加「路径」列，值为仓库相对路径（纯文本，`20_deliverables/…`）。
+- 关键首现链接后附 `（路径：…）`，例：链接文字「K0–K4 来源说明」+ 目标 `02-sections/92-k-ladder.md` + 括注 `路径：20_deliverables/01-capability-status/02-sections/92-k-ladder.md`。
 - 不用根绝对路径（`/deliverables/...`）；不改 README/START 文件名。
 - 验收：`check_repo` 0 坏链/坏锚；另跑一次「所有 md 内相对链接目标存在」的脚本。
 
@@ -161,7 +161,7 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 ## 目录
 | 你要 | 读 | 路径 |
 |---|---|---|
-| … | [00-overview](02-sections/00-overview.md) | `deliverables/…` |
+| … | [00-overview](02-sections/00-overview.md) | `20_deliverables/…` |
 
 ## 阅读顺序
 | 时间 | 读什么 |
@@ -178,7 +178,7 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 | **P1** | 02：同 P0 + 语气改写 + 路径列 | 0 坏链；代理冷读 ≥80 可用性 |
 | **P2** | 03：同 P1（位置卡/横切页按序编号） | 同上 |
 | **P3** | 04：同 P1（body 按 1/2/3；example 不编号） | 同上 |
-| **P4** | 全局：`deliverables/README.md` 入口表更新；`meta/plans/README` / `_workpapers/README` 索引；状态页 | `check_repo`；四份 README ≤60 行 |
+| **P4** | 全局：`20_deliverables/README.md` 入口表更新；`meta/plans/README` / `_workpapers/README` 索引；状态页 | `check_repo`；四份 README ≤60 行 |
 
 每批步骤固定：
 
@@ -211,7 +211,7 @@ scope: deliverables 01–04 的 README 索引化、目录/文件编号、阅读�
 
 ## 8. 不做
 
-- 不重写论证、不改 E/L、不动 `topics/` 与 `src/`。
+- 不重写论证、不改 E/L、不动 `10_topics/` 与 `00_src/`。
 - 不把章节平铺到根目录。
 - 不重命名 `README.md` / `START.md`。
 - 不做静态站点、不引入构建工具（仓库是研究档案，不是软件项目）。

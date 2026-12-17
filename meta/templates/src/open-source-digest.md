@@ -89,4 +89,4 @@ claims: []             # 关联的 E-xx / L-xx；没有就留空
 
 - 若要验证：写清仓库外最小实验；本仓库不设 `experiments/`
 - 要读的 issue / PR
-- 回 topics 的哪个 `frontier.md` / `claims.md`
+- 回 10_topics 的哪个 `frontier.md` / `claims.md`

@@ -9,16 +9,16 @@ scope: 06-measure 试点 + v1 词表冲突
 
 > 依据 [ADR 0011](../../adr/0011-source-standing-and-term-baseline.md) 与 [核心计划第 8 步](../archive/2026-11/plans/2026-11-11-core-plan.md)。**只记录术语用法与处置，不新增判断。**
 >
-> 词表本体在 [meta/status/term-baseline.md](../status/term-baseline.md)（v0 10 词 + v1 29 词）；N/I/S 与标准边界见 [topics/trunk.md](../../topics/trunk.md)。
+> 词表本体在 [meta/status/term-baseline.md](../status/term-baseline.md)（v0 10 词 + v1 29 词）；N/I/S 与标准边界见 [10_topics/trunk.md](../../10_topics/trunk.md)。
 
 ## 1. 试点范围
 
 | 文件 | 查什么 | 结果 |
 |---|---|---|
-| [06-measure README](../../topics/06-measure/README.md) | 三句主张与四把尺子里的裸词 | 0 冲突；「判定器」用法与 v1 `narrower` 一致 |
-| [06-measure claims](../../topics/06-measure/claims.md) | 17 条 L 的定义词 | 0 冒充行业标准；2 条 L 用到「接地」（`local`，已解释） |
-| [metrics/coverage](../../topics/06-measure/metrics/coverage.md) | 「覆盖率」是否被写成百分比/召回率 | 0 冲突；明确「不合成百分比」 |
-| [conclusions](../../topics/conclusions.md) 的 06 相关行 | 是否把 `local` 词写成行业术语 | 0 冲突 |
+| [06-measure README](../../10_topics/06-measure/README.md) | 三句主张与四把尺子里的裸词 | 0 冲突；「判定器」用法与 v1 `narrower` 一致 |
+| [06-measure claims](../../10_topics/06-measure/claims.md) | 17 条 L 的定义词 | 0 冒充行业标准；2 条 L 用到「接地」（`local`，已解释） |
+| [metrics/coverage](../../10_topics/06-measure/metrics/coverage.md) | 「覆盖率」是否被写成百分比/召回率 | 0 冲突；明确「不合成百分比」 |
+| [conclusions](../../10_topics/conclusions.md) 的 06 相关行 | 是否把 `local` 词写成行业术语 | 0 冲突 |
 
 ## 2. 逐条判定（只列有术语含义的行）
 

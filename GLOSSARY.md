@@ -47,7 +47,7 @@ _origin_: `academic`（N&D 论文用语）｜ _anchor_: arXiv:2610.11768（章�
 _Avoid_: 全域本体
 
 **论文条件 K0–K4（不是术语）**:
-Narrow & Deep 论文（arXiv:2610.11768）给自己的五个累积实验条件编的号：K0 原始点位、K1 点位语义、K2 知识投影文本、K3 流程摘要、K4 运行记录检索。**它是论文条件，不是专业术语，也不是行业标准/成熟度**；主路径用「点位语义/知识投影文本」，K 只作出处/回查。见 [K0–K4 来源说明](deliverables/01-capability-status/02-reference/03-k-ladder.md)。
+Narrow & Deep 论文（arXiv:2610.11768）给自己的五个累积实验条件编的号：K0 原始点位、K1 点位语义、K2 知识投影文本、K3 流程摘要、K4 运行记录检索。**它是论文条件，不是专业术语，也不是行业标准/成熟度**；主路径用「点位语义/知识投影文本」，K 只作出处/回查。见 [K0–K4 来源说明](20_deliverables/01-capability-status/02-reference/03-k-ladder.md)。
 _origin_: 论文条件（I 层资料），**不是术语** ｜ _anchor_: arXiv:2610.11768 Table 1 / §2.8 ｜ _scope_: 只描述 N&D 的五个累积条件，不能推成行业层级或成熟度，也不能当本仓库术语。
 _Avoid_: 知识层级、本体成熟度、K1 级本体
 
@@ -125,7 +125,7 @@ _Avoid_: 数据集、数据契约
 ### 流水线
 
 **工位（Station）**:
-流水线的三个产出入库位置：`src/`（吸纳 + 精读）、`topics/`（沉淀）、`deliverables/`（交付）。吸纳与精读是 `src/` 内的两步，不是独立工位；AGENTS 的「任务路由」表是任务，不是工位。
+流水线的三个产出入库位置：`00_src/`（吸纳 + 精读）、`10_topics/`（沉淀）、`20_deliverables/`（交付）。吸纳与精读是 `00_src/` 内的两步，不是独立工位；AGENTS 的「任务路由」表是任务，不是工位。
 _origin_: `local`｜ _anchor_: —｜ _scope_: 只在本仓库流水线语境用；不写成「阶段」。
 _Avoid_: 阶段、环节、chapter
 
@@ -175,7 +175,7 @@ _origin_: `local`（本仓库字段）｜ _anchor_: meta/conventions｜ _scope_:
 _Avoid_: 证据等级（那是置信度）、来源类型
 
 **失效类别（Failure Class）**:
-按坏结果的类型划分的类（如不可逆动作、语义错误产出、错误落盘），不按机制、来源或论文。用于把「覆盖率」拆成可逐格反驳的分类，而不是合成百分比。见 [coverage](./topics/06-measure/metrics/coverage.md)。
+按坏结果的类型划分的类（如不可逆动作、语义错误产出、错误落盘），不按机制、来源或论文。用于把「覆盖率」拆成可逐格反驳的分类，而不是合成百分比。见 [coverage](./10_topics/06-measure/metrics/coverage.md)。
 _origin_: `local`｜ _anchor_: —｜ _scope_: 类别 vs 单机制失败方式；不合成百分比。
 _Avoid_: 失效模式（那是单个机制的失败方式）、错误类型（太泛）
 
@@ -185,37 +185,37 @@ _origin_: `local`（与测试覆盖率不同义）｜ _anchor_: —｜ _scope_: 
 _Avoid_: 召回率、命中率、覆盖率百分比
 
 **执行链（Enforcement Chain）**:
-本体在 harness 里的五层工序：求值（evaluate）→ 决策（decide）→ 执行（enforce）→ 授权（authorize）→ 审计（audit）。用于区分「机器算出了什么」与「机器有没有权改变世界」；见 [execution-forms](./topics/execution-forms.md#执行链求值决策执行授权审计)。
+本体在 harness 里的五层工序：求值（evaluate）→ 决策（decide）→ 执行（enforce）→ 授权（authorize）→ 审计（audit）。用于区分「机器算出了什么」与「机器有没有权改变世界」；见 [execution-forms](./10_topics/execution-forms.md#执行链求值决策执行授权审计)。
 _origin_: `local`｜ _anchor_: —｜ _scope_: 与「调用链」分开。
 _Avoid_: 调用链（那是代码路径）、流水线（那是仓库工位）
 
 **工程配方（Recipe）**:
-`deliverables/02-engineering-playbook` 里的 R0–R12：回答「怎么做」，不回答「做了有没有用」。它不是 E；效应量仍以 `E-xx` 为准。
+`20_deliverables/02-engineering-playbook` 里的 R0–R12：回答「怎么做」，不回答「做了有没有用」。它不是 E；效应量仍以 `E-xx` 为准。
 _origin_: `local`｜ _anchor_: —｜ _scope_: 不是 E、不是最佳实践。
 _Avoid_: 结论、最佳实践
 
 **Primary-trap avoidance**:
-在预先标出的「最常掉进去的坑」上不犯错的 trial 比例；与 element score 分开报，避免总分掩盖 trap 没动。见 [R1/R2](deliverables/02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)。
+在预先标出的「最常掉进去的坑」上不犯错的 trial 比例；与 element score 分开报，避免总分掩盖 trap 没动。见 [R1/R2](20_deliverables/02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)。
 _origin_: `academic`（N&D 论文）｜ _anchor_: arXiv:2610.11768 Table 1/§2.8｜ _scope_: 单工厂 9 任务；中文写「避坑率」；与 element score 分开。
 _Avoid_: 准确率、总分
 
 **False veto / false denial**:
-被 gate 拦下、但本可合法执行且低 harm 的动作比例；没有授权/伤害标签就不能算。与 retention、block count 区分。见 [R6](deliverables/02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md)。
+被 gate 拦下、但本可合法执行且低 harm 的动作比例；没有授权/伤害标签就不能算。与 retention、block count 区分。见 [R6](20_deliverables/02-engineering-playbook/02-recipes/04-constraint-r06-r08-r09.md)。
 _origin_: `academic`（原 POLAR，源已撤回）｜ _anchor_: —（E-04 withdrawn）｜ _scope_: 无 harm/授权标签写 `unknown`，不算比例。
 _Avoid_: 误报率（那是 checker 口径）、拦截率
 
 **`p_h` / `p_min`**:
-`p_h` 是证据充分、可替换的查询比例；`p_min = 2% + c/(0.929Q)` 是编译的盈亏平衡。`p_h` 不是答对率（φ 另算）。见 [R3](deliverables/02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)。
+`p_h` 是证据充分、可替换的查询比例；`p_min = 2% + c/(0.929Q)` 是编译的盈亏平衡。`p_h` 不是答对率（φ 另算）。见 [R3](20_deliverables/02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)。
 _origin_: `local`（本仓库公式，E-08/E-14）｜ _anchor_: —｜ _scope_: 自己的 `c/Q` 没量不能套；不是答对率。
 _Avoid_: 命中率、准确率
 
 
 **证据锚（Evidence anchor）**:
-`E-xx` 行之外的「承重数/条件 + digest 节」地址，集中放 [topics/evidence-anchors](./topics/evidence-anchors.md)。它不产生结论；用途是让交付物引 E 时能落到具体节，而不是只写 `E-xx`。EXP-004b：只引 E 行时 citation strict support 25%，加锚后 55–65%。
+`E-xx` 行之外的「承重数/条件 + digest 节」地址，集中放 [10_topics/evidence-anchors](./10_topics/evidence-anchors.md)。它不产生结论；用途是让交付物引 E 时能落到具体节，而不是只写 `E-xx`。EXP-004b：只引 E 行时 citation strict support 25%，加锚后 55–65%。
 _origin_: `local`（本仓库机制，ADR 0009）｜ _anchor_: adr/0009-object-layer.md｜ _scope_: 不产生结论；只让引用落节。
 _Avoid_: 新 E、digest 摘要
 
 **任务账 / 风险账（Task ledger / Risk ledger）**:
 两种记账口径：任务账按任务成功率/准确率记，风险账按 harm、误拦、回滚代价记；同一机制换账可翻转结论方向。
-_origin_: `local`｜ _anchor_: —｜ _scope_: 本仓库记账口径；首现解释；不是会计/风控标准术语。见 [C-03](./topics/conclusions.md)。
+_origin_: `local`｜ _anchor_: —｜ _scope_: 本仓库记账口径；首现解释；不是会计/风控标准术语。见 [C-03](./10_topics/conclusions.md)。
 _Avoid_: 指标（账是原始记录）、数据集（账是计价方式）

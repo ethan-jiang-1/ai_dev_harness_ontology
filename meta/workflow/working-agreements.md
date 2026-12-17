@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-13
+updated: 2026-12-17
 ---
 
 # 协作与交接约定（Working Agreements）
@@ -15,12 +15,12 @@ updated: 2026-11-13
 
 ## 2. 跨层修改原则（判断顺流、证据逆流）
 
-- **交付物被指错或证据升档**：禁止只在 `deliverables/` 顶栏贴补丁横幅而保留旧文；必须走 [AGENTS 修复回路](../../AGENTS.md#修复回路交付物被指错时的常设路径) 先核上游 `digest.md` / `claims.md` / `conclusions.md`，再**整节换血回写**交付物，保持[品控五条](../rules/conventions.md#交付物内容品控五条)要求的「前浅后深（硬核置尾）」与真图表 SVG 同步（改图必实渲目视核验）。
+- **交付物被指错或证据升档**：禁止只在 `20_deliverables/` 顶栏贴补丁横幅而保留旧文；必须走 [AGENTS 修复回路](../../AGENTS.md#修复回路交付物被指错时的常设路径) 先核上游 `digest.md` / `claims.md` / `conclusions.md`，再**整节换血回写**交付物，保持[品控五条](../rules/conventions.md#交付物内容品控五条)要求的「前浅后深（硬核置尾）」与真图表 SVG 同步（改图必实渲目视核验）。
 - **改规则只改唯一出处**：字段/枚举改 [schema.md](../schema.md)；文体/接口改 [information-flow.md](../rules/information-flow.md)；交付物写作纪律改 [conventions.md](../rules/conventions.md#交付物内容品控五条)；交付物定位改对应 `SCOPE.md` 与 [scope.md](../deliverables/scope.md)。不把规则抄第二份到 README。
 
 ## 3. 提交前必须通过的门
 
 1. 过一遍 [checklist.md](./checklist.md) 的人工语义项（宪章边界、黑名单/准入、干货五问、SCOPE 不越界、§8 交付物体验与一致性）。
-2. 跑只读自检：`python3 meta/tools/check_repo.py`（Checks 1–15），确保 **0 errors**（有新 warn 要能解释）；新建或修改 SVG 须经实渲目视核验零文字重叠裁切。
+2. 跑只读自检：`python3 meta/tools/check_repo.py`（Checks 1–19），确保 **0 errors**（有新 warn 要能解释）；新建或修改 SVG 须经实渲目视核验零文字重叠裁切。
 3. 实质性改动同步更新：受影响文档的 `updated`（纯搬家/改链不刷 `updated`）、[state.md](../status/state.md) 的计数与「最后自检」、以及重大结构里程碑到 [state-log.md](../status/state-log.md)。
 4. 计划收口：计划完成后立即将 `plan_status` 改为 `completed`（并移入 `meta/archive/<YYYY-MM>/plans/`），不把待办残留在 `meta/plans/`。

@@ -30,8 +30,8 @@ updated: 2026-11-12
 1. README §0 路由（22 行）
 2. AGENTS “先定位落点”（18 行）
 3. meta/loading：15 分钟路径 + 接手路径 + 按任务加载表 + 反向加载表
-4. topics/README 九种读法 + 反向读法表
-5. deliverables/README 导读（按任务/按时间/每份阅读顺序）
+4. 10_topics/README 九种读法 + 反向读法表
+5. 20_deliverables/README 导读（按任务/按时间/每份阅读顺序）
 6. meta/README 现行规则表
 7. core-plan §9 新会话第一天 + §10 关键文件地图（自称“唯一执行口径”）
 8. START.md（给人，合理，但 agent 也会撞到）
@@ -45,7 +45,7 @@ updated: 2026-11-12
 | 位置 | 写的 | 权威值 | 性质 |
 |---|---|---|---|
 | README.md §4 | 9 张材料卡（1 HN + 8 标准） | state.md：11 张（1 HN + 10 标准），check_repo 同 | 计数复制件过期 |
-| src/README.md 目录注释 | manifest“28 篇” | purge 后 10 篇 | 历史快照冒充现行 |
+| 00_src/README.md 目录注释 | manifest“28 篇” | purge 后 10 篇 | 历史快照冒充现行 |
 | AGENTS.md G2 行 | “180 天内还有提交/版本/讨论/采用吗” | CHARTER G2 另有“≥2 名独立贡献者”“社区 90 天” | 丢限定转述（与本仓库论文转述失真同构） |
 
 ## 4. 修复回路缺失
@@ -78,5 +78,5 @@ CHARTER 短宪章 + 用户同意锁；digest 自包含交换单元；E/L 晋升�
 | 修复缺失 | 常设修复回路 + 完成判据 | AGENTS |
 | “单向不可反向” | 判断顺流、证据逆流 | README / AGENTS |
 | 计划沉积 | 现行唯一、core-plan 降格、状态重标 | _plans/README / core-plan |
-| 漂移三例 | 删复制件或对齐权威 | README / src/README / AGENTS |
+| 漂移三例 | 删复制件或对齐权威 | README / 00_src/README / AGENTS |
 | 字段过载 | 冻结，新增需 ADR | conventions / ADR 0012 §6 |

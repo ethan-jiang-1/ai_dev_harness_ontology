@@ -8,7 +8,7 @@ scope: wiring
 
 # 接线计划：把 O-xx 接进三处交付物
 
-> 对象层已完成（[91 个](../../../../topics/objects.md)）；本计划只做一件事：**让对象出现在交付物里**。一步一步，不扩对象。
+> 对象层已完成（[91 个](../../../../10_topics/objects.md)）；本计划只做一件事：**让对象出现在交付物里**。一步一步，不扩对象。
 
 ## 0. 目标与顺序
 
@@ -17,9 +17,9 @@ scope: wiring
 | 步 | 做什么 | 落点 | 验收 |
 |---|---|---|---|
 | 0 | ADR 0009 定案：方案 A（O 只作地址，主句仍落 E） | [ADR 0009](../../../../adr/0009-object-layer.md)、[checklist](../../../workflow/checklist.md) §3、[loading](../../../workflow/loading.md) | 三处规则一致；O 必须挂 E |
-| 1 | 02 §5.1 的 13 行停线加 `出处` + `量不出时` 两列 | [02 §5.1](../../../../deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺) | 13/13 有出处；≥4 行挂 E/公式；≥2 行标 gap/工程建议 |
-| 2 | 03 boundaries 加 12 条反例表（带数 + 条件 + O-R） | [03 boundaries](../../../../deliverables/03-mechanism-reference/04-evidence/02-boundaries.md) | 12 条带数；每条有「条件下不成立」 |
-| 3 | 03 execution-forms 的代码核对表加 `O` 列；补 OPA 行；Qlever 标「无代码锚」 | [03 execution-forms](../../../../deliverables/03-mechanism-reference/03-across-positions/02-execution-forms.md) | 5 行有 O-C；「不保证什么」可点开 |
+| 1 | 02 §5.1 的 13 行停线加 `出处` + `量不出时` 两列 | [02 §5.1](../../../../20_deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺) | 13/13 有出处；≥4 行挂 E/公式；≥2 行标 gap/工程建议 |
+| 2 | 03 boundaries 加 12 条反例表（带数 + 条件 + O-R） | [03 boundaries](../../../../20_deliverables/03-mechanism-reference/04-evidence/02-boundaries.md) | 12 条带数；每条有「条件下不成立」 |
+| 3 | 03 execution-forms 的代码核对表加 `O` 列；补 OPA 行；Qlever 标「无代码锚」 | [03 execution-forms](../../../../20_deliverables/03-mechanism-reference/03-across-positions/02-execution-forms.md) | 5 行有 O-C；「不保证什么」可点开 |
 | 4 | 冷读：10 分钟内从 01/02 找到「先做/量什么/何时停」 | 01/02/03 | 卡点 ≤2；否则回修接线 |
 
 ## 1. 约束
@@ -46,10 +46,10 @@ scope: wiring
 
 ## 4. 执行记录（2026-11-10）
 
-- **0 ADR**：0009 状态改为**接受（方案 A）**；[checklist](../../../workflow/checklist.md) §3、[loading](../../../workflow/loading.md) 规则 1、[objects.md](../../../../topics/objects.md) 头部三处同步。
-- **1 M**：[02 §5.1](../../../../deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺) 13 行 × 7 列；13/13 有出处；11 行挂 E/公式（5 纯 + 6 混合）；2 行 `工程建议 / gap`（R0、commit）。
-- **2 R**：[boundaries.md §0](../../../../deliverables/03-mechanism-reference/04-evidence/02-boundaries.md#0-反例集r-table) 12 条；每条带数、条件、`O-Rxx`；B1–B15 原表保留，B/R 分工写在页首。
-- **3 X**：[execution-forms §3](../../../../deliverables/03-mechanism-reference/03-across-positions/02-execution-forms.md#3-五个项目的代码级核对) 5 行 × 6 列（加 `O` 列）；补 OPA；Qlever 标「无代码锚」。
+- **0 ADR**：0009 状态改为**接受（方案 A）**；[checklist](../../../workflow/checklist.md) §3、[loading](../../../workflow/loading.md) 规则 1、[objects.md](../../../../10_topics/objects.md) 头部三处同步。
+- **1 M**：[02 §5.1](../../../../20_deliverables/02-engineering-playbook/01-chapters/06-acceptance.md#51-验收与-stop按机制选尺) 13 行 × 7 列；13/13 有出处；11 行挂 E/公式（5 纯 + 6 混合）；2 行 `工程建议 / gap`（R0、commit）。
+- **2 R**：[boundaries.md §0](../../../../20_deliverables/03-mechanism-reference/04-evidence/02-boundaries.md#0-反例集r-table) 12 条；每条带数、条件、`O-Rxx`；B1–B15 原表保留，B/R 分工写在页首。
+- **3 X**：[execution-forms §3](../../../../20_deliverables/03-mechanism-reference/03-across-positions/02-execution-forms.md#3-五个项目的代码级核对) 5 行 × 6 列（加 `O` 列）；补 OPA；Qlever 标「无代码锚」。
 - **4 冷读**（自审，非外部读者）：
   - 路径 A：02「编译」→ `O-T04` → `O-F01` → CAI digest `#43-成本模型`，3 跳，数可复算（3.08 vs 3.12 已在对象里标）。
   - 路径 B：02「checker」→ `O-T06` → `O-P02` → 02 §5.3，2 跳，样本 200 与 5pp/15% 可查。

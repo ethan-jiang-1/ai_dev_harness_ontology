@@ -18,7 +18,7 @@ scope: 标准基线、术语、判断回改
 **不变量**：
 - 不改六派结构、不改子主题、不改 `E-xx` / `L-xx` 编号（只改内容与等级）。
 - 不新造词汇来命名这套整改（沿用 normative / informative）。
-- 不在并行整改动 `deliverables/` 时双写。
+- 不在并行整改动 `20_deliverables/` 时双写。
 
 ## 1. 阶段
 
@@ -56,7 +56,7 @@ GB/T 42131-2022、FIBO、HL7 FHIR、GS1 EPCIS、IOF。
 |---|---|---|---|---|
 | 本体 | 「领域概念、关系与约束的显式规范」 | ISO/IEC 21838-1 §3（待核条款号） | `narrower` | 保留，注明只覆盖 TLO 视角 |
 | 成熟度 | 「组织能力分级」 | 无标准 | `local` | 标 local，禁止写成行业标准 |
-| 知识条件（K0–K4） | 论文的五个累积实验条件；K 不是知识层级 | arXiv:2610.11768 Table 1 / §2.8 | `local` | 保留 K 作回查；正文用人话名；不写成层级/成熟度；01 线已落地（[K 页](../../../../deliverables/01-capability-status/02-reference/03-k-ladder.md)） |
+| 知识条件（K0–K4） | 论文的五个累积实验条件；K 不是知识层级 | arXiv:2610.11768 Table 1 / §2.8 | `local` | 保留 K 作回查；正文用人话名；不写成层级/成熟度；01 线已落地（[K 页](../../../../20_deliverables/01-capability-status/02-reference/03-k-ladder.md)） |
 
 判定五类：`aligned`（换锚）/ `narrower`（标范围）/ `broader`（拆开）/ `divergent`（改名或限定）/ `local`（标自造）。
 
@@ -98,7 +98,7 @@ GB/T 42131-2022、FIBO、HL7 FHIR、GS1 EPCIS、IOF。
 
 | 风险 | 处置 |
 |---|---|
-| 与并行整改撞车 | S1/S3 只动 `src/`、`meta/`、`GLOSSARY`；`deliverables/` 等对方落地 |
+| 与并行整改撞车 | S1/S3 只动 `00_src/`、`meta/`、`GLOSSARY`；`20_deliverables/` 等对方落地 |
 | 标准卡膨胀成标准百科 | 只收「定义了我们正在用的词」的标准 |
 | 过度对齐，消灭分析框架 | `local` 是合法类别；规则是标清楚，不是消灭 |
 | 拿标准卡撑效应量 | 明令禁止；效应量只认论文/实验 |

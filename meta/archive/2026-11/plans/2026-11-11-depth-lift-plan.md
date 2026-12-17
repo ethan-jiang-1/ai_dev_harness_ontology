@@ -8,7 +8,7 @@ scope: depth-lift
 
 # 深度提拉计划：每份 3 条 D1，其余 D2
 
-> 依据 [content-audit §13](../../../../deliverables/_workpapers/2026-11-11-content-audit.md)：why 覆盖率已经很高，但**单位不一致**——01 平均 173 字，02 85 字，03 72 字；02 的 13/13 是阈值表，recipe 级 why 只有 9/13；硬密度仍 1.6/1.3/1.1。
+> 依据 [content-audit §13](../../../../20_deliverables/_workpapers/2026-11-11-content-audit.md)：why 覆盖率已经很高，但**单位不一致**——01 平均 173 字，02 85 字，03 72 字；02 的 13/13 是阈值表，recipe 级 why 只有 9/13；硬密度仍 1.6/1.3/1.1。
 >
 > 这份计划不追覆盖率，追**深度分层**：每份只挑 3 条做到 D1，其余明确降为 D2。
 

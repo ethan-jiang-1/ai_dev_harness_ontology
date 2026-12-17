@@ -22,10 +22,10 @@ updated: 2026-11-28
 
 | 份 | 定性 | 回答的问题 | SCOPE |
 |---|---|---|---|
-| 01 现状 | 判断（描述·分级） | 值不值得做？今天能做到哪？ | [01/SCOPE](../../deliverables/01-capability-status/SCOPE.md) |
-| 02 工程 | 做法（规定） | 具体怎么做？ | [02/SCOPE](../../deliverables/02-engineering-playbook/SCOPE.md) |
-| 03 机制 | 机制（描述·参考） | 凭什么？边界在哪？ | [03/SCOPE](../../deliverables/03-mechanism-reference/SCOPE.md) |
-| 10 现状 | 现状（描述·**实证**） | 业界真实落地如何？靠谱与否有无证据？ | [10/SCOPE](../../deliverables/10-production-landscape/SCOPE.md) |
+| 01 现状 | 判断（描述·分级） | 值不值得做？今天能做到哪？ | [01/SCOPE](../../20_deliverables/01-capability-status/SCOPE.md) |
+| 02 工程 | 做法（规定） | 具体怎么做？ | [02/SCOPE](../../20_deliverables/02-engineering-playbook/SCOPE.md) |
+| 03 机制 | 机制（描述·参考） | 凭什么？边界在哪？ | [03/SCOPE](../../20_deliverables/03-mechanism-reference/SCOPE.md) |
+| 10 现状 | 现状（描述·**实证**） | 业界真实落地如何？靠谱与否有无证据？ | [10/SCOPE](../../20_deliverables/10-production-landscape/SCOPE.md) |
 
 > **01–03 与 10 的分界是要点**：01–03 谈「你的项目」（判断/做法/机制）；10 谈「世界实际怎么样」（实证）。10 必须真实生产证据，缺证据标 gap，不许拿合成例子冒充。原 04（合成示例）已退役，理由见 [ADR 0015](../../adr/0015-retire-04-and-renumber-05-to-10.md)。
 

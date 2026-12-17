@@ -8,7 +8,7 @@ type: source-blacklist
 
 > 这是全仓**权威的“禁读/禁引”清单**。采一个源、引一个源之前，先来这里查：**在名单上的，一律不读、不引、不入库**，避免把判断带偏。
 > 本页是**现行权威**；历史清除明细见 [2026-11-11 来源清除审计](../audits/2026-11-11-source-purge.md)（快照，不是现行清单）。新增剔除：先记本页，再在 `meta/audits/` 留历史明细。
-> 判定依据 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate)。**白名单不另设文件**：`src/` 里 `admission: admitted`（含 probation）的卡就是白名单，`check_repo` 强制校验，清单见 [manifest](../../src/papers/manifest.md) / [src 台账](../../src/README.md) / [规范主干](../../topics/trunk.md)。
+> 判定依据 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate)。**白名单不另设文件**：`00_src/` 里 `admission: admitted`（含 probation）的卡就是白名单，`check_repo` 强制校验，清单见 [manifest](../../00_src/papers/manifest.md) / [00_src 台账](../../00_src/README.md) / [规范主干](../../10_topics/trunk.md)。
 
 ## 为什么有黑名单
 

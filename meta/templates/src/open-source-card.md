@@ -21,10 +21,10 @@ ontology_role: unclear  # core | adjunct | none | unclear（初判，定级在 d
 seam: none              # 六时刻 | read-path | supply | reasoning | training | none
 execution_form: unknown # engine | compiled | context | label | none | unknown（初判，定级在 digest）
 evidence_role: mechanism-only  # execution-test | mechanism-only | harness-evidence | boundary-ruler
-home:                   # 归位：topics/<派>
+home:                   # 归位：10_topics/<派>
 subtopic:
 also_supports: []
-updates: []             # 本卡修正后需要回改的 topics 文档
+updates: []             # 本卡修正后需要回改的 10_topics 文档
 ---
 
 # {org}/{repo} · 来源卡
@@ -79,4 +79,4 @@ updates: []             # 本卡修正后需要回改的 topics 文档
 - [ ] 定位本体加载与调用点
 - [ ] 跑官方最小示例（失败也记）
 - [ ] 写 `code-map.md`
-- [ ] 写 `digest.md`，回链 topics
+- [ ] 写 `digest.md`，回链 10_topics

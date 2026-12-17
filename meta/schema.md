@@ -18,25 +18,25 @@ updated: 2026-11-13
 |---|---|---|---|
 | `status` | 所有文档（ADR 除外） | `seed` / `draft` / `stabilized` / `superseded` | 文档成熟度，不代表篇幅或完成度 |
 | `updated` | 所有文档 | `YYYY-MM-DD` | 最后一次实质修订；搬家、改链接、批量重排不算 |
-| `home` | 源卡 / digest | `topics/01-constraint` … `topics/06-measure` | 主归位派 |
+| `home` | 源卡 / digest | `10_topics/01-constraint` … `10_topics/06-measure` | 主归位派 |
 | `subtopic` | 源卡 / digest | `<子主题目录名>` | 主归位子主题 |
 | `also_supports` | 源卡 / digest | `[<子主题1>, ...]` | 一源喂多子主题时的其余支持目标 |
-| `source_type` | `src/` 卡片 | `paper` / `preprint` / `blog` / `engineering` / `standard` / `talk` / `survey` / `open-source` | 素材类型；证据天花板见 [source-types](./rules/source-types.md) |
-| `standing` | `src/` 标准卡 | `normative` / `informative` | 源位阶：规范性（可定词、定合格性）/ 资料性（只佐证）；`signal` 归 `admission` |
-| `reading` | `src/` 卡片 | 论文/材料：`未读` / `综述级` / `摘要级` / `精读` / `已消化`；代码：`未读` / `已读代码` / `已跑通` | 读到什么程度；**不是证据等级** |
-| `provenance` | `src/` 卡片 | 论文/材料：`原文正文` / `原文摘要` / `综述转述` / `未核`；代码：`一手代码` / `一手文档` / `未核` | 证据来自哪里 |
+| `source_type` | `00_src/` 卡片 | `paper` / `preprint` / `blog` / `engineering` / `standard` / `talk` / `survey` / `open-source` | 素材类型；证据天花板见 [source-types](./rules/source-types.md) |
+| `standing` | `00_src/` 标准卡 | `normative` / `informative` | 源位阶：规范性（可定词、定合格性）/ 资料性（只佐证）；`signal` 归 `admission` |
+| `reading` | `00_src/` 卡片 | 论文/材料：`未读` / `综述级` / `摘要级` / `精读` / `已消化`；代码：`未读` / `已读代码` / `已跑通` | 读到什么程度；**不是证据等级** |
+| `provenance` | `00_src/` 卡片 | 论文/材料：`原文正文` / `原文摘要` / `综述转述` / `未核`；代码：`一手代码` / `一手文档` / `未核` | 证据来自哪里 |
 | `quality` | `digest.md` | `A` / `B` / `C` | 证据强度粗分：A 多基准/真实部署/消融（代码：有测试且有生产/基准）；B 单基准/单域/有限评估（代码：有测试但单路径）；C 概念/模拟/小样本/无量化（代码：只读代码/无测试） |
 | `evidence_role` | 源卡 | `execution-test` / `mechanism-only` / `harness-evidence` / `boundary-ruler` / `unclear` | 对中心问题提供哪类证据 |
 | `execution_form` | 源卡 | `engine` / `compiled` / `context` / `label` / `none` / `unknown` | 本体以什么形态被执行（第四轴） |
-| `admission` | `src/` 卡 | `admitted` / `admitted (probation)` / `signal` / `excluded` | 五门准入判定；没有就是未判；见 [CHARTER §4](../CHARTER.md#4-素材准入material-gate) |
-| `gate_checked` | `src/` 卡 | `YYYY-MM-DD` | 最后一次过门日期 |
-| `impact_evidence` | `src/` 卡 | `I1: ...; I3: ...` | 逐条列独立信号（`I1`–`I5`）；`admitted` 必填 |
-| `liveness` | `src/` 卡 | 文本 + 日期 | 最近一次活动及日期（G2 证据） |
-| `provenance_type` | `src/` 卡 | `standard-body` / `academic` / `foundation` / `community` / `company` / `individual` | 来源结构，决定 G4 |
-| `reliability` / `impact` | `src/` 论文卡 | `high` / `medium` / `low` | 可靠性/影响粗分，不替代 `impact_evidence` |
+| `admission` | `00_src/` 卡 | `admitted` / `admitted (probation)` / `signal` / `excluded` | 五门准入判定；没有就是未判；见 [CHARTER §4](../CHARTER.md#4-素材准入material-gate) |
+| `gate_checked` | `00_src/` 卡 | `YYYY-MM-DD` | 最后一次过门日期 |
+| `impact_evidence` | `00_src/` 卡 | `I1: ...; I3: ...` | 逐条列独立信号（`I1`–`I5`）；`admitted` 必填 |
+| `liveness` | `00_src/` 卡 | 文本 + 日期 | 最近一次活动及日期（G2 证据） |
+| `provenance_type` | `00_src/` 卡 | `standard-body` / `academic` / `foundation` / `community` / `company` / `individual` | 来源结构，决定 G4 |
+| `reliability` / `impact` | `00_src/` 论文卡 | `high` / `medium` / `low` | 可靠性/影响粗分，不替代 `impact_evidence` |
 | `updates` | 源卡 / digest | 路径列表 | 修正旧判断时必须回改的主题页 |
 
-### 1.1 `src/open-source/` 专用字段
+### 1.1 `00_src/open-source/` 专用字段
 
 | 字段 | 取值 | 含义 |
 |---|---|---|
@@ -50,7 +50,7 @@ updated: 2026-11-13
 | 字段 | 用在哪 | 取值 | 判据 |
 |---|---|---|---|
 | `status` | 通用文档 | `seed` / `draft` / `stabilized` / `superseded` | `seed` 结构在、内容开始、未交叉核对；`draft` 论证完整、至少一次交叉核对；`stabilized` 结论稳定且经独立复现或外部签核（当前无文档达到）；`superseded` 保留指针 |
-| `deliverable_status` | `deliverables/` | `draft` / `stable` / `frozen` | 交付物阶段 |
+| `deliverable_status` | `20_deliverables/` | `draft` / `stable` / `frozen` | 交付物阶段 |
 | `plan_status` | `meta/plans/` | `active` / `completed` / `abandoned` | 计划专用；**不要用文档 `status`**；全仓同时 `active` ≤ 1 份 |
 | `experiment_status` | 历史或仓外 `EXP` | `未开始` / `设计中` / `运行中` / `已完成` / `已放弃` | 实验阶段；仓内不建实验目录 |
 
@@ -85,12 +85,12 @@ updated: 2026-11-13
 
 | 前缀 | 含义 | 唯一落点 |
 |---|---|---|
-| `E-xx` | 跨派结论 | [topics/conclusions.md](../topics/conclusions.md) |
-| `01-L<n>` … `06-L<n>` | 派内局部判断 | `topics/<派>/claims.md` |
-| `Q-xx` | 存疑条目 | [topics/conclusions.md](../topics/conclusions.md) |
-| `C-xx` | 冲突条目 | [topics/conclusions.md](../topics/conclusions.md) |
-| `O-<X>nn` | 证据硬对象（`C/F/T/M/N/R/P`） | [topics/objects.md](../topics/objects.md)（只作地址，不替代 E） |
-| `F<n>` / `G<n>` / `N<n>` | 子主题内发现 / 缺口 / 下一步 | `topics/<派>/<子主题>/findings.md` · `frontier.md`（局部唯一） |
+| `E-xx` | 跨派结论 | [10_topics/conclusions.md](../10_topics/conclusions.md) |
+| `01-L<n>` … `06-L<n>` | 派内局部判断 | `10_topics/<派>/claims.md` |
+| `Q-xx` | 存疑条目 | [10_topics/conclusions.md](../10_topics/conclusions.md) |
+| `C-xx` | 冲突条目 | [10_topics/conclusions.md](../10_topics/conclusions.md) |
+| `O-<X>nn` | 证据硬对象（`C/F/T/M/N/R/P`） | [10_topics/objects.md](../10_topics/objects.md)（只作地址，不替代 E） |
+| `F<n>` / `G<n>` / `N<n>` | 子主题内发现 / 缺口 / 下一步 | `10_topics/<派>/<子主题>/findings.md` · `frontier.md`（局部唯一） |
 | `EXP-xxx` | 仓库外验证指针 | 仅引用指针，仓内不建实验目录 |
 
 ## 5. 机器校验规则（由 `check_repo.py` 强制）
@@ -98,6 +98,6 @@ updated: 2026-11-13
 - 所有枚举值（`status`、`source_type`、`reading`、`provenance`、`quality`、`experiment_status`、`deliverable_status`、`seam`、`execution_form`、`evidence_role`、`admission`、`standing`、`plan_status`）必须落在 §1–§2 合法集合内。
 - 论文/开源/网页 `admitted` 卡必须具备 `admission`、`gate_checked`、`impact_evidence`、`liveness`、`provenance_type`；论文/开源日期须 ≥ `2026-06-01`（在役标准例外除外）。
 - 现役 `E-xx` 行必须同时包含一句 `**做法` 与指向 `mechanism` / `read-path` / `execution-forms` 等程序页的链接；已撤回 `E-xx`/`L-xx`/`O-xx` 与黑名单 ID 不得无 caveat 出现在活跃正文。
-- 每份 `deliverables/NN-*/` 必须同时存在 `SCOPE.md` 与 `README.md`。
+- 每份 `20_deliverables/NN-*/` 必须同时存在 `SCOPE.md` 与 `README.md`。
 - `meta/plans/` 下 `plan_status: active` 至多 1 份。
 - `meta/status/state.md` 里的 md 文件数、论文/开源/材料卡计数、`execution_form` 分布、结论等级数、硬对象数须与文件树一致。

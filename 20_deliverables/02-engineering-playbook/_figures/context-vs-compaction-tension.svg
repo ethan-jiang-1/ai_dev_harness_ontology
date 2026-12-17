@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620" role="img" aria-labelledby="title desc">
+  <title id="title">同一份语义层：救弱模型，还是坑强模型？</title>
+  <desc id="desc">三泳道对照上下文语义层与记忆压缩的精确边界：左泳道Narrow &amp; Deep单工厂薄语义层K0到K1提升54.6pp、K1到K2再加19.8pp且排序随模型翻转；中泳道Same Context揭示静态汇总语义层诱使强调查者停查工具致准确率由68%跌至31%且费用涨至1.86倍，而救提前放弃者+4.6pp；右泳道展示将不可变领域契约锁在历史压缩重写区外（+S+C）把超100步死循环从9pp压至6pp、调用膨胀由4.1倍降至3.0倍、掉接地分由-6pp压至小于1pp。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef4fa"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="620" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="40" y="42" font-size="22" font-weight="700" fill="#0f172a">同一份语义层：救弱模型，还是坑强模型？</text>
+    <text x="40" y="67" font-size="13" fill="#475569">静态上下文供给没有通用银弹（E-12 / E-36）：先做点位语义、按模型默认习性开关语义层、开压缩必把不可变契约锁在重写区外。</text>
+  </g>
+
+  <!-- Lane 1: Narrow & Deep (x=40..380) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="94" width="340" height="400" rx="12" fill="#ffffff" stroke="#34d399" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="40" y="94" width="340" height="44" rx="12" fill="#dcfce7" stroke="#34d399"/>
+    <text x="210" y="114" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">① 窄域封闭任务：薄层吃掉 73% 增益</text>
+    <text x="210" y="131" font-size="10" fill="#047857" text-anchor="middle">Narrow &amp; Deep · 单工厂 9 任务（probation）</text>
+
+    <rect x="58" y="156" width="304" height="92" rx="8" fill="#ecfdf5" stroke="#86efac"/>
+    <text x="72" y="178" font-size="11" font-weight="700" fill="#065f46">K0 → K1（仅对齐 tag 名 / 单位 / 质量码）</text>
+    <text x="72" y="206" font-size="20" font-weight="700" fill="#047857">+54.6 pp</text>
+    <text x="180" y="206" font-size="10.5" fill="#065f46">占总边际增益约 73%</text>
+    <text x="72" y="232" font-size="9.5" fill="#334155">不建本体塔先解主陷阱；K1 够用立刻停</text>
+
+    <rect x="58" y="262" width="304" height="82" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="72" y="284" font-size="11" font-weight="700" fill="#065f46">K1 → K2（再加固定分节知识投影文本）</text>
+    <text x="72" y="310" font-size="17" font-weight="700" fill="#059669">+19.8 pp</text>
+    <text x="165" y="310" font-size="10" fill="#065f46">避坑率 0.605 → 0.802 (OR 5.45)</text>
+    <text x="72" y="332" font-size="9.5" fill="#334155">打乱句序 0.777→0.685（顺序即接口）</text>
+
+    <rect x="58" y="358" width="304" height="118" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="72" y="378" font-size="10.5" font-weight="700" fill="#92400e">反外推边界（不可当普适定律）</text>
+    <text x="72" y="398" font-size="9.5" fill="#78350f">· 投影形态排序随模型翻转：</text>
+    <text x="72" y="414" font-size="9.5" fill="#78350f">  GLM-5.2 JSON 0.900 &gt; 文本 0.891</text>
+    <text x="72" y="430" font-size="9.5" fill="#78350f">· Qwen 工具 0.407 &lt; 文档检索 0.538</text>
+    <text x="72" y="448" font-size="9.5" fill="#78350f">· 答案基本写在文本里；跨厂/物理深层未测</text>
+    <text x="72" y="466" font-size="8.5" fill="#92400e">对照组 CAI（FRAMES）：摘要树/大纲无增益</text>
+  </g>
+
+  <!-- Lane 2: Same Context Strong Model Backfire (x=400..780) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="400" y="94" width="380" height="400" rx="12" fill="#ffffff" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="400" y="94" width="380" height="44" rx="12" fill="#fee2e2" stroke="#f87171"/>
+    <text x="590" y="114" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">② 长视野任务：语义层把强调查者弄变笨</text>
+    <text x="590" y="131" font-size="10" fill="#b91c1c" text-anchor="middle">Same Context · 1,514 题 × 7 模型 × 8 组合（probation）</text>
+
+    <!-- Strong Investigators -->
+    <rect x="418" y="156" width="344" height="142" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="432" y="178" font-size="11.5" font-weight="700" fill="#991b1b">强「调查者」（Opus / Astra / Sonnet 基线 61–70%）</text>
+    <text x="432" y="200" font-size="10" fill="#7f1d1d">每轮塞入汇总式静态语义层 → 诱发「看了摘要就不查原表」惰性：</text>
+    <text x="432" y="228" font-size="16" font-weight="700" fill="#b91c1c">停查回合准确率 68% → 31%</text>
+    <text x="432" y="250" font-size="10.5" font-weight="700" fill="#991b1b">工具调用虽少 22%，端到端账单反涨 1.86×</text>
+    <text x="432" y="270" font-size="9.5" fill="#7f1d1d">100 例由对变错中：仅 2 例语义层错，25 例因偷懒停查原表！</text>
+    <text x="432" y="288" font-size="9" fill="#991b1b">（加多层编排同样反跌 -5.0pp、过程分假涨 +11.2pp、费 1.69×）</text>
+
+    <!-- Early Stoppers -->
+    <rect x="418" y="310" width="344" height="80" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="432" y="330" font-size="11" font-weight="700" fill="#065f46">「提前放弃者」（Gemini / GLM）：语义层当低价地图</text>
+    <text x="432" y="352" font-size="12" font-weight="700" fill="#047857">+4.6 pp  ｜  放弃率 39% → 20%  ｜  费仅 1.14×</text>
+    <text x="432" y="374" font-size="9.5" fill="#065f46">远比硬上编排（+1.8pp / 2.3×）划算；长循环同步由 21% 降至 13%</text>
+
+    <!-- Premature Answerers -->
+    <rect x="418" y="402" width="344" height="74" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="432" y="422" font-size="11" font-weight="700" fill="#1e3a8a">「抢答者」（24–54% 回合无工具瞎猜）</text>
+    <text x="432" y="444" font-size="11.5" font-weight="700" fill="#1d4ed8">必须上强制取证编排：+22.8 pp（费 4.0×）</text>
+    <text x="432" y="464" font-size="9.5" fill="#334155">只加语义层仅 +3.0pp（1.35×）；无工具直接答准确率仅 6.7%</text>
+  </g>
+
+  <!-- Lane 3: Compaction + Immutable Slot (+S+C) (x=800..1140) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="800" y="94" width="340" height="400" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="800" y="94" width="340" height="44" rx="12" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text x="970" y="114" font-size="12.5" font-weight="700" fill="#4c1d95" text-anchor="middle">③ 历史压缩互作：把契约锁在重写区外</text>
+    <text x="970" y="131" font-size="10" fill="#6d28d9" text-anchor="middle">Compaction 副作用 vs +S+C 压缩豁免槽（E-36）</text>
+
+    <!-- Compaction alone -->
+    <rect x="818" y="156" width="304" height="106" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="832" y="177" font-size="11" font-weight="700" fill="#991b1b">单开历史压缩（几乎不省钱且诱发鬼打墙）</text>
+    <text x="832" y="198" font-size="10" fill="#7f1d1d">· 输出端频繁重写增耗 2.3–3.5× 最贵输出 token</text>
+    <text x="832" y="215" font-size="10" font-weight="700" fill="#b91c1c">· 总账单反升 1.22–1.77× · 短任务掉 -8 pp</text>
+    <text x="832" y="233" font-size="10" fill="#7f1d1d">· 压丢表结构与 join 键 → 81% 重复动作在反复</text>
+    <text x="832" y="249" font-size="10" fill="#7f1d1d">  重查早读过的值，陷入 &gt;100 步长死循环</text>
+
+    <!-- +S+C Protected Architecture -->
+    <rect x="818" y="276" width="304" height="200" rx="9" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="832" y="298" font-size="11.5" font-weight="700" fill="#4c1d95">+S+C 架构法则：物理隔离不可变领域契约</text>
+
+    <rect x="832" y="310" width="276" height="36" rx="6" fill="#4c1d95"/>
+    <text x="970" y="326" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">只读压缩豁免槽（永不重写）</text>
+    <text x="970" y="340" font-size="8.5" fill="#ddd6fe" text-anchor="middle">只放实体地址 / 单位 / join 键 / 歧义禁忌，不放汇总结论</text>
+
+    <rect x="832" y="352" width="276" height="28" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="970" y="370" font-size="9.5" fill="#4c1d95" text-anchor="middle">定长滚动工作记忆（goal / done / values+ref / open）</text>
+
+    <text x="832" y="404" font-size="11" font-weight="700" fill="#047857">实测稳态效应（Same Context §4.5–4.6）：</text>
+    <text x="832" y="424" font-size="10.5" font-weight="700" fill="#4c1d95">· &gt;100 步死循环增幅：9 pp → 6 pp</text>
+    <text x="832" y="442" font-size="10.5" font-weight="700" fill="#4c1d95">· 工具调用膨胀倍率：4.1× → 3.0×</text>
+    <text x="832" y="460" font-size="10.5" font-weight="700" fill="#4c1d95">· 压缩掉接地分幅度：-6 pp → &lt; 1 pp</text>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="512" width="1100" height="78" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+    <text x="62" y="540" font-size="15.5" font-weight="700" fill="#f8fafc">供给铁律：先测 30–50 题给模型分型，禁用「调用减少 / 过程分变高」替代真实准确率与端到端账单</text>
+    <text x="62" y="564" font-size="11" fill="#cbd5e1">对强调查者绝不铺大段汇总式语义说明书（改为按需查询工具或只给地址+歧义警示）；凡启用历史压缩，必须锁定不可变领域契约于重写区之外。</text>
+    <text x="62" y="582" font-size="9.5" fill="#94a3b8">出处：10_topics/conclusions.md E-01 / E-12 / E-36（Narrow &amp; Deep 与 Same Context 当前均处 admitted probation 观察期）。</text>
+  </g>
+</svg>

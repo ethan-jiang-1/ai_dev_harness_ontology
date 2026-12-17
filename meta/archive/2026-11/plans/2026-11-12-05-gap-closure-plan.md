@@ -2,14 +2,14 @@
 status: draft
 type: execution-plan
 updated: 2026-11-12
-scope: deliverables/05 + topics/06-measure + src/web
+scope: deliverables/05 + 10_topics/06-measure + src/web
 current: false
 ---
 
 # 05 缺口补齐计划（2026-11-12）
 
-> 现行计划（[_plans 至多一份](../../../../deliverables/_workpapers/README.md)）。本页只排**做什么、按什么判据算成**，不落判断；判断回 `topics/`，成品回 `deliverables/10-production-landscape/`。
-> 依据：[05 的 7 条 gap](../../../../deliverables/10-production-landscape/01-chapters/10-boundaries.md#82-证据缺口按重要性) + [90.3 阴性结果](../../../../deliverables/10-production-landscape/01-chapters/11-sources.md#903-阴性结果查过但没有过门的) + [质量评估](../../../../deliverables/_workpapers/2026-11-12-05-quality-review.md) 的 A1/A3/D3/C2 短板。
+> 现行计划（[_plans 至多一份](../../../../20_deliverables/_workpapers/README.md)）。本页只排**做什么、按什么判据算成**，不落判断；判断回 `10_topics/`，成品回 `20_deliverables/10-production-landscape/`。
+> 依据：[05 的 7 条 gap](../../../../20_deliverables/10-production-landscape/01-chapters/10-boundaries.md#82-证据缺口按重要性) + [90.3 阴性结果](../../../../20_deliverables/10-production-landscape/01-chapters/11-sources.md#903-阴性结果查过但没有过门的) + [质量评估](../../../../20_deliverables/_workpapers/2026-11-12-05-quality-review.md) 的 A1/A3/D3/C2 短板。
 
 ## 0. 前提（不要重做）
 
@@ -26,7 +26,7 @@ current: false
 |---|---|---|
 | D1 | 七条证据缺口各有一条**定论** | 每条要么"命中并回填 + 可追到卡/URL"，要么"阴性 + 检索面清单"（升级 90.3），不留"没查" |
 | D2 | 命中材料走完准入 | `src/web/*/` 卡带 `admission`/`gate_checked`/`impact_evidence`/`liveness`；`signal` 只进 frontier，不进 E/05 承重句 |
-| D3 | 上游先改、下游后改 | `topics/06-measure/feasibility/mechanism.md` → `findings.md` → `claims.md` → `conclusions.md`（仅当判断变化）→ 05 正文 |
+| D3 | 上游先改、下游后改 | `10_topics/06-measure/feasibility/mechanism.md` → `findings.md` → `claims.md` → `conclusions.md`（仅当判断变化）→ 05 正文 |
 | D4 | 05 数字/口径一致 | 新数进 90.3b 口径表；跨页同值同义；C 类不越级 |
 | D5 | 文档层收口 | 独立冷读回执已处理；C2 主路径压到 ≤2 万字档（有余力）；`check_repo` 0 error |
 | D6 | 状态收口 | `state.md` 计数/债务/最近改动更新；`_plans/README` 状态改"已执行" |

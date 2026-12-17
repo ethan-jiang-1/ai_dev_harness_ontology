@@ -18,17 +18,17 @@ scope: content-remediation
 
 - **读者**：要落地小型本体查询应用的团队、评审/负责人、想快速读懂的新人。不是从零建系统的开发者。
 - **04 是什么**：一份可读、可对照、可验收的落地材料；示例用来把数字/字段/失败模式讲清楚，不用来承诺「照抄就能跑」。
-- **整改是什么**：读 `topics/` / `src/` 里的素材，把 04 的判断、数字、条件写对；补读者需要的解释内容；修内部矛盾。
+- **整改是什么**：读 `10_topics/` / `00_src/` 里的素材，把 04 的判断、数字、条件写对；补读者需要的解释内容；修内部矛盾。
 - **整改不是什么**：不是写代码、不是补 evaluator、不是做实验、不是跑示例、不是让 12 条 leak cases 变成可执行套件、不是加 `build_report.json` / `versions.json` / `query_log.json`。
 - **示例修改的边界**：可以改 TTL/JSON 里的示例数据，让它和正文一致；改完只做静态阅读对照，不执行、不验证运行结果。
 
 ## 1. 原则
 
-1. **先读源，再改文。** 04 的每个数字/判断先回到 `topics/` 或 `src/` 找条件；找不到就标 `推测` 或 `gap`，不编。
+1. **先读源，再改文。** 04 的每个数字/判断先回到 `10_topics/` 或 `00_src/` 找条件；找不到就标 `推测` 或 `gap`，不编。
 2. **一个数只写一次。** canonical 值放正文一张表；其他页面引用，不复制。复制是矛盾的来源。
 3. **数字带三件事**：principal、时点（raw / post-policy）、证据等级。缺一项就不算可读。
-4. **主路径自包含。** 读者不打开 `topics/` 也能读懂 04；细节链接标「可选/出处」。
-5. **先落 `topics/`，再落 04。** 如果整改改变了「策略可判定」「skip 会不会泄漏」「CQ3 能不能返回」这类判断，先改派内 `claims.md` / 机制页，再改 04；不改跨派 E。
+4. **主路径自包含。** 读者不打开 `10_topics/` 也能读懂 04；细节链接标「可选/出处」。
+5. **先落 `10_topics/`，再落 04。** 如果整改改变了「策略可判定」「skip 会不会泄漏」「CQ3 能不能返回」这类判断，先改派内 `claims.md` / 机制页，再改 04；不改跨派 E。
 6. **只改内容，不改形态。** 9 件产物不变；示例 JSON 只做与正文一致的最小修改；不扩成可执行套件。
 7. **只读不跑。** 所有核对靠读文件、手算、对照表；不运行 `rdflib`/`pyshacl`/SPARQL/脚本，不做实验。`check_repo.py` 是唯一允许运行的只读自检。
 
@@ -58,7 +58,7 @@ scope: content-remediation
 | N4 | 12 条 leak cases 里 5 条在 fixture 没有数据/开关；L5 COUNT 的 `expected_rows:0` 语义不对 | reference §5 加 `illustrative/needs` 列；C.3 表改为「expected effect + sensitive object absent」；JSON 只加 `note`，不扩 harness；明确「这是测试设计，不是可执行套件」 |
 | N5 | 只有 2 条 audit 记录；没有 allow 案例 | 加 dec-0003 CQ1 steward allow（同一 schema）；「2 条」改「3 条」；CQ3 的 governance 记录用 query log 表描述，不新增 JSON |
 | N6 | `tag_version` / `contract_version` 没有来源；`snapshot` 是日期；`executor` 不记版本 | A.5 加「版本来源」表：policy←policy.json；ontology←ontology.ttl；tag/contract←`fixture 约定`（没有独立文件）；snapshot 标「日期标签，不是 hash」；真 replay 需要 hash+parser 版本，写进 boundaries |
-| N7 | `build_report` 没有 consumer/principal/query_id；契约六项与 build_report 只有部分对应 | A.5 加覆盖表（从 `topics/05-produce/representation/consumability.md` §3 消化）；不新增 JSON 字段，只在正文表里标「缺」 |
+| N7 | `build_report` 没有 consumer/principal/query_id；契约六项与 build_report 只有部分对应 | A.5 加覆盖表（从 `10_topics/05-produce/representation/consumability.md` §3 消化）；不新增 JSON 字段，只在正文表里标「缺」 |
 | N8 | 9 件产物里没有 `build_report` 文件，但 A.5 有 JSON | README §2 注明「build_report 是 A.5 的内联样例，不单独成文件；9 件不变」 |
 
 ### 2.3 证据/来源（P1）
@@ -68,7 +68,7 @@ scope: content-remediation
 | E1 | `build.md:38` 说「覆盖表见参考表 §2」，但 §2 是 10 个坏样本 | reference 加 §0「契约 ↔ build_report 覆盖表」；改链接 |
 | E2 | `govern.md:104` 说「六类里只有前两类成本低」，reference §6 是四低一中一高 | 改为「前四类低，第五类中，第六类高；只测了前两类」 |
 | E3 | `build.md:87` 的 PPV「见 evidence」但 evidence 没有 | evidence 加 O-F08 的公式/值，或删「见 evidence」 |
-| E4 | `topics/01-constraint/policy/mechanism.md` 的 10 条测试 ID 与 04 `policy_tests.json` 已分叉 | 以 `policy_tests.json` 为 canonical（11 条），回改 topic 表；两边注明「对齐版本」 |
+| E4 | `10_topics/01-constraint/policy/mechanism.md` 的 10 条测试 ID 与 04 `policy_tests.json` 已分叉 | 以 `policy_tests.json` 为 canonical（11 条），回改 topic 表；两边注明「对齐版本」 |
 | E5 | read-path 说 object 命中「返回 1 行」，04 L2 说「保留 3 行」 | 统一 query 与计数；说明 1 行是单 object 探针，3 行是 `?col` 全表探针 |
 | E6 | GGC 只写 92.34/98.33，reference 写 90.23→98.33 | B.3 补一句「Generator 单跑 90.23；全量 92.34；选择性 98.33」；不改变判断 |
 | E7 | O-F14/O-N28/F1 没有链接 | evidence 加 O-F08/O-F14 链接；正文首次出现给一句人话 |
@@ -131,11 +131,11 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 
 ### C1 · 读源 + 证据对齐（2–3 天）
 
-- 读：`topics/01-constraint/policy/mechanism.md`、`README.md`、`topics/01-constraint/commit-gate/read-path.md`、`topics/05-produce/representation/consumability.md`、`topics/objects.md`、`topics/03-knowledge/querying/compare.md`、`src/open-source/trustgraph-ai-trustgraph/digest.md`、`src/papers/2607.28082-ggc/digest.md`、`src/papers/2610.37809-what-does-an-ontology-catch/digest.md`。
+- 读：`10_topics/01-constraint/policy/mechanism.md`、`README.md`、`10_topics/01-constraint/commit-gate/read-path.md`、`10_topics/05-produce/representation/consumability.md`、`10_topics/objects.md`、`10_topics/03-knowledge/querying/compare.md`、`00_src/open-source/trustgraph-ai-trustgraph/digest.md`、`00_src/papers/2607.28082-ggc/digest.md`、`00_src/papers/2610.37809-what-does-an-ontology-catch/digest.md`。
 - **只读、手算、对照；不运行示例/脚本，不做实验。**
 - 建「承重句 → E/T/S/O → 条件」矩阵；04 每条主句一行。
 - 找 6 个 P0 的源条件：raw/governed、CQ3 principal、skip、执行单位、审计粒度、policy 顺序。源里没有的，标 `gap`，不编。
-- 只补 `topics/`/`src/` 缺的条件；不重写 digest，不新增 E。
+- 只补 `10_topics/`/`00_src/` 缺的条件；不重写 digest，不新增 E。
 
 ### C2 · 语义内容（2–3 天）
 
@@ -158,7 +158,7 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 - 统一所有计数（11 类、11 tests、3 audit、12 cases、9 artifacts）。
 - 统一 gate 数（5 组）；README/GUIDE/acceptance 一致。
 - `evidence/README.md` 加 O-F08/O-F14/PPV；每章证据行更新。
-- `meta/status/state.md`、`deliverables/README.md`、`_plans/README.md` 同步。
+- `meta/status/state.md`、`20_deliverables/README.md`、`_plans/README.md` 同步。
 
 ### C5 · 冷读（1–2 天）
 
@@ -191,7 +191,7 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 - [ ] 9 件产物不变；没有新增 `build_report.json`/`versions.json`/`query_log.json`；query log 是 C.4 的表。
 - [ ] 主路径无未定义术语/内码；glossary 覆盖 04 正文出现的 E/T/S/O/F/K 码。
 - [ ] README/GUIDE/acceptance 门槛组数一致（5 组）；验收模板 `checked`/`not_run` 不重叠。
-- [ ] `check_repo.py` 通过；`topics/`/`src/` 与 04 的测试 ID、object 计数、class 计数一致。
+- [ ] `check_repo.py` 通过；`10_topics/`/`00_src/` 与 04 的测试 ID、object 计数、class 计数一致。
 - [ ] 冷读 10 问能答；0 个 P0 卡点；P1 有登记。
 - [ ] 没有新代码、没有新 E、没有生产效果承诺；04 状态保持 `draft`。
 
@@ -213,7 +213,7 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 - 不写代码、不建 engine/harness/reference filter、不建 `EXP-xxx`、不新增可执行文件。
 - 不做实验、不跑示例、不验证运行结果；不做任何“让它跑起来”的实现。
 - 不新增 `build_report.json`/`versions.json`/`query_log.json`；query log 用表。
-- 不新增 E；不改 `topics/conclusions.md`；局部判断变化先落派内 `claims.md`。
+- 不新增 E；不改 `10_topics/conclusions.md`；局部判断变化先落派内 `claims.md`。
 - 不修 trustgraph、不声称生产可用、不声称泄漏率/延迟。
 - 不把 04 改成从零教程；新人入口只到“能读懂 + 能对照”，不到“能独立建”。
 - 不设外部资产 gate。
@@ -245,35 +245,35 @@ README（这是什么/不是什么 + 读法 + 5 组门槛摘要）
 
 **topics**
 
-- `topics/01-constraint/policy/mechanism.md`、`README.md`、`findings.md`（只在判断变化时）
-- `topics/01-constraint/commit-gate/read-path.md`
-- `topics/05-produce/representation/consumability.md`
-- `topics/objects.md`（O-F08/O-F14 入口）
-- `topics/01-constraint/claims.md`、`topics/05-produce/claims.md`（如判断变化）
+- `10_topics/01-constraint/policy/mechanism.md`、`README.md`、`findings.md`（只在判断变化时）
+- `10_topics/01-constraint/commit-gate/read-path.md`
+- `10_topics/05-produce/representation/consumability.md`
+- `10_topics/objects.md`（O-F08/O-F14 入口）
+- `10_topics/01-constraint/claims.md`、`10_topics/05-produce/claims.md`（如判断变化）
 
 **src**
 
-- `src/open-source/trustgraph-ai-trustgraph/digest.md`（删除单位/object 计数/版本缓存）
-- `src/papers/2607.28082-ggc/digest.md`（三数口径，如缺）
-- `src/papers/2610.37809-what-does-an-ontology-catch/digest.md`（PPV/O-F08，如缺）
-- `src/standards/w3c-shacl/w3c-shacl.card.md`（targetClass 子类闭包，如缺）
-- `src/standards/gbt-43697/gbt-43697.card.md`（三级名称，如缺）
+- `00_src/open-source/trustgraph-ai-trustgraph/digest.md`（删除单位/object 计数/版本缓存）
+- `00_src/papers/2607.28082-ggc/digest.md`（三数口径，如缺）
+- `00_src/papers/2610.37809-what-does-an-ontology-catch/digest.md`（PPV/O-F08，如缺）
+- `00_src/standards/w3c-shacl/w3c-shacl.card.md`（targetClass 子类闭包，如缺）
+- `00_src/standards/gbt-43697/gbt-43697.card.md`（三级名称，如缺）
 
 **meta**
 
 - `GLOSSARY.md`
 - `meta/status/state.md`、`meta/rules/checklist.md`（加一条「交付物语义一致」）
 - `deliverables/_plans/README.md`、本计划
-- `deliverables/README.md`
+- `20_deliverables/README.md`
 
 ## 10. 第一步（C1）
 
 先读这四份，不写正文：
 
-1. `topics/01-constraint/policy/mechanism.md`：11 条测试、冲突消解、审计最小单元。
-2. `topics/01-constraint/commit-gate/read-path.md`：object 方向、fail-open、1 行 vs 3 行。
-3. `topics/05-produce/representation/consumability.md`：三关、10 坏样本、契约↔build_report。
-4. `src/open-source/trustgraph-ai-trustgraph/digest.md`：`_triple_blocked`、缓存、版本。
+1. `10_topics/01-constraint/policy/mechanism.md`：11 条测试、冲突消解、审计最小单元。
+2. `10_topics/01-constraint/commit-gate/read-path.md`：object 方向、fail-open、1 行 vs 3 行。
+3. `10_topics/05-produce/representation/consumability.md`：三关、10 坏样本、契约↔build_report。
+4. `00_src/open-source/trustgraph-ai-trustgraph/digest.md`：`_triple_blocked`、缓存、版本。
 
 产出「6 个 P0 的源条件表」：raw/governed、CQ3 principal、skip、执行单位、审计粒度、policy 顺序。源里没有的标 `gap`。这张表是 C2 的输入，不直接进 04。
 

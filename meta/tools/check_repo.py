@@ -45,7 +45,7 @@ STANDING = {"normative", "informative"}
 PLAN_STATUS = {"active", "completed", "abandoned"}
 FRESHNESS_CUTOFF = "2026-06-01"
 
-RAW_PAPER = re.compile(r"^src/papers/[^/]+/(paper|references|appendix)\.md$")
+RAW_PAPER = re.compile(r"^00_src/papers/[^/]+/(paper|references|appendix)\.md$")
 SKIP_FRONTMATTER = {"README.md", "AGENTS.md", "GLOSSARY.md", "THESIS.md"}
 
 
@@ -197,7 +197,7 @@ def main() -> int:
                 errors.append(f"plan must use plan_status instead of status: {name}")
             if fields and scalar(fields, "plan_status") == "active":
                 active_plans.append(name)
-        elif re.match(r"^deliverables/_workpapers/[^/]+\.md$", name):
+        elif re.match(r"^20_deliverables/_workpapers/[^/]+\.md$", name):
             fields, _ = parse_frontmatter(text)
             if fields and scalar(fields, "plan_status"):
                 errors.append(f"workpaper must not carry plan_status: {name}")
@@ -205,19 +205,19 @@ def main() -> int:
         errors.append(f"multiple active plans in meta/plans/: {active_plans}")
 
     # 3. id definitions
-    conclusions = texts.get(os.path.join(ROOT, "topics/conclusions.md"), "")
+    conclusions = texts.get(os.path.join(ROOT, "10_topics/conclusions.md"), "")
     defined_e = set(re.findall(r"\|\s*(E-\d+)\s*\|", conclusions))
     defined_q = set(re.findall(r"\|\s*(Q-\d+)\s*\|", conclusions))
     defined_c = set(re.findall(r"\|\s*(C-\d+)\s*\|", conclusions))
     if not defined_e:
-        errors.append("no E ids parsed from topics/conclusions.md")
+        errors.append("no E ids parsed from 10_topics/conclusions.md")
 
     defined_l = set()
     for path, text in texts.items():
         if "/claims.md" in path:
             defined_l.update(re.findall(r"\|\s*(\d{2}-L\d+)\s*\|", text))
 
-    MATERIAL_LANES = ("src/standards/", "src/production/", "src/engineering/", "src/conferences/")
+    MATERIAL_LANES = ("00_src/standards/", "00_src/production/", "00_src/engineering/", "00_src/conferences/")
     for path, text in texts.items():
         name = rel(path)
         if RAW_PAPER.match(name) or name.startswith(MATERIAL_LANES) or name.startswith("meta/tools/"):
@@ -236,7 +236,7 @@ def main() -> int:
                 errors.append(f"undefined {lid}: {name}")
 
     # 4. paper inventory
-    papers_dir = os.path.join(ROOT, "src/papers")
+    papers_dir = os.path.join(ROOT, "00_src/papers")
     paper_dirs = sorted(
         d for d in os.listdir(papers_dir)
         if os.path.isdir(os.path.join(papers_dir, d)) and not d.startswith("_")
@@ -246,34 +246,34 @@ def main() -> int:
         required = ["card.md", "digest.md", "paper.md", "references.md", "appendix.md"]
         for name in required:
             if not os.path.exists(os.path.join(base, name)):
-                errors.append(f"missing {name}: src/papers/{d}")
+                errors.append(f"missing {name}: 00_src/papers/{d}")
         if not any(f.endswith(".pdf") for f in os.listdir(base)):
-            errors.append(f"missing pdf: src/papers/{d}")
+            errors.append(f"missing pdf: 00_src/papers/{d}")
         card_path = os.path.join(base, "card.md")
         if not os.path.exists(card_path):
             continue
         card, _ = parse_frontmatter(open(card_path, encoding="utf-8").read())
         if card:
             if scalar(card, "home") and scalar(card, "home") not in {
-                "topics/01-constraint", "topics/02-judgment", "topics/03-knowledge",
-                "topics/04-state", "topics/05-produce", "topics/06-measure",
+                "10_topics/01-constraint", "10_topics/02-judgment", "10_topics/03-knowledge",
+                "10_topics/04-state", "10_topics/05-produce", "10_topics/06-measure",
             }:
-                errors.append(f"bad home {scalar(card, 'home')!r}: src/papers/{d}/card.md")
+                errors.append(f"bad home {scalar(card, 'home')!r}: 00_src/papers/{d}/card.md")
             home = scalar(card, "home")
             # also_supports is a simple inline list; strip the bracketed prefix
             raw = card.get("also_supports", "").strip("[] ")
             subs = [x.strip("'\" ") for x in raw.split(",") if x.strip("'\" ")]
             for sub in ([scalar(card, "subtopic")] if scalar(card, "subtopic") else []) + subs:
                 if home and sub and not os.path.exists(os.path.join(ROOT, home, sub, "README.md")):
-                    errors.append(f"unknown subtopic {sub!r}: src/papers/{d}/card.md")
+                    errors.append(f"unknown subtopic {sub!r}: 00_src/papers/{d}/card.md")
             if not scalar(card, "subtopic"):
-                warnings.append(f"no subtopic: src/papers/{d}/card.md")
+                warnings.append(f"no subtopic: 00_src/papers/{d}/card.md")
             if scalar(card, "admission") and scalar(card, "admission").startswith("admitted"):
                 published = scalar(card, "published")
                 if not published or published < FRESHNESS_CUTOFF:
-                    errors.append(f"stale admitted source (published {published!r}): src/papers/{d}/card.md")
+                    errors.append(f"stale admitted source (published {published!r}): 00_src/papers/{d}/card.md")
                 if not scalar(card, "impact_evidence"):
-                    errors.append(f"admitted without impact_evidence: src/papers/{d}/card.md")
+                    errors.append(f"admitted without impact_evidence: 00_src/papers/{d}/card.md")
 
     # 4b. evidence role / execution form coverage
     role_counts = Counter()
@@ -284,12 +284,12 @@ def main() -> int:
             continue
         card, _ = parse_frontmatter(open(card_path, encoding="utf-8").read())
         if not card:
-            errors.append(f"no frontmatter: src/papers/{d}/card.md")
+            errors.append(f"no frontmatter: 00_src/papers/{d}/card.md")
             continue
         for key in ("evidence_role", "execution_form"):
             value = scalar(card, key)
             if not value:
-                errors.append(f"missing {key}: src/papers/{d}/card.md")
+                errors.append(f"missing {key}: 00_src/papers/{d}/card.md")
         if scalar(card, "evidence_role") in EVIDENCE_ROLE:
             role_counts[scalar(card, "evidence_role")] += 1
         if scalar(card, "execution_form") in EXECUTION_FORM:
@@ -315,17 +315,17 @@ def main() -> int:
             errors.append(f"{eid} has no practice link (route B: point at mechanism where steps/params/stop live)")
 
     # 4c. every deliverable has a SCOPE.md positioning contract (ADR 0014)
-    deliv_dir = os.path.join(ROOT, "deliverables")
+    deliv_dir = os.path.join(ROOT, "20_deliverables")
     for d in sorted(os.listdir(deliv_dir)):
         base = os.path.join(deliv_dir, d)
         if os.path.isdir(base) and re.match(r"^\d{2}-", d):
             if not os.path.exists(os.path.join(base, "SCOPE.md")):
-                errors.append(f"missing SCOPE.md: deliverables/{d}")
+                errors.append(f"missing SCOPE.md: 20_deliverables/{d}")
             if not os.path.exists(os.path.join(base, "README.md")):
-                errors.append(f"missing README.md: deliverables/{d}")
+                errors.append(f"missing README.md: 20_deliverables/{d}")
 
     # 4d. thin pages declared by school README must self-mark
-    for school in sorted(glob_mod.glob(os.path.join(ROOT, "topics", "0*", "README.md"))):
+    for school in sorted(glob_mod.glob(os.path.join(ROOT, "10_topics", "0*", "README.md"))):
         text = open(school, encoding="utf-8").read()
         m = re.search(r"\*\*薄页（<2 篇独立来源）\*\*：(.+)", text)
         if not m:
@@ -336,7 +336,7 @@ def main() -> int:
                 warnings.append(f"thin-page list names missing dir: {name} ({os.path.relpath(school, ROOT)})")
                 continue
             if "薄页（<2 篇独立来源）" not in open(page, encoding="utf-8").read():
-                warnings.append(f"thin page not self-marked: topics/{os.path.basename(os.path.dirname(school))}/{name}/README.md")
+                warnings.append(f"thin page not self-marked: 10_topics/{os.path.basename(os.path.dirname(school))}/{name}/README.md")
 
     # 5. manifest coverage
     manifest = os.path.join(papers_dir, "manifest.md")
@@ -349,7 +349,7 @@ def main() -> int:
             errors.append("manifest has no 准入 column")
 
     # 6. open-source inventory
-    oss_dir = os.path.join(ROOT, "src/open-source")
+    oss_dir = os.path.join(ROOT, "00_src/open-source")
     oss_projects = sorted(
         d for d in os.listdir(oss_dir)
         if os.path.isdir(os.path.join(oss_dir, d)) and not d.startswith("_")
@@ -358,17 +358,17 @@ def main() -> int:
         base = os.path.join(oss_dir, d)
         for name in ("card.md", "digest.md"):
             if not os.path.exists(os.path.join(base, name)):
-                errors.append(f"missing {name}: src/open-source/{d}")
+                errors.append(f"missing {name}: 00_src/open-source/{d}")
         card, _ = parse_frontmatter(open(os.path.join(base, "card.md"), encoding="utf-8").read())
         if card and not scalar(card, "commit"):
-            errors.append(f"no commit pin: src/open-source/{d}/card.md")
+            errors.append(f"no commit pin: 00_src/open-source/{d}/card.md")
         if card:
             last_push = scalar(card, "last_push")
             if not last_push or last_push < FRESHNESS_CUTOFF:
-                errors.append(f"stale open-source (last_push {last_push!r}): src/open-source/{d}/card.md")
+                errors.append(f"stale open-source (last_push {last_push!r}): 00_src/open-source/{d}/card.md")
             for key in ("evidence_role", "execution_form", "seam"):
                 if not scalar(card, key):
-                    errors.append(f"missing {key}: src/open-source/{d}/card.md")
+                    errors.append(f"missing {key}: 00_src/open-source/{d}/card.md")
             if scalar(card, "evidence_role") in EVIDENCE_ROLE:
                 role_counts[scalar(card, "evidence_role")] += 1
             if scalar(card, "execution_form") in EXECUTION_FORM:
@@ -417,7 +417,7 @@ def main() -> int:
                 if standing and standing not in {"normative", "informative"}:
                     errors.append(f"invalid standing {standing!r}: {rel(cpath)}")
 
-    # 6d. src/manifest.md & src/README.md lane/total counts agree with filesystem (zero-drift SSOT)
+    # 6d. 00_src/manifest.md & 00_src/README.md lane/total counts agree with filesystem (zero-drift SSOT)
     lane_actual = {
         "papers/": len(paper_dirs),
         "open-source/": len(oss_projects),
@@ -436,28 +436,28 @@ def main() -> int:
     actual_mat_cards = sum(lane_actual[k] for k in ("standards/", "production/", "engineering/", "conferences/"))
     actual_src_total = sum(lane_actual.values())
 
-    src_manifest_path = os.path.join(ROOT, "src/manifest.md")
+    src_manifest_path = os.path.join(ROOT, "00_src/manifest.md")
     if src_manifest_path in texts:
         sm_txt = texts[src_manifest_path]
         for lkey, expected_n in lane_actual.items():
             m_row = re.search(rf"^\|\s*`{re.escape(lkey)}`\s*\|\s*(\d+)\s*\|", sm_txt, re.M)
             if not m_row:
-                errors.append(f"src/manifest.md missing lane row for `{lkey}`")
+                errors.append(f"00_src/manifest.md missing lane row for `{lkey}`")
             elif int(m_row.group(1)) != expected_n:
-                errors.append(f"src/manifest.md `{lkey}` count {m_row.group(1)} != actual {expected_n}")
+                errors.append(f"00_src/manifest.md `{lkey}` count {m_row.group(1)} != actual {expected_n}")
         m_tot = re.search(r"6\s*条\s*lane\s*/\s*(\d+)\s*份在库材料", sm_txt)
         if not m_tot:
-            warnings.append("src/manifest.md missing '6 条 lane / <N> 份在库材料' total")
+            warnings.append("00_src/manifest.md missing '6 条 lane / <N> 份在库材料' total")
         elif int(m_tot.group(1)) != actual_src_total:
-            errors.append(f"src/manifest.md total {m_tot.group(1)} != actual {actual_src_total}")
+            errors.append(f"00_src/manifest.md total {m_tot.group(1)} != actual {actual_src_total}")
         m_mat_sec = re.search(r"## 2\. 四条材料卡 Lane 逐项台账（(\d+)\s*张", sm_txt)
         if m_mat_sec and int(m_mat_sec.group(1)) != actual_mat_cards:
-            errors.append(f"src/manifest.md §2 header count {m_mat_sec.group(1)} != actual {actual_mat_cards}")
+            errors.append(f"00_src/manifest.md §2 header count {m_mat_sec.group(1)} != actual {actual_mat_cards}")
         mat_rows = re.findall(r"^\|\s*`(?:standards|production|engineering|conferences)`\s*\|", sm_txt, re.M)
         if len(mat_rows) != actual_mat_cards:
-            errors.append(f"src/manifest.md §2 table rows {len(mat_rows)} != actual {actual_mat_cards}")
+            errors.append(f"00_src/manifest.md §2 table rows {len(mat_rows)} != actual {actual_mat_cards}")
 
-    src_readme_path = os.path.join(ROOT, "src/README.md")
+    src_readme_path = os.path.join(ROOT, "00_src/README.md")
     if src_readme_path in texts:
         sr_txt = re.sub(r"[*`]", "", texts[src_readme_path])
         m_sr = re.search(r"(\d+)\s*篇论文\s*\+\s*(\d+)\s*开源\s*\+\s*(\d+)\s*材料卡（(\d+)\s*份）", sr_txt)
@@ -465,7 +465,7 @@ def main() -> int:
             sr_p, sr_o, sr_m, sr_t = map(int, m_sr.groups())
             if (sr_p, sr_o, sr_m, sr_t) != (len(paper_dirs), len(oss_projects), actual_mat_cards, actual_src_total):
                 errors.append(
-                    f"src/README.md summary counts ({sr_p}+{sr_o}+{sr_m}={sr_t}) != actual "
+                    f"00_src/README.md summary counts ({sr_p}+{sr_o}+{sr_m}={sr_t}) != actual "
                     f"({len(paper_dirs)}+{len(oss_projects)}+{actual_mat_cards}={actual_src_total})"
                 )
 
@@ -500,7 +500,7 @@ def main() -> int:
             continue
         hit = [w for w in withdrawn if w in line]
         if hit and not re.search(r"已撤回|撤回|作历史|withdrawn|待新源", line):
-            warnings.append(f"{m.group(1)} cites withdrawn {sorted(hit)} as support (topics/conclusions.md)")
+            warnings.append(f"{m.group(1)} cites withdrawn {sorted(hit)} as support (10_topics/conclusions.md)")
 
     # 7b. state.md is the single authoritative count; keep it equal to the tree
     state_path = os.path.join(ROOT, "meta/status/state.md")
@@ -557,8 +557,8 @@ def main() -> int:
             if len(withdrawn) != st_withdrawn:
                 errors.append(f"meta/state withdrawn E count {st_withdrawn} != actual {len(withdrawn)}")
 
-    # 9. object registry (topics/objects.md): warn-only
-    objects_path = os.path.join(ROOT, "topics/objects.md")
+    # 9. object registry (10_topics/objects.md): warn-only
+    objects_path = os.path.join(ROOT, "10_topics/objects.md")
     object_ids = set()
     object_counts = Counter()
     if os.path.exists(objects_path):
@@ -614,7 +614,7 @@ def main() -> int:
         # references anywhere in markdown
         for path, text in texts.items():
             name = rel(path)
-            if name == os.path.join("topics", "objects.md"):
+            if name == os.path.join("10_topics", "objects.md"):
                 continue
             for oid in set(re.findall(r"\b(O-[CFTMNRP]\d\d)\b", text)):
                 if oid not in object_ids:
@@ -626,7 +626,7 @@ def main() -> int:
         elif int(state_objects.group(1)) != len(object_ids):
             errors.append(f"meta/state object count {state_objects.group(1)} != actual {len(object_ids)}")
 
-    # 10. fresh-agent hygiene: blacklist re-entry, dead src/ backtick paths, uncaveated withdrawn E-xx
+    # 10. fresh-agent hygiene: blacklist re-entry, dead 00_src/ backtick paths, uncaveated withdrawn E-xx
     excl_path = os.path.join(ROOT, "meta/rules/excluded-sources.md")
     excl_ids: set[str] = set()
     excl_name_res: list[tuple[str, re.Pattern[str]]] = []
@@ -637,7 +637,7 @@ def main() -> int:
         for pdir in paper_dirs:
             pid = pdir.split("-", 1)[0]
             if pid in excl_ids:
-                errors.append(f"blacklisted paper dir present in src/papers/: {pdir}")
+                errors.append(f"blacklisted paper dir present in 00_src/papers/: {pdir}")
         seen_excl_names: set[str] = set()
         for m_p in re.finditer(r"^\|\s*\d{4}\.\d{4,5}\s+([^|]+?)\s*\|", excl_txt, re.M):
             nm = m_p.group(1).strip()
@@ -666,31 +666,31 @@ def main() -> int:
 
     for path, text in texts.items():
         name = rel(path)
-        if not (name.startswith("topics/") or name.startswith("deliverables/")):
+        if not (name.startswith("10_topics/") or name.startswith("20_deliverables/")):
             continue
         if "/_workpapers/" in name or "/_plans/" in name or "/runs/" in name:
             continue
         cleaned = strip_code(text)
-        for raw_target in re.findall(r"`(src/(?:papers|open-source|standards|production|engineering|conferences|web)/[^`\s]+?)`", cleaned):
+        for raw_target in re.findall(r"`(00_src/(?:papers|open-source|standards|production|engineering|conferences|web)/[^`\s]+?)`", cleaned):
             if any(ch in raw_target for ch in "{}*<>") or "..." in raw_target:
                 continue
             target_path = raw_target.split("#", 1)[0].rstrip(".,;:)")
             if not os.path.exists(os.path.join(ROOT, target_path)):
-                errors.append(f"dead src backtick path `{raw_target}` in {name}")
+                errors.append(f"dead 00_src backtick path `{raw_target}` in {name}")
 
     caveat_re = re.compile(
         r"已撤回|撤回|withdrawn|作历史|历史|W-\d|移出|待新源|不再作|停用|停摆|不可用|降为|原锚|原\s*E-|原\s*O-|重找|清除|淘汰|清退|已剔除|黑名单|tombstone|excluded|未过"
     )
     withdrawn_l = set()
     for path, text in texts.items():
-        if re.match(r"^topics/0[1-6]-[^/]+/claims\.md$", rel(path)):
+        if re.match(r"^10_topics/0[1-6]-[^/]+/claims\.md$", rel(path)):
             for line in text.splitlines():
                 m = re.match(r"^\|\s*(0[1-6]-L\d+)\s*\|[^|]*\|\s*(withdrawn|已撤回)\b", line)
                 if m:
                     withdrawn_l.add(m.group(1))
 
     withdrawn_o = set()
-    obj_path = os.path.join(ROOT, "topics/objects.md")
+    obj_path = os.path.join(ROOT, "10_topics/objects.md")
     if obj_path in texts:
         for line in texts[obj_path].splitlines():
             m = re.match(r"^\|\s*(O-[A-Z]\d{2})\s*\|\s*（已撤回）", line)
@@ -698,29 +698,29 @@ def main() -> int:
                 withdrawn_o.add(m.group(1))
 
     for d in paper_dirs:
-        pcard = os.path.join(ROOT, "src/papers", d, "card.md")
+        pcard = os.path.join(ROOT, "00_src/papers", d, "card.md")
         if pcard in texts:
             fm, _ = parse_frontmatter(texts[pcard])
             for k in ("admission", "gate_checked", "impact_evidence", "liveness", "provenance_type"):
                 if not fm.get(k):
-                    errors.append(f"paper card missing {k}: src/papers/{d}/card.md")
+                    errors.append(f"paper card missing {k}: 00_src/papers/{d}/card.md")
     for proj in oss_projects:
-        ocard = os.path.join(ROOT, "src/open-source", proj, "card.md")
+        ocard = os.path.join(ROOT, "00_src/open-source", proj, "card.md")
         if ocard in texts:
             fm, _ = parse_frontmatter(texts[ocard])
             for k in ("admission", "gate_checked", "impact_evidence", "liveness", "provenance_type"):
                 if not fm.get(k):
-                    errors.append(f"oss card missing {k}: src/open-source/{proj}/card.md")
+                    errors.append(f"oss card missing {k}: 00_src/open-source/{proj}/card.md")
 
     skip_e_guard = {
-        "topics/conclusions.md",
-        "topics/evidence-anchors.md",
-        "topics/objects.md",
+        "10_topics/conclusions.md",
+        "10_topics/evidence-anchors.md",
+        "10_topics/objects.md",
         "meta/rules/excluded-sources.md",
     }
     for path, text in texts.items():
         name = rel(path)
-        if name in skip_e_guard or re.match(r"^topics/0[1-6]-[^/]+/(claims|sources)\.md$", name):
+        if name in skip_e_guard or re.match(r"^10_topics/0[1-6]-[^/]+/(claims|sources)\.md$", name):
             continue
         is_work_or_data = any(s in name for s in ("/_workpapers/", "/_plans/", "/runs/", "/03-data/"))
         if is_work_or_data:
@@ -728,8 +728,8 @@ def main() -> int:
         is_w_ledger = any(s in name for s in ("/02-reference/02-canonical.md", "/04-appendices/06-canonical.md", "/04-evidence/01-ledger.md"))
         is_active_scope = (
             name in {"THESIS.md", "AGENTS.md", "README.md", "meta/workflow/loading.md"}
-            or name.startswith("topics/")
-            or name.startswith("deliverables/")
+            or name.startswith("10_topics/")
+            or name.startswith("20_deliverables/")
         )
         if not is_active_scope:
             continue
@@ -741,7 +741,7 @@ def main() -> int:
                 hits_l = sorted(set(re.findall(r"\b(0[1-6]-L\d+)\b", line)) & withdrawn_l)
                 if hits_l and not caveat_re.search(line):
                     errors.append(f"uncaveated withdrawn {hits_l} in {name}:{lineno}")
-                if name.startswith("deliverables/") and withdrawn_o:
+                if name.startswith("20_deliverables/") and withdrawn_o:
                     hits_o = sorted(set(re.findall(r"\b(O-[A-Z]\d{2})\b", line)) & withdrawn_o)
                     if hits_o and not caveat_re.search(line):
                         errors.append(f"uncaveated withdrawn {hits_o} in {name}:{lineno}")
@@ -749,7 +749,7 @@ def main() -> int:
                 bad_ids = [pid for pid in sorted(excl_ids) if pid in line]
                 if bad_ids and not caveat_re.search(line):
                     errors.append(f"uncaveated blacklisted id {bad_ids} in {name}:{lineno}")
-                if name.startswith("deliverables/"):
+                if name.startswith("20_deliverables/"):
                     for nm, nre in excl_name_res:
                         if nre.search(line) and not caveat_re.search(line):
                             errors.append(f"uncaveated blacklisted source {nm!r} in {name}:{lineno}")
@@ -758,7 +758,7 @@ def main() -> int:
                         errors.append(f"blacklisted source {nm!r} marked as live/absorbed in {name}:{lineno}")
 
     # 11. SVG XML validity, broken/orphan refs, and staleness (ADR 0005 read-only)
-    deliv_root = os.path.join(ROOT, "deliverables")
+    deliv_root = os.path.join(ROOT, "20_deliverables")
     all_svgs = set()
     for dirpath, _, filenames in os.walk(deliv_root):
         for fname in sorted(filenames):
@@ -794,7 +794,7 @@ def main() -> int:
     }
     for path, text in texts.items():
         name = rel(path)
-        if not name.startswith("deliverables/") or "/_workpapers/" in name:
+        if not name.startswith("20_deliverables/") or "/_workpapers/" in name:
             continue
         parts = name.split("/")
         local_deliv = parts[1] if len(parts) > 2 and parts[1] in deliverable_dirs else None
@@ -830,11 +830,11 @@ def main() -> int:
     for spath in sorted(all_svgs - referenced_svgs):
         warnings.append(f"orphan svg (unreferenced): {rel(spath)}")
     for req_page in (
-        "deliverables/START.md",
-        "deliverables/01-capability-status/01-chapters/01-overview.md",
-        "deliverables/02-engineering-playbook/01-chapters/01-overview.md",
-        "deliverables/03-mechanism-reference/01-chapters/01-overview.md",
-        "deliverables/10-production-landscape/01-chapters/01-overview.md",
+        "20_deliverables/START.md",
+        "20_deliverables/01-capability-status/01-chapters/01-overview.md",
+        "20_deliverables/02-engineering-playbook/01-chapters/01-overview.md",
+        "20_deliverables/03-mechanism-reference/01-chapters/01-overview.md",
+        "20_deliverables/10-production-landscape/01-chapters/01-overview.md",
     ):
         rp_abs = os.path.join(ROOT, req_page)
         if rp_abs in texts and not svg_ref_re.search(strip_code(texts[rp_abs])):
@@ -879,7 +879,7 @@ def main() -> int:
 
         # 01/02 A/B/C/gap agreement with 01-chapters/01-overview.md
         for dcode, dname in (("01", "01-capability-status"), ("02", "02-engineering-playbook")):
-            ov_path = os.path.join(ROOT, "deliverables", dname, "01-chapters/01-overview.md")
+            ov_path = os.path.join(ROOT, "20_deliverables", dname, "01-chapters/01-overview.md")
             if os.path.exists(ov_path):
                 ov_plain = re.sub(r"[`*]", "", open(ov_path, encoding="utf-8").read())
                 m_st = re.search(
@@ -896,7 +896,7 @@ def main() -> int:
                     errors.append(f"meta/state {dcode} counts {m_st.groups()} != overview {m_ov.groups()}")
 
         # 10 A-class count agreement with 08-cases.md 主台账
-        cases_path = os.path.join(ROOT, "deliverables/10-production-landscape/01-chapters/08-cases.md")
+        cases_path = os.path.join(ROOT, "20_deliverables/10-production-landscape/01-chapters/08-cases.md")
         if os.path.exists(cases_path):
             cases_txt = open(cases_path, encoding="utf-8").read()
             m_sec = re.search(r"## (?:6|8)\.1 主台账(.*?)(?:\n### |\n## |\Z)", cases_txt, re.S)
@@ -915,22 +915,22 @@ def main() -> int:
 
     for path, text in texts.items():
         name = rel(path)
-        if name == "deliverables/START.md":
+        if name == "20_deliverables/START.md":
             wave2_hits["START"] += sum(text.count(eid) for eid in wave2_ids)
-        elif name.startswith("deliverables/01-capability-status/"):
+        elif name.startswith("20_deliverables/01-capability-status/"):
             wave2_hits["01"] += sum(text.count(eid) for eid in wave2_ids)
-        elif name.startswith("deliverables/02-engineering-playbook/"):
+        elif name.startswith("20_deliverables/02-engineering-playbook/"):
             wave2_hits["02"] += sum(text.count(eid) for eid in wave2_ids)
-        elif name.startswith("deliverables/03-mechanism-reference/"):
+        elif name.startswith("20_deliverables/03-mechanism-reference/"):
             wave2_hits["03"] += sum(text.count(eid) for eid in wave2_ids)
 
         # Retired tags & deliverable leak hard guards
-        if (name == "topics/conclusions.md" or name.startswith("deliverables/")) and "/_workpapers/" not in name and "/03-data/" not in name:
+        if (name == "10_topics/conclusions.md" or name.startswith("20_deliverables/")) and "/_workpapers/" not in name and "/03-data/" not in name:
             for lineno, line in enumerate(text.splitlines(), 1):
                 m_ret = retired_tag_re.search(line)
                 if m_ret and not re.search(r"ADR 0015|原 04 已退役|已改名", line):
                     errors.append(f"retired deliverable tag {m_ret.group(0)!r}: {name}:{lineno}")
-                if name.startswith("deliverables/"):
+                if name.startswith("20_deliverables/"):
                     m_lk = deliv_leak_re.search(line)
                     if m_lk:
                         errors.append(f"internal lab/timebox leak {m_lk.group(0)!r} in deliverable: {name}:{lineno}")
@@ -940,9 +940,9 @@ def main() -> int:
 
         # Patchwork-banner rot check on core body chapters
         is_core_chapter = (
-            name == "deliverables/01-capability-status/01-chapters/04-capabilities.md"
-            or (name.startswith("deliverables/02-engineering-playbook/02-recipes/") and not name.endswith("README.md"))
-            or (name.startswith("deliverables/03-mechanism-reference/02-positions/") and not name.endswith("README.md"))
+            name == "20_deliverables/01-capability-status/01-chapters/04-capabilities.md"
+            or (name.startswith("20_deliverables/02-engineering-playbook/02-recipes/") and not name.endswith("README.md"))
+            or (name.startswith("20_deliverables/03-mechanism-reference/02-positions/") and not name.endswith("README.md"))
         )
         if is_core_chapter and any(eid in text for eid in ("E-34", "E-37", "E-38", "E-39", "E-40")):
             in_hist = False
@@ -970,14 +970,14 @@ def main() -> int:
     code_density_re = re.compile(r"\b(?:E-\d{2}|O-[A-Z]\d{2}|Q-\d{2}|C-\d{2}|W-\d{2}|K[0-4]x?|R\d{1,2}|P[1-3][ab]|M[1-5]|X[1-9]|0[1-6]-L\d+)\b")
     exempt_hygiene = {
         "SCOPE.md", "README.md", "AGENTS.md",
-        "deliverables/01-capability-status/02-reference/01-glossary.md",
-        "deliverables/01-capability-status/02-reference/02-canonical.md",
-        "deliverables/02-engineering-playbook/04-appendices/02-traceability.md",
-        "deliverables/02-engineering-playbook/04-appendices/05-glossary.md",
-        "deliverables/02-engineering-playbook/04-appendices/06-canonical.md",
-        "deliverables/03-mechanism-reference/04-evidence/01-ledger.md",
-        "deliverables/03-mechanism-reference/05-reference/01-glossary.md",
-        "deliverables/10-production-landscape/01-chapters/11-sources.md",
+        "20_deliverables/01-capability-status/02-reference/01-glossary.md",
+        "20_deliverables/01-capability-status/02-reference/02-canonical.md",
+        "20_deliverables/02-engineering-playbook/04-appendices/02-traceability.md",
+        "20_deliverables/02-engineering-playbook/04-appendices/05-glossary.md",
+        "20_deliverables/02-engineering-playbook/04-appendices/06-canonical.md",
+        "20_deliverables/03-mechanism-reference/04-evidence/01-ledger.md",
+        "20_deliverables/03-mechanism-reference/05-reference/01-glossary.md",
+        "20_deliverables/10-production-landscape/01-chapters/11-sources.md",
     }
     density_stats = {k: [0, 0] for k in ("01", "02", "03", "10")}
     main_density_stats = {k: [0, 0] for k in ("01", "02", "03", "10")}
@@ -985,10 +985,10 @@ def main() -> int:
     calendar_warns = 0
     for path, text in texts.items():
         name = rel(path)
-        if not name.startswith("deliverables/") or "/_workpapers/" in name or "/03-data/" in name:
+        if not name.startswith("20_deliverables/") or "/_workpapers/" in name or "/03-data/" in name:
             continue
         bname = os.path.basename(name)
-        m_grp = re.match(r"^deliverables/(\d{2})-", name)
+        m_grp = re.match(r"^20_deliverables/(\d{2})-", name)
         if m_grp and bname != "SCOPE.md":
             grp = m_grp.group(1)
             if grp in density_stats:
@@ -1043,7 +1043,7 @@ def main() -> int:
         if (
             (
                 name in ("AGENTS.md", "README.md")
-                or name.startswith(("deliverables/", "meta/workflow/", "meta/rules/", "meta/deliverables/"))
+                or name.startswith(("20_deliverables/", "meta/workflow/", "meta/rules/", "meta/deliverables/"))
             )
             and "/_workpapers/" not in name
             and "/archive/" not in name
@@ -1062,7 +1062,7 @@ def main() -> int:
         for sd in subdirs:
             m = re.match(r"^(\d{2})-", sd)
             if not m:
-                errors.append(f"deliverable subdir missing 2-digit prefix: deliverables/{dname}/{sd}")
+                errors.append(f"deliverable subdir missing 2-digit prefix: 20_deliverables/{dname}/{sd}")
             else:
                 sub_nums.append(int(m.group(1)))
             if sd == "03-data":
@@ -1073,7 +1073,7 @@ def main() -> int:
             for fe in md_entries:
                 fm = re.match(r"^(\d{2})-", fe)
                 if not fm:
-                    errors.append(f"deliverable file missing 2-digit prefix: deliverables/{dname}/{sd}/{fe}")
+                    errors.append(f"deliverable file missing 2-digit prefix: 20_deliverables/{dname}/{sd}/{fe}")
                 else:
                     fnum = int(fm.group(1))
                     fnums.append(fnum)
@@ -1083,18 +1083,18 @@ def main() -> int:
                         hm = re.match(r"^#\s+(\d+)\.\s+", h1_line)
                         if not hm or int(hm.group(1)) != fnum:
                             errors.append(
-                                f"chapter H1 number mismatch in deliverables/{dname}/{sd}/{fe}: expected '# {fnum}. ...', got {h1_line.strip()!r}"
+                                f"chapter H1 number mismatch in 20_deliverables/{dname}/{sd}/{fe}: expected '# {fnum}. ...', got {h1_line.strip()!r}"
                             )
             if fnums and fnums != list(range(1, len(fnums) + 1)):
-                errors.append(f"non-contiguous file numbering in deliverables/{dname}/{sd}: {fnums}")
+                errors.append(f"non-contiguous file numbering in 20_deliverables/{dname}/{sd}: {fnums}")
         if sub_nums and sub_nums != list(range(1, len(sub_nums) + 1)):
-            errors.append(f"non-contiguous subdir numbering in deliverables/{dname}: {sub_nums}")
+            errors.append(f"non-contiguous subdir numbering in 20_deliverables/{dname}: {sub_nums}")
 
     # 16. Pure JSON spec validity in 02-engineering-playbook & Cross-deliverable W-table consistency
     json_fence_re = re.compile(r"```json\s*\n(.*?)```", re.S)
     for path, text in texts.items():
         name = rel(path)
-        if not name.startswith("deliverables/02-engineering-playbook/"):
+        if not name.startswith("20_deliverables/02-engineering-playbook/"):
             continue
         for idx, m_js in enumerate(json_fence_re.finditer(text), 1):
             try:
@@ -1112,9 +1112,9 @@ def main() -> int:
         "W-06": r"Commit Boundary|提交边界|2610\.37407",
     }
     for w_rel in (
-        "deliverables/01-capability-status/02-reference/02-canonical.md",
-        "deliverables/02-engineering-playbook/04-appendices/06-canonical.md",
-        "deliverables/03-mechanism-reference/04-evidence/01-ledger.md",
+        "20_deliverables/01-capability-status/02-reference/02-canonical.md",
+        "20_deliverables/02-engineering-playbook/04-appendices/06-canonical.md",
+        "20_deliverables/03-mechanism-reference/04-evidence/01-ledger.md",
     ):
         w_abs = os.path.join(ROOT, w_rel)
         if w_abs not in texts:
@@ -1138,20 +1138,20 @@ def main() -> int:
         if pcard in texts:
             cfm, cbody = parse_frontmatter(texts[pcard])
             if cfm and scalar(cfm, "admission") == "admitted (probation)" and conceptual_prob_re.search(texts[pcard]):
-                warnings.append(f"probation paper declares conceptual/zero-eval (violates CHARTER §4.4.3): src/papers/{d}/card.md")
+                warnings.append(f"probation paper declares conceptual/zero-eval (violates CHARTER §4.4.3): 00_src/papers/{d}/card.md")
         if pdig in texts:
             dfm, dbody = parse_frontmatter(texts[pdig])
             if not dfm or not scalar(dfm, "enabler"):
-                warnings.append(f"paper digest missing enabler frontmatter: src/papers/{d}/digest.md")
+                warnings.append(f"paper digest missing enabler frontmatter: 00_src/papers/{d}/digest.md")
             if "## 8." not in dbody:
-                warnings.append(f"paper digest missing required anchor '## 8.': src/papers/{d}/digest.md")
+                warnings.append(f"paper digest missing required anchor '## 8.': 00_src/papers/{d}/digest.md")
 
     # 18. 1+3 Instruction-layer gatekeeper hygiene (ADR 0012 + E-42 anti-bloat / anti-drift)
     required_agents = (
         ("AGENTS.md", 90),
-        ("src/AGENTS.md", 80),
-        ("topics/AGENTS.md", 80),
-        ("deliverables/AGENTS.md", 80),
+        ("00_src/AGENTS.md", 80),
+        ("10_topics/AGENTS.md", 80),
+        ("20_deliverables/AGENTS.md", 80),
     )
     mutable_agents_count_re = re.compile(
         r"(?:\b\d+\s*(?:篇论文|个开源|张材料卡|份在库材料|个\s*md)\b|\bE-01[–-]E-\d+\b|\bA=\d+\s*/\s*B=\d+|\b(?:E|L)=\d{2,}\b)"
@@ -1169,6 +1169,30 @@ def main() -> int:
             if m_mc:
                 errors.append(
                     f"hardcoded mutable count {m_mc.group(0)!r} in instruction gatekeeper {ag_rel}:{lineno} (point to state.md instead)"
+                )
+
+    # 19. Numbered pipeline directories (ADR 0019)
+    for old, new in (("src", "00_src"), ("topics", "10_topics"), ("deliverables", "20_deliverables")):
+        if not os.path.isdir(os.path.join(ROOT, new)):
+            errors.append(f"missing numbered pipeline directory: {new}/")
+        if os.path.isdir(os.path.join(ROOT, old)):
+            errors.append(f"legacy pipeline directory present: {old}/ (renamed to {new}/ per ADR 0019)")
+    legacy_pipeline_ref = re.compile(r"(?<![\w./-])((?:\.\./|\./)*)(src|topics|deliverables)/")
+    for ag_rel in (
+        "README.md",
+        "AGENTS.md",
+        "00_src/README.md",
+        "00_src/AGENTS.md",
+        "10_topics/README.md",
+        "10_topics/AGENTS.md",
+        "20_deliverables/README.md",
+        "20_deliverables/AGENTS.md",
+    ):
+        for lineno, line in enumerate(texts.get(os.path.join(ROOT, ag_rel), "").splitlines(), 1):
+            m_old = legacy_pipeline_ref.search(strip_code(line))
+            if m_old:
+                errors.append(
+                    f"stale pre-ADR-0019 pipeline path {m_old.group(0)!r} in {ag_rel}:{lineno} (use 00_src/10_topics/20_deliverables)"
                 )
 
     # 8. summary

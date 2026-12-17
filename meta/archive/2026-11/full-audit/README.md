@@ -13,7 +13,7 @@
 
 ## 为什么单独建目录
 
-- 它不是某个研究主题，不能塞进 `topics/`；也不是一次性报告，不能只放 `meta/` 根下。
+- 它不是某个研究主题，不能塞进 `10_topics/`；也不是一次性报告，不能只放 `meta/` 根下。
 - 它会产生自己的 ledger、critic log、value trace 和 report；放在 `meta/full-audit/` 便于持续迭代，不污染 `meta/` 的通用约定。
 - 与 [quality-plan](../quality-plan.md) 的关系：quality-plan 管“结构/自包含/一致性”；full-audit 管“工程可实施性 + topics 吸收 + 客户价值”，是更严的一层。
 

@@ -43,7 +43,7 @@ updated: 2026-11-28
    - **`10-production-landscape/`**：
      - `01-chapters/`：`01-overview.md` → `02-guide.md` → `03-map.md` → `04-us.md` → `05-china.md` → `06-okf-wiki.md` → `07-economics.md` → `08-cases.md` → `09-decision.md` → `10-boundaries.md` → `11-sources.md`
 4. **机检固化（Check 15）**：`meta/tools/check_repo.py` 新增只读 Check 15，强制校验四份交付物所有子目录与文件前缀从 `01-` 起连续递增，杜绝任何 `02-sections`、`04b`、`09-` 跳号或 `90+` 回流。
-5. **历史归档链接处置延续 ADR 0015 原则**：现役文件全量更新为新路径与新标签；`meta/archive/`、`deliverables/_workpapers/` 与 `meta/status/state-log.md` 保留历史叙事文字，仅同步相对链接目标以保证零坏链。
+5. **历史归档链接处置延续 ADR 0015 原则**：现役文件全量更新为新路径与新标签；`meta/archive/`、`20_deliverables/_workpapers/` 与 `meta/status/state-log.md` 保留历史叙事文字，仅同步相对链接目标以保证零坏链。
 
 ## 被否决的替代方案
 

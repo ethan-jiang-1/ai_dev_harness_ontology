@@ -8,7 +8,7 @@ scope: remediation
 
 # 整改计划：按 02 → 01 → 03 把三份交付物补到可达的 L2
 
-> 依据 [差距评估报告](../../../../deliverables/_workpapers/2026-11-10-gap-assessment-report.md)。受 [CHARTER](../../../../CHARTER.md) 约束：**只做文档层的读、消化、组织、写**；不新增 E/L、不做实验、不写代码、不跑示例。示例与数字只从 `topics/` / `src/` 已有材料里取；取不到就标 `gap` / `untested`。
+> 依据 [差距评估报告](../../../../20_deliverables/_workpapers/2026-11-10-gap-assessment-report.md)。受 [CHARTER](../../../../CHARTER.md) 约束：**只做文档层的读、消化、组织、写**；不新增 E/L、不做实验、不写代码、不跑示例。示例与数字只从 `10_topics/` / `00_src/` 已有材料里取；取不到就标 `gap` / `untested`。
 
 ## 0. 一页结论
 
@@ -30,7 +30,7 @@ scope: remediation
 
 理由：
 
-- 改标签 = 改判断，按 01 自己的规矩要回 `topics/` 改证据；当前证据不够，改了会造出新结论。
+- 改标签 = 改判断，按 01 自己的规矩要回 `10_topics/` 改证据；当前证据不够，改了会造出新结论。
 - 现有 14 行其实能被一条规则唯一判定，只是规则没写出来。
 - #12「审批/多模式分配」的问题是**类别错误**（它不是本体机制），不是成熟度误判；把它标成「非本体（参照）」是纠错，不是改标签。
 - README 的「多智能体共享本体」不在矩阵里，是**空白**，不是 C；移到 `undetermined`。
@@ -64,7 +64,7 @@ scope: remediation
 | 2.5 | 对账：false-veto 5%、R1 0.90 vs +10pp、162 vs 149 | `recipes/constraint.md`、`operations/cost.md`、`sections/acceptance.md`、`appendices/case.md` | 三处只剩一个现役写法，另加「历史口径」注 |
 | 2.6 | 修悬空锚；README/GUIDE 接入新页 | `sections/boundaries.md`、`README.md`、`GUIDE.md` | `check_repo` 0 断链 |
 
-**162 的事实**：`topics/03-knowledge/projection/mechanism.md:104` 与 `src/papers/2610.11768-narrow-and-deep/digest.md:66` 都写 42 tags + 34 assumptions + 33 bindings + 24 knowledge + 16 derivations + **13 plant elements** = 162。`case.md:18` 漏了 13 plant elements，相加 149。改 case 补上，不改 162。
+**162 的事实**：`10_topics/03-knowledge/projection/mechanism.md:104` 与 `00_src/papers/2610.11768-narrow-and-deep/digest.md:66` 都写 42 tags + 34 assumptions + 33 bindings + 24 knowledge + 16 derivations + **13 plant elements** = 162。`case.md:18` 漏了 13 plant elements，相加 149。改 case 补上，不改 162。
 
 ## 4. 01 的工作包
 
@@ -75,7 +75,7 @@ scope: remediation
 | 1.3 | 术语页（E1–E9 vs E-01–E-20、T1–T5、K0–K2、pp、p_h、FA、CMR、D1 底稿） | 新 `sections/glossary.md` | 正文内码有定义或链 |
 | 1.4 | canonical 表（14 能力、9 期待、E 条数、C 桶 3、D 反向 6） | 新 `sections/canonical.md` | README/map/acceptance 引用不复制 |
 | 1.5 | 9 条期待加「没过怎么办」 | `sections/acceptance.md` | 9/9 有处置 |
-| 1.6 | C 桶 3 vs 4、`human-audit` vs `reattachment`、Q-01 链 | `README.md`、`sections/map.md`、`capabilities/state.md`、`sections/boundaries.md` | 三处一致；Q-01 链到 `topics/conclusions.md` |
+| 1.6 | C 桶 3 vs 4、`human-audit` vs `reattachment`、Q-01 链 | `README.md`、`sections/map.md`、`capabilities/state.md`、`sections/boundaries.md` | 三处一致；Q-01 链到 `10_topics/conclusions.md` |
 
 **不改标签**：14 行判定保持原样；#12 从 C 移到「非本体（参照）」是类别纠错（理由见 D2）。
 
@@ -87,7 +87,7 @@ scope: remediation
 | 3.2 | 5 条读者检查（定位、证据、边界、形态、判不了） | 新 `sections/reader-checks.md` | 每条 pass/fail |
 | 3.3 | 术语页（E/C/H/D/G、O/C/M/B/R/T/K/Q/RQ/P、seams、强度、覆盖率、B/R、●◐○?D） | 新 `sections/glossary.md` | 12 类内码至少 10 类有定义或链 |
 | 3.4 | 修覆盖率：C/E/F/G 四类没有 ●，不是「只有 G」；统一「覆盖率 = 类别集合，不是百分比」 | `across-positions/coverage.md`、`evidence/gaps.md`、`appendix-constraint-spectrum.md` | 两处说法一致；矩阵自证成立 |
-| 3.5 | E-22 台账行（按 `topics/conclusions.md:44` 摘，不新增判断） | `evidence/ledger.md` | E-22 可查；R07 不再是悬空出处 |
+| 3.5 | E-22 台账行（按 `10_topics/conclusions.md:44` 摘，不新增判断） | `evidence/ledger.md` | E-22 可查；R07 不再是悬空出处 |
 | 3.6 | 30% vs 31% 统一；M1–M5 表只留一处 canonical，另一处链接 | `positions/action.md`、`across-positions/measurement.md`、`sections/acceptance.md`、`evidence/gaps.md` | 一处写、两处引 |
 
 **M1/M2 不碰**：只把「未开」写清，不写新证据。
@@ -95,13 +95,13 @@ scope: remediation
 ## 6. 验收（每份都要过）
 
 1. `python3 meta/tools/check_repo.py` 通过（0 断链 / 0 未定义 ID）。
-2. **新的独立冷读**：起一个没读过评分卡、没读过 `_plans` 的 agent，只读该份做一次任务；记录 finished / 卡点 / 是否开 `topics/`。通过线：`finished = yes`，或 `partial` 且卡点全是「材料里确实没有的 gap」（不是「找不到」）。
+2. **新的独立冷读**：起一个没读过评分卡、没读过 `_plans` 的 agent，只读该份做一次任务；记录 finished / 卡点 / 是否开 `10_topics/`。通过线：`finished = yes`，或 `partial` 且卡点全是「材料里确实没有的 gap」（不是「找不到」）。
 3. **一致性抽查**：改过的数在 canonical 表与正文一致；没有新增 `E-xx` / `L-xx`；没有把 `推测` 写成 `已核`。
 4. **不新增判断**：每处新文字要么是已有 E 的展开，要么标 `gap` / `untested` / `工程建议`。
 
 ## 7. 不做什么
 
-- 不改 04；不改 `topics/` 的 E/L（只读）；不新增 E/L。
+- 不改 04；不改 `10_topics/` 的 E/L（只读）；不新增 E/L。
 - 不为「凑 L2」造数字；不把 fixture 复制给 01/03。
 - 不做外部读者测试；冷读是代理自审，报告里标清。
 - 不把 M1/M2 写进 03 的正文当结论。
@@ -118,7 +118,7 @@ scope: remediation
 
 ## 9. 执行记录（2026-11-11）
 
-- **02**：新增 [artifact-pack](../../../../deliverables/02-engineering-playbook/04-appendices/04-artifact-pack.md)、[glossary](../../../../deliverables/02-engineering-playbook/04-appendices/05-glossary.md)、[canonical](../../../../deliverables/02-engineering-playbook/04-appendices/06-canonical.md)、[acceptance §5.4](../../../../deliverables/02-engineering-playbook/01-chapters/06-acceptance.md) 5 组读者检查；对账 false-veto（改为报前沿）、R1（绝对/相对两个门）、162（补 13 plant elements）。冷读 `partial`：卡点 = citation 正确性无 recipe、引用率口径未定义、无 R4 专属两周表——都是真 gap；顺手修了 9.7k total vs 5,000 generated 的口径。
-- **01**：A/B/C/D 改为 [map §2.1](../../../../deliverables/01-capability-status/01-chapters/03-map.md) 的六步有序规则；新增 [decision-record](../../../../deliverables/01-capability-status/01-chapters/07-decision-record.md)（K1→A、读路径→B、离线 SHACL→A、OBDA 对照）、[glossary](../../../../deliverables/01-capability-status/02-reference/01-glossary.md)、[canonical](../../../../deliverables/01-capability-status/02-reference/02-canonical.md)；9 条期待补「没过怎么办」；C 桶统一 3；#12 标非本体；`human-audit` 改名；Q-01 加链。**冷读：第一轮 `partial`（发现 3 处内部矛盾）→ 修复后第二轮 `yes`**（判对 B/A/source，并复述理由）。
-- **03**：新增 [claim-walkthrough](../../../../deliverables/03-mechanism-reference/05-reference/05-claim-walkthrough.md)、[reader-checks](../../../../deliverables/03-mechanism-reference/05-reference/03-reader-checks.md)、[glossary](../../../../deliverables/03-mechanism-reference/05-reference/01-glossary.md)；修 coverage「只有 G 没有 ●」→ C/E/F/G、覆盖率两套定义、E-22 台账行、30%→31%、M1–M5 去重（acceptance 只留状态）。冷读 `partial`：位置/程度/四条条件/未修清单都答对；卡点是「强读法需实测」——属真 gap。
+- **02**：新增 [artifact-pack](../../../../20_deliverables/02-engineering-playbook/04-appendices/04-artifact-pack.md)、[glossary](../../../../20_deliverables/02-engineering-playbook/04-appendices/05-glossary.md)、[canonical](../../../../20_deliverables/02-engineering-playbook/04-appendices/06-canonical.md)、[acceptance §5.4](../../../../20_deliverables/02-engineering-playbook/01-chapters/06-acceptance.md) 5 组读者检查；对账 false-veto（改为报前沿）、R1（绝对/相对两个门）、162（补 13 plant elements）。冷读 `partial`：卡点 = citation 正确性无 recipe、引用率口径未定义、无 R4 专属两周表——都是真 gap；顺手修了 9.7k total vs 5,000 generated 的口径。
+- **01**：A/B/C/D 改为 [map §2.1](../../../../20_deliverables/01-capability-status/01-chapters/03-map.md) 的六步有序规则；新增 [decision-record](../../../../20_deliverables/01-capability-status/01-chapters/07-decision-record.md)（K1→A、读路径→B、离线 SHACL→A、OBDA 对照）、[glossary](../../../../20_deliverables/01-capability-status/02-reference/01-glossary.md)、[canonical](../../../../20_deliverables/01-capability-status/02-reference/02-canonical.md)；9 条期待补「没过怎么办」；C 桶统一 3；#12 标非本体；`human-audit` 改名；Q-01 加链。**冷读：第一轮 `partial`（发现 3 处内部矛盾）→ 修复后第二轮 `yes`**（判对 B/A/source，并复述理由）。
+- **03**：新增 [claim-walkthrough](../../../../20_deliverables/03-mechanism-reference/05-reference/05-claim-walkthrough.md)、[reader-checks](../../../../20_deliverables/03-mechanism-reference/05-reference/03-reader-checks.md)、[glossary](../../../../20_deliverables/03-mechanism-reference/05-reference/01-glossary.md)；修 coverage「只有 G 没有 ●」→ C/E/F/G、覆盖率两套定义、E-22 台账行、30%→31%、M1–M5 去重（acceptance 只留状态）。冷读 `partial`：位置/程度/四条条件/未修清单都答对；卡点是「强读法需实测」——属真 gap。
 - **验收**：`check_repo` 通过（520 文件）；04 未改；没有新增 E/L；M1/M2 仍标 gap。

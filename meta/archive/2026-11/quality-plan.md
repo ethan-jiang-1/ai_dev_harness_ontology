@@ -123,7 +123,7 @@ updated: 2026-11-08
 
 - 其余子主题只做 dashboard（有内容才拆 findings/frontier）；薄页不硬拆。
 - 6 个派 README 改成 index：子主题表 + 状态 + top claims + 目录怎么长。
-- `topics/README` 补「子主题怎么长」与源文献归位。
+- `10_topics/README` 补「子主题怎么长」与源文献归位。
 
 **出口**：20 个子主题 README 全过 G4；6 个派 README 过 G6。
 

@@ -7,7 +7,7 @@ target: deliverables/04-worked-example
 
 # 04 支撑计划：从“外部信号”到“可引 E”
 
-> **本计划不是 04 正文，也不是 E。** 它把“04 现在靠外部信号”变成“04 能引本轮新升的 2 条 E”的施工顺序；结论仍回 `topics/`，04 只做抽取。
+> **本计划不是 04 正文，也不是 E。** 它把“04 现在靠外部信号”变成“04 能引本轮新升的 2 条 E”的施工顺序；结论仍回 `10_topics/`，04 只做抽取。
 >
 > 上游缺口矩阵见 [04-upstream-gaps](../04-upstream-gaps.md)。本版是 2026-11-09 三次收紧后的修订版：新鲜度、来源 scope、可靠性/影响力；改动清单见 §10。
 
@@ -15,15 +15,15 @@ target: deliverables/04-worked-example
 
 **04 先保持 field guide 定位。** 本轮只做 **4 个核心 intake + 1 个已有活跃代码项目**，补 **2 个 topics 页面**、**2 条新 E**；**build 章不升级**（没有 in-scope 的 evaluation 来源），只升级 consume B.3 与 govern C.1。**论文线已冻结**：GGC/Glyph/NLKGQ/KGVoyager 是最后一批，不再新找论文；**工程 OSS 升为主线（P2.5）**：论文管机制，OSS 管落地；先扫后选 1–2 个，不硬塞。不新开交付物，不铺 20 个来源。
 
-**硬规则 1（引用）**：`deliverables/` 只引 `E-xx`——[conclusions](../../../../topics/conclusions.md) 的头写明“唯一允许被 deliverables 直接引用的地方”，[loading](../../../workflow/loading.md) 规则 1 与 [checklist](../../../workflow/checklist.md) §3 也禁止引 `L-xx`。路径是：
+**硬规则 1（引用）**：`20_deliverables/` 只引 `E-xx`——[conclusions](../../../../10_topics/conclusions.md) 的头写明“唯一允许被 deliverables 直接引用的地方”，[loading](../../../workflow/loading.md) 规则 1 与 [checklist](../../../workflow/checklist.md) §3 也禁止引 `L-xx`。路径是：
 
 ```text
 src digest → 子主题 F → 派 L → 跨派新 E（2 条）→ 04 引 E
 ```
 
-**硬规则 2（新鲜度）**：新来源只收 **2026-07-01 以后**。论文看首次提交/发表；开源项目看 `last_push`（2026-06 后仍活跃）。规则在 [src/README §0.1](../../../../src/README.md)，`check_repo` 查 `batch: 补给` + `published` / `last_push`。
+**硬规则 2（新鲜度）**：新来源只收 **2026-07-01 以后**。论文看首次提交/发表；开源项目看 `last_push`（2026-06 后仍活跃）。规则在 [00_src/README §0.1](../../../../00_src/README.md)，`check_repo` 查 `batch: 补给` + `published` / `last_push`。
 
-**硬规则 3（scope + 可靠性）**：新来源 origin 只收 **US / China / Germany / Singapore**；其他地区不要，留着没意义。论文卡写 `region`/`venue`/`reliability`/`impact`；preprint 不能默认 high；`reliability: low` 不入核心。规则在 [src/README §0.2](../../../../src/README.md)。
+**硬规则 3（scope + 可靠性）**：新来源 origin 只收 **US / China / Germany / Singapore**；其他地区不要，留着没意义。论文卡写 `region`/`venue`/`reliability`/`impact`；preprint 不能默认 high；`reliability: low` 不入核心。规则在 [00_src/README §0.2](../../../../00_src/README.md)。
 
 ## 1. 决策
 
@@ -86,11 +86,11 @@ src digest → 子主题 F → 派 L → 跨派新 E（2 条）→ 04 引 E
 
 | # | 来源 | 日期 | src 落点 | topics 落点 | E | 04 段 | 深度 |
 |---|---|---|---|---|---|---|---|
-| 1 | **GGC** 2607.28082 | 2026-07-30 | `src/papers/2607.28082-ggc/` | `03/querying` F1 | P1 | B.3, B.6 | L2（已落） |
-| 2 | **NLKGQ** 2609.14652 | 2026-09-13 | `src/papers/2609.14652-nlkgq/` | `03/querying` F2 | P1 | B.3, B.6 | L1（9 页） |
-| 3 | **KGVoyager** 2609.01780 | 2026-09-01 | `src/papers/2609.01780-kgvoyager/` | `03/querying` F3 | P1 | B.3, B.6 | L2（16 页） |
-| 4 | **Glyph** 2609.10430 | 2026-09-09 | `src/papers/2609.10430-glyph/` | `01/access-control` F1/F2 | P2 | C.1 | L2（10 页） |
-| — | **trustgraph**（已有） | last_push 2026-11-08 | `src/open-source/trustgraph-ai-trustgraph/` | `01/access-control` F2 | P2 | C.1 | 代码（已消化） |
+| 1 | **GGC** 2607.28082 | 2026-07-30 | `00_src/papers/2607.28082-ggc/` | `03/querying` F1 | P1 | B.3, B.6 | L2（已落） |
+| 2 | **NLKGQ** 2609.14652 | 2026-09-13 | `00_src/papers/2609.14652-nlkgq/` | `03/querying` F2 | P1 | B.3, B.6 | L1（9 页） |
+| 3 | **KGVoyager** 2609.01780 | 2026-09-01 | `00_src/papers/2609.01780-kgvoyager/` | `03/querying` F3 | P1 | B.3, B.6 | L2（16 页） |
+| 4 | **Glyph** 2609.10430 | 2026-09-09 | `00_src/papers/2609.10430-glyph/` | `01/access-control` F1/F2 | P2 | C.1 | L2（10 页） |
+| — | **trustgraph**（已有） | last_push 2026-11-08 | `00_src/open-source/trustgraph-ai-trustgraph/` | `01/access-control` F2 | P2 | C.1 | 代码（已消化） |
 
 **验收下限**：
 1. **GGC（已落）**：MCQA 电影域、单 KG（iMKG）、31,570 题、Llama-3.2-3B 单骨干；`Query Acc.` 是**答案集匹配率**；90.23 = Generator 单跑，92.34 = 全量纠错，98.33 = 选择性纠错；45% 是相对全量纠错的墙钟（比单跑 +10%）；Gate FPR 0.31%、trigger 9.31%。**禁写**：execution accuracy；跨生成器/跨 KG。
@@ -175,8 +175,8 @@ src digest → 子主题 F → 派 L → 跨派新 E（2 条）→ 04 引 E
 | P2 access-control | 1.5–2.5 天 | Glyph 落盘；`01/access-control` 四件套；01 claims/sources/frontier/README；P2 新 E | 04 govern 引 E + E-20；不重复 commit-gate F5–F7；`check_repo` 过 |
 | P2.5 工程 OSS（主线，论文后） | 1–2 天 | scan GitHub；shortlist；选 1–2 个（策略引擎/查询运行时/SHACL 校验）；card/digest/code-map；补 01/03/02 finding | 1 个项目 pin commit；digest 能回答“真执行还是装饰”；不 vendor；不拖 P3/P4 |
 | P2.6 Web 讨论（2026 影响力线） | 0.5–1 天 | scan 2026 HN/Reddit/blog；选 1–2 篇；原文 MD + card（`influence`）；不升 E；改变判断才进 topics | 有 URL/日期/影响力证据；卡自包含；不拿 SEO/营销凑 |
-| P3 04 回写 | 1.5–2.5 天 | body/consume/govern；sections/acceptance/boundaries/map/relations；evidence；README `basis`；deliverables/README | 已入库来源不再标“外部信号（未入库）”；旧/out-of-scope 明标；04 仍 draft |
-| P4 台账/计数 | 0.5–1 天 | `state` 当前计数；`loading`；顶层 README；`src/README`；manifest 顶部说明；01 acceptance 的 E 数；`check_repo` | `check_repo` 0 错；计数以脚本输出为准；04 draft |
+| P3 04 回写 | 1.5–2.5 天 | body/consume/govern；sections/acceptance/boundaries/map/relations；evidence；README `basis`；20_deliverables/README | 已入库来源不再标“外部信号（未入库）”；旧/out-of-scope 明标；04 仍 draft |
+| P4 台账/计数 | 0.5–1 天 | `state` 当前计数；`loading`；顶层 README；`00_src/README`；manifest 顶部说明；01 acceptance 的 E 数；`check_repo` | `check_repo` 0 错；计数以脚本输出为准；04 draft |
 
 **路径**：P0+P1+P2+P3+P4 ≈ **6–10 天**；加 P2.5/P2.6 ≈ **8–12 天**（量级，不是承诺）。build 章不升级，省掉 evaluation 阶段。
 

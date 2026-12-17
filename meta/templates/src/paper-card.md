@@ -18,12 +18,12 @@ arxiv:
 title:
 authors:
 pdf: <stem>.pdf          # 同目录 PDF
-home:                    # 归位：topics/<派>
+home:                    # 归位：10_topics/<派>
 subtopic:                # 子主题目录（主归位，可空）
 also_supports: []        # 其余被喂到的子主题（可空）
 evidence_role: unclear  # execution-test | mechanism-only | harness-evidence | boundary-ruler | unclear
 execution_form: unknown  # engine | compiled | context | label | none | unknown
-updates: []              # 本卡修正后需要回改的 topics 文档
+updates: []              # 本卡修正后需要回改的 10_topics 文档
 ---
 
 # {短标题} · 来源卡

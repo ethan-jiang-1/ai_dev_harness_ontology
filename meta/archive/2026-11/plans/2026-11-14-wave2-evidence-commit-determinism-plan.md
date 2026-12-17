@@ -7,7 +7,7 @@ scope: Wave-2 高影响补强（evidence / checker / commit-gate / policy / dete
 # Wave-2 推进计划：补齐 Evidence、Commit-Gate、Checker 与 Determinism 真实证据
 
 > **归档注记（2026-11-28）**：本计划 WP1–WP4 已于 `3aad885` 完成入库与上游综合，WP5 账本闭环与归档于本轮 Phase 0 补齐。
-> **目标**：延续已归档的[内容补强计划](./2026-11-14-content-gap-closure-plan.md)，集中消灭全仓最尖锐的四个能力/主题缺口——`02-judgment/evidence`（R4，原 0 篇）、`02-judgment/checker`（R5，缺 KG 幻觉检测与第二 SHACL 引擎对照）、`01-constraint/commit-gate` & `policy`（R9 + ReBAC 图策略实现）、`04-state/determinism`（薄页 0 篇）——同步补强 `01-constraint/action-gate` 的步级干预时机边界，并顺流完成 `src/ → topics/ → conclusions/ → deliverables/{01,02,03}` 回写（`10-production-landscape` 保持企业生产实证纯度，不混入学术论文与开发库）。
+> **目标**：延续已归档的[内容补强计划](./2026-11-14-content-gap-closure-plan.md)，集中消灭全仓最尖锐的四个能力/主题缺口——`02-judgment/evidence`（R4，原 0 篇）、`02-judgment/checker`（R5，缺 KG 幻觉检测与第二 SHACL 引擎对照）、`01-constraint/commit-gate` & `policy`（R9 + ReBAC 图策略实现）、`04-state/determinism`（薄页 0 篇）——同步补强 `01-constraint/action-gate` 的步级干预时机边界，并顺流完成 `00_src/ → 10_topics/ → conclusions/ → 20_deliverables/{01,02,03}` 回写（`10-production-landscape` 保持企业生产实证纯度，不混入学术论文与开发库）。
 
 ## 1. 准入门控筛选（CHARTER §4 G1–G5 实查结果）
 
@@ -15,10 +15,10 @@ scope: Wave-2 高影响补强（evidence / checker / commit-gate / policy / dete
 
 | 候选 | 原因 | 记入落点 |
 |---|---|---|
-| `AgentHallu`（2601.06818 / EMNLP 2026 Main） | arXiv 首公开 `2026-01-11 < 2026-06-01`，触犯 G1 首公开窗口 | `topics/06-measure/failure-attribution/frontier.md` |
-| `LUCID`（2606.19351 / Findings EMNLP 2026） | arXiv 首公开 `2026-04-27 < 2026-06-01`，触犯 G1 首公开窗口 | `topics/02-judgment/checker/frontier.md` |
-| `ResearchQA`（2607.11074） | PDF 首页标注 `May 4, 2026 < 2026-06-01` 且单商业公司 Khoj | `topics/02-judgment/evidence/frontier.md` |
-| `EG-VAR`（2607.12650 / ICML TAIGR Workshop） | 单作者（Junyu Ren）且仅 Workshop，G3 暂单信号且 `I1–I3` 不足，记前沿观察 | `topics/02-judgment/evidence/frontier.md` |
+| `AgentHallu`（2601.06818 / EMNLP 2026 Main） | arXiv 首公开 `2026-01-11 < 2026-06-01`，触犯 G1 首公开窗口 | `10_topics/06-measure/failure-attribution/frontier.md` |
+| `LUCID`（2606.19351 / Findings EMNLP 2026） | arXiv 首公开 `2026-04-27 < 2026-06-01`，触犯 G1 首公开窗口 | `10_topics/02-judgment/checker/frontier.md` |
+| `ResearchQA`（2607.11074） | PDF 首页标注 `May 4, 2026 < 2026-06-01` 且单商业公司 Khoj | `10_topics/02-judgment/evidence/frontier.md` |
+| `EG-VAR`（2607.12650 / ICML TAIGR Workshop） | 单作者（Junyu Ren）且仅 Workshop，G3 暂单信号且 `I1–I3` 不足，记前沿观察 | `10_topics/02-judgment/evidence/frontier.md` |
 
 ### 1.2 本批入库目标（7 篇论文 + 4 开源项目，全过 G1–G5）
 
@@ -38,15 +38,15 @@ scope: Wave-2 高影响补强（evidence / checker / commit-gate / policy / dete
 
 ## 2. 执行工作包（WP1–WP5）
 
-- **WP1（4 开源 pin commit 只读源码审计）**：从 `/tmp/gap2_oss/` 对 O1–O4 精读核心执行路径至 `文件:符号`，写全 `card.md` / `code-map.md` / `digest.md`（含接线契约与未跑测试声明），登记 [src/open-source/README.md](../../../../src/open-source/README.md)。
-- **WP2（7 篇论文转换与双锚消化）**：将 PDF 转为 `paper.md` / `references.md` / `appendix.md`（非 arXiv `HRKG-HD` 按规则落 `src/conferences/acl-2026-hrkg-hd/` 并在材料卡写全 §0–§8 结构），提取表/图精确数字、条件、局限与 `enabler`，更新 [src/papers/manifest.md](../../../../src/papers/manifest.md) 与 [src/README.md](../../../../src/README.md)。
-- **WP3（派内 `topics/` 综合）**：更新 `01-constraint`（`commit-gate`/`policy`/`action-gate`）、`02-judgment`（`evidence`/`checker`）、`03-knowledge`（`querying`）、`04-state`（`determinism`/`memory`）与 `06-measure` 的 `sources.md` / `claims.md` / `frontier.md` / 子主题 `README.md`、`mechanism.md`、`findings.md`。
-- **WP4（跨派 E 升级与 `deliverables/{01,02,03}` 回写）**：在 `topics/conclusions.md` 按需立新 E（`E-37..E-41`），同步更新 `evidence-anchors.md`、`execution-forms.md`、`seams.md`、`THESIS.md`；对照 `SCOPE.md` 严格评判 `01`/`02` 中的 `R4`/`R5`/`R9`/`#14`。
+- **WP1（4 开源 pin commit 只读源码审计）**：从 `/tmp/gap2_oss/` 对 O1–O4 精读核心执行路径至 `文件:符号`，写全 `card.md` / `code-map.md` / `digest.md`（含接线契约与未跑测试声明），登记 [00_src/open-source/README.md](../../../../00_src/open-source/README.md)。
+- **WP2（7 篇论文转换与双锚消化）**：将 PDF 转为 `paper.md` / `references.md` / `appendix.md`（非 arXiv `HRKG-HD` 按规则落 `00_src/conferences/acl-2026-hrkg-hd/` 并在材料卡写全 §0–§8 结构），提取表/图精确数字、条件、局限与 `enabler`，更新 [00_src/papers/manifest.md](../../../../00_src/papers/manifest.md) 与 [00_src/README.md](../../../../00_src/README.md)。
+- **WP3（派内 `10_topics/` 综合）**：更新 `01-constraint`（`commit-gate`/`policy`/`action-gate`）、`02-judgment`（`evidence`/`checker`）、`03-knowledge`（`querying`）、`04-state`（`determinism`/`memory`）与 `06-measure` 的 `sources.md` / `claims.md` / `frontier.md` / 子主题 `README.md`、`mechanism.md`、`findings.md`。
+- **WP4（跨派 E 升级与 `20_deliverables/{01,02,03}` 回写）**：在 `10_topics/conclusions.md` 按需立新 E（`E-37..E-41`），同步更新 `evidence-anchors.md`、`execution-forms.md`、`seams.md`、`THESIS.md`；对照 `SCOPE.md` 严格评判 `01`/`02` 中的 `R4`/`R5`/`R9`/`#14`。
 - **WP5（闭环归档与全仓自检）**：更新 `meta/status/state.md` 与 `state-log.md`，将本计划改 `plan_status: completed` 并移至 `meta/archive/2026-11/plans/`，运行 `python3 meta/tools/check_repo.py` 直至 `0 errors / 0 warnings`。
 
 ## 3. 验收判据
 
-1. `src/papers/manifest.md` 新增 6 篇过门 arXiv 论文，`src/web/` 新增 1 张 ACL 2026 Findings 论文卡，`src/open-source/` 新增 4 个 pin commit 源码审计；每张新卡均满足 `G1–G5` 与黑名单零命中。
+1. `00_src/papers/manifest.md` 新增 6 篇过门 arXiv 论文，`src/web/` 新增 1 张 ACL 2026 Findings 论文卡，`00_src/open-source/` 新增 4 个 pin commit 源码审计；每张新卡均满足 `G1–G5` 与黑名单零命中。
 2. `02-judgment/evidence` 与 `04-state/determinism` 脱离「0 论文/空洞薄页」，`02-judgment/checker` 与 `01-constraint/commit-gate`、`policy` 获跨社区实证与第二独立代码实现。
-3. 交付物 `01`/`02`/`03` 与上游 `topics/` 计数、证据等级、边界口径严格一致；`10-production-landscape` 未被学术/开发库内容污染。
+3. 交付物 `01`/`02`/`03` 与上游 `10_topics/` 计数、证据等级、边界口径严格一致；`10-production-landscape` 未被学术/开发库内容污染。
 4. `python3 meta/tools/check_repo.py` 退出码 `0`（`0 errors / 0 warnings`）。

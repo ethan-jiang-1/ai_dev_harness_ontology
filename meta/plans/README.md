@@ -5,7 +5,7 @@ updated: 2026-11-28
 
 # plans：推进计划（现行唯一）
 
-> **边界判据（[ADR 0016](../../adr/0016-unify-meta-structure.md)）**：有 `plan_status`、有目标与验收条件、需要推进的计划放这里；没有状态机的评估报告、冷读记录、缺口盘点、评分结果放 [deliverables/_workpapers/](../../deliverables/_workpapers/README.md)。计划不构成判断（判断进 `topics/`），不进对外阅读路径。
+> **边界判据（[ADR 0016](../../adr/0016-unify-meta-structure.md)）**：有 `plan_status`、有目标与验收条件、需要推进的计划放这里；没有状态机的评估报告、冷读记录、缺口盘点、评分结果放 [20_deliverables/_workpapers/](../../20_deliverables/_workpapers/README.md)。计划不构成判断（判断进 `10_topics/`），不进对外阅读路径。
 
 ## 规则
 

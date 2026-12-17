@@ -9,7 +9,7 @@
 
 `README` 回答「我们现在信什么」；`frontier` 回答「下一步查什么、为什么」。
 
-派内可以再有子主题：`topics/<派>/<子主题>/README.md`。子主题可以有自己的 `frontier.md`；派 `frontier.md` 只汇总，不重复子主题正文。
+派内可以再有子主题：`10_topics/<派>/<子主题>/README.md`。子主题可以有自己的 `frontier.md`；派 `frontier.md` 只汇总，不重复子主题正文。
 
 ## 1. 前沿问题从哪来
 
@@ -60,7 +60,7 @@
 ## 5. 入档流程
 
 ```
-候选 → 卡片（src/）→ 派 sources.md → 派 claims.md → 子主题 README 的 delta
+候选 → 卡片（00_src/）→ 派 sources.md → 派 claims.md → 子主题 README 的 delta
      →（只有跨派/交付物）conclusions 更新 → 交付物重抽
 ```
 
@@ -87,7 +87,7 @@
 ## 8. 子主题与素材类型
 
 - **子主题**：派 README 只做地图；子主题 README 只做 index/dashboard；详细机制、发现、路线分别放 `mechanism.md` / `findings.md` / `frontier.md`。成立条件（满足其一）：有自己的判断与边界；≥2 张卡片共享同一子机制；需要自己的 frontier。不预建空子目录。见 [ADR 0003](../../adr/0003-subtopics-and-source-types.md) 与 [§10](#10-readme-是-index不是正文)。
-- **素材类型**：论文在 `src/papers/{arxiv_id}-{slug}/`（`<stem>.pdf` / `card.md` / `digest.md` / `figures/`）；开源在 `src/open-source/{org}-{repo}/`；规范标准/生产案例/一线工程实证/非 arXiv 顶会分列 `src/{standards,production,engineering,conferences}/`（卡与原文同名 `.card.md`，总账见 `src/manifest.md`）。都用 `source_type` 区分。
+- **素材类型**：论文在 `00_src/papers/{arxiv_id}-{slug}/`（`<stem>.pdf` / `card.md` / `digest.md` / `figures/`）；开源在 `00_src/open-source/{org}-{repo}/`；规范标准/生产案例/一线工程实证/非 arXiv 顶会分列 `00_src/{standards,production,engineering,conferences}/`（卡与原文同名 `.card.md`，总账见 `00_src/manifest.md`）。都用 `source_type` 区分。
 - **证据天花板**：博客/工程的 `已核` 只指「作者报告了 X」；一般规律默认 `推测`。见 [source-types](../rules/source-types.md)。
 
 ## 9. 子主题的 prompt / run
@@ -105,13 +105,13 @@
 | README | 角色 | 只放 |
 |---|---|---|
 | 根 `README.md` | 门厅 / router | 这是什么、从哪开始、当前状态；细节全链走 |
-| `topics/<派>/README.md` | 派地图 | 子主题表 + 每页状态 + 本派 top claims；不展开机制 |
-| `topics/<派>/<子主题>/README.md` | dashboard | 覆盖范围、已发现/未发现/下一步计数、当前判断、文件地图 |
+| `10_topics/<派>/README.md` | 派地图 | 子主题表 + 每页状态 + 本派 top claims；不展开机制 |
+| `10_topics/<派>/<子主题>/README.md` | dashboard | 覆盖范围、已发现/未发现/下一步计数、当前判断、文件地图 |
 
 ### 子主题四件套
 
 ```
-topics/<派>/<子主题>/
+10_topics/<派>/<子主题>/
 ├── README.md       # index：dashboard + 当前判断 + 文件地图（一屏以内）
 ├── findings.md     # 发现索引：F1… 一行一条，带等级与链接
 ├── findings/       # 可选：每条/每组发现的详细证据（超过 ~5 行就拆）

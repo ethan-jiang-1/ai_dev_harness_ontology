@@ -17,12 +17,12 @@ updated: 2026-11-12
 
 1. **退役 04**，不打补丁、不原地重写。理由：价值不在叙述而在产物与门槛，产物本身没坏，坏在「默认你要建」；再改一次 SCOPE 只会是第三次化妆。
 2. **先打捞，再删除**（证据与判据不随文档一起消失）：
-   - 判定单位 / `skip` / `clearance` / 冲突次序 + LEAK-T1 构造例 → [policy F4](../topics/01-constraint/policy/findings.md)。
-   - audit record 字段清单 + 泄漏观测两栏 → [output-validation §2.5](../topics/02-judgment/checker/output-validation.md)。
-   - 6 行消费者契约 + 9 件产物 + 5 组门槛 → [02 附录 D §10](../deliverables/02-engineering-playbook/04-appendices/04-artifact-pack.md)。
-   - `03/95-claim-walkthrough`、`02/附录 D`、`topics/trunk.md`、`consumability.md` 的 04 指针改指上述三处。
+   - 判定单位 / `skip` / `clearance` / 冲突次序 + LEAK-T1 构造例 → [policy F4](../10_topics/01-constraint/policy/findings.md)。
+   - audit record 字段清单 + 泄漏观测两栏 → [output-validation §2.5](../10_topics/02-judgment/checker/output-validation.md)。
+   - 6 行消费者契约 + 9 件产物 + 5 组门槛 → [02 附录 D §10](../20_deliverables/02-engineering-playbook/04-appendices/04-artifact-pack.md)。
+   - `03/95-claim-walkthrough`、`02/附录 D`、`10_topics/trunk.md`、`consumability.md` 的 04 指针改指上述三处。
    - **不搬**：全部 fixture 数字（5 表/13 列、200 表/5,000 列、成本与规模）——编造值留在仓库里才会被误引。
-3. **05 → 10**：`deliverables/05-production-landscape/` 改名为 `deliverables/10-production-landscape/`，份号、frontmatter、正文份号、索引表同步。理由：01–03 是同一组（判断/做法/机制，谈你的项目），10 是另一组（实证，谈世界）；删掉 04 后 `01/02/03/05` 读起来是断号序列，`01/02/03/10` 读起来是另一个架子，且给后续实证份（案例台账、成本研究）留出 10 系列。
+3. **05 → 10**：`deliverables/05-production-landscape/` 改名为 `20_deliverables/10-production-landscape/`，份号、frontmatter、正文份号、索引表同步。理由：01–03 是同一组（判断/做法/机制，谈你的项目），10 是另一组（实证，谈世界）；删掉 04 后 `01/02/03/05` 读起来是断号序列，`01/02/03/10` 读起来是另一个架子，且给后续实证份（案例台账、成本研究）留出 10 系列。
 4. **历史档案保留旧号**：`meta/archive/`、`meta/audits/`、`meta/status/state-log.md`、`deliverables/_plans/` 里的「04/05」是当时的事实记录，**不改写**；只把指向被删目录的 markdown 链接去链（保留文字），避免坏链。
 
 ## 后果

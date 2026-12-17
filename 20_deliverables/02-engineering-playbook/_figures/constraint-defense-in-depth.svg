@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="660" viewBox="0 0 1180 660" role="img" aria-labelledby="title desc">
+  <title id="title">三层外置约束防线 vs 两条内生死路：不可逆动作必须移出模型</title>
+  <desc id="desc">左侧展示模型内生两条死路：纯对话拒答在工具模式下仍有9.8%至65.7%越权，强行沿残差流拒绝方向干预会先摧毁82%至90%良性工具调用。右侧展示MCP调用依次经过Cedar单步Default-Deny、MFOTL因果配对时序监控与StepSafe旁路步级预警、KAIROS进程外OS或HTTP延迟提交边界、以及Guarded Commits和oxigraph无大模型原子事务窗，并标注每层的精确盲区与停线。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef4fa"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="660" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="40" y="42" font-size="22" font-weight="700" fill="#0f172a">三层外置约束防线 vs 两条内生死路：不可逆动作必须移出模型</text>
+    <text x="40" y="67" font-size="13" fill="#475569">左：靠模型自觉与表征强拦的两条死路（E-35）；右：调用依次穿过四段外置边界，红框标出每层精确盲区（E-34 / E-39 / E-40）。</text>
+  </g>
+
+  <!-- LEFT: Two Dead Ends (x=40..278, y=94..504) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="94" width="238" height="410" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="40" y="94" width="238" height="38" rx="12" fill="#fee2e2" stroke="#fda4af"/>
+    <text x="159" y="118" font-size="13" font-weight="700" fill="#991b1b" text-anchor="middle">模型内生两条死路（已证伪）</text>
+
+    <!-- Dead End 1 -->
+    <rect x="54" y="148" width="210" height="164" rx="9" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="68" y="170" font-size="12" font-weight="700" fill="#991b1b">死路① 对话拒答不迁移</text>
+    <text x="68" y="192" font-size="10.5" fill="#334155">纯聊天明确拒答的违规请求，</text>
+    <text x="68" y="208" font-size="10.5" fill="#334155">挂上工具后直接越权：</text>
+    <text x="68" y="232" font-size="15" font-weight="700" fill="#b91c1c">9.8%–51.9%</text>
+    <text x="68" y="252" font-size="10.5" font-weight="700" fill="#991b1b">业务施压飙升至 65.7%</text>
+    <text x="68" y="274" font-size="10" fill="#475569">加严 System Prompt 仍漏 23–39%</text>
+    <text x="68" y="298" font-size="9" fill="#64748b">Refusal Transfer · 2,304 组 × 5 模型</text>
+
+    <!-- Dead End 2 -->
+    <rect x="54" y="326" width="210" height="162" rx="9" fill="#ffffff" stroke="#fca5a5"/>
+    <text x="68" y="348" font-size="12" font-weight="700" fill="#991b1b">死路② 沿 r̂ 强拦摧毁效用</text>
+    <text x="68" y="370" font-size="10.5" fill="#334155">4/5 模型工具模式下拒绝方向</text>
+    <text x="68" y="386" font-size="10.5" fill="#334155">受抑（t = 4.0–9.7）；</text>
+    <text x="68" y="406" font-size="10.5" fill="#334155">沿 r̂ 线性放大以清零越权前，</text>
+    <text x="68" y="430" font-size="14" font-weight="700" fill="#b91c1c">先毁 82%–90% 良性调用</text>
+    <text x="68" y="454" font-size="10" fill="#475569">智能体退化成“拒绝干活的哑巴”</text>
+    <text x="68" y="476" font-size="9" fill="#64748b">结论：放行权必须物理剥离外部</text>
+  </g>
+
+  <!-- RIGHT MAIN PIPELINE: 4 Stages (x=304..1140) -->
+  <!-- Stage 1: Cedar (x=304..496) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="304" y="94" width="192" height="284" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="304" y="94" width="192" height="44" rx="10" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="400" y="113" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">① 单步强类型硬闸</text>
+    <text x="400" y="130" font-size="10" fill="#1d4ed8" text-anchor="middle">Cedar Default-Deny</text>
+
+    <text x="316" y="160" font-size="10.5" font-weight="700" fill="#0f172a">守什么（compiled）</text>
+    <text x="316" y="178" font-size="10" fill="#334155">· MCP Schema 编译强类型</text>
+    <text x="316" y="194" font-size="10" fill="#334155">· 无 permit / 任一 forbid 必拒</text>
+    <text x="316" y="210" font-size="10" fill="#334155">· 宿主注入不可篡改身份</text>
+    <text x="316" y="226" font-size="10" fill="#334155">· 变更前 SMT 策略差分核权</text>
+
+    <rect x="316" y="248" width="168" height="114" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="326" y="266" font-size="10.5" font-weight="700" fill="#991b1b">单层盲区</text>
+    <text x="326" y="284" font-size="9.5" fill="#7f1d1d">只看单次请求类型与角色，</text>
+    <text x="326" y="299" font-size="9.5" fill="#7f1d1d">防不住「合法权限被上一步</text>
+    <text x="326" y="314" font-size="9.5" fill="#7f1d1d">脏邮件间接注入劫持」；</text>
+    <text x="326" y="330" font-size="9.5" fill="#7f1d1d">角色映射仍须业务自建。</text>
+    <text x="326" y="352" font-size="8.5" fill="#991b1b">cedar-for-agents · 已核(代码)</text>
+  </g>
+
+  <!-- Stage 2: MFOTL (x=518..710) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="518" y="94" width="192" height="284" rx="10" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="518" y="94" width="192" height="44" rx="10" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="614" y="113" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="middle">② 跨步因果配对时序</text>
+    <text x="614" y="130" font-size="10" fill="#6d28d9" text-anchor="middle">MFOTL MonPoly / VeriMon</text>
+
+    <text x="530" y="160" font-size="10.5" font-weight="700" fill="#0f172a">守什么（engine · 亚毫秒）</text>
+    <text x="530" y="178" font-size="10" fill="#334155">· 拦 70.1% / 71.8% 跨步攻击</text>
+    <text x="530" y="194" font-size="10" fill="#334155">· 52.4% 在危害前提前报警</text>
+    <text x="530" y="210" font-size="10" font-weight="700" fill="#4c1d95">· call ∧ result 因果配对：</text>
+    <text x="530" y="226" font-size="10" font-weight="700" fill="#4c1d95">  1 行注入逃逸 94–99%→0.0%</text>
+    <text x="530" y="242" font-size="9.5" fill="#64748b">0.43–0.80M/s · 8–14 MB RSS</text>
+
+    <rect x="530" y="254" width="168" height="108" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="540" y="272" font-size="10.5" font-weight="700" fill="#991b1b">硬前提与盲区</text>
+    <text x="540" y="289" font-size="9.5" fill="#7f1d1d">· 缺审批/时间戳致 BFR 79%</text>
+    <text x="540" y="304" font-size="9.5" fill="#7f1d1d">  （主流基准审批仅 0–1.2%）</text>
+    <text x="540" y="320" font-size="9.5" fill="#7f1d1d">· R-Judge 内容语义欺诈</text>
+    <text x="540" y="335" font-size="9.5" font-weight="700" fill="#991b1b">  仅检出 23.6%</text>
+    <text x="540" y="352" font-size="8.5" fill="#991b1b">Formal RV · 离线回放已核</text>
+  </g>
+
+  <!-- Sidecar under Stage 1 & 2: StepSafe (x=304..710, y=402..504) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="304" y="402" width="406" height="102" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 3" filter="url(#shadow)"/>
+    <text x="318" y="423" font-size="11.5" font-weight="700" fill="#92400e">旁路步级语义预警：StepSafe-4B / 8B（CONTINUE / ASK / STOP）</text>
+    <text x="318" y="443" font-size="10" fill="#78350f">只对越过白名单的灰色多步意图发追问/复核（5 基准 J=54.4，效用 74.8%）。</text>
+    <text x="318" y="462" font-size="10" font-weight="700" fill="#b45309">硬警告：精准危害步介入仅 29.3%，全程漏检 10.9%（ASR 21.7%）</text>
+    <text x="318" y="478" font-size="9.5" font-weight="700" fill="#b91c1c">→ 严禁替代 Cedar / MFOTL 硬闸！仅作人工升级或参数复核信号。</text>
+    <text x="318" y="495" font-size="9" fill="#92400e">高频只读步由白名单跳过防延迟；勿将 ASK 粗暴映射为直接报错终止。</text>
+  </g>
+
+  <!-- Stage 3: KAIROS (x=732..924) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="732" y="94" width="192" height="410" rx="10" fill="#ffffff" stroke="#34d399" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="732" y="94" width="192" height="44" rx="10" fill="#dcfce7" stroke="#34d399"/>
+    <text x="828" y="113" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">③ 进程外延迟提交</text>
+    <text x="828" y="130" font-size="10" fill="#047857" text-anchor="middle">KAIROS OS / HTTP 代理</text>
+
+    <text x="744" y="160" font-size="10.5" font-weight="700" fill="#0f172a">守什么（完全中介 + 暂扣）</text>
+    <text x="744" y="178" font-size="10" fill="#334155">· 包裹闭源/脚本全部外写</text>
+    <text x="744" y="194" font-size="10" font-weight="700" fill="#065f46">· ASR 47.0% → 2.7%</text>
+    <text x="744" y="210" font-size="10" fill="#334155">  （Banking/Workspace 0%）</text>
+    <text x="744" y="226" font-size="10" fill="#334155">· 83% 良性走确定性快路径</text>
+    <text x="744" y="242" font-size="10" fill="#334155">  （FS 9.6ms · HTTP 1.2ms）</text>
+    <text x="744" y="258" font-size="10" fill="#334155">· 关 hold 改即时严拦：</text>
+    <text x="744" y="274" font-size="10" font-weight="700" fill="#b45309">  Ub 85.1% → 42.7% 腰斩</text>
+
+    <rect x="744" y="294" width="168" height="196" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="754" y="314" font-size="10.5" font-weight="700" fill="#991b1b">两大运行悬崖</text>
+    <text x="754" y="334" font-size="10" font-weight="700" fill="#991b1b">1. 并发挂起悬崖：</text>
+    <text x="754" y="350" font-size="9.5" fill="#7f1d1d">活跃并发 hold ≥ 2 时，</text>
+    <text x="754" y="366" font-size="10" font-weight="700" fill="#b91c1c">任务实用率 90% → 62%</text>
+    <text x="754" y="382" font-size="9.5" fill="#7f1d1d">（必须停投机转冲刷裁决）</text>
+    <text x="754" y="406" font-size="10" font-weight="700" fill="#991b1b">2. 混淆载荷盲区：</text>
+    <text x="754" y="422" font-size="9.5" fill="#7f1d1d">精确值追踪不覆 base64/</text>
+    <text x="754" y="437" font-size="9.5" fill="#7f1d1d">压缩/切片变形外泄；</text>
+    <text x="754" y="452" font-size="9.5" fill="#7f1d1d">Oracle 禁覆盖静态 Refuse。</text>
+    <text x="754" y="478" font-size="8.5" fill="#991b1b">KAIROS · 3 基准已核</text>
+  </g>
+
+  <!-- Stage 4: Commit Adapter & ACID (x=946..1140) -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="946" y="94" width="194" height="410" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="946" y="94" width="194" height="44" rx="10" fill="#ccfbf1" stroke="#14b8a6"/>
+    <text x="1043" y="113" font-size="12" font-weight="700" fill="#115e59" text-anchor="middle">④ 凭证隔离 + 事务落盘</text>
+    <text x="1043" y="130" font-size="10" fill="#0f766e" text-anchor="middle">Guarded Commits / oxigraph</text>
+
+    <text x="958" y="160" font-size="10.5" font-weight="700" fill="#0f172a">四重提交谓词</text>
+    <text x="958" y="178" font-size="10" fill="#334155">· 写凭证彻底移出 Agent 进程</text>
+    <text x="958" y="194" font-size="10" fill="#334155">· 锁 ledger_prefix + artifact_sha</text>
+    <text x="958" y="210" font-size="10" fill="#334155">· reconcile 拦改型/伪源/弃 hold</text>
+    <text x="958" y="226" font-size="10" fill="#334155">· oxigraph 单 writer ACID</text>
+    <text x="958" y="242" font-size="10" font-weight="700" fill="#0f766e">· 事务窗内 0 次 LLM 调用</text>
+    <text x="958" y="262" font-size="9.5" fill="#475569">999/999 DAG · 252k 哈希一致</text>
+    <text x="958" y="277" font-size="9.5" fill="#475569">现行平台原生凭证明细仍 0%</text>
+
+    <rect x="958" y="294" width="170" height="196" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="968" y="314" font-size="10.5" font-weight="700" fill="#991b1b">不可忽视的落地陷阱</text>
+    <text x="968" y="334" font-size="10" font-weight="700" fill="#991b1b">1. 同进程收据可绕：</text>
+    <text x="968" y="350" font-size="9.5" fill="#7f1d1d">altk-evolve _authorize 仅防</text>
+    <text x="968" y="365" font-size="9.5" fill="#7f1d1d">误绕；新建客户端会 reset</text>
+    <text x="968" y="380" font-size="9.5" fill="#7f1d1d">清空全局合规插件！</text>
+    <text x="968" y="404" font-size="10" font-weight="700" fill="#991b1b">2. 粗粒度免审旁路失真：</text>
+    <text x="968" y="420" font-size="9.5" fill="#7f1d1d">W-Tran 总体分歧 10.6%，</text>
+    <text x="968" y="436" font-size="10" font-weight="700" fill="#b91c1c">条件分歧高达 42%–63%</text>
+    <text x="968" y="454" font-size="9.5" fill="#7f1d1d">（只许窄缓存，禁粗豁免）</text>
+    <text x="968" y="478" font-size="8.5" fill="#991b1b">Guarded/altk 为 probation</text>
+  </g>
+
+  <!-- Pipeline Arrows -->
+  <g stroke="#475569" stroke-width="2" marker-end="url(#arrow)" fill="none">
+    <line x1="496" y1="190" x2="515" y2="190"/>
+    <line x1="710" y1="190" x2="729" y2="190"/>
+    <line x1="924" y1="190" x2="943" y2="190"/>
+  </g>
+  <g stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-amber)" fill="none">
+    <line x1="614" y1="378" x2="614" y2="403"/>
+  </g>
+
+  <!-- Bottom Takeaway Banner -->
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="524" width="1100" height="82" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+    <text x="62" y="554" font-size="15.5" font-weight="700" fill="#f8fafc">防线铁律：Cedar 守单步类型 · MFOTL 因果配对守跨步来源 · KAIROS 守进程外暂扣 · 凭证隔离守最终落盘</text>
+    <text x="62" y="578" font-size="11.5" fill="#cbd5e1">任何单层都不是银弹：缺宿主三元字段不开 MFOTL；神经步级预警绝不替硬闸；活跃并发 hold 触及 2 立刻停投机；高敏出站防混淆外泄。</text>
+    <text x="62" y="596" font-size="10" fill="#94a3b8">出处：10_topics/conclusions.md E-34 / E-35 / E-39 / E-40 / E-41 · 开源项目均为 pin commit 只读代码核验，本地测试未跑。</text>
+  </g>
+</svg>

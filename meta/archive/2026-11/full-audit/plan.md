@@ -27,8 +27,8 @@
 
 | 层 | 数量 | 审计问题 |
 |---|---|---|
-| `src/papers/*/digest.md` | 22 | E0–E4：工程可实施性 |
-| `topics/<派>/<子主题>/` | 20 | A0–A4：吸收/洞察/实施 |
+| `00_src/papers/*/digest.md` | 22 | E0–E4：工程可实施性 |
+| `10_topics/<派>/<子主题>/` | 20 | A0–A4：吸收/洞察/实施 |
 | 6 派 README + conclusions/THESIS/feasibility | 1 套 | 跨页判断是否被 digest 支撑；是否有“无根洞察” |
 | `sources.md` / claims | 1 套 | 每个 E/L 是否能追到 digest → 原始论文 |
 
@@ -185,7 +185,7 @@
 
 ## 7.1 并发执行规则
 
-- **一个 agent 只改一个子目录**：`topics/<派>/<子主题>/`；禁止跨目录写，避免冲突。
+- **一个 agent 只改一个子目录**：`10_topics/<派>/<子主题>/`；禁止跨目录写，避免冲突。
 - **读-only 任务可全量并发**：吸收矩阵、A/E 评分、critic；最多 6 个同时跑。
 - **写任务按批**：每批 3–5 个 topic；每个 agent 只追加 `## 实施与客户价值（A3/A4）` 到该 topic 的 `mechanism.md`（没有则建，并在 README 文件地图加一行链接由主控统一做）。
 - **统一模板**：实施决策 / 数据接口 / 组织成本 / stop / first sprint / 客户指标+V3 / 反例；数字无出处标 `推测`。
@@ -228,8 +228,8 @@
 ## 11. 与现有文档的关系
 
 - [quality-plan](../quality-plan.md)：管结构/自包含/一致性；本计划是更严的“工程 + 实施 + 价值”层。
-- [conclusions](../../../../topics/conclusions.md)：仍是跨派结论账本；全审只改“支撑是否足够”，不新增无证据结论。
-- [deliverables](../../../../deliverables/README.md)：全审通过后才抽取；V3 不足的 topic 不进交付物。
+- [conclusions](../../../../10_topics/conclusions.md)：仍是跨派结论账本；全审只改“支撑是否足够”，不新增无证据结论。
+- [deliverables](../../../../20_deliverables/README.md)：全审通过后才抽取；V3 不足的 topic 不进交付物。
 - `experiments/`（已删除，2026-11-09）：全审产出的 V3 曾是实验候选；不在这里跑。
 
 ## 12. 第一轮怎么开

@@ -2,7 +2,7 @@
 
 **研究 harness。本体是研究它的切口，不是目的。**
 
-这个仓库不是一次性成文的文档，而是一条**持续运转的消化流水线**：材料进来 → 精读成卡 → 沉淀成主题 → 抽成交付物。本页给**人**做 router；材料在 src，**研究判断**（E/L）在 topics，**成品判断**在 deliverables（如 01 的 A/B/C/D），方法在 meta。**Agent 的唯一路由表在 [AGENTS](./AGENTS.md)**。
+这个仓库不是一次性成文的文档，而是一条**持续运转的消化流水线**：材料进来 → 精读成卡 → 沉淀成主题 → 抽成交付物。本页给**人**做 router；材料在 `00_src`，**研究判断**（E/L）在 `10_topics`，**成品判断**在 `20_deliverables`（如 01 的 A/B/C/D），方法在 meta。**Agent 的唯一路由表在 [AGENTS](./AGENTS.md)**。
 
 > **先读宪章**：[CHARTER](./CHARTER.md)。这是研究档案，不是软件项目；我们消化、组织、研究资料，交付物是文档，不是可运行系统。
 >
@@ -17,23 +17,23 @@
 | **宪章（最高约束）** | **[CHARTER](./CHARTER.md)** |
 | 研究问题与假设 | [THESIS](./THESIS.md) |
 | 术语（动笔前对齐） | [GLOSSARY](./GLOSSARY.md) |
-| 六派地图、子主题、四轴 | [topics/README](./topics/README.md) |
-| 规范主干（N/I/S） | [topics/trunk](./topics/trunk.md) |
-| 跨主题结论（E-xx） | [topics/conclusions](./topics/conclusions.md) |
-| 时刻 / 接缝 | [topics/seams](./topics/seams.md) |
-| 执行形态（第四轴） | [topics/execution-forms](./topics/execution-forms.md) |
+| 六派地图、子主题、四轴 | [10_topics/README](./10_topics/README.md) |
+| 规范主干（N/I/S） | [10_topics/trunk](./10_topics/trunk.md) |
+| 跨主题结论（E-xx） | [10_topics/conclusions](./10_topics/conclusions.md) |
+| 时刻 / 接缝 | [10_topics/seams](./10_topics/seams.md) |
+| 执行形态（第四轴） | [10_topics/execution-forms](./10_topics/execution-forms.md) |
 | 结构决策（为什么长这样） | [adr/README](./adr/README.md) |
-| 控制回路七部件 | [topics/00-harness](./topics/00-harness/README.md) |
-| 材料、卡、消化 | [src/README](./src/README.md) |
-| 落地成本 / 可行性 | [topics/06-measure/feasibility](./topics/06-measure/feasibility/README.md) |
-| 交付物 | [deliverables](./deliverables/README.md) |
+| 控制回路七部件 | [10_topics/00-harness](./10_topics/00-harness/README.md) |
+| 材料、卡、消化 | [00_src/README](./00_src/README.md) |
+| 落地成本 / 可行性 | [10_topics/06-measure/feasibility](./10_topics/06-measure/feasibility/README.md) |
+| 交付物 | [20_deliverables](./20_deliverables/README.md) |
 | 写作约定与字段规范 | [meta/README](./meta/README.md) · [schema](./meta/schema.md) |
 | 当前计数与阻塞 | [meta/state](./meta/status/state.md) |
 | 素材准入（G1–G5） | [CHARTER §4](./CHARTER.md#4-素材准入material-gate) |
 | 术语基线 v0 | [meta/term-baseline](./meta/status/term-baseline.md) |
 | 当前目标 / 计数 / 阻塞 | [meta/state](./meta/status/state.md#当前目标下一步做什么) |
-| 第一次接触（人，5 分钟） | [START](./deliverables/START.md) |
-| 质量口径 / 最新评分 | [rubric v1.3](./meta/deliverables/quality.md) · [2026-11-28 复评](./deliverables/_workpapers/2026-11-28-quality-review.md) |
+| 第一次接触（人，5 分钟） | [START](./20_deliverables/START.md) |
+| 质量口径 / 最新评分 | [rubric v1.3](./meta/deliverables/quality.md) · [2026-11-28 复评](./20_deliverables/_workpapers/2026-11-28-quality-review.md) |
 | 按需加载 | [meta/loading](./meta/workflow/loading.md) |
 
 ## 1. 一句话问题
@@ -57,26 +57,23 @@
 
 ## 2. 目录 = 流水线
 
-一级目录不套 `docs/`：**目录名即地图**。前三个是流水线，其余是支撑。
+一级目录不套 `docs/`：**目录名即地图**。前三个是流水线，其余是支撑。数字前缀就是顺序：`00_src/`（原料）→ `10_topics/`（判断）→ `20_deliverables/`（成品）（[ADR 0019](./adr/0019-numbered-pipeline-directories.md)）。
 
 ```
-   源头池               主题沉淀            对外抽取
- ┌──────────┐      ┌──────────┐      ┌──────────────┐
- │  src/    │ ───▶ │ topics/  │ ───▶ │deliverables/ │
- │原文/分解 │      │ 深度研究 │      │     交付     │
- └──────────┘      └──────────┘      └──────────────┘
-  PDF/card/digest     结论可被引用       只抽取不新增
+00_src/ ────digest────▶ 10_topics/ ────抽取────▶ 20_deliverables/
+原文/分解                深度研究                  对外交付
+PDF/card/digest          结论可被引用              只抽取不新增
 ```
 
 | 工位 | 职责 | 完成信号 |
 |---|---|---|
-| [`src/`](./src/) | 一篇一目录：PDF + `paper.md` / `references.md` / `appendix.md` + `card.md` + `digest.md` + `figures/`（有图才建） | Agent 不读原文能取用事实/锚点 |
-| [`topics/`](./topics/) | 按六派沉淀；派 README 是地图，子主题 README 是 dashboard | 结论带等级，冲突显式保留，gap/next 可见 |
-| [`deliverables/`](./deliverables/) | 手册、Deck、图等对外物 | 读者不打开 topics 能完成任务；细节可链 |
+| [`00_src/`](./00_src/) | 一篇一目录：PDF + `paper.md` / `references.md` / `appendix.md` + `card.md` + `digest.md` + `figures/`（有图才建） | Agent 不读原文能取用事实/锚点 |
+| [`10_topics/`](./10_topics/) | 按六派沉淀；派 README 是地图，子主题 README 是 dashboard | 结论带等级，冲突显式保留，gap/next 可见 |
+| [`20_deliverables/`](./20_deliverables/) | 手册、Deck、图等对外物 | 读者不打开 `10_topics/` 能完成任务；细节可链 |
 
-支撑目录：`adr/`（结构决策）、`meta/`（**治理层**：schema 字段 / rules 规则 / workflow 流程 / deliverables 交付物治理 / templates 模板 / status 状态 / plans 计划 / tools 自检 / audits·archive 历史；入口 [meta/README](./meta/README.md)）。
+支撑目录：`adr/`（结构决策）、`meta/`（**治理层**：schema 字段 / rules 规则 / workflow 流程 / `meta/deliverables` 交付物治理 / templates 模板 / status 状态 / plans 计划 / tools 自检 / audits·archive 历史；入口 [meta/README](./meta/README.md)）。
 
-**三条规矩**：判断顺流而下，证据逆流而上（deliverables 只从 topics 抽、不新增判断；被指错时先走上游补证，走 [AGENTS 的修复回路](./AGENTS.md)）；上游可以领先下游；每级自带台账。
+**三条规矩**：判断顺流而下，证据逆流而上（`20_deliverables` 只从 `10_topics` 抽、不新增判断；被指错时先走上游补证，走 [AGENTS 的修复回路](./AGENTS.md)）；上游可以领先下游；每级自带台账。
 
 **2026-11-11 起加一条硬约束**：只有 `admitted`（含 probation）材料能撑判断；`signal` 只进 `frontier`；源撤回后，引用它的 E/L/交付段落同步失效。细则见 [CHARTER §4](./CHARTER.md#4-素材准入material-gate)。
 
@@ -86,36 +83,36 @@
 
 | 层 | 读者 | 写什么 | 不写什么 | 完成信号 |
 |---|---|---|---|---|
-| [`src/`](./src/) | **Agent** | 干货：思想、工程实践、事实、数字与条件、代码锚、失败模式；digest 自包含 | 面向人的导读、路线图、总结陈词 | Agent 不读原文就能取用一条事实/锚点 |
-| [`topics/`](./topics/) | **Agent + 人** | 组织话题：findings、compare、mechanism、frontier；把 src 压成判断、对照、边界 | 最终交付文案、通俗导读 | 同一话题的判断/边界/缺口可查 |
-| [`deliverables/`](./deliverables/) | **人** | **前浅后深（硬核置尾）、图文并茂**、按任务组织；前半屏场景与真图表建立直觉，硬核源码/实验边界与正式规格沉尾 | 让读者自己拼 topics；补丁横幅叠僵尸正文；正文内码墙；主观日历排期 | 读者不打开 topics 也能完成任务；全层级 `01..N` 连续编号；要细节时知道去哪 |
+| [`00_src/`](./00_src/) | **Agent** | 干货：思想、工程实践、事实、数字与条件、代码锚、失败模式；digest 自包含 | 面向人的导读、路线图、总结陈词 | Agent 不读原文就能取用一条事实/锚点 |
+| [`10_topics/`](./10_topics/) | **Agent + 人** | 组织话题：findings、compare、mechanism、frontier；把 `00_src` 压成判断、对照、边界 | 最终交付文案、通俗导读 | 同一话题的判断/边界/缺口可查 |
+| [`20_deliverables/`](./20_deliverables/) | **人** | **前浅后深（硬核置尾）、图文并茂**、按任务组织；前半屏场景与真图表建立直觉，硬核源码/实验边界与正式规格沉尾 | 让读者自己拼 `10_topics`；补丁横幅叠僵尸正文；正文内码墙；主观日历排期 | 读者不打开 `10_topics` 也能完成任务；全层级 `01..N` 连续编号；要细节时知道去哪 |
 
-**一条链**：`src` 是原料，`topics` 是加工，`deliverables` 是成品。成品不要求读者回原料；可以给“细节/出处”链接，但**主路径必须自包含**。
+**一条链**：`00_src` 是原料，`10_topics` 是加工，`20_deliverables` 是成品。成品不要求读者回原料；可以给“细节/出处”链接，但**主路径必须自包含**。
 
 ## 3. 六派
 
-`topics/` 按**本体凭什么起作用**分六派；目录名本身就是问题：
+`10_topics/` 按**本体凭什么起作用**分六派；目录名本身就是问题：
 
 | 派 | 回答的问题 | 核心工程思想 |
 |---|---|---|
-| [01 约束](./topics/01-constraint/README.md) | 怎么不让它做错事 | 安全是外部结构边界问题：动作前默认拒绝+因果绑定、落盘前进程外暂扣 |
-| [02 判定](./topics/02-judgment/README.md) | 怎么知道它做错了 | 判据必须外部且可度量 |
-| [03 知识](./topics/03-knowledge/README.md) | 怎么让它知道得对 | 投影 pooled 最高但非普适；编译只省预算、准确率 neutral |
-| [04 状态](./topics/04-state/README.md) | 怎么让它记得对 | 记忆是状态不是集合 |
-| [05 生产](./topics/05-produce/README.md) | 本体从哪来、怎么修 | 来源影响可信度（推测）；精化比新建常见（推测） |
-| [06 测量](./topics/06-measure/README.md) | 它到底有没有用 | 答对≠内部有本体；失败多归工作流 |
+| [01 约束](./10_topics/01-constraint/README.md) | 怎么不让它做错事 | 安全是外部结构边界问题：动作前默认拒绝+因果绑定、落盘前进程外暂扣 |
+| [02 判定](./10_topics/02-judgment/README.md) | 怎么知道它做错了 | 判据必须外部且可度量 |
+| [03 知识](./10_topics/03-knowledge/README.md) | 怎么让它知道得对 | 投影 pooled 最高但非普适；编译只省预算、准确率 neutral |
+| [04 状态](./10_topics/04-state/README.md) | 怎么让它记得对 | 记忆是状态不是集合 |
+| [05 生产](./10_topics/05-produce/README.md) | 本体从哪来、怎么修 | 来源影响可信度（推测）；精化比新建常见（推测） |
+| [06 测量](./10_topics/06-measure/README.md) | 它到底有没有用 | 答对≠内部有本体；失败多归工作流 |
 
 > 下表只做索引；“核心工程思想”以各派 README 为准，本页不复述细节。
 
-六派是 **4+1+1**：`01-04` 回路内，`05` 回路前，`06` 回路外。底座是 [00-harness](./topics/00-harness/README.md)（控制回路七部件）。四轴说明、边界规则、强度谱见 [topics/README](./topics/README.md)；形态轴见 [execution-forms](./topics/execution-forms.md)。
+六派是 **4+1+1**：`01-04` 回路内，`05` 回路前，`06` 回路外。底座是 [00-harness](./10_topics/00-harness/README.md)（控制回路七部件）。四轴说明、边界规则、强度谱见 [10_topics/README](./10_topics/README.md)；形态轴见 [execution-forms](./10_topics/execution-forms.md)。
 
 ## 4. 当前状态
 
 **计数、证据配比与阻塞只记在 [meta/state](./meta/status/state.md)，本页不抄数字。** 结构上：
 
-- `src/` — 论文一篇一目录（PDF + 三份 MD + card + digest）；开源 pin commit；材料卡（HN + 在役标准）+ [manifest](./src/papers/manifest.md)。
-- `topics/` — 六派成文；跨派结论见 [conclusions](./topics/conclusions.md)；形态轴见 [execution-forms](./topics/execution-forms.md)。
-- `deliverables/` — 4 个子目录，两组视角：[01 现状](./deliverables/01-capability-status/README.md) / [02 工程实施](./deliverables/02-engineering-playbook/README.md) / [03 机制参考](./deliverables/03-mechanism-reference/README.md)（判断/做法/机制，谈你的项目）；[10 落地现状](./deliverables/10-production-landscape/README.md)（实证，谈世界；**已有正文与 E-28–E-32 锚点，持续补实证**）。每份的定位与边界见它自己的 `SCOPE.md`。原 04 合成走查已退役（[ADR 0015](./adr/0015-retire-04-and-renumber-05-to-10.md)）；原 7 章书稿计划已废弃，没有独立 handbook。
+- `00_src/` — 论文一篇一目录（PDF + 三份 MD + card + digest）；开源 pin commit；材料卡（HN + 在役标准）+ [manifest](./00_src/papers/manifest.md)。
+- `10_topics/` — 六派成文；跨派结论见 [conclusions](./10_topics/conclusions.md)；形态轴见 [execution-forms](./10_topics/execution-forms.md)。
+- `20_deliverables/` — 4 个子目录，两组视角：[01 现状](./20_deliverables/01-capability-status/README.md) / [02 工程实施](./20_deliverables/02-engineering-playbook/README.md) / [03 机制参考](./20_deliverables/03-mechanism-reference/README.md)（判断/做法/机制，谈你的项目）；[10 落地现状](./20_deliverables/10-production-landscape/README.md)（实证，谈世界；**已有正文与 E-28–E-32 锚点，持续补实证**）。每份的定位与边界见它自己的 `SCOPE.md`。原 04 合成走查已退役（[ADR 0015](./adr/0015-retire-04-and-renumber-05-to-10.md)）；原 7 章书稿计划已废弃，没有独立 handbook。
 
 **素材准入（2026-06-01 起算）**：18 篇论文 + 3 个旧网页材料已移出，9 条 E 撤回；被删源的叙述页对账已基本完成（见 [state](./meta/status/state.md)）。**「现在最该做什么」只看 [state 的「当前目标」](./meta/status/state.md#当前目标下一步做什么)**，本页不另立优先级。最大的研究缺口是没有一条结论被独立复现；边界见 [state](./meta/status/state.md)。
 
@@ -125,9 +122,9 @@
 
 本页只指路，不复制流程（流程复制一次就会漂一次）：
 
-- 加论文/开源 → [src/README](./src/README.md) §5；登记只在 [manifest](./src/papers/manifest.md)。
+- 加论文/开源 → [00_src/README](./00_src/README.md) §5；登记只在 [manifest](./00_src/papers/manifest.md)。
 - 加子主题/做扫描 → [topic 协议](./meta/workflow/topic-research-protocol.md) + [子主题模板](./meta/templates/topics/subtopic-template/README.md)。
-- 改派判断 → 该派 `claims.md`；跨派才动 [conclusions](./topics/conclusions.md)。
+- 改派判断 → 该派 `claims.md`；跨派才动 [conclusions](./10_topics/conclusions.md)。
 - 交稿 → [checklist](./meta/workflow/checklist.md)，先跑 `python3 meta/tools/check_repo.py`。
 
 纪律见 [AGENTS](./AGENTS.md)（写之后 / 护栏）；本页只指路，不复制流程。

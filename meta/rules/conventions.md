@@ -48,13 +48,13 @@ updated: 2026-11-28
 **E 表保持窄**（`结论 / 出处 / 影响 / 状态`），不塞分步程序。但每条 E 必须做到两件事：
 
 1. **一句「做法」**：要用起来得先做什么 / 默认值 / 最容易踩的坑。写不出一句，说明还没吃透。
-2. **指向详细程序的链接**：分步、参数表、stop、回滚、第一个 sprint 一律住在 `topics/<派>/<子主题>/mechanism.md`，E 行给出链接。
+2. **指向详细程序的链接**：分步、参数表、stop、回滚、第一个 sprint 一律住在 `10_topics/<派>/<子主题>/mechanism.md`，E 行给出链接。
 
 **为什么不让 E 自包含**：E 越宽，越容易“什么都想塞、什么都塞不全”；实测质量最高的做法内容都长在 mechanism/§6 的形状里。
 
 **消费端规则（交付物）**：引用 E 时，若这段内容涉及“怎么做”，**必须同时给 mechanism 链接**（放「出处/可选」即可，主路径仍自包含）。只引 E 不给做法链接 = 交付物缺一块。
 
-- 例（合规）：E-23 =「10 条用例里 1/4 正常、只看第 1 条会得出相反结论；alias leak 是唯一新发现」+ 链 [read-path](../../topics/01-constraint/commit-gate/read-path.md)（fail-closed 最小策略、alias 前置三层都在那）。
+- 例（合规）：E-23 =「10 条用例里 1/4 正常、只看第 1 条会得出相反结论；alias leak 是唯一新发现」+ 链 [read-path](../../10_topics/01-constraint/commit-gate/read-path.md)（fail-closed 最小策略、alias 前置三层都在那）。
 - 例（不合规）：E 行里贴 12 步标定流程——这属于 mechanism。
 
 ### 只收「能长期保障质量」的做法（不是一次性技巧）
@@ -93,7 +93,7 @@ updated: 2026-11-28
 
 | 情况 | 写法 |
 |---|---|
-| 一手 | 链接到 `src/` 下的原文件，或 arXiv 编号 |
+| 一手 | 链接到 `00_src/` 下的原文件，或 arXiv 编号 |
 | 二手转述 | 写「转述自 X」，并加 `待核` |
 | 未读原文 | 不许写成事实；写成「某文报告」 |
 
@@ -110,27 +110,27 @@ updated: 2026-11-28
 
 ## 命名
 
-- 目录：小写短横线；论文目录用 `src/papers/{arxiv_id}-{slug}/`；开源项目目录用 `src/open-source/{org}-{repo}/`（全小写，`/` 换成 `-`，如 `RDFLib/pySHACL` → `rdflib-pyshacl`）。
+- 目录：小写短横线；论文目录用 `00_src/papers/{arxiv_id}-{slug}/`；开源项目目录用 `00_src/open-source/{org}-{repo}/`（全小写，`/` 换成 `-`，如 `RDFLib/pySHACL` → `rdflib-pyshacl`）。
 - 论文文件：`<stem>.pdf`（原文，只读）/ `paper.md` / `references.md` / `appendix.md` / `card.md` / `digest.md` / `figures/`。
 - 开源文件：`card.md`（来源卡）/ `digest.md`（代码阅读，下游入口）/ `code-map.md`（文件/符号索引，可选）。
-- **模板唯一家**：全仓模板统一放 [meta/templates/](../templates/src/paper-card.md)（`src/` 三套在 `templates/src/`，`topics/` 在 `templates/topics/`）；**`src/` 不再自带 `_templates/`**。
-- 材料卡（四条非 arXiv/非代码 lane）：`src/{standards,production,engineering,conferences}/{来源}/<slug>.card.md`，与原文同名（详见 [ADR 0018](../../adr/0018-src-epistemic-lanes.md)）。
-- 子主题目录：`topics/<派>/<子主题>/README.md`；按子机制命名，不按来源类型。派 README 只做地图，详细论证在子主题。
+- **模板唯一家**：全仓模板统一放 [meta/templates/](../templates/src/paper-card.md)（`00_src/` 三套在 `templates/src/`，`10_topics/` 在 `templates/topics/`）；**`00_src/` 不再自带 `_templates/`**。
+- 材料卡（四条非 arXiv/非代码 lane）：`00_src/{standards,production,engineering,conferences}/{来源}/<slug>.card.md`，与原文同名（详见 [ADR 0018](../../adr/0018-src-epistemic-lanes.md)）。
+- 子主题目录：`10_topics/<派>/<子主题>/README.md`；按子机制命名，不按来源类型。派 README 只做地图，详细论证在子主题。
 - 结论/对象/实验编号见 [schema §4](../schema.md#4-编号前缀)。
 
 ## 台账纪律
 
 每次动笔后回答三句：
 
-1. 这份材料/这篇文档**改变了哪条判断**？→ 先写本派 `claims.md`；跨派/进交付物才升 [conclusions](../../topics/conclusions.md)
-2. **喂给了哪个主题**？→ 去改 [src 台账](../../src/README.md)
+1. 这份材料/这篇文档**改变了哪条判断**？→ 先写本派 `claims.md`；跨派/进交付物才升 [conclusions](../../10_topics/conclusions.md)
+2. **喂给了哪个主题**？→ 去改 [00_src 台账](../../00_src/README.md)
 3. 如果修正了旧判断，**哪些主题页要回改**？→ 写进卡片的 `updates:`，逐页改。
 
 三句都答不上来，说明这次动笔没有产生信息。
 
 ## 交付物
 
-见 [deliverables/README](../../deliverables/README.md) 与 [信息流](./information-flow.md)。一句话：**只抽不增。**
+见 [20_deliverables/README](../../20_deliverables/README.md) 与 [信息流](./information-flow.md)。一句话：**只抽不增。**
 
 ### 交付物内容品控五条
 
@@ -140,4 +140,4 @@ updated: 2026-11-28
 2. **禁止补丁横幅叠僵尸正文**：上游新证据入库并使能力/配方升档后，**必须整节换血重写主体**，让现役机理做唯一主角；已撤回分支（如 POLAR / OA-RAG / OntoAct）压成文末 `≤ 6` 行「历史分支与 W-xx 重启条件」，严禁在顶部贴补丁横幅而正文保留撤回方案的实操契约与步骤。
 3. **反脱牙与正文内码限流**：正面写出上游源码暗坑与派系交锋，不把冲突磨平为泛化分类表；正文散文（排除表格、代码块与链接）内码密度目标 **`< 2.0 / 千字`**（`E-xx`/`O-xx`/`K0–K4`/`R0–R12`/`W-xx` 等收拢在表末、括号出处或篇末边界账，不当叙事主语）；专业指标与符号（如 `p_h`/`γ_m`/`BFR`/`GR`/`LDS`/`W-Tran`/`DASH.FailureResult`）首现必配 1–2 句人话事故场景。
 4. **`CHARTER §8` 合规正式规格 + 零保姆排期**：需要给契约/策略的配方章，在严守 [CHARTER §3/§8](../../CHARTER.md#8-交付物的形态)（不写可执行软件/脚本）前提下，优先提供可直接用于架构评审的非可执行正式规格片段（`.cedar` / W3C SHACL `.ttl` / JSON / YAML），一律显式标注 **`示例/未测`** 并附 2–3 句人话说明「缺此字段会踩什么坑」；禁止出现主观日历排期盒（`Week 0..3`、`2 周内`、`3–5 天`、`90 天试点` 等），改用**前置依赖 + 观测信号 + Stop Line**（历史生产观测周期如「3 人×12 月」「6 周 24,000 条判定」属实证事实，不受此限）。
-5. **高密度真图表 SVG 标配 + 分份自包含 + 实渲目视核验**：`START.md` 与每份核心主体章/配方/位置卡按需配合法 XML 的**真图表与架构 SVG**（优先用数据对比柱图、控制回路、泳道、悬崖曲线与断裂矩阵，避免纯文字墙，并清除正文冗余 ASCII 框图）。**顶层 `deliverables/_figures/` 仅存放 `START.md` 与总索引使用的共享门户总图，四份交付物（`01`/`02`/`03`/`10`）的全部图件严格存放在本份 `_figures/` 目录、严禁跨份借图（保证单份独立拆走 100% 自包含）**；图内计数与 [state.md](../status/state.md) 及各份 canonical 表同源，**凡新建或修改 SVG 必经实渲（如 `rsvg-convert`）目视复核零文字裁切、零重叠**，并由 `check_repo.py`（Check 11）硬门禁校验 XML 合法性、引用闭环、分份自包含与时效一致性。
+5. **高密度真图表 SVG 标配 + 分份自包含 + 实渲目视核验**：`START.md` 与每份核心主体章/配方/位置卡按需配合法 XML 的**真图表与架构 SVG**（优先用数据对比柱图、控制回路、泳道、悬崖曲线与断裂矩阵，避免纯文字墙，并清除正文冗余 ASCII 框图）。**顶层 `20_deliverables/_figures/` 仅存放 `START.md` 与总索引使用的共享门户总图，四份交付物（`01`/`02`/`03`/`10`）的全部图件严格存放在本份 `_figures/` 目录、严禁跨份借图（保证单份独立拆走 100% 自包含）**；图内计数与 [state.md](../status/state.md) 及各份 canonical 表同源，**凡新建或修改 SVG 必经实渲（如 `rsvg-convert`）目视复核零文字裁切、零重叠**，并由 `check_repo.py`（Check 11）硬门禁校验 XML 合法性、引用闭环、分份自包含与时效一致性。
