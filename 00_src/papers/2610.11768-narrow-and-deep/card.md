@@ -3,7 +3,7 @@ status: draft
 source_type: preprint
 reading: 精读
 provenance: 原文正文
-updated: 2026-11-09
+updated: 2026-12-17
 arxiv: 2610.11768
 title: Narrow and Deep: An Ontology Tower as the Knowledge of an LLM Agent for an Industrial Equipment System
 authors: Younghwan Joo, Sung-il Kim（韩国能源研究院）

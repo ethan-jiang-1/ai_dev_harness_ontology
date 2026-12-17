@@ -153,7 +153,7 @@ updated: 2026-12-17
 
 评估 01–03 与 10 时**只用一套口径**：[交付物质量评分卡](../meta/deliverables/quality.md)（十二维 + 五条硬门槛 + 测量协议 + 使用纪律；维度定义不在本页复述）。评分不自动改 `status`；报告落 `meta/records/workpapers/YYYY-MM-DD-quality-review.md`，同维度比上次 ±1 才写 delta。
 
-**现行分（唯一口径）**：2026-12-17 Phase 1 独立代理复评（HEAD `d19f8e7`，[workpaper](../meta/records/workpapers/2026-12-17-harness-quality-review.md)；agent proxy，不是人类验证）：`01=83.6` / `02=82.8` / `03=85.8` / `10=88.6`，G1–G5 全过；03/10 达标，01/02 未达目标。更早的 2026-11-28 自评报告列出的 86.4/87.8/84.8/91.0 按其自身格值复算应为 86.6/85.6/83.4/90.2，已在[旧报告](../meta/records/workpapers/2026-11-28-quality-review.md)追加更正；以 [quality_score.py](../meta/tools/quality_score.py) 复算为准。外部真人冷读未做，`deliverable_status` 仍是 `draft`；Phase 2 修复后的分数待再复评。
+**现行分（唯一口径）**：2026-12-17 收口独立代理复评（[final review](../meta/records/workpapers/2026-12-17-quality-review-final.md)；agent proxy，不是人类验证）：`01=86.4` / `02=85.6` / `03=87.0` / `10=88.6`，G1–G5 全过，**四份均达到本轮目标**（10 仅压线）。更早的 2026-11-28 自评报告列出的 86.4/87.8/84.8/91.0 按其自身格值复算应为 86.6/85.6/83.4/90.2，已在[旧报告](../meta/records/workpapers/2026-11-28-quality-review.md)追加更正；以 [quality_score.py](../meta/tools/quality_score.py) 复算为准。外部真人冷读、真实 costed pilot、具名 owner/许可仍未做，`deliverable_status` 仍是 `draft`。
 
 ## 待做
 

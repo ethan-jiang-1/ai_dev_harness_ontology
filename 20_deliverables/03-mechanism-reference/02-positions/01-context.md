@@ -1,7 +1,7 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 position: context
 evidence: [E-01, E-08, E-12, E-14, E-36, E-42]
 ---

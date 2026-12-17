@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 
 # 工作底稿（workpapers）：非交付记录
@@ -12,6 +12,8 @@ updated: 2026-11-28
 | 文件 | 对应交付物 | 说明 | 性质 |
 |---|---|---|---|
 | [2026-12-17-harness-quality-review.md](2026-12-17-harness-quality-review.md) | 全仓 · harness | **五视角评估基线**：交付物 v1.3 独立复评（01=86.4 / 02=82.0 / 03=84.6 / 10=88.6）、证据/流程/买方结论、评分不可复算与 QA 盲区 | 参考（评分基线） |
+| [2026-12-17-quality-review-final.md](2026-12-17-quality-review-final.md) | 01–03 / 10 | **最终独立代理复评（v1.3 十二维）**：01=86.4 / 02=85.6 / 03=87.0 / 10=88.6，G1–G5 全过；外部验证仍未做 | 参考（评分收口） |
+| [2026-12-17-cold-read-answer-key.md](2026-12-17-cold-read-answer-key.md) | owner 冷读 | 10 题答案键（facilitator only）；不随外部冷读包发 | 参考（冷读工具） |
 | [2026-11-28-audience-cold-read.md](2026-11-28-audience-cold-read.md) | 全仓（START / 01–03 / 10） | **三角色受众对抗性冷读与三轮闭环记录**：CTO/首席架构师/技术审稿人全量挑刺、上游修复回路、13 旧图修复 + 4 新图实渲目视核验、Check 16 机检防假绿加固（0 errors / 0 warnings） | 参考（冷读与闭环） |
 | [2026-11-28-quality-review.md](2026-11-28-quality-review.md) | 01–03 / 10 / START | **Phase 0–3 提质后全仓质量复评（rubric v1.3）**：G1–G5 全过；旧自评总分不能按维分复算，见文末 2026-12-17 更正（重算 01=86.6 / 02=85.6 / 03=83.4 / 10=90.2） | 参考（评分） |
 | [2026-11-12-content-gap-survey.md](2026-11-12-content-gap-survey.md) | 全仓 | **内容缺口盘点**：purge 后证据基座、按派缺口、横切缺口、优先级行动清单 | 参考（缺口盘点） |

@@ -3,10 +3,10 @@ status: draft
 source_type: engineering
 reading: 精读
 provenance: 原文正文
-updated: 2026-11-28
+updated: 2026-12-17
 admission: admitted (probation)
 gate: practitioner-evidence
-gate_checked: 2026-11-28
+gate_checked: 2026-12-17
 first_admitted: 2026-11-28
 published: 2026-11-06
 liveness: Anthropic Engineering (2026-11-06) + active Hacker News & Reddit discussions (2026-11)

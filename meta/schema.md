@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-13
+updated: 2026-12-17
 ---
 
 # Schema：全仓字段与枚举的唯一来源

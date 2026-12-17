@@ -1025,6 +1025,15 @@ def main() -> int:
             elif mismatch:
                 errors.append(f"quality score table not reproducible: {name} (run meta/tools/quality_score.py)")
 
+    # 12b. Guard against re-introducing the withdrawn O-F14 additive-profit framing.
+    additivity_re = re.compile(r"吃掉(?:大部分|主要)收益|占总边际增益约\s*73%|薄层吃掉\s*73%|七成大坑")
+    for path, text in texts.items():
+        if rel(path).startswith("20_deliverables/") and additivity_re.search(text):
+            errors.append(f"stale additive-profit wording in {rel(path)}")
+    for spath in sorted(glob_mod.glob(os.path.join(ROOT, "20_deliverables", "**", "*.svg"), recursive=True)):
+        if additivity_re.search(open(spath, encoding="utf-8").read()):
+            errors.append(f"stale additive-profit wording in {rel(spath)}")
+
     # 13. Patchwork-banner rot, cross-deliverable Wave sync & retired tag residue
     wave2_ids = {"E-37", "E-38", "E-39", "E-40", "E-41"}
     wave2_hits = {"START": 0, "01": 0, "02": 0, "03": 0}

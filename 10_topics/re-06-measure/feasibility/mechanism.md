@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-29
+updated: 2026-12-17
 ---
 
 # 落地经济学 · 机制

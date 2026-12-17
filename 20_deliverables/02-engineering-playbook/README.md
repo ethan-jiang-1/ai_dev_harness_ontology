@@ -1,7 +1,7 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 target: 工程负责人 / 架构师
 basis: E-01, E-05, E-07–E-09, E-12, E-14, E-17–E-25, E-33–E-43, C-03（撤回清单见 04-appendices/06-canonical.md）
 ---

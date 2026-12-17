@@ -3,7 +3,7 @@ status: draft
 source_type: preprint
 reading: 精读
 provenance: 原文正文
-updated: 2026-11-29
+updated: 2026-12-17
 admission: admitted (probation)
 gate_checked: 2026-11-29
 first_admitted: 2026-11-29

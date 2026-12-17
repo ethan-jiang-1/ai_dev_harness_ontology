@@ -15,7 +15,7 @@
   <rect width="1180" height="840" fill="url(#bg)"/>
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
     <text x="40" y="42" font-size="22.5" font-weight="700" fill="#0f172a">A–E 五类价格与投入锚点都有数，但仍没有一本全周期账</text>
-    <text x="40" y="68" font-size="13" fill="#475569">与正文 §7.5 表 A–E 逐一对应：平台/建设/维护/运行与客户自述投入；币种、含税与买方不同，绝不能直接相加成 TCO。</text>
+    <text x="40" y="68" font-size="13" fill="#475569">A–E 为成本类别（非证据等级）；平台/建设/维护/运行/客户自述；币种、含税与买方不同，绝不能直接相加成 TCO。</text>
   </g>
 
   <!-- shelf A -->

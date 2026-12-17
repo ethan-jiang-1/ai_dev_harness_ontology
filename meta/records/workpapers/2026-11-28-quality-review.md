@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 rubric_version: "1.3"
 scope: deliverables/01, 02, 03, 10 + START
 reviewer: project-owner agent (proxy cold-read + mechanical + D2 full spot-check; NOT independent human reviewer)

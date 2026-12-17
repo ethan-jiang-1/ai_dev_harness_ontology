@@ -1,7 +1,7 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 target: 第一次接触「本体 + harness」的读者
 basis: E-01/E-12/E-20/E-33–E-41; THESIS P1a–P1c（撤回清单见 01/03 口径页）
 ---

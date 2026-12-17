@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 parent: ../README.md
 basis: E-20/E-21/E-22/E-23/E-24/E-34/E-35/E-39/E-40/E-42；action-gate / policy / commit-gate / read-path mechanism（原 E-04/E-13/E-15/E-16 已撤回）
 ---

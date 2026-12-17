@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 parent: ../README.md
 basis: 06/feasibility；E-08/E-12/E-14/E-37/E-38/E-39/E-42
 ---

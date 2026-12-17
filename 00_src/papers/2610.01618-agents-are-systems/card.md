@@ -3,7 +3,7 @@ status: draft
 source_type: preprint
 reading: 精读
 provenance: 原文正文
-updated: 2026-11-09
+updated: 2026-12-17
 arxiv: 2610.01618
 title: "Agents Are Systems, Not Models: Rethinking Agentic Evaluation"
 authors: Luis Wiedmann, Leander Girrbach, Cordelia Schmid, Zeynep Akata

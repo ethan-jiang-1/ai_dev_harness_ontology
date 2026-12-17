@@ -3,7 +3,7 @@ status: draft
 source_type: preprint
 reading: 精读
 provenance: 原文正文
-updated: 2026-11-09
+updated: 2026-12-17
 batch: 补给
 published: 2026-07-30
 venue: arXiv preprint

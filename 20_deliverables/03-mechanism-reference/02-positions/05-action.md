@@ -1,7 +1,7 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 position: action
 evidence: [E-34, E-35, E-40, E-42]
 ---

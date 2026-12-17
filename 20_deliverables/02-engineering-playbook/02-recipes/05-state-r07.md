@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 parent: ../README.md
 basis: E-05/E-17/E-36/E-41/E-43；identity & memory mechanism
 ---

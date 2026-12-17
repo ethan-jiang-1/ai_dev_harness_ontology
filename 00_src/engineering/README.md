@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 
 # 00_src/engineering：一线 AI Coding Agent / Harness 工程实证与高信誉 KOL

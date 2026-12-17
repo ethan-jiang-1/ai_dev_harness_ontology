@@ -14,7 +14,7 @@ updated: 2026-12-17
 - **条件与定位**：01/02/03/10 摘要与细节页传播单工厂 9 任务 / 5 读数+4 事故 / 4-of-9 ceiling / revised rubric / κ；68→31 限定停查回合；2,304×5 与 3,864 单位；移除 73% 可加性派生（02 主路径图）；03 scope 与 memory 覆盖 `●→◐`；Search-R1 恢复每基准 500 标注；10 A（弱）/五平台/失败措辞/成本锚点（BCH 三警队、SEC obligation、IRS、Kaiasm 值域）与官方链接；D-04 首准入时钟与 D-05 03 边界。
 - **来源独立性**：依 D-07 将 MartinFowler / Anthropic / Stripe 三张 engineering 卡由 `admitted` 降为 `admitted (probation)`；18 张 probation 卡补 `first_admitted`；manifest/state/current/E-42/E-43/L 行与交付物证据台账同步；建 [跨线轮](../../10_topics/_rounds/2026-12-17-quality-review/README.md) 并跑通。
 - **QA 与流程**：修 Check 4d（RE 重命名后薄页扫描）、密度阈值 2.5→2.0、撤回 ID 改为逐句/分段 caveat 守卫、新增 `first_admitted` 校验；新增 [seeded-fault 测试](../../meta/tools/test_check_repo.py) 5 项全过；`quality_score.py` 与 loading 路由/前置已更新；active plan 唯一。
-- **状态**：md 681；check_repo 0 errors / 0 warnings（本轮收口时再复跑）；外部真人冷读、真实生产 pilot、许可/署名仍为 owner 待办；不把 agent 复评写成真人验证。
+- **状态与收口**：md 686；最终 v1.3 代理复评 [final review](../records/workpapers/2026-12-17-quality-review-final.md)：01=86.4 / 02=85.6 / 03=87.0 / 10=88.6，G1–G5 全过；[质量整改计划](../archive/2026-12/plans/2026-12-17-harness-quality-uplift.md) 已 completed 并归档，active plan 0；`check_repo` 0 errors / 0 warnings；seeded-fault 测试 8 项通过。外部真人冷读、真实 production pilot、许可/署名仍为 owner 待办；不把 agent 复评写成真人验证。
 
 ## 2026-12-17 fresh-agent 审计修复与治理框架迁移（D-01；ADR 0020）
 

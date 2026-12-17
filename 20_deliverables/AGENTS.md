@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-29
+updated: 2026-12-17
 ---
 
 # 20_deliverables/AGENTS.md — 交付层抽取与品控门禁

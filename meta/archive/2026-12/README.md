@@ -10,3 +10,4 @@ updated: 2026-12-17
 | 文件 | 当时目标 | 状态 |
 |---|---|---|
 | [2026-12-17-absorb-sdlc-eval-governance.md](./plans/2026-12-17-absorb-sdlc-eval-governance.md) | fresh-agent 审计修复 + 借鉴兄弟仓治理框架 | `completed`（2026-12-17） |
+| [2026-12-17-harness-quality-uplift.md](./plans/2026-12-17-harness-quality-uplift.md) | Harness 质量整改：五视角复评、条件保真、G3 重裁、QA/外部验证包 | `completed`（2026-12-17） |

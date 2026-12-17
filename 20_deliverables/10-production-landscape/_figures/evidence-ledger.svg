@@ -12,7 +12,7 @@
   <rect width="1180" height="820" fill="url(#bg)"/>
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
     <text x="40" y="42" font-size="23" font-weight="700" fill="#0f172a">证据台账：8 条 A 类生产实证，没有一条「四项齐」</text>
-    <text x="40" y="68" font-size="13" fill="#475569">8 条 A 类（含 3 条 probation：Snowflake / Sigma / Apple Glyph）。四件套：✓ 有披露；✗ 全未披露；~ 仅弱信号。</text>
+    <text x="40" y="68" font-size="13" fill="#475569">8 条 A 类（中泰 2 条 A（弱）+ 3 条 probation：Snowflake / Sigma / Apple Glyph）。四件套：✓ 有披露；✗ 全未披露；~ 仅弱信号。</text>
   </g>
 
   <!-- header -->
@@ -44,7 +44,7 @@
     <text x="56" y="166" font-size="12" font-weight="700" fill="#0f172a">1. 中泰证券 · QCon</text>
     <text x="56" y="184" font-size="9.5" fill="#64748b">2026-09-02 · 治理语义层（生产）</text>
     <rect x="258" y="162" width="84" height="22" rx="11" fill="#dcfce7" stroke="#86efac"/>
-    <text x="300" y="177" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">A</text>
+    <text x="300" y="177" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">A（弱）</text>
     <text x="390" y="181" font-size="20" font-weight="700" fill="#16a34a" text-anchor="middle">✓</text>
     <text x="470" y="181" font-size="20" font-weight="700" fill="#dc2626" text-anchor="middle">✗</text>
     <text x="550" y="181" font-size="20" font-weight="700" fill="#16a34a" text-anchor="middle">✓</text>
@@ -58,7 +58,7 @@
     <text x="56" y="234" font-size="12" font-weight="700" fill="#0f172a">2. 中泰证券 · CCSA</text>
     <text x="56" y="252" font-size="9.5" fill="#64748b">2026-10-15 · OKF + 业务本体试点</text>
     <rect x="258" y="230" width="84" height="22" rx="11" fill="#dcfce7" stroke="#86efac"/>
-    <text x="300" y="245" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">A</text>
+    <text x="300" y="245" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">A（弱）</text>
     <text x="390" y="249" font-size="20" font-weight="700" fill="#16a34a" text-anchor="middle">✓</text>
     <text x="470" y="249" font-size="20" font-weight="700" fill="#dc2626" text-anchor="middle">✗</text>
     <text x="550" y="249" font-size="20" font-weight="700" fill="#16a34a" text-anchor="middle">✓</text>

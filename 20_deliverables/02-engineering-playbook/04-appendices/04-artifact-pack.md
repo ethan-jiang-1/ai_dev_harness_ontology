@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 parent: ../README.md
 note: 2026 active non-executable architecture specification pack (示例/未测) + ADR 0015 salvaged §10
 ---

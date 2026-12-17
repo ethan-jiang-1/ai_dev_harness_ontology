@@ -9,7 +9,7 @@ reviewer: five independent read-only subagents (agent proxies; NOT independent h
 
 # Harness 与交付物质量五视角评估（2026-12-17）
 
-> **性质**：本页是 5 个独立只读 subagent 对 HEAD `7dced0d` 的评估汇总，是 [质量整改计划](../../plans/2026-12-17-harness-quality-uplift.md) 的基线。所有评分为 agent 代理评分，不是独立真人冷读，也不是外部 outcome 验证；不得用来代替 `deliverable_status: stable` 的审批。
+> **性质**：本页是 5 个独立只读 subagent 对 HEAD `7dced0d` 的评估汇总，是 [质量整改计划](../../archive/2026-12/plans/2026-12-17-harness-quality-uplift.md) 的基线。所有评分为 agent 代理评分，不是独立真人冷读，也不是外部 outcome 验证；不得用来代替 `deliverable_status: stable` 的审批。
 > **方法**：两个 subagent 按 `quality.md` v1.3 对四份交付物独立复评；另三个分别审证据严谨性、harness 流程、外部买方视角。评分前的约束：不信任旧自评、抽样回查上游、必须给 file:line 与局限。
 
 ## 1. 一页结论
@@ -45,7 +45,7 @@ reviewer: five independent read-only subagents (agent proxies; NOT independent h
 
 - 外部真人冷读、真实生产 pilot、真实独立采用/同行评审、许可证和署名决定**不能由 agent 代做**；只准备包并保留 owner 待办。
 - 仓内不写业务代码/实验；只改文档、规则、`meta/tools/` 只读自检工具。
-- 整改与复评结果见 [2026-12-17 质量整改计划](../../plans/2026-12-17-harness-quality-uplift.md) 与后续独立复评记录。
+- 整改与复评结果见 [2026-12-17 质量整改计划](../../archive/2026-12/plans/2026-12-17-harness-quality-uplift.md) 与后续独立复评记录。
 
 ## Phase 1 复评（HEAD `d19f8e7`）
 

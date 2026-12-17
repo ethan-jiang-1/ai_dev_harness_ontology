@@ -3,7 +3,7 @@ status: draft
 source_type: open-source
 reading: 已读代码
 provenance: 一手代码
-updated: 2026-11-14
+updated: 2026-12-17
 admission: admitted (probation)
 gate_checked: 2026-11-28
 first_admitted: 2026-11-14
