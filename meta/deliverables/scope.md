@@ -1,12 +1,12 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 
 # 交付物定位（scope）：总索引与共用规矩
 
 > **每份交付物的定位权威在它自己的 `SCOPE.md`**（改/建前必读）；本页是四份的**总索引 + 共用规矩**，不重复每份内容。决策依据 [ADR 0014](../../adr/0014-deliverable-scope-single-home.md)。
-> 层级：宪章 > AGENTS > 本页（共用规矩）> 各份 SCOPE.md > README 读者钩子。
+> 层级：宪章 > `meta/schema` / `meta/rules` > AGENTS > 本页（共用规矩）> 各份 SCOPE.md > README 读者钩子。
 
 ## 为什么有这套（04 的教训，血的教训）
 

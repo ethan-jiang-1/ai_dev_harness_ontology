@@ -86,7 +86,7 @@ provenance_type: foundation
 - [consumability §3](../../../10_topics/05-produce/representation/consumability.md)：补 ODCS 侧锚点——`servers` 落在 A.1 的 `load`、`quality` 不产出 `violations`、`answers`/`refuses` 无对应物、`required` 是第四个碰撞候选。§5 来源表的 ODCS 行可从「网页；未入库」改为指本卡，等级仍按「规范文本」记（不是实现证据）。
 - [六项契约](../../../20_deliverables/02-engineering-playbook/04-appendices/04-artifact-pack.md#101-消费者契约-6-项)：说明五格**不能从 ODCS 直接抄**——ODCS 稳定只供 `load`（servers）与被动的角色名，consumer/moment/answers/refuses 仍须自造。**只读不改表。**
 - [契约 ↔ `build_report`](../../../10_topics/05-produce/representation/consumability.md#3-契约六项--build_report)：`quality`（metric+operator）≠ `violations`（shape 违反记录）的外部佐证。
-- 同目录没有 `digest`（web 材料卡即消化正文，见 [web/README](../README.md)），故下游引用本卡；本卡未改 10_topics/20_deliverables/meta，也未在 [00_src 台账](../README.md) 登记。
+- 同目录没有 `digest`（材料卡即消化正文，见 [standards/README](../README.md)），故下游引用本卡；本卡未改 10_topics/20_deliverables/meta，也未在 [00_src 台账](../README.md) 登记。
 - 不升 [conclusions.md](../../../10_topics/conclusions.md)；不给交付物添新判断。
 
 ## 原文摘录

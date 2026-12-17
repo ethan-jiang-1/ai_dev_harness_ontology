@@ -102,7 +102,7 @@ updated: 2026-12-17
 
 ## 1. 论文的规则（`papers/`）
 
-网页的规则见 [web/README](./manifest.md)；开源项目的规则见 §1.1。三类共用的是 §0 的角色关系与 §4 的字段纪律。
+材料卡（标准/生产/工程/顶会）的规则见 §0.2 与各 lane README；开源项目的规则见 §1.1。三类共用的是 §0 的角色关系与 §4 的字段纪律。
 
 1. **原文只读。** `*.pdf` / 网页原文不改写、不摘编；修改只发生在 `card.md` / `digest.md`。
 2. **一篇一目录。** 目录用 `{arxiv_id}-{slug}`；PDF 保留原名；来源卡固定 `card.md`，消化固定 `digest.md`。
@@ -111,7 +111,7 @@ updated: 2026-12-17
 5. **digest 自包含。** 不假设读者读过论文或 card：定义术语、解释方法、数字带条件、说明不能证明什么、给出工程用法。链接只放原文/代码，放在最后。
 6. **10_topics 引 digest，不引 card 作为内容。** `sources.md` 可同时给 card（provenance）与 digest（内容），但内容判断只从 digest 来。
 7. **图随论文。** 原图放 `figures/`；文件名 `fig-{n}-{slug}.png`；图注写「看什么」、页码、版权。
-8. **登记。** 论文在 [`papers/manifest.md`](./papers/manifest.md) 登记；`_download.log` 保留下载结果；网页规则见 [`web/README.md`](./manifest.md)；开源项目规则见 [`open-source/README.md`](./open-source/README.md)。
+8. **登记。** 论文在 [`papers/manifest.md`](./papers/manifest.md) 登记；`_download.log` 保留下载结果；材料卡登记在 [`00_src/manifest.md`](./manifest.md) 并遵循各 lane README；开源项目规则见 [`open-source/README.md`](./open-source/README.md)。
 
 ## 1.1 开源项目的规则（`open-source/`）
 

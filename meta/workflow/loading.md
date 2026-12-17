@@ -12,7 +12,7 @@
 3. [AGENTS](../../AGENTS.md) 的「任务路由」表。
 4. [10_topics/README](../../10_topics/README.md)：四轴 + 4+1+1；[execution-forms](../../10_topics/execution-forms.md)：第四根形态轴。
 5. [meta/state](../status/state.md)：当前计数、边界与最后自检；先看这一页，避免把旧数字当真。
-6. [conclusions](../../10_topics/conclusions.md)：现役与撤回的 E 全表；先看有效主力 E-01、E-05、E-12、E-14、E-15、E-17、E-18、E-20、E-22、E-28–E-32（注意 E-02/03/04/06/10/11/13/16/26 已撤回）。
+6. [conclusions](../../10_topics/conclusions.md)：现役与撤回的 E 全表；先看有效主力 E-01、E-05、E-12、E-14、E-17、E-18、E-20、E-22、E-28–E-32（注意 E-02/03/04/06/10/11/13/15/16/26 已撤回）。
 7. 任选一派 README，读它的「本目录怎么长」。
 
 到这里你能复述“它在研究什么”。**要安全地改仓库，还不够**——走下面的接手路径。
@@ -50,7 +50,7 @@
 | 做 03 机制 | [03 GUIDE](../../20_deliverables/03-mechanism-reference/01-chapters/02-guide.md) + [03 §2–§4](../../20_deliverables/03-mechanism-reference/README.md) + [sections/map](../../20_deliverables/03-mechanism-reference/01-chapters/03-map.md) + [positions](../../20_deliverables/03-mechanism-reference/02-positions/README.md) + `positions/<位置>.md` + [boundaries](../../20_deliverables/03-mechanism-reference/04-evidence/02-boundaries.md) + [conclusions](../../10_topics/conclusions.md) | `00_src/` 原文、其他派 `mechanism.md`、全部 `paper.md`、旧归档长文 |
 | 做 10 现状 | [10 SCOPE](../../20_deliverables/10-production-landscape/SCOPE.md) + [10 README](../../20_deliverables/10-production-landscape/README.md) + [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) + 真实生产/业界候选源 | 01/02/03 全篇、外部原文 |
 | 用模型做第二意见（不用于实验） | [meta/models](../status/models.md) | 本地模型/实验被试 |
-| 查结构决策 | [adr/](../../adr/README.md)（0001–0017） | 全部 meta |
+| 查结构决策 | [adr/](../../adr/README.md)（编号索引见该页） | 全部 meta |
 | 查 meta 有什么 | [meta/README](../README.md)：现行 / 模板 / 历史 | `archive/` |
 
 ## 从交付物倒查（反向加载）

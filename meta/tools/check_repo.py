@@ -5,7 +5,7 @@ Read-only. Run from the repo root:
 
     python3 meta/tools/check_repo.py
 
-Exit code 0 = pass, 1 = errors. Warnings do not fail.
+Exit code 0 = pass (no errors and no warnings), 1 = errors or warnings present.
 
 It checks the things a human checklist kept missing:
   * relative links resolve, including the #anchor part
@@ -848,6 +848,42 @@ def main() -> int:
             warnings.append("meta/status/state.md has no parseable 局部判断 L count")
         elif int(m_l.group(1)) != len(defined_l):
             errors.append(f"meta/state L count {m_l.group(1)} != actual {len(defined_l)}")
+        m_lw = re.search(r"其中\s*(\d+)\s*条\s*withdrawn", state_plain)
+        if not m_lw:
+            warnings.append("meta/status/state.md has no parseable withdrawn-L count")
+        elif int(m_lw.group(1)) != len(withdrawn_l):
+            errors.append(f"meta/state withdrawn-L count {m_lw.group(1)} != actual {len(withdrawn_l)}")
+
+        objects_text = texts.get(objects_path, "")
+        if objects_text:
+            obj_ids = re.findall(r"^\|\s*(O-[CFTMNRP]\d\d)\s*\|", objects_text, re.M)
+            obj_withdrawn = len(re.findall(r"^\|\s*O-[CFTMNRP]\d\d\s*\|\s*（已撤回）", objects_text, re.M))
+            m_reg = re.search(r"\|\s*注册对象\s*\|\s*\*\*(\d+)\*\*", objects_text)
+            m_exist = re.search(r"\|\s*现存对象\s*\|\s*\*\*(\d+)\*\*", objects_text)
+            m_w = re.search(r"\|\s*已撤回\s*\|\s*(\d+)：", objects_text)
+            if not m_reg or int(m_reg.group(1)) != len(obj_ids):
+                errors.append(f"10_topics/objects.md header registered count != actual rows ({len(obj_ids)})")
+            if not m_exist or int(m_exist.group(1)) != len(obj_ids) - obj_withdrawn:
+                errors.append(f"10_topics/objects.md header existing count != actual ({len(obj_ids) - obj_withdrawn})")
+            if not m_w or int(m_w.group(1)) != obj_withdrawn:
+                errors.append(f"10_topics/objects.md header withdrawn count != actual ({obj_withdrawn})")
+            m_full = re.search(r"全表\s*(\d+)\s*行计\s*H3\s*(\d+)\s*/\s*H2\s*(\d+)", objects_text)
+            if m_full and (
+                int(m_full.group(1)) != len(obj_ids)
+                or int(m_full.group(2)) != object_counts.get("H3", 0)
+                or int(m_full.group(3)) != object_counts.get("H2", 0)
+            ):
+                errors.append(
+                    "10_topics/objects.md full-table count != actual "
+                    f"({len(obj_ids)} rows, H3 {object_counts.get('H3', 0)}, H2 {object_counts.get('H2', 0)})"
+                )
+            m_type = re.search(r"\|\s*类型（注册）\s*\|\s*([^|]+)\|", objects_text)
+            if m_type:
+                got = dict(re.findall(r"([CFTMNRP])\s+(\d+)", m_type.group(1)))
+                for letter in "CFTMNRP":
+                    actual_type = sum(1 for oid in obj_ids if oid[2] == letter)
+                    if int(got.get(letter, -1)) != actual_type:
+                        errors.append(f"10_topics/objects.md type {letter} count {got.get(letter)} != actual {actual_type}")
 
         def count_probation(paths_iter):
             n = 0
@@ -1221,6 +1257,9 @@ def main() -> int:
         print(f"\nERRORS ({len(errors)})")
         for e in errors:
             print("  -", e)
+        return 1
+    if warnings:
+        print("\nFAIL: warnings present; 0 warnings required")
         return 1
     print("\nOK: links, anchors, frontmatter, ids, inventory, counts")
     return 0

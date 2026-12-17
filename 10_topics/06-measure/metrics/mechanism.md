@@ -2,7 +2,7 @@
 
 > 只写「它怎么错、怎么选」。判断回 [findings](./findings.md)，边界/下一步回 [frontier](./frontier.md)。
 >
-> **2026-11-12 对账**：本页多处引 POLAR（E-04）/ Ontology Catch（E-02）/ OA-RAG（E-03），均已撤回（[审计](../../../meta/audits/2026-11-11-source-purge.md)）。**这些数字只作历史示例，不作活证据**；「尺子跟机制走」的分派框架是**设计（`推测`）**，不是已验证方法。仍 admitted 的锚是 E-01/E-08/E-12/E-14/E-15/E-17/E-18/E-20（CAI/N&D/CASEL/FIRME/EvoMemState/Agents/SLB/代码）。
+> **2026-11-12 对账**：本页多处引 POLAR（E-04）/ Ontology Catch（E-02）/ OA-RAG（E-03），均已撤回（[审计](../../../meta/audits/2026-11-11-source-purge.md)）。**这些数字只作历史示例，不作活证据**；「尺子跟机制走」的分派框架是**设计（`推测`）**，不是已验证方法。仍 admitted 的锚是 E-01/E-08/E-12/E-14/E-17/E-18/E-20（CAI/N&D/FIRME/EvoMemState/Agents/SLB/代码）；原 CASEL 锚 E-15 已于 2026-11-28 撤回。
 
 ## 问题
 
@@ -49,7 +49,7 @@
 | memory | 做错 / 内部没有 | CMR；Acc@complete | merge precision；reattachment recall；抽取 round-trip | false merge vs false split/漏配 | 不做 registry；LLM-Norm | merge precision <90%；Complete Retrieval <80%；冲突 >20% | E-05 / E-17 |
 | evidence | 不准 / 输出对了 | 准确率；引用率 | 检索率；grounding 校准；tool calls/tokens | 无依据（漏） vs 过度引用/等级通胀（误） | 纯文本 RAG | 检索率 <50%；grounding 通胀 >90%；无独立标注 | E-03（已撤回） |
 | checker | 做错 | 增量 catch；FA | per-1k 成本；flag rate；净修复（fixed−corrupted） | 漏检 vs 误报后修坏 | 空结果重试 | 增量 catch <5pp；FA >15%；净修复 ≤0 | E-02（已撤回）/ E-20 |
-| action | 做错 / 没做 | harm/HSR；false-veto；审批量 | 保留率；p95；回滚率 | 误拦合法动作 vs 漏放有害动作 | 不上护栏；blanket veto | false-veto >5%；task success 降 >2pp；保留率 <20% 或 >95% | E-04/E-13/E-16（已撤回）/ E-15 |
+| action | 做错 / 没做 | harm/HSR；false-veto；审批量 | 保留率；p95；回滚率 | 误拦合法动作 vs 漏放有害动作 | 不上护栏；blanket veto | false-veto >5%；task success 降 >2pp；保留率 <20% 或 >95% | E-04/E-13/E-16（已撤回）/ E-15（已撤回） |
 | commit | 做错 / 没做 | false-defer；false merge；授权正确率 | unresolved 率；审计完整率；重入时延 | 误 defer 正确变更 vs 误放行错误变更 | 不做 gate；直接 merge | false-defer >20%；unresolved >10%；无审计/事务 | E-20（否定性）+ 设计 |
 | read-path | 做错 | 泄漏率（subject/object）；误拦率 | p95；缓存命中；策略异常率 | 泄漏 vs 误拦 | 不过滤 | fail-open 未修；object 方向泄漏；只有 1 个实现 | E-20 |
 | determinism | 没做 | 收敛/漂移（结构投影差异）；重复运行一致率 | anchor 覆盖率；归因命中率；重放成本 | 假收敛 vs 假漂移 | 同输入重复运行；无锚点 | 无度量/无实现；漂移无法归因 | 设计（无 E） |

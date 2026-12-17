@@ -3,21 +3,23 @@ status: draft
 source_type: engineering
 reading: 已消化
 provenance: 原文正文
-updated: 2026-11-09
+updated: 2026-12-17
 batch: 补给
 source: https://news.ycombinator.com/item?id=50153431
 author: HN commenters（thread）
 published: 2026-10-19
 influence: HN 131 points / 32 comments（2026-10-19）
 updates:
-admission: admitted
+admission: signal
 gate_checked: 2026-11-11
-impact_evidence: "I2+I4: 131 points / 32 comments"
+impact_evidence: "I4: HN 131 points / 32 comments（社区信号，仅作线索）"
 liveness: 2026-10-19
 provenance_type: community
 ---
 
 # HN：Netflix ontology-driven observability 的争论
+
+> **本卡为 `admission: signal` 的外部讨论留痕，不是 admitted 源卡**；只作社区线索/可读快照，不支撑 E/L/交付物（见 [CHARTER §4.2](../../../CHARTER.md#42-三档判定) 与 §5 例外）。
 
 > 这是**论坛讨论卡**，不是 Netflix 原文的消化。原文 403（Cloudflare）未读；本卡只记录 HN thread 里实际出现的观点与分歧。
 >

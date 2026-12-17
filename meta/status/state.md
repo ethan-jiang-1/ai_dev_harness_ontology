@@ -19,13 +19,13 @@ updated: 2026-12-17
 | 材料卡 | 22 张（17 `admitted` + 4 `admitted (probation)`：Snowflake / Sigma / IndusSpec-KG / HRKG-HD + 1 `signal` HN；按 [ADR 0018](../../adr/0018-src-epistemic-lanes.md) 拆入 `standards` 11 + `production` 6 + `engineering` 3 + `conferences` 2，全仓 67 源统一总账见 [00_src/manifest.md](../../00_src/manifest.md)） |
 | 主题 | 6 派 + 23 个子主题 + 00-harness 七部件 + 6 时刻 + 1 条形态轴 |
 | 结论 | 43 条 E：27 已核原文 + 2 已核代码 + 4 推测 + **10 已撤回**（2026-11-29 以 `Cordon` 强化 `E-39`、以 `2609.20804` 强化 `E-42`）；3 条 Q；4 条 C |
-| 局部判断 | 123 条 L（01:30 / 02:17 / 03:21 / 04:13 / 05:13 / 06:29）；其中 **44 条 withdrawn**（源移出） |
+| 局部判断 | 123 条 L（01:30 / 02:17 / 03:21 / 04:13 / 05:13 / 06:29）；其中 **37 条 withdrawn**（源移出） |
 | 硬对象 | 133 注册（**32 已随源撤回**；现存 101：H3 40 / H2 61；全表 H3 48 / H2 85）；明细见 [objects](../../10_topics/objects.md) 变更记录 |
 | 证据配比（28 篇 + 17 开源） | 14 execution-test / 15 mechanism-only / 12 harness-evidence / 4 boundary-ruler |
 | 执行形态（45 源：28 论文 + 17 开源） | engine 9 / compiled 15 / context 5 / label 1 / none 15 |
 | 交付物 | 4 个子目录 + 共用入口 [START](../../20_deliverables/START.md)：01-capability-status（A=3 / B=8 / C=1 / 非本体=1 / gap=1）/ 02-engineering-playbook（A=3 / B=8 / C=0 / gap=1）/ 03-mechanism-reference（一组：判断/做法/机制，谈你的项目）+ **10-production-landscape**（另一组：实证，谈世界）；02 为 README 门厅 + 13 条 recipe（R0–R12）+ 账本/评测/成本/上线/领域 + 附录；03 为四层结构（入口 + 6 位置卡 + 谱外页 + 3 横切页 + 证据台账/边界/缺口 + 5 份精简参考，原旧版长文 `01-constraint-spectrum.md` 已归档至 `meta/archive/2026-11/`）；10 为落地现状·实证（**8 条 A 类 admitted/probation 生产证据**〔覆盖 7 家组织，含 3 条本份口径 `probation`：Snowflake / Sigma / Apple Glyph〕+ 1 张 OKF admitted 格式卡 + 3 家农商行客户自述 signal〔江西 <50 万上限、江南 3 人×12 月〕+ 小红书 DIBP（B）+ NHS FDP（signal）+ A–E 五类价格与投入锚点；五平台外部采用与失败率已判“窗口内不存在”；仍缺同一买方建设+维护配对与项目级 postmortem）。**原 04 合成走查已退役（ADR 0015）**；另有 `_workpapers/` 工作底稿（非交付），推进计划已收归 [meta/plans/](../plans/README.md)；原 7 章书稿计划已废弃，没有独立 handbook |
 | 模型 | 不本地安装；Yovole 两个：`DeepSeek-V4-Flash` / `qwen3.8-27b`；直连超时；harness override 可调用，但 subagent 会调用工具，**不用于实验**，只做第二意见；见 [models](./models.md) |
-| 最后自检 | 2026-12-17，`python3 meta/tools/check_repo.py`（Checks 1–19）：0 errors / 0 warnings（659 个 md；47 张全验 SVG〔分份自包含，0 跨份借图〕；1+3 薄门禁卡 `AGENTS.md` 齐全；E=43，Q=3，C=4，L=123；28 论文 / 17 开源 / 22 材料卡〔6 条认知 lane〕；主章内码全线 `< 2.0/1k`） |
+| 最后自检 | 2026-12-17，`python3 meta/tools/check_repo.py`（Checks 1–19）：0 errors / 0 warnings（660 个 md；47 张全验 SVG〔分份自包含，0 跨份借图〕；1+3 薄门禁卡 `AGENTS.md` 齐全；E=43，Q=3，C=4，L=123；28 论文 / 17 开源 / 22 材料卡〔6 条认知 lane〕；主章内码全线 `< 2.0/1k`） |
 
 <a id="当前目标下一步做什么"></a>
 ## 当前目标（下一步做什么）
@@ -62,7 +62,7 @@ updated: 2026-12-17
 1. **无外部资产请求**：D0/试点线已于 2026-11-09 删除；不再需要具名域、日志、题库、人或单价。
 2. **独立复现仍是空缺**：不影响 desk research；若要升「已证」，需要独立复现，但不在本仓库做；不设实验目录，也不再用模型做实验被试。
 3. **独立人类抽检**：只在对外交付时需要；内部研究不阻塞。
-4. **素材准入重置（2026-11-11）+ 叙述页对账（2026-11-12）**：18 篇论文 + 3 个旧网页材料已移出；9 条 E 撤回、E-21 改写、E-19 降为推测。**10_topics 对账：判断层（README/claims/mechanism）已完成；证据层（findings 索引）2026-11-12 补对账，8 处旧「已核」已声明作废，派 README 补撤源横幅**；admitted 源（CASTON/FIRME/CAI/CASEL/N&D/SLB/Agents/E-20 等）内容保留。交付物正文经扫描**无撤回源当活证据**。剩余长尾：个别历史 run 日志（`runs/`）为 pre-purge 快照，不作现役判断。
+4. **素材准入重置（2026-11-11 首轮 / 2026-11-28 复核）+ 叙述页对账（2026-11-12）**：累计 20 篇论文 + 3 个旧网页材料 + 1 个开源项目已移出；10 条 E 撤回（含 2026-11-28 撤回 `E-15`）、E-21 改写、E-19 降为推测。**10_topics 对账：判断层（README/claims/mechanism）已完成；证据层（findings 索引）2026-11-12 补对账，8 处旧「已核」已声明作废，派 README 补撤源横幅**；admitted 源内容保留。交付物正文经扫描**无撤回源当活证据**。剩余长尾：个别历史 run 日志（`runs/`）为 pre-purge 快照，不作现役判断。
 5. **开源执行线**：共 **17 个开源项目**（含 13 个直接审计样本 + OPA/Qlever/GX/OpenLineage 4 个 adjunct）完成 pin commit 只读源码核对，矩阵进 [execution-forms](../../10_topics/execution-forms.md)；`read-path` 已有 `trustgraph`（post-filter）与 `sparql-llm`（VoID 路由）双实现（权限过滤仍单实现，`read-path` 暂不升第七时刻）；`checker` 已有 `pySHACL` 与 `TopQuadrant/shacl` 双 SHACL 引擎互证。
 6. **2026-11-14 Wave-1 & Wave-2 补强收口**：Wave-1（[归档](../archive/2026-11/plans/2026-11-14-content-gap-closure-plan.md)）与 Wave-2（[归档](../archive/2026-11/plans/2026-11-14-wave2-evidence-commit-determinism-plan.md)）累计新增 13 篇论文 + 2 张顶会网页卡（`IndusSpec-KG`/`HRKG-HD`）+ 9 个开源代码审计，复起 `E-21` 并立 `E-33..E-41`；将 `01`/`02` 中的 R4/R5/R6/R9 全部推入受控 **B 可试点**（POLAR 可逆性支留 `W-03`）。
 

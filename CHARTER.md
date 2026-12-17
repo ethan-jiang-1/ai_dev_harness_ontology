@@ -98,8 +98,12 @@
 
 ## 5. 唯一例外
 
-- `meta/tools/` 的**只读自检**（如 `check_repo.py`）可以存在：只检查链接/枚举/ID/计数，不承载研究逻辑，不扩展为服务/实验/构建。
-- 任何超出只读自检的代码，都不属于本仓库。
+| ID | 范围 | 为什么 | 复查 / 到期 | 关闭条件 |
+|---|---|---|---|---|
+| **EX-01** | `meta/tools/` 的**只读自检**（如 `check_repo.py`） | 人工清单无法复核且易漂移；只检查链接/枚举/ID/计数，不承载研究逻辑 | 持续（改闸门先造能失败的反例） | 保持只读、不联网、标准库优先、失败不提交 |
+| **EX-02** | `00_src/production/hn-netflix-ontology-observability/` 的 1 张 HN 社区讨论留痕卡，`admission: signal` | 让“Netflix 原文被 403、只有 HN 讨论”这一外部线索可追溯；不进 admitted/probation 统计，不作 E/L/交付物证据 | 2027-06-30 前随 Netflix 正式证据复核 | Netflix 正式源/新审计完成后删除或改归入正式源卡；出现违规引用时立即移出 |
+
+任何超出只读自检的代码，都不属于本仓库。
 
 ## 6. 判断标准
 
@@ -133,7 +137,7 @@
 - [AGENTS.md](./AGENTS.md)：操作手册（落点、流程、准入检查）。
 - [meta/rules/conventions.md](./meta/rules/conventions.md)：写作约定（字段、证据等级）。
 - [meta/workflow/checklist.md](./meta/workflow/checklist.md)：交稿检查。
-- 冲突时：**宪章 > AGENTS > meta 约定 > 单页文档**。
+- 冲突时：**宪章 > `meta/schema` / `meta/rules` > [AGENTS.md](./AGENTS.md) > 工位 AGENTS > 各层 README**（[ADR 0012](./adr/0012-instruction-layer-single-home.md)）。
 - 修改宪章需要用户明确同意；agent 不得自行放宽。
 
 ## 10. 反模式（看到就停）

@@ -13,7 +13,7 @@ updated: 2026-12-17
 
 | 你要做的事 | 去 | 代表性文件 |
 |---|---|---|
-| 查机器字段 / 枚举 / 证据阶梯 / 编号 | 根目录 | [schema.md](./schema.md) |
+| 查机器字段 / 枚举 / 证据阶梯 / 编号 | meta/ | [schema.md](./schema.md) |
 | 对齐写作口径 / 干货五问 / 黑名单 / 信息流 / 复核周期 | [rules/](./rules/conventions.md) | [conventions](./rules/conventions.md) · [information-flow](./rules/information-flow.md) · [excluded-sources](./rules/excluded-sources.md) · [source-types](./rules/source-types.md) · [staleness](./rules/staleness.md) |
 | 按任务加载 / 交稿检查 / 子主题协议 / 扩展与并发 | [workflow/](./workflow/loading.md) | [loading](./workflow/loading.md) · [checklist](./workflow/checklist.md) · [topic-research-protocol](./workflow/topic-research-protocol.md) · [extension-points](./workflow/extension-points.md) · [working-agreements](./workflow/working-agreements.md) |
 | 改/建交付物的定位与评分 | [meta/deliverables/](./deliverables/scope.md) | [scope](./deliverables/scope.md)（总索引，具体在各份 `SCOPE.md`）· [quality](./deliverables/quality.md)（评分卡） |

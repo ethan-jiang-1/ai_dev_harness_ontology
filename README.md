@@ -110,11 +110,11 @@ PDF/card/digest          结论可被引用              只抽取不新增
 
 **计数、证据配比与阻塞只记在 [meta/state](./meta/status/state.md)，本页不抄数字。** 结构上：
 
-- `00_src/` — 论文一篇一目录（PDF + 三份 MD + card + digest）；开源 pin commit；材料卡（HN + 在役标准）+ [manifest](./00_src/papers/manifest.md)。
+- `00_src/` — 论文一篇一目录（PDF + 三份 MD + card + digest）；开源 pin commit；材料卡（标准 / 生产 / 工程 / 顶会四条 lane）+ [manifest](./00_src/manifest.md)。
 - `10_topics/` — 六派成文；跨派结论见 [conclusions](./10_topics/conclusions.md)；形态轴见 [execution-forms](./10_topics/execution-forms.md)。
 - `20_deliverables/` — 4 个子目录，两组视角：[01 现状](./20_deliverables/01-capability-status/README.md) / [02 工程实施](./20_deliverables/02-engineering-playbook/README.md) / [03 机制参考](./20_deliverables/03-mechanism-reference/README.md)（判断/做法/机制，谈你的项目）；[10 落地现状](./20_deliverables/10-production-landscape/README.md)（实证，谈世界；**已有正文与 E-28–E-32 锚点，持续补实证**）。每份的定位与边界见它自己的 `SCOPE.md`。原 04 合成走查已退役（[ADR 0015](./adr/0015-retire-04-and-renumber-05-to-10.md)）；原 7 章书稿计划已废弃，没有独立 handbook。
 
-**素材准入（2026-06-01 起算）**：18 篇论文 + 3 个旧网页材料已移出，9 条 E 撤回；被删源的叙述页对账已基本完成（见 [state](./meta/status/state.md)）。**「现在最该做什么」只看 [state 的「当前目标」](./meta/status/state.md#当前目标下一步做什么)**，本页不另立优先级。最大的研究缺口是没有一条结论被独立复现；边界见 [state](./meta/status/state.md)。
+**素材准入（2026-06-01 起算）**：累计 20 篇论文 + 3 个旧网页材料 + 1 个开源项目已移出，10 条 E 撤回；被删源的叙述页对账已基本完成（见 [state](./meta/status/state.md)）。**「现在最该做什么」只看 [state 的「当前目标」](./meta/status/state.md#当前目标下一步做什么)**，本页不另立优先级。最大的研究缺口是没有一条结论被独立复现；边界见 [state](./meta/status/state.md)。
 
 自检：`python3 meta/tools/check_repo.py`（文件链/锚点、枚举、ID、清单、计数；见 [ADR 0005](./adr/0005-repo-self-check.md)）。
 
