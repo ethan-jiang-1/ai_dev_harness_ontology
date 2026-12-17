@@ -1,6 +1,6 @@
 ---
 status: seed
-updated: 2026-11-28
+updated: 2026-12-17
 rq: [RQ3]
 evidence: [E-05, E-38]  # 原 E-02(2026-11-11) 已撤回；FIRME(E-05) 与双 SHACL 引擎(E-38) admitted
 ---
@@ -21,7 +21,6 @@ evidence: [E-05, E-38]  # 原 E-02(2026-11-11) 已撤回；FIRME(E-05) 与双 SH
 | 最后扫描 | 2026-11-09 |
 | 覆盖 | 来源/精化/对齐/演化；薄页，未拆 findings/frontier |
 
-
 ## 问题
 
 本仓库与多数本体文献的一个差别：不假设本体已经存在。本体从哪来，会影响它能否被信任——这又是接缝问题（判定器的可信度继承自本体来源；「继承」本身未测）。
@@ -39,8 +38,6 @@ evidence: [E-05, E-38]  # 原 E-02(2026-11-11) 已撤回；FIRME(E-05) 与双 SH
 关键结论（E-02 已撤回，历史示例）：三种来源在**漏检与误报**上的权衡不同，没有单一向优者（具体数字见 [02/checker](../../re-02-judgment/checker/README.md)，已标撤回）。原文把「checker 本身」当作研究对象，而不是比较「有没有本体」。
 
 **另一条已核（E-05，FIRME）**：本体在记忆系统里只承担跨期对齐与印证条件，不承担自由推理；alias memory 让 final-period CMR +7.8–12.1 pp（4 settings），但 false merge 长期污染未测（详见 [mechanism](./mechanism.md)「证据锚点」与 [04/identity](../../re-04-state/identity/README.md)）。
-
-详见 [ontology-as-checker](../../re-02-judgment/checker/README.md)。
 
 ## 四个阶段
 

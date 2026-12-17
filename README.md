@@ -35,7 +35,7 @@
 | 素材准入（G1–G5） | [CHARTER §4](./CHARTER.md#4-素材准入material-gate) |
 | 术语基线 v0 | [meta/term-baseline](./meta/status/term-baseline.md) |
 | 第一次接触（人，5 分钟） | [START](./20_deliverables/START.md) |
-| 质量口径 / 最新评分 | [rubric v1.3](./meta/deliverables/quality.md) · [2026-11-28 复评](meta/records/workpapers/2026-11-28-quality-review.md) |
+| 质量口径 / 最新评分 | [rubric v1.3](./meta/deliverables/quality.md) · [2026-12-17 复评](meta/records/workpapers/2026-12-17-quality-review-final.md) |
 | 按需加载 | [meta/loading](./meta/workflow/loading.md) |
 
 ## 1. 一句话问题

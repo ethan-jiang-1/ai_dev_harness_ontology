@@ -44,6 +44,10 @@ basis: E-28/E-29/E-30/E-31/E-32；8 条 admitted/probation 生产证据（含 Ap
 | [10-boundaries](./01-chapters/10-boundaries.md) | 不能回答的问题、反例与什么会推翻当前判断 | `20_deliverables/10-production-landscape/01-chapters/10-boundaries.md` |
 | [11-sources](./01-chapters/11-sources.md) | 来源台账、C 类线索与阴性检索日志 | `20_deliverables/10-production-landscape/01-chapters/11-sources.md` |
 
+## 阅读顺序
+
+按读者/时间的三条路见 [02-guide §2.1](./01-chapters/02-guide.md#21-三类读者三条路)；最短路径是 [01-overview](./01-chapters/01-overview.md) → [09-decision](./01-chapters/09-decision.md)，要评审证据边界时再加 [10-boundaries](./01-chapters/10-boundaries.md) 与 [11-sources](./01-chapters/11-sources.md)。
+
 ## 证据基座（2026-11-28）
 
 | 类 | 数量 | 说明 |

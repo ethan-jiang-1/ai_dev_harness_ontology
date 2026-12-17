@@ -1,18 +1,18 @@
 ---
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 
 # 00_src/AGENTS.md — 来源层质量定义与入库操作门禁
 
-> **裁决顺序（[ADR 0012](../meta/adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [source-types](../meta/rules/source-types.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各 lane README。本页是进入 `00_src/` 写入、核验或清退时的**薄门禁卡**，不复制上游规则表与计数，冲突一律以高位为准。
+> **裁决顺序（[ADR 0012](../meta/adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [meta/rules](../meta/README.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各 lane README。本页是进入 `00_src/` 写入、核验或清退时的**薄门禁卡**，不复制上游规则表与计数，冲突一律以高位为准。
 
 ## 1. 什么叫「高质量源」（Q1–Q4 定义 + 四张即刻拒入红牌）
 
-本仓只为「能改变或锚定工程判断的高信噪比一手证据」建目录。一条源材料达到 **`admitted` 高质量**，必须同时满足四维定义（与 [CHARTER §4](../CHARTER.md#4-素材准入material-gate) 五门一一映射）：
+本仓只为「能改变或锚定工程判断的高信噪比一手证据」建目录。一条源材料达到 **`admitted` 高质量**，必须同时满足四维质量定义（对应 [CHARTER §4](../CHARTER.md#4-素材准入material-gate) 五门；**判据以 CHARTER 为准**，本节只列操作质量线）：
 
 - **Q1 一手可核（Primary & Grounded）**：直读原始 PDF、完整网页快照或 pinned commit 源码；每个数字必带样本量、模型/基线与原文表/节锚点，代码判断必落到精确 `file:symbol`（严禁摘要当精读、二手综述转述、或凭 README 宣称定级执行引擎）。
 - **Q2 信源公信与真执行面（Authoritative & Non-Toy）**：只认顶级会议/研究机构、标准基金会、对 AI coding agent / harness 有深度实战的一线工程团体与高信誉技术 KOL；**必须触及真实代码、控制面、生产规模或可复现受控实验**。
-- **Q3 时效活性与独立影响（Liveness & Independent Impact）**：满足 `G1 ≥ 2026-06-01` 与近期活性，且具备 `≥ 2` 条独立高影响信号（顶会接收、开源代码/基准资产、独立采用或同业实质讨论）；仅单信号或新发 `< 6` 个月源诚实标 **`admitted (probation)`** 定期复核，未转正即退，绝不水进正式池。
+- **Q3 时效活性与独立影响（Liveness & Independent Impact）**：满足 G1/G2，且满足 G3（`≥ 2` 条独立信号，至少 1 条 I1–I3）；只有单条信号的按 CHARTER §4.2 归 `signal`（不建目录）。新发 `< 6` 个月的源仅在同时满足 CHARTER §4.4.3（高公信力 I1/I2/I3 之一 + 真实可执行评估）时才可标 **`admitted (probation)`**，自卡片 `first_admitted` 起 6 个月内补第二独立信号；例外只按 [decisions](../meta/records/decisions.md) 登记，不由本卡外推。
 - **Q4 诚实边界与反例同权（Honest Ceiling & Failure Disclosure）**：必须显式写清「这些数字/代码**不能说明什么**」、已知失败模式/绕过与证据天花板（规范标准只定词不证效、单厂生产报告不跨厂外推、工程博客不因作者名气升档）。
 
 **四张反噪声红牌（命中任一即刻拒入，严禁建 `00_src/` 目录）**：
@@ -39,7 +39,7 @@ updated: 2026-11-28
 > 准入五门与 `signal` 规则见 [CHARTER §4](../CHARTER.md#4-素材准入material-gate)；唯一 signal 留痕例外见 [CHARTER §5 EX-02](../CHARTER.md#5-唯一例外)。
 
 - **原文只读、文体纯干货**：严禁改写已落盘的 `*.pdf`、`paper.md` 或网页原文快照；本层服务 Agent 检索与事实取用，不写面向终端读者的导读、故事或建议。
-- **准入五字段齐备**：每张入库卡必须写满 `admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；`status` 等字段枚举严守 [meta/schema](../meta/schema.md)（禁用自造枚举值）。
+- **准入五字段齐备**：每张入库卡必须写满 `admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；`admitted (probation)` 另必填不可变 `first_admitted`（首次准入日，不因复核重置）。`status` 等字段枚举严守 [meta/schema](../meta/schema.md)（禁用自造枚举值）。
 - **严分三层陈述**：严格区分「作者宣称 / 实测事实 / 读者推断」；所有核心数字须回 PDF/原文表逐字复核（防转码表格错位），不得把 `signal` 线索静默升格为目录。
 
 ## 4. 改完 `00_src/` 必做的四步收口

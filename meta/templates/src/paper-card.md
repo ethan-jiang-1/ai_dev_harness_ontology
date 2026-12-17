@@ -6,11 +6,12 @@ provenance: 未核         # 原文正文 | 原文摘要 | 综述转述 | 未核
 updated: YYYY-MM-DD
 admission: signal        # admitted | admitted (probation) | signal | excluded（CHARTER §4）
 gate_checked: YYYY-MM-DD # 最后一次过门
+first_admitted: YYYY-MM-DD # 仅 admitted (probation) 必填；首次准入日，不因复核重置
 published: YYYY-MM-DD    # G1：首次提交/发表 ≥ 2026-06-01
 liveness:                # G2：最近一次版本/实现/讨论/采用
 impact_evidence: ""      # G3：I1..I5 逐条；admitted 至少两条、至少一条 I1–I3
 provenance_type: academic # standard-body | academic | foundation | community | company | individual
-region:                  # 机构/国家（新入档限 US/China/Germany/Singapore）
+region:                  # 机构/国家
 venue:                   # 会议/期刊/arXiv preprint/生产系统
 reliability: medium      # high | medium | low
 impact: medium           # high | medium | low

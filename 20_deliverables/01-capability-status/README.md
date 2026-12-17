@@ -50,6 +50,6 @@ basis: E-01, E-05, E-07–E-09, E-12, E-14, E-17–E-25, E-27, E-33–E-43, C-01
 
 ## 维护
 
-- 计数与撤回口径以 [02-canonical](02-reference/02-canonical.md) 为准；改判定先改 [03-map §2.1](01-chapters/03-map.md#21-判定口径)。
+- 计数与撤回口径以 [02-canonical](02-reference/02-canonical.md) 为准；改判定先改 [03-map §3.1](01-chapters/03-map.md#21-判定口径)。
 - 术语来源读法见 [01-glossary](02-reference/01-glossary.md#term-sources) 与 [规范主干](../../10_topics/trunk.md)。
 - 本页只做索引；不新增判断，不复制正文。

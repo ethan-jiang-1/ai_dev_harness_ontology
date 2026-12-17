@@ -98,6 +98,7 @@ updated: 2026-12-17
 
 - 所有枚举值（`status`、`source_type`、`reading`、`provenance`、`quality`、`experiment_status`、`deliverable_status`、`seam`、`execution_form`、`evidence_role`、`admission`、`standing`、`plan_status`）必须落在 §1–§2 合法集合内。
 - 论文/开源/网页 `admitted` 卡必须具备 `admission`、`gate_checked`、`impact_evidence`、`liveness`、`provenance_type`；论文/开源日期须 ≥ `2026-06-01`（在役标准例外除外）。
+- `admitted (probation)` 卡另必须具备不可变 `first_admitted`（`first_admitted` 不得晚于 `gate_checked`）；只有单信号的源不得写 `admitted` 或 `admitted (probation)`。
 - 现役 `E-xx` 行必须同时包含一句 `**做法` 与指向 `mechanism` / `read-path` / `execution-forms` 等程序页的链接；已撤回 `E-xx`/`L-xx`/`O-xx` 与黑名单 ID 不得无 caveat 出现在活跃正文。
 - 每份 `20_deliverables/NN-*/` 必须同时存在 `SCOPE.md` 与 `README.md`。
 - `meta/plans/` 下 `plan_status: active` 至多 1 份。

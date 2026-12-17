@@ -50,5 +50,5 @@ target: 需要决定是否资助一个窄试点的业务负责人 / 技术负责
 ## 若要继续读
 
 - 5 分钟：本页 + [START](./START.md)
-- 10 分钟：本页 + [01 §0](./01-capability-status/01-chapters/01-overview.md#0-一页结论) + [02 §0](./02-engineering-playbook/01-chapters/01-overview.md#0-一页结论)
+- 10 分钟：本页 + [01 概览](./01-capability-status/01-chapters/01-overview.md#0-一页结论) + [02 概览](./02-engineering-playbook/01-chapters/01-overview.md#0-一页结论)
 - 70 分钟：按 [OWNER-VALIDATION-PACK](./OWNER-VALIDATION-PACK.md) 的阅读路径读四份手册，再用 10 题做一次闭环。

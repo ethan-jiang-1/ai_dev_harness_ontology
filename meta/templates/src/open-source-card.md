@@ -6,6 +6,7 @@ provenance: 未核         # 一手代码 | 一手文档 | 未核
 updated: YYYY-MM-DD
 admission: signal       # admitted | admitted (probation) | signal | excluded（CHARTER §4）
 gate_checked: YYYY-MM-DD
+first_admitted: YYYY-MM-DD # 仅 admitted (probation) 必填；首次准入日，不因复核重置
 impact_evidence: ""     # G3：采用/依赖/贡献者/release，逐条
 liveness:               # G2：last_push / release 日期
 provenance_type: community # standard-body | academic | foundation | community | company | individual

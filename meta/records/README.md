@@ -20,6 +20,7 @@
 | [`2026-11-12-04b-okf-provenance.md`](audits/2026-11-12-04b-okf-provenance.md) | 2026-11-12 04b 逐句 provenance 审计 |
 | [`2026-11-12-instruction-layer-audit.md`](audits/2026-11-12-instruction-layer-audit.md) | 2026-11-12 指令层结构审计 |
 | [`2026-11-28-source-quality-audit.md`](audits/2026-11-28-source-quality-audit.md) | 2026-11-28 上游源头信噪比清洗与补源审计（tombstone） |
+| [`2026-12-17-progressive-disclosure-audit.md`](audits/2026-12-17-progressive-disclosure-audit.md) | 2026-12-17 渐进披露/入口/加载集审计与修复 |
 
 ## 规则
 

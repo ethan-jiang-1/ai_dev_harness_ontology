@@ -6,6 +6,7 @@ provenance: 未核        # 原文正文 | 原文摘要 | 综述转述 | 未核
 updated: YYYY-MM-DD
 admission: signal       # admitted | admitted (probation) | signal | excluded（CHARTER §4）
 gate_checked: YYYY-MM-DD
+first_admitted: YYYY-MM-DD # 仅 admitted (probation) 必填；首次准入日，不因复核重置
 liveness:               # G2：最近一次讨论/版本/采用
 impact_evidence: ""     # G3：I1..I5 逐条；admitted 至少两条
 provenance_type: individual # standard-body | academic | foundation | community | company | individual

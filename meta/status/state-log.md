@@ -8,6 +8,13 @@ updated: 2026-12-17
 > 本页是 [state](./state.md) 的历史日志：逐次改动与**当时的**计数。
 > **这里的数字是快照，不是现行计数**；现行状态看 [current](./current.md) 与 [state](./state.md)。
 
+## 2026-12-17 渐进披露审计与入口/加载契约修复
+
+- **入口/加载**：根 AGENTS 把全局前置限定为写任务，新增只读查询路由；`loading.md` 增加读前停止点，删除「有效主力 E」硬编码与归档计划默认入口，改用当前 `01 §6.2 X1–X9` 与当前节名；论文/开源用 `digest`、四条材料卡 lane 用 `<stem>.card.md` 的入口契约分流；交付物入口契约改为 README「阅读顺序」+ `01-chapters/02-guide.md`「不要先读」。
+- **闸门/模板**：`00_src/AGENTS` 的 Q3 对齐 CHARTER §4.4.3（单信号只归 `signal`，`probation` 只走窄窗）；gates 补 probation 分支与 `first_admitted`；paper/material/open-source 三套卡模板补 `first_admitted`，paper-card 去掉旧地区限制；三份工位 AGENTS 与 scope 的裁决链统一。
+- **降噪**：`00_src/README` 去完整 G1–G5 表、重复台账与动态计数；`10_topics/README` 与 `20_deliverables/README` 去规则副本和迁移史；3 个超长子主题 README 收紧到 ≤80 行；02 README 补 traceability 入口，10 README 补阅读顺序。
+- **机检**：新增 Check 21（子主题 README ≤80 行；四份交付物 README 有阅读顺序、guide 有「不要先读/不读」；loading 不把归档当默认加载路径）与 3 个 seeded-fault 测试；`check_repo` 0 errors / 0 warnings（687 md），`test_check_repo` 11 项通过。审计案卷：[渐进披露审计](../records/audits/2026-12-17-progressive-disclosure-audit.md)。
+
 ## 2026-12-17 Harness 质量整改 Phase 1–2（D-03；D-04–D-07）
 
 - **质量测量**：新增 [quality_score.py](../../meta/tools/quality_score.py) 与使用说明；按 12 维权重重算 2026-11-28 自评（旧报告 86.6/85.6/83.4/90.2 而非 86.4/87.8/84.8/91.0），旧报告 append 更正；首次五视角基线报告入库。

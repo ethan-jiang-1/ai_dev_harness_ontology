@@ -18,7 +18,7 @@ parent: ../README.md
 | C 只能设计 | 1 | #14 确定性（E-41 组件就位，缺多轮重放实验） |
 | 非本体（参照） | 1 | #12 编码代理护栏成本–严苛通过率参照（E-42：MartinFowler + Stripe Evals） |
 | gap / 待新源 | 1 | #11 推理期条件验证（原锚 E-16 withdrawn，记 W-04；另 #6 可逆性支留 W-03） |
-| 期待 | 9 | X1–X9（[acceptance §6.2](../01-chapters/06-acceptance.md#52-期待与数据需求验收规格)） |
+| 期待 | 9 | X1–X9（[acceptance §6.2](../01-chapters/06-acceptance.md#62-验收规格写-gono-go-前必须量出的九条数据x1x9)） |
 | 知识条件 | 5 | K0–K4；01 主路径 K0–K2；**论文代号，非标准**；见 [K 页](03-k-ladder.md) |
 | 13 个非 gap 行的证据等级 | 已核 9 / 代码 4 | 不含 1 个 withdrawn→gap 行（#14 含 `oxigraph`/`SLB` 已核组件 + 端到端推测；#12 为工程实测） |
 | 跨派结论 basis | 33 活跃（全表 43 条含 10 条撤回） | E-01–E-25、E-27、E-33–E-43；01 主路径只引活跃 E |

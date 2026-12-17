@@ -135,52 +135,11 @@ updated: 2026-12-17
 
 先转换、再建卡、再消化；`references.md` / `appendix.md` 默认不读。流程与低噪声三件套见 [00_src/README §1/§5](../00_src/README.md)，本页不复述。
 
-## 证据准入：只从 admitted 源取判断
+## 证据口径（指针）
 
-`10_topics/` 的判断只能建立在 `00_src/` 里 `admission: admitted`（含 `admitted (probation)`）的材料上。这是 [CHARTER §4](../CHARTER.md#4-素材准入material-gate) 在判断层的落地。
-
-| 源的状态 | 在 10_topics 里怎么用 |
-|---|---|
-| `admitted` / `admitted (probation)` | 可撑 `L-xx` / `E-xx`；引 `digest.md`，不引 `card.md` 当内容 |
-| `signal` | 只作 `frontier.md` 的线索；**不写进 claims/README/子主题，不撑 E** |
-| `excluded` / `withdrawn` | 不引用；已有引用删掉或降级 |
-
-- 一条判断的唯一支撑被降级/移出 → 该判断同步降为 `推测` 或撤回；**不许“结论保留、出处换掉”**。
-- 多源支撑里有一源不合格 → 先看剩下的是否还够；不够就降级，并在 `claims.md` 记一条。
-- 交付物里的判断必须能追到 admitted 源；追不到的按 `推测` 处理或删。
-- 撤回清单以 [2026-11-11 来源清除审计](../meta/records/audits/2026-11-11-source-purge.md) 与 [2026-11-28 源头质量审计](../meta/records/audits/2026-11-28-source-quality-audit.md) 为唯一出处，本页不维护副本。
-
-## 三层来源：N 主干 / I 补充 / S 线索
-
-> 清掉噪声之后，剩下的来源要分层，不能混着用。**主干是规范（N），补充是资料（I），线索是信号（S）。**
-
-| 层 | 是什么 | 能做什么 | 不能做什么 | 在哪 |
-|---|---|---|---|---|
-| **N 规范性** | 标准、规范、权威本体 | 定义词、定合格性、写边界 | 证明效果、给阈值 | `00_src/standards/*` 标准卡；[规范主干](./trunk.md) |
-| **I 资料性** | 论文、工程报告、开源代码 | 给效应量、数据、代码锚、失败模式 | 定义词（定义要回 N 或标 local） | `00_src/papers/*`、`00_src/open-source/*`；各派 `sources.md` |
-| **S 线索** | 只在候选队列里的信号 | 提示「有人在说」 | 进 claims/README/交付物；当证据 | 各派 `frontier.md` |
-
-- **主干索引**：[10_topics/trunk.md](./trunk.md) 列出已入卡的 normative 标准（ISO/IEC 21838、OMG Commons、W3C SHACL/SHACL-AF/OWL 2/ODRL、OASIS XACML、GB/T 43697/35273、ODCS），以及它们**不能**定义什么。
-- **三层不是三等**：N 管「词对不对」，I 管「效果有没有」，S 管「还有谁在说」。三层都要，但不能互换。
-- 各派 `sources.md` 顶部已加「N/I/S 三层读法」；N 指 [trunk](./trunk.md)，I/S 在表内。
+判断只建在 `admitted` / `admitted (probation)` 源上：论文/开源引 `digest.md`，四条材料卡 lane 引 `<stem>.card.md`；`signal` 只进各派 `frontier.md`，不撑 `E/L` 或交付物；源撤回后，引用它的判断同步失效。**判据在 [CHARTER §4](../CHARTER.md#4-素材准入material-gate) 与 [10_topics/AGENTS](./AGENTS.md)，N/I/S 三层见 [trunk](./trunk.md)**；本页不复述准入表。
 
 
 ## 怎么增长
 
-一篇新论文进库时，先按 4+1+1 判：
-
-- 01-04：**它改变了本体在哪个时刻的行为？** 答得出来就归派。
-- 05：**它改变的是本体的来源/精化方式吗？**
-- 06：**它改变的是尺子吗？**
-
-答不出来，说明它还没被消化。
-
-每派根目录有四个文件：`README.md`（地图与硬证据，只在判断被改变时改写）、`frontier.md`（活页：前沿问题、信号源、检索式、候选队列、入档判据）、`claims.md`（本派局部结论 `L-xx`）、`sources.md`（本派卡片索引）。方法见 [meta/rules/process.md](../meta/rules/process.md)。
-
-派内可以再有**子主题目录**：`10_topics/re-NN-<派>/<子主题>/README.md`。派 README 只做地图与硬证据；子主题 README 放详细机制。子主题按子机制/子问题命名，不按来源类型；成立条件与素材类型规则见 [ADR 0003](../meta/adr/0003-subtopics-and-source-types.md)。
-
-**本页只做索引**：各派内部结构见各派 README 的「本目录怎么长」。新增子主题只改该派目录，不要求改本页；只有新派/跨派关系变化才动这里。
-
-子主题的薄页合并门槛见 [ADR 0008](../meta/adr/0008-thin-subtopics-merge-audit.md)。
-
-新派不轻易开——先在 [conclusions](./conclusions.md#悬空结论未归派) 记为「悬空结论」，累积三条以上再按 [process](../meta/rules/process.md) 走 ADR + [registry](../meta/status/registry.md) 立 RE 线。横切的领域差异集中在 [domains](./domains.md)，不单独成派。
+新源 → [00_src/AGENTS](../00_src/AGENTS.md)；本派判断 → 本派 `claims.md`；跨派才升 [conclusions](./conclusions.md)（`E-xx`）；新子主题/刷新轮 → [process](../meta/rules/process.md)；新线 → [registry](../meta/status/registry.md) + ADR。**子主题 README 是 dashboard，详细机制在 `mechanism.md`、发现索引在 `findings.md`**；子主题的薄页合并门槛见 [ADR 0008](../meta/adr/0008-thin-subtopics-merge-audit.md)。本页只做六派与四轴的地图，新增子主题只改该派目录。

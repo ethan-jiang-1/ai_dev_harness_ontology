@@ -23,7 +23,7 @@ updated: 2026-12-17
 ## 0.1 素材准入
 
 - 新引源已对 [来源黑名单](excluded-sources.md) 查过；无命中源的读/引/入库。
-- 新卡有 `admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；`admitted` 至少两条独立信号，至少一条 I1–I3。
+- 新卡有 `admission` / `gate_checked` / `impact_evidence` / `liveness` / `provenance_type`；`admitted` 至少两条独立信号、至少一条 I1–I3；`admitted (probation)` 只走 [CHARTER §4.4.3](../../CHARTER.md#44-四个窄例外) 的窄窗，另带不可变 `first_admitted`（单信号源仍归 `signal`，例外只按 decisions 登记）。
 - `signal` 不建正式 `00_src/` 源目录；唯一例外是 [CHARTER §5 EX-02](../../CHARTER.md#5-唯一例外) 的 1 张社区讨论留痕卡；`excluded` 没建卡；**历史语料没有“已引用/已消化/名校”豁免**。
 - 被删源的引用已改 tombstone；依赖它的 E/L 已撤回、降级或换锚。
 - 公司自证、会议主 track、star/浏览不算影响信号；标准走 §4.4 在役例外并写活动证据。
@@ -49,7 +49,7 @@ updated: 2026-12-17
 
 - 正文引用的 `E-xx / Q-xx / C-xx` 都在 `conclusions.md` 有定义。
 - 每个「推测 / 存疑」有未核理由或反例。
-- 交付物缺陷走过[修复回路](../../AGENTS.md)：被指的那句话能指到 admitted 源的 digest 节，或已显式标 `推测`/gap 并在 frontier 记「关闭它需要什么」。
+- 交付物缺陷走过[修复回路](../../AGENTS.md)：被指的那句话能指到 admitted 源的 digest 节（论文/开源）或卡正文（四条材料卡 lane），或已显式标 `推测`/gap 并在 frontier 记「关闭它需要什么」。
 - 交付物改动符合该份 `SCOPE.md` 的定性与边界：每句落在它「回答的问题」里，不越界替别的份回答；答不了初心问题已标 gap，**没有偷换成更容易的问题**（合成教程冒充现状之类）。每份交付物必须有 `SCOPE.md`（check_repo 强制）。
 - 卡片/消化修正了旧判断 → `updates:` 列全，主题页已回改。
 - 派内新判断在 `claims.md`；没有跨派/交付物的理由时，不应改 `conclusions.md`。
@@ -80,7 +80,7 @@ updated: 2026-12-17
 
 - `01-04` 问时刻，`05` 问来源，`06` 问尺子。
 - 时刻表在 [10_topics/seams.md](../../10_topics/seams.md)；派表在 [10_topics/README.md](../../10_topics/README.md)；部件表在 [00-harness/README.md](../../10_topics/00-harness/README.md)。
-- 稳定判断在 `README.md`；活页在 `frontier.md`；局部结论在 `claims.md`；证据索引在 `sources.md`；详细论证在 `10_topics/re-NN-<派>/<子主题>/README.md`。
+- 稳定判断在 `README.md`；活页在 `frontier.md`；局部结论在 `claims.md`；证据索引在 `sources.md`；详细论证在 `10_topics/re-NN-<派>/<子主题>/{findings.md,mechanism.md}`。
 - **子主题 README 是 index/dashboard**：一屏以内；发现/证据在 `findings.md` + `findings/`，gap/next 在 `frontier.md`，机制在 `mechanism.md`。
 - 改一个派只动该派目录；跨派结论才动 `10_topics/conclusions.md`。
 - 论文一篇一目录：`00_src/papers/{arxiv_id}-{slug}/`，内含 `<stem>.pdf` / `paper.md` / `references.md` / `appendix.md` / `card.md` / `digest.md` / `figures/`。
@@ -93,7 +93,7 @@ updated: 2026-12-17
 - 子主题有 `prompt.md` 才建 `runs/`；run 带 `prompt` / `model` / `sources` / `claims_changed`。
 - run 不直接改 README；结论先过 `claims.md` / README。
 
-## 7. digest 自包含
+## 7. digest 自包含（论文/开源；四条材料卡 lane 以卡为消化）
 
 - 有「三句话 / 问题 / 术语 / 方法 / 数字与条件 / 不能说明什么 / 工程用法 / 质量边界 / 与仓库判断 / 未解决」。
 - **§6 是价值主体，且 6.1–6.5 齐**（复刻顺序 / 成本与使能 / 何时用 / 三个坑+检测信号 / 工程配方）；frontmatter 有 `enabler`，写的是**真实阈值**（「要有 LLM 才能用 LLM」这类同义反复算没写）。

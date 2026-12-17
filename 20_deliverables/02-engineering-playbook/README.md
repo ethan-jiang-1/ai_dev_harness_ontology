@@ -10,6 +10,7 @@ basis: E-01, E-05, E-07–E-09, E-12, E-14, E-17–E-25, E-33–E-43, C-03（撤
 
 > **读者**：工程负责人 / 架构师 ｜ **回答**：拿本体做某件事，具体怎么做 ｜ **不回答**：值不值得做（去 [01](../01-capability-status/README.md)）、为什么是这些位置（去 [03](../03-mechanism-reference/README.md)）。
 > **状态**：`draft` ｜ **计数**：A=3（R1/R10/R11）/ B=8（R2–R9）/ C=0 / gap=1（R12，不含 R0） ｜ **定性与红线**：[SCOPE.md](./SCOPE.md)。
+> **证据映射**：正文不内嵌 `E` 编号；每条配方的主 E、mechanism 与「不能证明」在 [02 追溯表](04-appendices/02-traceability.md)，反查从这里进。
 
 ## 30 秒结论
 

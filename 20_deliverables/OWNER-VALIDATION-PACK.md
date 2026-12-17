@@ -30,7 +30,7 @@ target: owner、外部冷读者、试点负责人
 |---|---|---|
 | 5 分钟 | [START](./START.md) + 本页第 3 节 | 三个判断是什么？为什么不是先建本体塔？ |
 | 15 分钟 | [EXECUTIVE-BRIEF](./EXECUTIVE-BRIEF.md) | 建议 fund/不 fund 什么？哪些红牌？ |
-| 40 分钟 | [01 §0](./01-capability-status/01-chapters/01-overview.md#0-一页结论) + [02 §0](./02-engineering-playbook/01-chapters/01-overview.md#0-一页结论) + [10 §1](./10-production-landscape/01-chapters/01-overview.md) | 推荐 R1/R10 的证据与边界是什么？业界真实证据支持到哪？ |
+| 40 分钟 | [01 概览](./01-capability-status/01-chapters/01-overview.md#0-一页结论) + [02 概览](./02-engineering-playbook/01-chapters/01-overview.md#0-一页结论) + [10 概览](./10-production-landscape/01-chapters/01-overview.md) | 推荐 R1/R10 的证据与边界是什么？业界真实证据支持到哪？ |
 | 70 分钟 | [03 地图](./03-mechanism-reference/01-chapters/03-map.md) + [02 R1](./02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md#r1--点位语义先把-tag-名和单位对齐) + [02 验收](./02-engineering-playbook/01-chapters/06-acceptance.md) | 哪些是术语、哪些是测量，哪些是尚未知的边界？ |
 | 之后 | [PILOT-CHARTER](./PILOT-CHARTER.md) | 如果批准，具体试什么、停在哪、谁负责？ |
 

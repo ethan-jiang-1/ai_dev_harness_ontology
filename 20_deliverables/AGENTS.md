@@ -4,7 +4,7 @@ updated: 2026-12-17
 
 # 20_deliverables/AGENTS.md — 交付层抽取与品控门禁
 
-> **裁决顺序（[ADR 0012](../meta/adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [conventions](../meta/rules/conventions.md) / [quality](../meta/deliverables/quality.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各份 `SCOPE.md` > README。本页是改/建交付物时的**薄门禁卡**，不复制各份 `SCOPE.md` 正文与动态计数。
+> **裁决顺序（[ADR 0012](../meta/adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [meta/rules](../meta/README.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > [meta/deliverables/scope.md](../meta/deliverables/scope.md) > 各份 `SCOPE.md` > README；[quality](../meta/deliverables/quality.md) 是评分口径，不参与规则裁决。本页是改/建交付物时的**薄门禁卡**，不复制各份 `SCOPE.md` 正文与动态计数。
 
 ## 1. 四条不可逾越的抽取红线
 
@@ -24,7 +24,7 @@ updated: 2026-12-17
 
 ## 4. 改完 `20_deliverables/` 必做的四步收口
 
-1. **同步本份口径与反向核数**：更新本份 `canonical` / `ledger` / `glossary` 与跨份统一的 `W` 表，确保跨页数字、A/B/C/gap 计数与 [state.md](../meta/status/state.md) 一致；**凡新增或改写承重数字与 `probation` 标注，必回核 [evidence-anchors](../10_topics/evidence-anchors.md)（及对应 `digest.md §4`）防跨层抄错或漏标观察期**。
+1. **同步本份口径与反向核数**：更新本份 `canonical` / `ledger` / `glossary` 与跨份统一的 `W` 表，确保跨页数字、A/B/C/gap 计数与 [state.md](../meta/status/state.md) 一致；**凡新增或改写承重数字与 `probation` 标注，必回核 [evidence-anchors](../10_topics/evidence-anchors.md)（及对应 `digest.md §4` 或材料卡正文）防跨层抄错或漏标观察期**。
 2. **图件实渲验收**：确认本轮每张新增/改动 SVG 均已实渲目视复核并清除临时 PNG。
 3. **重大改版打分**：结构或主力章大改后，按 [质量评分卡](../meta/deliverables/quality.md) 评估并将报告落 `meta/records/workpapers/`。
 4. **门禁验证**：运行 `python3 meta/tools/check_repo.py`，达到 **Exit 0（0 errors / 0 warnings）** 方可收口。

@@ -466,7 +466,8 @@ def main() -> int:
                     f"00_src/manifest.md admission {manifest_adm!r} != card admission {card_adm!r}: {rel(card_path)}"
                 )
 
-    # 6d. 00_src/manifest.md & 00_src/README.md lane/total counts agree with filesystem (zero-drift SSOT)
+    # 6d. 00_src/manifest.md lane/total counts agree with filesystem; if the README
+    # keeps a summary line it must match too (the README normally points at manifest/state).
     lane_actual = {
         "papers/": len(paper_dirs),
         "open-source/": len(oss_projects),
@@ -1369,6 +1370,38 @@ def main() -> int:
             goal_rows = [ln for ln in m_goal.group(1).splitlines() if ln.startswith("| **")]
             if len(goal_rows) > 3:
                 errors.append(f"meta/status/current.md has {len(goal_rows)} goals; hot zone allows at most 3")
+
+    # 21. Progressive-disclosure entry contracts (process §10, loading.md)
+    for spath in sorted(glob_mod.glob(os.path.join(ROOT, "10_topics", "re-0[1-6]-*", "*", "README.md"))):
+        sub = os.path.basename(os.path.dirname(spath))
+        if sub.startswith("_") or sub == "runs":
+            continue
+        stext = texts.get(spath)
+        if stext is None:
+            continue
+        line_count = len(stext.splitlines())
+        if line_count > 80:
+            errors.append(
+                f"subtopic README exceeds 80 lines ({line_count}): {rel(spath)} "
+                "(process §10: keep dashboard one screen; move detail to mechanism/findings)"
+            )
+    for ddir in sorted(glob_mod.glob(os.path.join(ROOT, "20_deliverables", "[0-9][0-9]-*"))):
+        if not os.path.isdir(ddir):
+            continue
+        readme = os.path.join(ddir, "README.md")
+        if readme in texts and not re.search(r"^##\s+阅读顺序\s*$", texts[readme], re.M):
+            errors.append(f"deliverable README missing '## 阅读顺序': {rel(readme)}")
+        guide = os.path.join(ddir, "01-chapters", "02-guide.md")
+        if guide in texts and "不要先读" not in texts[guide] and "不读" not in texts[guide]:
+            errors.append(f"deliverable guide missing '不要先读/不读' list: {rel(guide)}")
+    loading_path = os.path.join(ROOT, "meta/workflow/loading.md")
+    if loading_path in texts:
+        for lineno, line in enumerate(texts[loading_path].splitlines(), 1):
+            if re.search(r"\]\([^)]*archive/[^)]*\)", line):
+                errors.append(
+                    f"loading.md links archived material as a loading path: line {lineno} "
+                    "(keep the loading path current; historical provenance belongs in records)"
+                )
 
     # 8. summary
     print(f"md files: {len(files)}  papers: {len(paper_dirs)}  open-source: {len(oss_projects)}")

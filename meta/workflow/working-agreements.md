@@ -21,6 +21,6 @@ updated: 2026-12-17
 ## 3. 提交前必须通过的门
 
 1. 过一遍 [gates.md](../rules/gates.md) 的人工语义项（宪章边界、黑名单/准入、干货五问、SCOPE 不越界、§8 交付物体验与一致性）。
-2. 跑只读自检：`python3 meta/tools/check_repo.py`（Checks 1–20），确保 **0 errors / 0 warnings**；新建或修改 SVG 须经实渲目视核验零文字重叠裁切。
+2. 跑只读自检：`python3 meta/tools/check_repo.py`（Checks 1–21），确保 **0 errors / 0 warnings**；新建或修改 SVG 须经实渲目视核验零文字重叠裁切。
 3. 实质性改动同步更新：受影响文档的 `updated`（纯搬家/改链不刷 `updated`）、[state.md](../status/state.md) 的计数与「最后自检」、以及重大结构里程碑到 [state-log.md](../status/state-log.md)。
 4. 计划收口：计划完成后立即将 `plan_status` 改为 `completed`（并移入 `meta/archive/<YYYY-MM>/plans/`），不把待办残留在 `meta/plans/`。

@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 
 # 00_src/open-source：真实开源实现
@@ -43,7 +43,7 @@ updated: 2026-11-28
 
 扫描快照见 [`_scan-2026-11-09.md`](./_scan-2026-11-09.md)。**复核说明**：2026-11-09 已在 card 所 pin 的 commit 上，对 4 个本轮项目做只读代码核对（未跑测试）；关键路径与结论见各 `digest.md` 的「2026-11-09 代码核对」段，跨项目矩阵见 [execution-forms](../../10_topics/execution-forms.md#代码级核对2026-11-09)。标 `待核` 的路径仍需实际运行/复核。
 
-> **准入**：现有 8 个项目的 `last_push` 为 2026-11-04/09，全部过 G1/G2；卡上有 `admission: admitted` 与 `impact_evidence`。新项目 `last_push` < 2026-06-01 不建卡；五门见 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate)。
+> **准入**：首批 8 个项目的 `last_push` 为 2026-11-04/09，全部过 G1/G2；卡上有 `admission: admitted` 与 `impact_evidence`。新项目 `last_push` < 2026-06-01 不建卡；五门见 [CHARTER §4](../../CHARTER.md#4-素材准入material-gate)；现行名单与总数见 [00_src/manifest](../manifest.md) 与 [state](../../meta/status/state.md)。
 
 ### 本轮消化（17：8 本体/约束真执行 + 2 记忆锚定与收据 + 4 工程线 + 1 输出校验 + 1 lineage + 1 轨迹归因）
 

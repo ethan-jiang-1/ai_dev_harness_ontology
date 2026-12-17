@@ -17,7 +17,7 @@ python3 meta/tools/check_repo.py
 
 退出码 `0` = 通过（**0 errors / 0 warnings**）；非零即存在硬错误或告警，修复前禁止提交。
 
-改 checker 后跑 seeded-fault 回归：`python3 meta/tools/test_check_repo.py`（5 项：RE 薄页、内码阈值、撤回 ID 分段 caveat、state 计数、`first_admitted`）。退出码 0 才表示检查本身没被静默改坏。
+改 checker 后跑 seeded-fault 回归：`python3 meta/tools/test_check_repo.py`（11 项：RE 薄页、内码阈值、撤回 ID 分段 caveat、state 计数、`first_admitted`、质量表 v1.3/复算、子主题 README 行数预算、交付物阅读顺序、loading 不引归档）。退出码 0 才表示检查本身没被静默改坏。
 
 ## [`check_repo.py`](./check_repo.py) 查什么
 
@@ -28,7 +28,7 @@ python3 meta/tools/check_repo.py
 | 3. 编号定义 | `E-xx` / `Q-xx` / `C-xx` / `0x-L<n>` 在 `conclusions.md` 或对应派 `claims.md` 有定义 | 补定义或改引用 |
 | 4. 论文与开源清单 | 目录结构、PDF/`paper.md`/`card.md`/`digest.md`、`manifest` 行数、commit pin、`last_push` / `published` ≥ `2026-06-01`、`evidence_role`/`execution_form` | 补齐缺失文件或字段 |
 | 5. 路线 B 与交付契约 | 现役 `E-xx` 含 `**做法` 与程序页链接；每份 `20_deliverables/NN-*/` 含 `SCOPE.md` + `README.md` | 补做法链接或 `SCOPE.md` |
-| 6. 准入与防复入卫生 | `00_src/{standards,production,engineering,conferences}`、`papers`、`open-source` 准入五字段齐全；[黑名单](../rules/excluded-sources.md) ID 未重新入库；无死 `00_src/` 反引号路径；无未加 caveat 的撤回 E/L/O | 清理撤回引用、补 caveat 或移出违禁源 |
+| 6. 准入与防复入卫生 | `00_src/{standards,production,engineering,conferences}`、`papers`、`open-source` 准入五字段齐全（`probation` 另含 `first_admitted`）；[黑名单](../rules/excluded-sources.md) ID 未重新入库；无死 `00_src/` 反引号路径；无未加 caveat 的撤回 E/L/O | 清理撤回引用、补 caveat 或移出违禁源 |
 | 7. 计数与计划卫生 | [state.md](../status/state.md) 的 md/论文/开源/材料卡/`execution_form`/结论/硬对象计数与文件树一致；`meta/plans/` 中 `plan_status: active` ≤ 1 | 先修源头或刷新 `state.md` |
 | 11. SVG 合法性、覆面与时效门 | `20_deliverables/**/*.svg` XML 合法、无坏图链（ERROR）、无孤儿图、关键总览图不落后于当前计数，且 `START.md` 与四份 `01-overview.md` 均嵌入至少 1 张合法 SVG（WARNING） | 修 XML/链接、补图或刷新 SVG |
 | 12. `state.md` 全字段校核 | 动态校核 `L` 总数、withdrawn-L 数、论文/开源/材料卡 `probation` 细分、`01`/`02` A/B/C/gap（解析不到亦告警防空转）、`10` A 类条数，以及 `objects.md` 头部注册/现存/撤回/类型/硬度计数；对 2026-12 起的质量复评报告调用 `quality_score.py`，总分表不可复算即 ERROR | 刷新 `state.md`、`objects.md`、源头计数或评分表 |
@@ -40,6 +40,7 @@ python3 meta/tools/check_repo.py
 | 18. 1+3 指令层门禁卫生（ADR 0012） | 校验根 `AGENTS.md` 及 `00_src/`、`10_topics/`、`20_deliverables/` 三份工位 `AGENTS.md` 齐全、未超行数防膨胀上限（根 ≤ 90 行、工位 ≤ 80 行），并拦截四份 `AGENTS.md` 内硬编码动态计数（ERROR） | 补齐/精简 `AGENTS.md` 并移除动态计数 |
 | 19. 流水线目录命名（ADR 0019） | 校验 `00_src/`、`10_topics/`、`20_deliverables/` 三个顶层工位目录存在且旧顶层目录未复活；拦截根与三工位入口 `README.md` / `AGENTS.md` 回写旧 `src/`、`topics/`、`deliverables/` 路径 | 按 [ADR 0019](../adr/0019-numbered-pipeline-directories.md) 使用带编号的顶层路径 |
 | 20. 治理结构与 RE 线（ADR 0020） | 检查 `meta/adr/`、`meta/records/`、`meta/status/{current,registry,open-items}.md` 等治理入口存在；旧 `adr/`、`meta/audits/`、`20_deliverables/_workpapers/` 不复现；`10_topics/re-01..06-*` 与 `line: RE-NN` / registry 对齐；`current.md` 目标 ≤3 | 按 [ADR 0020](../adr/0020-governance-framework-adoption.md) 修入口、补 registry 或归并 hot zone |
+| 21. 渐进披露入口契约 | 子主题 README ≤ 80 行（一屏 dashboard）；四份交付物 README 有 `## 阅读顺序`，且 `01-chapters/02-guide.md` 有「不要先读」/「不读」清单；`loading.md` 不把归档当默认加载路径 | 按 [process §10](../rules/process.md#10-readme-是-index不是正文) 把细节下沉到 `mechanism.md`/`findings.md`，或补阅读顺序/不读清单/改用当前路径 |
 
 ## 它不查什么
 

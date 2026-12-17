@@ -62,3 +62,5 @@
 - **流程/登记**：round 模板补齐 state-log 与“轮目录只读”；registry 的新线步骤改为复制既有 RE 线骨架（不再误指 subtopic 模板）；records 索引补本评审；CHARTER §4.3 迁移窗已到期说明与 §5 例外标题修正。
 
 复评后仍欠（已写入 [open-items](../status/open-items.md)）：`D8` Check 10 的撤回 ID 逐行 caveat 通用守卫；`D9` probation 观察期起算时钟冲突（需 owner 决定）。`meta/rules` 逐条“有检查或标人”的全面审计留作后续计划，不在本轮宣称完成。
+
+> **后补（2026-12-17）**：`D8` 已随 Check 10 的逐句/分段 caveat 守卫补齐（seeded-fault 测试覆盖）；`D9` 已由 [D-04/D-08](../records/decisions.md) 统一为 `first_admitted` 起算，[open-items](../status/open-items.md) 不再列 D8/D9。本段保留评审当时的快照。

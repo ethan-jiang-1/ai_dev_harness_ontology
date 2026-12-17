@@ -1,10 +1,10 @@
 ---
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 
 # 10_topics/AGENTS.md — 判断层综合、归派与升级门禁
 
-> **裁决顺序（[ADR 0012](../meta/adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [conventions](../meta/rules/conventions.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各派与子主题 README。本页是进入 `10_topics/` 写入判断时的**薄门禁卡**，不复制上游规则表与动态计数。
+> **裁决顺序（[ADR 0012](../meta/adr/0012-instruction-layer-single-home.md)）**：[CHARTER](../CHARTER.md) > [meta/schema](../meta/schema.md) / [meta/rules](../meta/README.md) > 根目录 [AGENTS.md](../AGENTS.md) > 本页 > 各派与子主题 README。本页是进入 `10_topics/` 写入判断时的**薄门禁卡**，不复制上游规则表与动态计数。
 > **结构主键**：六派 = `RE-01..RE-06`；目录 `10_topics/re-NN-<派>/`；索引 [registry](../meta/status/registry.md)。新开线按 [process](../meta/rules/process.md) 走 ADR + registry。
 > **改判边界**：改已有 E/L 的方向/证据等级或撤回按根 AGENTS §2 归 owner；本页的 L→E 是证据/结构升格，按路线 B 的证据门槛执行。
 

@@ -23,7 +23,7 @@ parent: ../README.md
 2. [03-map §3.1](03-map.md#21-判定口径)：七步判定口径怎么逐条排除。
 3. [07-decision-record](07-decision-record.md)：看六项典型能力如何从源码与论文走到定档。
 4. [05-boundaries §5.3](05-boundaries.md#43-反向在已测条件下不要做)：哪些投入在已测条件下属于反向踩坑。
-5. [06-acceptance](06-acceptance.md#52-期待与数据需求验收规格)：立项前还必须先量出哪些自有数据。
+5. [06-acceptance §6.2](06-acceptance.md#62-验收规格写-gono-go-前必须量出的九条数据x1x9)：立项前还必须先量出哪些自有数据。
 
 ## 推荐顺序总表
 

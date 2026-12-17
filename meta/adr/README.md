@@ -20,9 +20,9 @@ updated: 2026-12-17
 | [0009](0009-object-layer.md) | 证据对象层（O-xx） | 交付物可引 O 作地址、主句仍落 E；**已接受（方案 A）** |
 | [0010](0010-three-layer-information-flow.md) | 三层信息流 | `00_src` 给 Agent 干货、`10_topics` 给 Agent+人判断、`20_deliverables` 给人成品；主路径自包含 |
 | [0011](0011-source-standing-and-term-baseline.md) | 源位阶与术语基线 | `normative` 定词、`informative` 佐证；术语定义不许引资料性源 |
-| [0012](0012-instruction-layer-single-home.md) | 指令层单一出处与常设修复回路 | AGENTS 唯一路由；规则一个家；判断顺流、证据逆流；_plans 现行唯一 |
+| [0012](0012-instruction-layer-single-home.md) | 指令层单一出处与常设修复回路 | AGENTS 唯一任务路由；规则一个家；判断顺流、证据逆流；常设修复回路（计划与底稿家见 0016） |
 | [0013](0013-source-whitelist-blacklist.md) | 来源白名单 / 黑名单 | 白名单=admitted 卡不另设文件；黑名单=常设禁引清单，采/引前必查 |
-| [0014](0014-deliverable-scope-single-home.md) | 交付物定位单一出处 | 定位→meta/deliverable-scope；AGENTS/README 是指针；答不了标 gap、不偷换问题 |
+| [0014](0014-deliverable-scope-single-home.md) | 交付物定位单一出处 | 定位权威→各份 `SCOPE.md`，总索引在 meta/deliverables/scope.md；AGENTS/README 是指针；答不了标 gap、不偷换问题 |
 | [0015](0015-retire-04-and-renumber-05-to-10.md) | 退役 04，实证份改为 10 系列 | 04 的示例对象过期（教人从第 5 步开始）；判据打捞进 topics/02，35 文件删除；05→10 与 01–03 分架 |
 | [0016](0016-unify-meta-structure.md) | 统一 `meta/` 治理结构与工作底稿分家 | 单入口 + `schema.md` + `rules/`/`workflow/` 二分 + 模板收归 `meta/templates/` + 计划与 `_workpapers/` 分家 |
 | [0017](0017-deliverable-structural-slimming.md) | 交付物轻量化减脂与零跳号连续编号 | 删除 7 个空壳子目录 README、消解单文件套娃与顶层冲突，四份交付物全层级目录/文件/章标题统一为严格 `01..N` 连续编号，Check 15 机检防旧名回流 |

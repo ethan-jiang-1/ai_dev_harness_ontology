@@ -27,10 +27,11 @@
 
 ## 3. 任务路由（唯一总表）
 
-> **全局前置**：无论做哪项任务，先过 [CHARTER](./CHARTER.md)、[schema](./meta/schema.md)、[gates](meta/rules/gates.md) 与目标工位 `AGENTS.md`；本表只列**任务特有加载**，不是全部必读清单。
+> **全局前置（写仓库时）**：改动任何文件前，先过 [CHARTER](./CHARTER.md)、[schema](./meta/schema.md)、[gates](meta/rules/gates.md) 与目标工位 `AGENTS.md`；只读查询（找结论、核数字、读状态）按 [loading 的停止点](meta/workflow/loading.md#0-先定停止点) 加载，不先加载整套写入闸门。本表只列**任务特有加载**，不是全部必读清单。
 
 | 你在做什么 | 只读这些 | 落点 / 完成判据 |
 |---|---|---|
+| **只读查询：找判断 / 核一个数 / 读一份源或交付物** | 找判断：[conclusions](10_topics/conclusions.md) 的 E 行；核数：[evidence-anchors](10_topics/evidence-anchors.md) → 该 E 的 `digest.md` §4/§5 或材料卡正文；读源：默认 `digest.md`（材料卡 lane 读卡）；读交付：[20 README](20_deliverables/README.md) 的阅读顺序 + 该份 `01-chapters/02-guide.md` 的「不要先读」 | 停在哪即止；不读全库、未触发的派/原文；需要改动再升级到下表写任务 |
 | **交付物被指错 / 有缺口** | 被指页 + 对应 `E` 行 + 该 E 的 `digest.md`；再读 §4 | 走修复回路，回写交付物与账本 |
 | **源材料入库 / 读码 / 消化 / 清退** | [00_src/AGENTS](./00_src/AGENTS.md) + [00_src/README](./00_src/README.md) + [ADR 0018](meta/adr/0018-src-epistemic-lanes.md) | `00_src/{papers,open-source,standards,production,engineering,conferences}/`；总账 [manifest](./00_src/manifest.md)；清退留 tombstone |
 | **综合判断 / 写子机制 / 升 L→E / 管前沿** | [10_topics/AGENTS](./10_topics/AGENTS.md) + 该派 README/claims + [process](meta/rules/process.md) + [registry](meta/status/registry.md) | `10_topics/re-NN-<派>/` 与 [conclusions](./10_topics/conclusions.md) / [objects](./10_topics/objects.md) 等五件套；改档先看决策权边界 |

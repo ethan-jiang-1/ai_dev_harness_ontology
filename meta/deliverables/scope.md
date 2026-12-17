@@ -6,7 +6,7 @@ updated: 2026-12-17
 # 交付物定位（scope）：总索引与共用规矩
 
 > **每份交付物的定位权威在它自己的 `SCOPE.md`**（改/建前必读）；本页是四份的**总索引 + 共用规矩**，不重复每份内容。决策依据 [ADR 0014](../adr/0014-deliverable-scope-single-home.md)。
-> 层级：宪章 > `meta/schema` / `meta/rules` > AGENTS > 本页（共用规矩）> 各份 SCOPE.md > README 读者钩子。
+> 层级：宪章 > `meta/schema` / `meta/rules` > 根 AGENTS > [20_deliverables/AGENTS](../../20_deliverables/AGENTS.md) > 本页（共用规矩）> 各份 SCOPE.md > README 读者钩子；[quality](./quality.md) 是评分口径，不参与规则裁决。
 
 ## 为什么有这套（04 的教训，血的教训）
 

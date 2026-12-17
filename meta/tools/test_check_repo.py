@@ -183,6 +183,30 @@ class SeededFaultTests(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0, proc.stdout)
         self.assertIn("quality score table not reproducible", proc.stdout + proc.stderr)
 
+    def test_subtopic_readme_line_budget(self) -> None:
+        rel = "10_topics/re-01-constraint/zz-progressive-seed/README.md"
+        body = "# seed\n\n" + "\n".join(f"line {i}" for i in range(79)) + "\n"
+        self._add_md(rel, body)
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("subtopic README exceeds 80 lines", proc.stdout + proc.stderr)
+
+    def test_deliverable_readme_requires_reading_order(self) -> None:
+        rel = "20_deliverables/01-capability-status/README.md"
+        self._mutate(rel, "## 阅读顺序", "## 阅读顺序（seed）")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("deliverable README missing '## 阅读顺序'", proc.stdout + proc.stderr)
+
+    def test_loading_md_does_not_default_to_archive(self) -> None:
+        rel = "meta/workflow/loading.md"
+        p = self.copy / rel
+        self._original(rel)
+        _atomic_write(p, p.read_text(encoding="utf-8") + "\n\n见 [归档计划](../archive/2026-11/plans/01-capability-status.md)。\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("loading.md links archived material as a loading path", proc.stdout + proc.stderr)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
