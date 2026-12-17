@@ -40,7 +40,7 @@
   <text x="44" y="278" class="font bold">• 格式排序非普适：</text>
   <text x="56" y="298" class="font body">GLM-5.2 JSON 0.900 反超文本 0.891</text>
   <text x="44" y="324" class="font bold">• 证据边界：</text>
-  <text x="56" y="344" class="font small">单工厂 9 任务（probation）；薄层已占 ~73% 增益</text>
+  <text x="56" y="344" class="font small">单工厂 9 任务（probation）；薄层 +54.6pp vs 投影 +19.8pp（端点差）</text>
 
   <!-- Card 2: Navigation Compilation -->
   <rect x="416" y="96" width="368" height="264" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>

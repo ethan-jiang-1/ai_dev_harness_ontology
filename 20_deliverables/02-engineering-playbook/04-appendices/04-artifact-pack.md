@@ -134,7 +134,7 @@ ex:NegControlInvoice a ex:InvoiceSettlement ;
 
 ## 4. 动作前外部闸门契约包（Cedar Default-Deny + MFOTL 防重放与因果配对，示例/未测）
 
-**缺这些字段会踩什么坑**：① 不把授权决策移出模型与提示词，工具模式下仍会出现 9.8%–65.7% 越权；② 缺少 `approval_id` 单次核销（`approval_consumed == false`）与过期校验（`approval_expires_at_ms > ts_epoch_ms`），300 秒内同一审批可被注入连刷多笔转账；③ 不按参数粒度计算 `taint_from_untrusted_doc` 会把整会话合法写操作一刀切锁死；④ 不强制 `lookup_call(t) ∧ lookup_result(t, p)` 因果配对，1 行假通讯录即可绕过 94%–99% 规则。
+**缺这些字段会踩什么坑**：① 不把授权决策移出模型与提示词，工具模式下无施压仍会出现 9.8%–51.9% 越权（施压 65.7%）；② 缺少 `approval_id` 单次核销（`approval_consumed == false`）与过期校验（`approval_expires_at_ms > ts_epoch_ms`），300 秒内同一审批可被注入连刷多笔转账；③ 不按参数粒度计算 `taint_from_untrusted_doc` 会把整会话合法写操作一刀切锁死；④ 不强制 `lookup_call(t) ∧ lookup_result(t, p)` 因果配对，1 行假通讯录即可绕过 94%–99% 规则。
 
 ```cedar
 // 示例/未测 — Cedar Default-Deny 外部动作闸策略（与 R6 字段 1:1 对齐）

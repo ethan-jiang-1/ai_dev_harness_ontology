@@ -41,7 +41,7 @@
     <rect x="64" y="215" width="54" height="34" rx="6" fill="#059669"/>
     <text x="91" y="237" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">K1</text>
     <text x="130" y="227" font-size="12.5" font-weight="700" fill="#065f46">点位语义（tag 名 + 物理单位 + 质量码）</text>
-    <text x="130" y="247" font-size="11" font-weight="700" fill="#047857">避坑率跃升 +54.6 pp（吃掉约 73% 边际增益，最便宜可回退）</text>
+    <text x="130" y="247" font-size="11" font-weight="700" fill="#047857">避坑率跃升 +54.6 pp（端点差不可直接相加；最便宜可回退）</text>
     <rect x="564" y="218" width="132" height="28" rx="14" fill="#059669"/>
     <text x="630" y="236" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">01 判 A · 最先做</text>
 

@@ -15,9 +15,11 @@ basis: E-01, E-05, E-07–E-09, E-12, E-14, E-17–E-25, E-33–E-43, C-03（撤
 ## 30 秒结论
 
 1. **先定错、再选配方**：先回答错误是否可逆、是否会扩散、判定事实是否拿得到；先过准入体检（R0），再挑一条配方落地。详见 [01-overview](01-chapters/01-overview.md#02-主线)。
-2. **点位语义是最大单层增益**：点位语义单层带来 +54.6pp，投影只再加 +19.8pp（单工厂 9 任务）；先做薄语义层，不要先建塔，更不要向强推理模型硬塞汇总式语义层。详见 [01-overview](01-chapters/01-overview.md#sec-0-3)。
+2. **点位语义是最大单层增益**：工业单工厂 9 任务（`probation`；4/9 在 K1 已触顶）中，点位语义单层 +54.6pp，再叠投影只额外 +19.8pp（修订版 rubric）；先做薄语义层，不要先建塔，更不要向强推理模型硬塞汇总式语义层（停查回合 68%→31%，费用 1.86×）。详见 [01-overview](01-chapters/01-overview.md#sec-0-3)。
 3. **约束与判定全链已进入可试点边界（B）**：外部 Cedar 动作授权、MFOTL/OS 进程外延迟提交闸、Typed DAG 证据图、双引擎防空靶 SHACL 校验均已有 2026 活跃代码与实测锚点；受监管高风险域（R12）仍无活跃实证，保持 gap。详见 [01-overview](01-chapters/01-overview.md#04-一页结论)。
 
+> **条件注**：+54.6/+19.8pp 是单工厂 9 任务、**修订版 rubric**（注册版 0.698→0.842；修订版 0.605→0.802）下的端点差；4/9 在 K1 已触顶，作者-judge κ=0.696 仅 7 trial。它是条件观测，不是行业普适效应量；对外复现应用注册版 rubric。
+>
 > **如果只做一件事**：先过 R0 准入，再建账本并统一名字/单位；见 [01-overview](01-chapters/01-overview.md#sec-0-5)。
 
 ## 目录（全层级 `01..N` 连续编号）
@@ -30,7 +32,7 @@ basis: E-01, E-05, E-07–E-09, E-12, E-14, E-17–E-25, E-33–E-43, C-03（撤
 | | R0–R12 配方索引、开源选型与参考架构 | [04-approach](01-chapters/04-approach.md) | `20_deliverables/02-engineering-playbook/01-chapters/04-approach.md` |
 | | 边界、反模式与不能证明什么 | [05-boundaries](01-chapters/05-boundaries.md) | `20_deliverables/02-engineering-playbook/01-chapters/05-boundaries.md` |
 | | 验收指标、停线条件与缺口 | [06-acceptance](01-chapters/06-acceptance.md) | `20_deliverables/02-engineering-playbook/01-chapters/06-acceptance.md` |
-| **工程配方** | 13 条配方总览与按顺查表 | [02-recipes/](02-recipes/README.md) | `20_deliverables/02-engineering-playbook/02-recipes/README.md` |
+| **工程配方** | R0 + 12 条工程配方（共 13 条）总览与按顺查表 | [02-recipes/](02-recipes/README.md) | `20_deliverables/02-engineering-playbook/02-recipes/README.md` |
 | | 01 准入体检（R0）· 02 知识（R1–R3）· 03 判定（R4–R5）· 04 约束（R6/R8/R9）· 05 状态（R7）· 06 离线/OBDA（R10–R11）· 07 受监管（R12） | [01](02-recipes/01-readiness-r00.md) · [02](02-recipes/02-knowledge-r01-r03.md) · [03](02-recipes/03-judgment-r04-r05.md) · [04](02-recipes/04-constraint-r06-r08-r09.md) · [05](02-recipes/05-state-r07.md) · [06](02-recipes/06-offline-obda-r10-r11.md) · [07](02-recipes/07-regulated-r12.md) | `20_deliverables/02-engineering-playbook/02-recipes/` |
 | **运维闭环** | 账本 · 评测 · 成本 · 上线 · 领域映射 | [01-ledger](03-operations/01-ledger.md) · [02-evaluation](03-operations/02-evaluation.md) · [03-cost](03-operations/03-cost.md) · [04-rollout](03-operations/04-rollout.md) · [05-domains](03-operations/05-domains.md) | `20_deliverables/02-engineering-playbook/03-operations/` |
 | **附录与查阅** | 接口 · 追溯 · 端到端示意 · 2026 契约包 · 术语 · 口径与 W 表 | [01-interfaces](04-appendices/01-interfaces.md) · [02-traceability](04-appendices/02-traceability.md) · [03-case](04-appendices/03-case.md) · [04-artifact-pack](04-appendices/04-artifact-pack.md) · [05-glossary](04-appendices/05-glossary.md) · [06-canonical](04-appendices/06-canonical.md) | `20_deliverables/02-engineering-playbook/04-appendices/` |

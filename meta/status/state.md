@@ -25,7 +25,7 @@ updated: 2026-12-17
 | 执行形态（45 源：28 论文 + 17 开源） | engine 9 / compiled 15 / context 5 / label 1 / none 15 |
 | 交付物 | 4 个子目录 + 共用入口 [START](../../20_deliverables/START.md)：01-capability-status（A=3 / B=8 / C=1 / 非本体=1 / gap=1）/ 02-engineering-playbook（A=3 / B=8 / C=0 / gap=1）/ 03-mechanism-reference（一组：判断/做法/机制，谈你的项目）+ **10-production-landscape**（另一组：实证，谈世界）；02 为 README 门厅 + 13 条 recipe（R0–R12）+ 账本/评测/成本/上线/领域 + 附录；03 为四层结构（入口 + 6 位置卡 + 谱外页 + 3 横切页 + 证据台账/边界/缺口 + 5 份精简参考，原旧版长文 `re-01-constraint-spectrum.md` 已归档至 `meta/archive/2026-11/`）；10 为落地现状·实证（**8 条 A 类 admitted/probation 生产证据**〔覆盖 7 家组织，含 3 条本份口径 `probation`：Snowflake / Sigma / Apple Glyph〕+ 1 张 OKF admitted 格式卡 + 3 家农商行客户自述 signal〔江西 <50 万上限、江南 3 人×12 月〕+ 小红书 DIBP（B）+ NHS FDP（signal）+ A–E 五类价格与投入锚点；五平台外部采用与失败率已判“窗口内不存在”；仍缺同一买方建设+维护配对与项目级 postmortem）。**原 04 合成走查已退役（ADR 0015）**；工作底稿在 [meta/records/workpapers/](../records/workpapers/README.md)（非交付），推进计划已收归 [meta/plans/](../plans/README.md)；原 7 章书稿计划已废弃，没有独立 handbook |
 | 模型 | 不本地安装；Yovole 两个：`DeepSeek-V4-Flash` / `qwen3.8-27b`；直连超时；harness override 可调用，但 subagent 会调用工具，**不用于实验**，只做第二意见；见 [models](./models.md) |
-| 最后自检 | 2026-12-17，`python3 meta/tools/check_repo.py`（Checks 1–20）：0 errors / 0 warnings（675 个 md；47 张全验 SVG〔分份自包含，0 跨份借图〕；1+3 薄门禁卡 `AGENTS.md` 齐全；E=43，Q=3，C=4，L=123；28 论文 / 17 开源 / 22 材料卡〔6 条认知 lane〕；主章内码全线 `< 2.0/1k`） |
+| 最后自检 | 2026-12-17，`python3 meta/tools/check_repo.py`（Checks 1–20）：0 errors / 0 warnings（677 个 md；47 张全验 SVG〔分份自包含，0 跨份借图〕；1+3 薄门禁卡 `AGENTS.md` 齐全；E=43，Q=3，C=4，L=123；28 论文 / 17 开源 / 22 材料卡〔6 条认知 lane〕；主章内码全线 `< 2.0/1k`） |
 
 ## 当前目标 / 欠账
 

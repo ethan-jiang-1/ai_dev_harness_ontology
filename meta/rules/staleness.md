@@ -12,7 +12,7 @@ updated: 2026-11-13
 | 规则 | 适用对象 | 判据 | 超期处置 |
 |---|---|---|---|
 | **窗口与活跃度**（G1/G2） | 所有 `00_src/` 材料 | 首次公开 ≥ `2026-06-01`（在役标准走 §4.4 例外）；代码 180 天内有提交、社区 90 天内有讨论 | 不满足 → 降为 `excluded` 移出 `00_src/`，进 [excluded-sources](./excluded-sources.md) 与 [audits/](../records/audits/2026-11-11-material-gate.md) |
-| **观察期转正**（probation） | 所有 `admitted (probation)` 材料（当前名单与到期日见 [current 的 A 轨目标](../status/current.md#当前目标下一步做什么) 与各卡） | 首次准入后 **6 个月内**必须补到第二个独立信号（I1–I5）；**不得连续续期** | 到期仍只有一个信号 → 降为 `signal` 并移出 `00_src/`，依赖它的 `E/L` 同步降级或撤回 |
+| **观察期转正**（probation） | 所有 `admitted (probation)` 材料（当前名单与到期日见 [current 的 A 轨目标](../status/current.md#当前目标下一步做什么) 与各卡） | 自首次准入（gate_checked；不是首次公开发表，也不因复核重置）起 **6 个月内**必须补到第二个独立信号（I1–I5）；**不得连续续期** | 到期仍只有一个信号 → 降为 `signal` 并移出 `00_src/`，依赖它的 `E/L` 同步降级或撤回 |
 | **全仓半年复核** | 所有 `admitted` 卡片与引用它的判断 | 每 **6 个月**重审一次 `liveness` 与 `impact_evidence` | 更新卡上 `gate_checked`；不合格的按 [CHARTER §4.3](../../CHARTER.md#43-回溯与退出无-grandfathering) 退出 |
 
 ## 2. 动作与记录

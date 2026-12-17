@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="540" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
-  <title id="title">两条反直觉数据：薄语义吃掉 73% 增益，长手册反坑强模型</title>
-  <desc id="desc">左右双数据图：左侧柱状阶梯展示工业单工厂9任务中，薄点位语义单层带来+54.6pp避坑率（占两步总增益约73%），再叠加45k知识投影文本仅多+19.8pp；右侧对比柱图展示1514题长视野基准中，向强推理模型硬塞静态说明书诱发停查工具，导致停查回合准确率从68%暴跌至31%、费用涨至1.86倍，而弱模型却获+4.6pp正收益。</desc>
+  <title id="title">两条反直觉数据：薄语义 +54.6pp、投影 +19.8pp，长手册反坑强模型</title>
+  <desc id="desc">左右双数据图：左侧柱状阶梯展示工业单工厂9任务中，薄点位语义单层带来+54.6pp避坑率（与后续投影是端点差，不可直接相加），再叠加45k知识投影文本仅多+19.8pp；右侧对比柱图展示1514题长视野基准中，向强推理模型硬塞静态说明书诱发停查工具，导致停查回合准确率从68%暴跌至31%、费用涨至1.86倍，而弱模型却获+4.6pp正收益。</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -25,7 +25,7 @@
     <rect x="36" y="88" width="538" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
     <rect x="36" y="88" width="538" height="42" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
     <rect x="36" y="116" width="538" height="14" fill="#ecfdf5"/>
-    <text x="56" y="114" font-size="14" font-weight="700" fill="#065f46">图 A｜工业 9 任务：薄语义层吃掉约 73% 边际收益</text>
+    <text x="56" y="114" font-size="14" font-weight="700" fill="#065f46">图 A｜工业 9 任务：薄语义 +54.6pp，投影 +19.8pp（端点差）</text>
 
     <!-- Y-axis gridlines (0% to 100%, y=360 down to y=170, height=190 => 1.9px per %) -->
     <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3">

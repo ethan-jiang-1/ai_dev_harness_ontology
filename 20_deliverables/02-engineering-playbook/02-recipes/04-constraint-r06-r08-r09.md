@@ -309,7 +309,7 @@ obligation_O3:  ALWAYS (
 | StepSafe 步级预警与 SafeMCP 动态裁剪 | [E-40](../../../10_topics/conclusions.md) · `O-N32` | `已核`（ACL/开源权重 + 仿真基准） | `StepSafe` 仍漏 10.9%；`SafeMCP` 为 `Qwen3-8B` 学习型世界模型且仅测仿真、Claude-3.5 效用 `-12pp`，两者均禁替硬闸 |
 | 读路径过滤、VoID 与 ReBAC | [E-20/E-21/E-22/E-23/E-24](../../../10_topics/conclusions.md) · `O-C01–C03` / `O-C19` / `O-C23` / `O-C25` | `已核（代码）`（`GGC` 为 `probation`） | `trustgraph` 只删 subject 且 fail-open；`fluree/db` 绑专用账本（`BUSL-1.1`）缺代理端到端压测；`sparql-llm` 未测时延；`openfga` 不消费 OWL 且 `v2Check` 静默降级 `v1` |
 | Cordon + KAIROS + Guarded Commits + oxigraph + altk-evolve | [E-39/E-41](../../../10_topics/conclusions.md) · `O-C22` / `O-C24` / `O-N37` / `O-N38` / `O-N45` / `O-T17` / `O-R17` | `已核`（`Guarded Commits` 与 `altk-evolve` 处 `probation`） | `Cordon` 未开源且保障限受管可观测工具（大仓须换 CoW/overlayfs）；KAIROS 精确追踪不覆编码混淆外传；`Guarded Commits` 无活体在线延时实测；开源 `cargo test`/`pytest` 仓内未跑 |
-| 编码代理护栏与部件成本–严苛通过率参照 | [E-42](../../../10_topics/conclusions.md) · `O-N39–N41` / `O-N44` / `O-N46` / `O-R18` / `O-R20` | `已核（一线工程实测 + 论文，`2609.20804` 处 `probation`）` | 非本体参照；强模型 10.5× token 零增量 vs 弱模型 3/10→10/10；176 组消融示可逆召回 56.3% 零调用且规划/动作空间随模型翻转；Stripe Evals 3,864 次运行均值 78.1% vs 严苛全过 29.4%（原 E-15 CASEL 模拟已撤回见 W-09） |
+| 编码代理护栏与部件成本–严苛通过率参照 | [E-42](../../../10_topics/conclusions.md) · `O-N39–N41` / `O-N44` / `O-N46` / `O-R18` / `O-R20` | `已核（一线工程实测 + 论文，`2609.20804` 处 `probation`）` | 非本体参照；强模型 10.5× token 零增量 vs 弱模型 3/10→10/10（单绿地试点，未计先期工时）；176 组消融示可逆召回 56.3% 零调用且规划/动作空间随模型翻转；Stripe Evals 3,864 次运行均值 78.1% vs 严苛全过 29.4%（原 E-15 CASEL 模拟已撤回见 W-09） |
 
 ### 4.2 词源与上游机制链接
 

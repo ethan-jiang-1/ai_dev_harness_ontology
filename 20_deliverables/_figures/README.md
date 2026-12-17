@@ -48,7 +48,7 @@
 | 文件 | 嵌入位置 | 一句话说明 |
 |---|---|---|
 | [03-six-positions.svg](../03-mechanism-reference/_figures/03-six-positions.svg) | [03 导读](../03-mechanism-reference/01-chapters/02-guide.md) · [03 地图](../03-mechanism-reference/01-chapters/03-map.md) | 六个位置与谱外五类总图（现役锚点） |
-| [constraint-spectrum-matrix.svg](../03-mechanism-reference/_figures/constraint-spectrum-matrix.svg) | [03 地图](../03-mechanism-reference/01-chapters/03-map.md) · [01 覆盖矩阵](../03-mechanism-reference/03-across-positions/01-coverage.md) | 七类失效 × 八位置覆盖操作矩阵（实心/半圆/空心区分，仅 3 格受限阻断） |
+| [constraint-spectrum-matrix.svg](../03-mechanism-reference/_figures/constraint-spectrum-matrix.svg) | [03 地图](../03-mechanism-reference/01-chapters/03-map.md) · [01 覆盖矩阵](../03-mechanism-reference/03-across-positions/01-coverage.md) | 七类失效 × 八位置覆盖操作矩阵（实心/半圆/空心区分，仅 2 格受限阻断） |
 | [execution-chain-gaps.svg](../03-mechanism-reference/_figures/execution-chain-gaps.svg) | [03 摘要](../03-mechanism-reference/01-chapters/01-overview.md) · [02 执行形态](../03-mechanism-reference/03-across-positions/02-execution-forms.md) | 五层执行链（求值→决策→执行→授权→审计）开源代码审计矩阵 |
 | [context-supply-mechanisms.svg](../03-mechanism-reference/_figures/context-supply-mechanisms.svg) | [01 context 卡](../03-mechanism-reference/02-positions/01-context.md) | 上下文供给三种无拦截形态（E-12/E-08/E-36）与强弱模型分化反噬边界 |
 | [memory-dual-state-mechanisms.svg](../03-mechanism-reference/_figures/memory-dual-state-mechanisms.svg) | [02 memory 卡](../03-mechanism-reference/02-positions/02-memory.md) | 跨轮记忆三类状态机制、cognee 严格模式源码暗坑与跨运行硬分界 |

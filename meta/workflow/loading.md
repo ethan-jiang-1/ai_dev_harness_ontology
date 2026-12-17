@@ -21,14 +21,14 @@
 
 0. [CHARTER](../../CHARTER.md)：先确认这次是读/消化/写判断，不是建/跑/部署。
 1. [current](../status/current.md) 与 [state](../status/state.md)：当前目标/边界、计数与最后自检；先看这两页。
-2. [00_src/README](../../00_src/README.md) §5：论文/开源入库的完整流程与模板。
+2. [00_src/README](../../00_src/README.md) §5：论文 / 开源 / 材料卡入库的完整流程与模板。
 3. [schema](../schema.md) 与 [conventions](../rules/conventions.md)：字段、枚举、证据等级、命名、台账纪律。
 4. [meta/gates](../rules/gates.md)：提交前闸门与人工清单；再跑 `python3 meta/tools/check_repo.py`。
 5. 目标派的 `README.md` + `sources.md` + `claims.md` + `frontier.md`。
 6. 至少一份完整 `digest.md`（要改哪条判断就读哪篇）。
 7. 改完：更新 `meta/status/state.md` 计数，commit 前再跑 checker。
 
-实际加载约 2,000–3,000 行（2026-11-09 冷启动复测约 2,100 行 / 27 个文件），是 15 分钟路径全文（约 720 行）的 3–4 倍；按指定章节读则约 4–5 倍——这是“接手”的真实成本，不是 15 分钟。
+实际加载随“读到哪一条判断、哪一篇 digest、哪一个子主题”变化；上表是起手集，不是固定行数预算。需要做预算时按所选派与 digest 现场量，不沿用旧冷启动快照。
 
 ## 按任务加载
 
@@ -45,7 +45,7 @@
 | 跑一次研究 | 子主题 `prompt.md` + 相关卡 | 全仓 |
 | 加原文/卡 | [00_src/README](../../00_src/README.md) + [meta/templates/src/](../templates/src/paper-card.md)（论文 / 材料 / 开源三套） | 10_topics |
 | 读一个开源项目 | [open-source/README](../../00_src/open-source/README.md) + 该项目 `digest.md` | 其他项目、全部论文 |
-| 做 01 现状 | [01 GUIDE](../../20_deliverables/01-capability-status/01-chapters/02-guide.md) + [01 §5.2](../../20_deliverables/01-capability-status/01-chapters/06-acceptance.md#52-期待与数据需求验收规格) + [plan](../archive/2026-11/plans/01-capability-status.md) + [conclusions](../../10_topics/conclusions.md) E 表 + 对应派 `sources.md`/子主题 + 指定 digest §4/§5 | 其他派、`card.md`/`references.md`/`appendix.md` |
+| 做 01 现状 | [01 SCOPE](../../20_deliverables/01-capability-status/SCOPE.md) + [01 GUIDE](../../20_deliverables/01-capability-status/01-chapters/02-guide.md) + [01 §5.2](../../20_deliverables/01-capability-status/01-chapters/06-acceptance.md#52-期待与数据需求验收规格) + [conclusions](../../10_topics/conclusions.md) E 表 + 对应派 `sources.md`/子主题 + 指定 digest §4/§5 | 其他派、`card.md`/`references.md`/`appendix.md` |
 | 做 02 工程 | [02 GUIDE](../../20_deliverables/02-engineering-playbook/01-chapters/02-guide.md) + [02 §0–§3](../../20_deliverables/02-engineering-playbook/README.md) + [sections/map](../../20_deliverables/02-engineering-playbook/01-chapters/03-map.md) + [sections/approach](../../20_deliverables/02-engineering-playbook/01-chapters/04-approach.md) + 对应 recipe + 子主题 `mechanism.md` + [execution-forms](../../10_topics/execution-forms.md) + 开源 digest | 在库论文 `paper.md`、`card.md`、其他派 |
 | 做 03 机制 | [03 GUIDE](../../20_deliverables/03-mechanism-reference/01-chapters/02-guide.md) + [03 §2–§4](../../20_deliverables/03-mechanism-reference/README.md) + [sections/map](../../20_deliverables/03-mechanism-reference/01-chapters/03-map.md) + [positions](../../20_deliverables/03-mechanism-reference/02-positions/README.md) + `positions/<位置>.md` + [boundaries](../../20_deliverables/03-mechanism-reference/04-evidence/02-boundaries.md) + [conclusions](../../10_topics/conclusions.md) | `00_src/` 原文、其他派 `mechanism.md`、全部 `paper.md`、旧归档长文 |
 | 做 10 现状 | [10 SCOPE](../../20_deliverables/10-production-landscape/SCOPE.md) + [10 README](../../20_deliverables/10-production-landscape/README.md) + [CHARTER §4](../../CHARTER.md#4-素材准入material-gate) + 真实生产/业界候选源 | 01/02/03 全篇、外部原文 |

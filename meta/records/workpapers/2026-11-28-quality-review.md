@@ -108,3 +108,18 @@ reviewer: project-owner agent (proxy cold-read + mechanical + D2 full spot-check
 
 - **全套 SVG 扩充至 23 张并逐张实渲目视校对**：新增 8 张数据柱图/回路图/泳道图/悬崖图/执行链断裂矩阵（总索引见 [20_deliverables/_figures/README.md](../../../20_deliverables/_figures/README.md)），同步修复 5 张旧图（含 `constraint-defense-in-depth.svg` 底部黄框溢出等）并全部经 `rsvg-convert` 实渲 PNG 逐张目视核验零裁切、零重叠；`02/04-approach.md` 与 `10/01-overview.md` 的 ASCII 框图全部替换为高清 SVG，`03/02-positions/` 全部 7 张位置卡均配专属机制图。
 - **「前浅后深、硬核在尾巴」统一阅读节奏**：`START.md` 及 `01/02/03` 旗舰正文统一改为「15 秒现场微剧场 + 白话类比 + 真图表建立直觉」前置、「精确实验边界 + 开源 pin commit 源码暗坑 + 正式契约与停线」集中沉到每篇尾部；实测 `check_repo.py` 主章散文内码密度进一步压低至 **`01=0.44 / 02=1.56 / 03=0.57 / 10=0.55` 每千字**（`0 errors / 0 warnings`，23 张 SVG 0 孤儿、0 破链）。
+
+## 2026-12-17 数值更正（append-only）
+
+本轮五视角评估复算发现：本页 §3 的**总分行**不能由同一页的维度分项按权重算出。按 [quality.md](../../deliverables/quality.md) 的 v1.3 权重，对各维度单元格逐一重算的结果如下（旧表原文保留，不覆盖；引用本页分数时以本更正为准）：
+
+| 交付物 | 旧总分 | 重算总分 |
+|---|---:|---:|
+| 01 | 86.4 | **86.6** |
+| 02 | 87.8 | **85.6** |
+| 03 | 84.8 | **83.4** |
+| 10 | 91.0 | **90.2** |
+
+复核命令：`python3 meta/tools/quality_score.py meta/records/workpapers/2026-11-28-quality-review.md`（本轮新加的只读工具；输出上述 MISMATCH）。另外，本页 §5.3 仍引用已不在交付物中的 `03/05-reference/re-01-constraint-spectrum.md`；该长文已归档至 `meta/archive/2026-11/`，不再作为 03 的现役页。
+
+**独立代理复评基线（不是真人）**：2026-12-17 的两个独立只读 subagent 按同一 v1.3 得到 01=86.4、02=82.0、03=84.6、10=88.6；详细证据见 [2026-12-17 质量评估基线](2026-12-17-harness-quality-review.md)。旧自评、重算和独立复评三组数字要分开引用，不能把代理复评写成外部验证。

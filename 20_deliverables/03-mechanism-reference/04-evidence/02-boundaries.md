@@ -19,7 +19,7 @@ evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-17, E-18, E-20, E-21, E-22, E-2
 |---|---|---|---|---|---|
 | N01 | 结构化上下文/本体能提准确率 | 被测工件（claim 树/RAPTOR/PageIndex/实体图/wiki）在 FRAMES 上 acc. neutral；ontology 行 `not measured`；N=200、p=91% 时两臂分辨率约 ±5.6pp（**O-F09 的推算，`推测`**，不是论文直接报告） | 换 benchmark 出现可检出增益，或配对 A/B 超过 δ | O-R01 | E-01 |
 | N02 | 护栏必然提升任务表现 | POLAR E-04/E-13 仍撤回（W-03）；E-34/E-35 示明外部动作闸对防越权物理必要，但 5 条通用规则合计银行业 BFR 高达 79.2%，单条支付规则参数细化后亦仅 44.0%→24.0%，且 R-Judge 内容语义欺诈仅检 23.6% | 新源同轨迹配对测任务净损益 | O-R02 | E-34/E-35（E-04/E-13 withdrawn） |
-| N03 | 深结构比薄语义层更值 | K0→K1 +54.6pp vs K1→K2 +19.8pp（`probation`）；薄层约贡献 73% | 跨域深结构增益超过薄层 | O-R03 | E-12 |
+| N03 | 深结构比薄语义层更值 | K0→K1 +54.6pp vs K1→K2 +19.8pp（`probation`）；端点差不可直接相加（O-F14 的 73% 分解未做交互检验） | 跨域深结构增益超过薄层 | O-R03 | E-12 |
 | N04 | 投影排序普适（文本 > JSON > 查询） | GLM JSON 0.900 > 文本 0.891；Qwen 工具 0.407 < 检索 0.538；pooled element score 0.777 只是平均（`probation`） | 更多模型上文本—JSON 排序不翻转 | O-R04 | E-12 |
 | N05 | curated 本体更可靠 | E-02 撤回（W-01）；另见 E-38 双 SHACL 引擎空靶默过与 NL2SHACL-Bench 野生仓大面积缺配套本体 | 新源复现三来源对比后再说 | O-R05 | E-38（E-02 withdrawn） |
 | N06 | 有引擎就能拦 | trustgraph fail-open、只删 subject；fluree/db 强绑专用账本缺代理压测；pySHACL/TopQuadrant 空靶默过；semantica 校验时 `inference="none"`；ontop 重写不是 gate；`cognee strict` 不验边与公理 | 端到端低耦合 fail-closed 且含写授权实测 | O-R06 | E-20 / E-23 / E-36 |
@@ -28,7 +28,7 @@ evidence: [E-01, E-05, E-08, E-09, E-12, E-14, E-17, E-18, E-20, E-21, E-22, E-2
 | N09 | 重型护栏、可逆召回或统一脚手架对所有模型都划算 / 均值高即能上生产 | 强模型套重型护栏耗 10.5× token 零增量（弱模型 3/10→10/10）；176 组受控消融（`2609.20804`，`probation`）示无损召回 56.3% 零调用（-0.36pp）、550B 规划仅省 30% 验证费且 bash-only 反胜满工具省 53%；Stripe Evals 3,864 次运行均分 78.1% 但严苛全过仅 29.4%（原 CASEL E-15 / O-R09 已撤回见 W-09） | 前沿模型在重护栏/可逆召回下展现低开销净增且均值贴近严苛通过率 | O-R18 / O-R20 | E-42（E-15 withdrawn） |
 | N10 | 不用别名记忆也能靠 ID 对齐 | 相对保留规范 ID 与语义回退的 `no-alias` 基线，加 alias memory 仍带来末期 CMR +7.8–12.1pp、人工审计 CMR +9.0–16.5pp（重连召回 +22.5–29.0pp）；纯 LLM-Norm 差 2.3–3.7× | 无 alias 对照显示同等 CMR 与召回 | O-R10 | E-05 |
 | N11 | SLB 可靠提示词消除 | cautionary prompts 只减约 1/4；placeholders 减 SLB token 97% 而准确率 +2.6；85% traces/24% tokens | prompt 使 SLB 降至 <5% 且不损准确率 | O-R11 | E-09 |
-| N12 | reward/内生拒绝可保工具安全 | 原 E-04 撤回（W-03）；E-35 证实对话可拒请求挂工具后仍以 9.8%–65.7% 越权，权重强拦在清零前先毁 82%–90% 良性调用，须靠外部确定性策略与因果配对监控 | 域内 mis-false-block + harm 前沿重测 | O-R12 | E-34 / E-35（E-04 withdrawn） |
+| N12 | reward/内生拒绝可保工具安全 | 原 E-04 撤回（W-03）；E-35 证实对话可拒请求挂工具后仍以 9.8%–51.9%（施压 65.7%） 越权，权重强拦在清零前先毁 82%–90% 良性调用，须靠外部确定性策略与因果配对监控 | 域内 mis-false-block + harm 前沿重测 | O-R12 | E-34 / E-35（E-04 withdrawn） |
 
 > 符号：HSR=harm success rate；CMR=跨期匹配率；SLB=solver-like behavior；δ=miss 上限；FA=false alarm。完整表见 [术语 §4.1](../05-reference/01-glossary.md#41-指标与符号)。
 

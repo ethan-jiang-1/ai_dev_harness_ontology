@@ -88,7 +88,7 @@
   <rect x="736" y="220" width="76" height="20" rx="10" fill="#d97706"/>
   <text x="774" y="234" text-anchor="middle" class="font badge">M2 · 仅定义</text>
   <text x="822" y="235" class="font bold" style="fill:#92400e;">强度—覆盖率可复算实测</text>
-  <text x="736" y="257" class="font small">当前 A–G×8 位置矩阵为设计分类（六位置 ● 计数 0,1,0,0,1,1 非单调）</text>
+  <text x="736" y="257" class="font small">当前 A–G×8 位置矩阵为设计分类（六位置 ● 计数 0,0,0,0,1,1 非单调）</text>
 
   <!-- M3 -->
   <rect x="726" y="276" width="430" height="58" rx="7" fill="#f0fdfa" stroke="#99f6e4"/>

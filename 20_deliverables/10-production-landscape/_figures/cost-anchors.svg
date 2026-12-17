@@ -22,21 +22,21 @@
   <rect x="40" y="92" width="1100" height="142" rx="12" fill="#eff6ff"/>
   <rect x="40" y="92" width="140" height="142" rx="12" fill="#dbeafe"/>
   <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-    <text x="54" y="122" font-size="12.5" font-weight="700" fill="#1e3a8a">A 平台 / 年服</text>
+    <text x="54" y="122" font-size="12.5" font-weight="700" fill="#1e3a8a">A 平台 / 支持</text>
     <text x="54" y="144" font-size="9.5" fill="#1e40af">£ / $ · 采购 B 类</text>
     <text x="54" y="162" font-size="9.5" fill="#1e40af">含平台与服务</text>
 
     <rect x="196" y="106" width="218" height="114" rx="9" fill="#ffffff" stroke="#93c5fd" filter="url(#shadow)"/>
-    <text x="210" y="128" font-size="9.5" fill="#1e3a8a">Cambridgeshire × Palantir</text>
+    <text x="210" y="128" font-size="9.5" fill="#1e3a8a">BCH 三警队 × Palantir</text>
     <text x="210" y="154" font-size="14" font-weight="700" fill="#1d4ed8">£10.09M / 5 年</text>
     <text x="210" y="176" font-size="9" fill="#475569">≈ £2.0M/年（至 2031-10）</text>
     <text x="210" y="196" font-size="8.5" fill="#b45309">不含内部人力与本体单项拆分</text>
 
     <rect x="426" y="106" width="218" height="114" rx="9" fill="#ffffff" stroke="#93c5fd" filter="url(#shadow)"/>
     <text x="440" y="128" font-size="9.5" fill="#1e3a8a">美国 SEC × TrussWorks</text>
-    <text x="440" y="154" font-size="14" font-weight="700" fill="#1d4ed8">$1.14M / 年</text>
-    <text x="440" y="176" font-size="9" fill="#475569">仅语义层年度支持</text>
-    <text x="440" y="196" font-size="8.5" fill="#b45309">选项延至 2030-03</text>
+    <text x="440" y="154" font-size="14" font-weight="700" fill="#1d4ed8">$1.14M 已承诺</text>
+    <text x="440" y="176" font-size="9" fill="#475569">语义层支持（非年额）</text>
+    <text x="440" y="196" font-size="8.5" fill="#b45309">potential $7.76M；选项至 2030-03</text>
 
     <rect x="656" y="106" width="218" height="114" rx="9" fill="#ffffff" stroke="#93c5fd" filter="url(#shadow)"/>
     <text x="670" y="128" font-size="9.5" fill="#1e3a8a">美国 IRS × Palantir</text>

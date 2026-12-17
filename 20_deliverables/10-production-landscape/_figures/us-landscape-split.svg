@@ -33,7 +33,7 @@
     <text x="66" y="185" font-size="10.8" fill="#334155">• 2026 AIPCon 10/11 具名客户：L3Harris、Nvidia、Novartis、</text>
     <text x="66" y="202" font-size="10.8" fill="#334155">  McCarthy、FAA、Tampa General（单院自报 866/886 待核）</text>
     <text x="66" y="222" font-size="10.5" font-weight="700" fill="#b45309">• 能证：2026 仍有重型大单；不能证：本体深度/TCO/失败率</text>
-    <text x="66" y="242" font-size="10" fill="#64748b">• 采购锚：Cambridgeshire £10.09M/5年 · IRS $4.9M/4月（B）</text>
+    <text x="66" y="242" font-size="10" fill="#64748b">• 采购锚：BCH 三警队 £10.09M/5年 · IRS $4.9M/4月（B）</text>
 
     <!-- Counter-signals: NHS FOI & Westpac -->
     <rect x="52" y="276" width="428" height="94" rx="9" fill="#fef2f2" stroke="#fca5a5"/>

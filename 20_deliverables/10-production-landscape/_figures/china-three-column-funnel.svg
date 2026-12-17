@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="550" viewBox="0 0 1180 550" role="img" aria-labelledby="title desc">
   <title id="title">中国区三栏证据漏斗：有方案 ≠ 有商业外部客户 ≠ 有生产证据</title>
-  <desc id="desc">三栏递进对比图解析中国本体落地公开证据结构：第一栏展示五家大厂商业平台（阿里PolarDB/Context0、腾讯DataBuddy、华为DataArts、百度胜算、蚂蚁/京东）方案完整但2026-06后商业外部具名客户为0；第二栏展示真实需求与外围采用（小红书DIBP B类、三家农商行非五平台底座自述含投入锚点、银行央企49-190万采购与7例供给端投标不足流标）；第三栏展示三条过门A类生产证据（中泰证券、百度CoeusBI自用、联通UniDataAgent自建）。</desc>
+  <desc id="desc">三栏递进对比图解析中国本体落地公开证据结构：第一栏展示五家大厂商业平台（阿里PolarDB/Context0、蚂蚁TuGraph、腾讯DataBuddy、华为DataArts、京东Oxygen；百度胜算另列C）方案完整但2026-06后商业外部具名客户为0；第二栏展示真实需求与外围采用（小红书DIBP B类、三家农商行非五平台底座自述含投入锚点、银行央企49-190万采购与7例供给端投标不足流标）；第三栏展示三条过门A类生产证据（中泰证券、百度CoeusBI自用、联通UniDataAgent自建）。</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -36,9 +36,9 @@
     <text x="64" y="203" font-size="10.2" fill="#334155">• Context0 薄本体上限：类型≤100 / 关系≤300</text>
 
     <rect x="52" y="228" width="318" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-    <text x="64" y="248" font-size="11.5" font-weight="700" fill="#0f172a">蚂蚁 / 腾讯 / 华为 / 百度 / 京东</text>
+    <text x="64" y="248" font-size="11.5" font-weight="700" fill="#0f172a">蚂蚁 / 腾讯 / 华为 / 京东</text>
     <text x="64" y="268" font-size="10.2" fill="#334155">• 腾讯 DataBuddy（C）/ 华为 DataArts（公测 C）</text>
-    <text x="64" y="286" font-size="10.2" fill="#334155">• 百度胜算（C）· 蚂蚁 TuGraph / 腾讯 Topbase 超窗</text>
+    <text x="64" y="286" font-size="10.2" fill="#334155">• 蚂蚁 TuGraph / 腾讯 Topbase 超窗 · 百度胜算另列 C</text>
     <text x="64" y="304" font-size="10.2" fill="#334155">• 京东 Oxygen（数十亿 SKU，公司自报 signal）</text>
     <text x="64" y="322" font-size="10" fill="#64748b">• CCSA WG15 标准立项中（定词不证效果）</text>
 

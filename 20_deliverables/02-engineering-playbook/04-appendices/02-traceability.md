@@ -14,7 +14,7 @@ parent: ../README.md
 |---|---|---|---|---|---|
 | R0 准入 | E-12/E-20/E-34/E-38/E-39 | 工程建议 | 检查项是工程配方（`推测`） | 前置 | 通过 R0 ≠ 有效 |
 | R1 K1 | E-12（工业 `probation` + 数据库重构 `probation`） | [projection](../../../10_topics/re-03-knowledge/projection/mechanism.md) | 双域同向（工业单工厂 +54.6pp / 数据库逻辑重构全组合最高 +4.2pp、单算子偶发 -0.1/-0.8pp） | A | 无条件跨域增益 |
-| R2 投影 | E-12 / E-36 / E-42 | 同上 | 强模型停查反噬（68%→31%）；91% 指令文档异味需规则下沉工具；作用域规则图（IndusSpec-KG） | B | 开放域/多设备；对强模型无差别塞满有效 |
+| R2 投影 | E-12 / E-36 / E-42 | 同上 | 强模型停查反噬（停查回合 68%→31%）；91% 指令文档异味需规则下沉工具；作用域规则图（IndusSpec-KG） | B | 开放域/多设备；对强模型无差别塞满有效 |
 | R3 编译 | E-08/E-14 | [compilation](../../../10_topics/re-03-knowledge/compilation/mechanism.md) | FRAMES；单 compiler；时延 3× 仅 7 题 | B | 准确率提升；企业语料 |
 | R4 证据 | E-37（`VeriGraph` + `GraphRail` `probation`） | [evidence](../../../10_topics/re-02-judgment/evidence/mechanism.md) | 仅表格/多跳 QA 旁路；禁直连 ReAct 重生成（`-3.0pp`） | **B** | 开放域零退化；形式保证 |
 | R5 checker | E-20/E-25/E-27/E-38（`NL2SHACL`/`HRKG-HD`/`2609.12002` `probation`） | [checker](../../../10_topics/re-02-judgment/checker/mechanism.md) | 双 SHACL 防空靶/`DASH.FailureResult`；LLM 裁判系统放水（`r=0.83–0.98`）；语义仅旁路 | **B** | 低延在线语义；单/多 Judge 零放水 |

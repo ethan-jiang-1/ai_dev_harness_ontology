@@ -325,7 +325,9 @@ def main() -> int:
                 errors.append(f"missing README.md: 20_deliverables/{d}")
 
     # 4d. thin pages declared by school README must self-mark
-    for school in sorted(glob_mod.glob(os.path.join(ROOT, "10_topics", "0*", "README.md"))):
+    for school in sorted(glob_mod.glob(os.path.join(ROOT, "10_topics", "*", "README.md"))):
+        if os.path.basename(os.path.dirname(school)).startswith("_"):
+            continue
         text = open(school, encoding="utf-8").read()
         m = re.search(r"\*\*薄页（<2 篇独立来源）\*\*：(.+)", text)
         if not m:
@@ -1099,8 +1101,8 @@ def main() -> int:
     for grp, (clen, chits) in main_density_stats.items():
         if clen > 0:
             rate = chits * 1000.0 / clen
-            if rate > 2.5:
-                warnings.append(f"content hygiene (main-chapter prose inline-code density >2.5/1k): {grp}={rate:.2f}/1k")
+            if rate > 2.0:
+                warnings.append(f"content hygiene (main-chapter prose inline-code density >2.0/1k): {grp}={rate:.2f}/1k")
 
     # 15. Deliverable directory, file, H1 chapter numbering continuity & legacy path guard (ADR 0017)
     legacy_dir_re = re.compile(r"\b(?:02-sections|03-recipes|03-positions|04-across-positions|04-operations|05-appendices|05-evidence|09-data)/")
