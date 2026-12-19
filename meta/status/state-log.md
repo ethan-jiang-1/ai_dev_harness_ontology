@@ -1,12 +1,17 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 状态日志（历史）
 
 > 本页是 [state](./state.md) 的历史日志：逐次改动与**当时的**计数。
 > **这里的数字是快照，不是现行计数**；现行状态看 [current](./current.md) 与 [state](./state.md)。
+
+## 2026-12-19 research harness 质量评估（六维成品 + 入口十维）
+
+- **评估**：落盘 [2026-12-19 harness 质量评估](../records/workpapers/2026-12-19-harness-quality-assessment.md)。以 2026-12-17 最终 v1.3 复评为正式分基线（01=86.4 / 02=85.6 / 03=87.0 / 10=88.6），新增六维成品粗评与入口十维 harness 评估；不改 12 维正式分数、不新增规则。
+- **结论**：成品结构/边界/可追溯强；主要瓶颈是证据独立性与外部验证（独立复现 0、真人冷读 0、真实 costed pilot 0），其次是 18 个 `probation` 源的到期风险与 agent-only 评分。`check_repo` 0 errors / 0 warnings（688 md），seeded-fault 11 项通过。
 
 ## 2026-12-17 渐进披露审计与入口/加载契约修复
 
