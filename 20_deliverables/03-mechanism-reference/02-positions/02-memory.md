@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-28
+updated: 2026-12-19
 position: memory
-evidence: [E-05, E-17, E-36, E-43]
+evidence: [E-05, E-17, E-36, E-43, E-44]
 ---
 
 # memory：下一轮记得什么
@@ -47,6 +47,11 @@ evidence: [E-05, E-17, E-36, E-43]
 - **压缩区外锁定契约抑制长程死循环与失忆**：长视野压缩对照（`Same Context`，`E-36`，`probation`）中，将不可变语义契约放在摘要重写区外，能把超百步死循环从 **9 个百分点压到 6 个百分点**、工具调用膨胀从 **4.1 倍压到 3.0 倍**、接地分下跌从 **-6 个百分点收窄至小于 1 个百分点**。
 - **`cognee` 严格模式源码核实**：审计 `topoteretes/cognee`（`E-36`）源码确认，`ONTOLOGY_MODE=strict` 仅核对实体节点是否命中 `class OR individual`，不验边谓词、不验 OWL `domain/range` 或基数公理，也不阻拦原生文本 chunk 进入向量检索库。
 - **生产级编码代理记忆工程纪律（Anthropic Engineering）**：一线工程实证补齐了长期记忆的三条运维边界——常驻记忆索引须设硬预算（约 **200 行 / 25KB**）防上下文稀释；后台定期整合（Dreaming）须对照原始对话记录校核以防静默幻觉固化；结构化 Wiki 加检索路径（**61%**）明显优于无结构长记忆，且多智能体共享记忆须由单写者按主题分片维护。
+- **没有通吃的记忆底座，最优解随任务体制翻转（SubMem，NeurIPS 2026 E&D）**：统一控制其余 harness 组件横评 11 种记忆底座与 3 款开源骨干（26 项性能与效率指标）证实，52 个既有记忆系统仅 21% 报告任意效率指标、无一同时覆盖三基准与三效率维。双层图虽领跑长对话 QA（LoCoMo 0.683 / LME-S 0.627），但单次时延比 BM25 慢 11–26 倍（29.22 秒与 194.08 秒 vs 2.37 秒与 7.31 秒）；切到 ALFWorld-unseen 顺序规划（134 题单次贪心），蒸馏策略（32.1%）显著胜过 BM25（21.6%，p=0.016）而双层图（23.1%）仅持平无记忆基线（22.4%）；切到 BigCodeBench-Hard 代码复用（148 题），双层图又重回第一（15.5% / 20.9%，时延 28.3–45.6 秒），全上下文长窗 LME-S 崩至 0.110–0.190，重控制器系统（Mem0/MemGPT/Zep）辅模型预算高 1–2 个数量级。
+
+<img src="../_figures/memory-substrate-reversal.svg" alt="SubMem 记忆底座体制翻转与 52 系统效率盲区实测图" width="100%">
+
+<sub>图注：三体制横评（长对话 QA / 顺序规划 / 代码复用）对比双层图、蒸馏策略、BM25、向量与全上下文表现与单次时延；底部汇总结论对 52 个既有记忆系统的评测盲区。</sub>
 
 ### 3.2 拦不住什么与五类失效模式
 
@@ -66,7 +71,8 @@ evidence: [E-05, E-17, E-36, E-43]
 | [E-17](../04-evidence/01-ledger.md)（EvoMemState） | 已核 | 关系态与推理态分离的正确率增益及消融掉点 | 跨模态记忆、无评分信号场景、跨运行确定性 |
 | [E-36](../04-evidence/01-ledger.md)（cognee + Same Context） | 已核 / 代码（Same Context **probation**） | `cognee strict` 仅做节点词表过滤；压缩区外锁契约降死循环与调用膨胀 | 记忆引擎内建完整公理验证 |
 | [E-43](../04-evidence/01-ledger.md)（Anthropic Agent Memory） | 已核（工程实证） | 常驻索引硬预算（~200 行/25KB）、回溯原始记录整合（Dreaming）、Wiki+检索（61%）与单写者分片 | 通用跨组织量化标准；替代外置公理校验 |
+| [E-44](../04-evidence/01-ledger.md)（SubMem） | 已核（NeurIPS '26 E&D） | 11 底座跨体制翻转（M5 领跑 QA 但慢 11–26×，M7 胜 ALFWorld）、21% 效率盲区、M10 长窗崩盘 | 形式本体图库表现（M5 非 OWL/SHACL）；多次重复显著性（代理向单次贪心） |
 
 **可证伪条件**：① 开源记忆引擎补齐完整关系边与公理校验且拦截向量库脏文本写入 → 更新 `cognee` 源码失效警告；② 无监督推理态在同类多轮记忆基准上稳定复现两位数正确率增益 → 放宽「必须有训练信号」条件；③ 跨年度生产实测显示错合污染可被定期和解控制在 1% 以内 → 放宽错误合并传播风险评级。
 
-> 上游指针：[memory/mechanism](../../../10_topics/re-04-state/memory/mechanism.md) · [identity/mechanism](../../../10_topics/re-04-state/identity/mechanism.md) · [re-04-state](../../../10_topics/re-04-state/README.md) · [conclusions](../../../10_topics/conclusions.md)（E-05 / E-17 / E-36 / E-43） · 施工配方：[05-state-r07](../../02-engineering-playbook/02-recipes/05-state-r07.md)
+> 上游指针：[memory/mechanism#substrate-selection](../../../10_topics/re-04-state/memory/mechanism.md#substrate-selection) · [identity/mechanism](../../../10_topics/re-04-state/identity/mechanism.md) · [re-04-state](../../../10_topics/re-04-state/README.md) · [conclusions](../../../10_topics/conclusions.md)（E-05 / E-17 / E-36 / E-43 / E-44） · 施工配方：[05-state-r07](../../02-engineering-playbook/02-recipes/05-state-r07.md)

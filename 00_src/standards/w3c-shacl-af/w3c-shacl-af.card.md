@@ -12,6 +12,7 @@ published: 2017-06-08
 influence: W3C Working Group Note（不是 REC，自述 work in progress）；SHACL-AF 的 custom target / SPARQL rule 被 trustgraph 的 policy filter 直接使用（E-20）
 updates: []
 admission: admitted
+gate: standard-in-force
 gate_checked: 2026-11-28
 impact_evidence: "I1: W3C Note; trustgraph implementation"
 liveness: standard-in-force

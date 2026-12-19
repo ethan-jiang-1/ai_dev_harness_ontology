@@ -89,3 +89,5 @@
 - 本页不改任何研究判断、证据等级、来源准入结果或 owner 决定；也没有替代正式 12 维复评。
 - 分数是判断，不是统计量：不同 evaluator 在 ±0.5 内的差异不构成信号；任何分数都不能写成“真人验证”或“已证”。
 - 若以后要正式采用六维，建议只把六维 → 12 维 crosswalk 和“独立性/时效”两个硬门槛接进 [quality.md](../../deliverables/quality.md) 的下一版，保留现行 12 维为正式测量；不要另设一套并行评分。
+
+> **后补（2026-12-19，本记录落盘后）**：`2609.20804` 经 [I4 引用审计](../audits/2026-12-19-harness-design-i4-citations.md)（OpenAlex 25 篇独立引用）补足第二独立信号，已从 `admitted (probation)` 转 `admitted`。本页“18 个 probation”及“probation 到期风险”是更新前快照；现行 probation 为 17，见 [state](../../status/state.md)。

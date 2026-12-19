@@ -1,7 +1,7 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 target: owner、外部冷读者、试点负责人
 ---
 
@@ -9,7 +9,7 @@ target: owner、外部冷读者、试点负责人
 
 | 项 | 状态 |
 |---|---|
-| 版本 | 2026-12-17 draft |
+| 版本 | 2026-12-19 draft |
 | Owner / 负责人 | **TBD** |
 | 许可 / 分发限制 | **TBD；未定前不外发** |
 | 外部真人冷读 | **未进行** |
@@ -20,19 +20,38 @@ target: owner、外部冷读者、试点负责人
 
 ## 1. 目标读者
 
-- **主读者**：能决定是否批准 1–2 人周窄试点的业务/技术负责人。
+- **主读者**：能决定是否批准 9–16 人日（约 1.8–3.2 人周）窄试点的业务/技术负责人。
 - **次读者**：会计或架构评审人；他们会追问成本、风险、审批与回滚。
 - **不合适读者**：需要完整平台实施手册、要求外部审计 TCO、或想直接采购多年平台的人；当前材料不足以支持这些决定。
 
 ## 2. 阅读路径
 
-| 时间 | 读什么 | 读完应能回答 |
+> 下表是**累计目标用时**：15 分钟是在 5 分钟基础上加读，40 分钟再在上一档上加读；首次阅读通常更久。**10 题不要求只靠这四段答完**——需要时用 §3 后“按题补读”表。
+
+| 累计时间 | 在上一档上再读 | 读完应能回答 |
 |---|---|---|
-| 5 分钟 | [START](./START.md) + 本页第 3 节 | 三个判断是什么？为什么不是先建本体塔？ |
+| 5 分钟 | [START](./START.md) §1–§3 + 本页第 3 节 | 三个判断是什么？为什么不是先建本体塔？ |
 | 15 分钟 | [EXECUTIVE-BRIEF](./EXECUTIVE-BRIEF.md) | 建议 fund/不 fund 什么？哪些红牌？ |
 | 40 分钟 | [01 概览](./01-capability-status/01-chapters/01-overview.md#0-一页结论) + [02 概览](./02-engineering-playbook/01-chapters/01-overview.md#0-一页结论) + [10 概览](./10-production-landscape/01-chapters/01-overview.md) | 推荐 R1/R10 的证据与边界是什么？业界真实证据支持到哪？ |
 | 70 分钟 | [03 地图](./03-mechanism-reference/01-chapters/03-map.md) + [02 R1](./02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md#r1--点位语义先把-tag-名和单位对齐) + [02 验收](./02-engineering-playbook/01-chapters/06-acceptance.md) | 哪些是术语、哪些是测量，哪些是尚未知的边界？ |
 | 之后 | [PILOT-CHARTER](./PILOT-CHARTER.md) | 如果批准，具体试什么、停在哪、谁负责？ |
+
+### 2.1 先解码：本包常用词
+
+| 词 | 含义 |
+|---|---|
+| `probation` | `admitted (probation)`：6 个月观察期准入，仍缺第二独立信号；引用时必须保留这个限定，不能当完全通过 |
+| `已核` / `已证` | 已核=核对过一手原文或代码；已证=仓库外独立复现；**本仓最高只到已核** |
+| 避坑率 | 预注册任务中避开该任务最可能误判（primary trap）的回合比例；不是总准确率 |
+| 严格全过率 | 所有 `MUST` 项都过；不是平均分 |
+| 治理不清（停线） | 同名多版本、单位/口径没有具名 owner、权限靠特批；由 owner 无法关闭的治理冲突 |
+| `E-xx` / `L-xx` / `W` / `O-xx` | 内部证据编号、局部判断、撤回台账、对象编号；外部读者不必打开底层库，按本包读即可 |
+| `A/B/C` | 01/02 的 A/B/C 是能力成熟度（可先落地/可试点/只能设计）；10 的 A/B/C 是生产证据等级；03 的 `C-xx` 是冲突条目号——同字不同义 |
+| `K0–K4` | 单篇 N&D 论文的实验条件代号，不是行业成熟度标准 |
+| `R1/R10`、`X1–X9` | 工程配方编号与验收门槛；`R1` 是薄点位语义，`R10` 是离线/CI SHACL |
+| `双 SHACL` | rdflib/pySHACL + TopQuadrant/shacl 两套引擎；它们都可能空目标默过，不能把“返回通过”当输出正确；R5 在线/旁路与 R10 离线 CI 是不同用途 |
+
+**两套试点数字别混**：01/02 的 X1/R1（工程验收：避坑率）和 10 §9.3 的“四个业务数”（首次答对时间 / 同问跨界面一致性 / 人工修比例 / 每周维护人时）不是同一套。前者是研发旁的工程门，后者是业务小流量试点的运营复盘；不能相加，也不能互相替代。
 
 ## 3. 十个冷读验证题
 
@@ -44,12 +63,27 @@ target: owner、外部冷读者、试点负责人
 4. 为什么“73% 加性”被删掉了？你现在会怎样对读者解释 K1 与 K2 的端点差？
 5. “先试点哪些能力”应是哪两条？哪些只能先旁路观测，不能强阻断？
 6. 为什么“双 SHACL 返回通过”不等于“输出正确”？你会用哪些空目标/负控制检查？
-7. 五个中国大厂平台有产品，为什么说“外部客户为 0”？这能否推出“他们不行”？
+7. 五个中国大厂平台（阿里、蚂蚁、腾讯、华为、京东）都有相关底座或产品线索，为什么说“外部客户为 0”？这能否推出“他们不行”？
 8. 公开证据在“成本/TCO”上缺什么？为什么五种价格锚点不能相加？
 9. 如果试点没有通过预注册门槛，按这份材料应该停在哪、退到哪？
 10. 要批准真实生产接入，还缺哪三项外部条件（人、数据/许可、验证）？
 
 > 答案键由 facilitator 另持，不在本包；本包装发给读者时不带答案。
+
+### 3.1 按题补读（只给位置，不是答案）
+
+| 题 | 主路径外可按需补读的页面 |
+|---|---|
+| 1 | [START](./START.md) §3；[01 概览](./01-capability-status/01-chapters/01-overview.md) §1.2 |
+| 2 | [01 概览](./01-capability-status/01-chapters/01-overview.md) §1.1–1.2；[10 概览](./10-production-landscape/01-chapters/01-overview.md) |
+| 3 | [01 概览](./01-capability-status/01-chapters/01-overview.md) §1.1 + 条件注；[01 README](./01-capability-status/README.md) |
+| 4 | [03 证据边界](./03-mechanism-reference/04-evidence/02-boundaries.md) 的 N03（O-F14 是内部编号；旧 73% ≈ 54.6/(54.6+19.8) 的加性份额，已删，不必打开 `00_src/`） |
+| 5 | [EXECUTIVE-BRIEF](./EXECUTIVE-BRIEF.md) 的“先给结论”；[PILOT-CHARTER](./PILOT-CHARTER.md) 的“推荐范围”（02 方法/验收只是展开） |
+| 6 | [03 checker](./03-mechanism-reference/02-positions/04-checker.md)；[02 R5](./02-engineering-playbook/02-recipes/03-judgment-r04-r05.md) |
+| 7 | [10 中国 §5.3](./10-production-landscape/01-chapters/05-china.md)；[10 概览](./10-production-landscape/01-chapters/01-overview.md) |
+| 8 | [10 经济 §7.5](./10-production-landscape/01-chapters/07-economics.md)（五类**价格锚点**，不是 §7.1 的五类成本）；[10 概览](./10-production-landscape/01-chapters/01-overview.md) |
+| 9 | [PILOT-CHARTER](./PILOT-CHARTER.md) 的“验收与停线”；[02 验收](./02-engineering-playbook/01-chapters/06-acceptance.md) |
+| 10 | [PILOT-CHARTER](./PILOT-CHARTER.md) 的“Owner / 预算 / 许可”；本页 §6 |
 
 
 ## 4. 反馈 / 签字表
@@ -90,5 +124,5 @@ target: owner、外部冷读者、试点负责人
 
 - [ ] 指定 owner，确定 license / 外发范围（当前均 TBD）。
 - [ ] 完成一次外部真人冷读（至少 1 位未参与者），保留签字与阻断问题。
-- [ ] 批准并完成一次 1–2 人周的真实 costed pilot；记录预注册门槛、停线、成本与结果。
+- [ ] 批准并完成一次 9–16 人日（约 1.8–3.2 人周）的真实 costed pilot；记录预注册门槛、停线、成本与结果。
 - [ ] 之后才更新 `deliverable_status`；在此之前只能写“agent 代理复评 + 外部待验收”。

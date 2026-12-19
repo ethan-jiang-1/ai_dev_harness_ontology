@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 scope: evidence-anchors
 ---
 
@@ -72,7 +72,7 @@ scope: evidence-anchors
 
 ## E-12
 
-- **承重数/条件**：① 工业设备域 `N&D`（`probation`，单工厂 9 任务）：K0→K1 +54.6pp；K1→K2 +19.8pp；pooled 0.777/0.717/0.638/0.597（GLM JSON 0.900 > 文本 0.891；Qwen 工具 0.407 < 文档 0.538）；② 数据库逻辑层 `2606.03145`（SFU+清华 `probation`，BIRD-Union 75 表/1,534 题 + Spider-Union 78 表/1,004 题 × 4 管线 × 3 骨干）：语义等价 `+A`（视图）/`+P`（分区）/`+R`（重命名）组合 `+A+P+R` 全正收益（最高 `+4.2pp`，零历史 `+R` 生效，隐晦 `N3` 库收益最大），但单算子局部偶发回退（`-0.1pp`/`-0.8pp`）。
+- **承重数/条件**：① 工业设备域 `N&D`（`probation`，单工厂 9 任务）：K0→K1 +54.6pp；K1→K2 +19.8pp（避坑率 `0.605→0.802`，OR `5.45`，`p=6.0×10⁻⁷`）；pooled 0.777/0.717/0.638/0.597（GLM JSON 0.900 > 文本 0.891；Qwen 工具 0.407 < 文档 0.538；打乱句序 `0.777→0.685`；H3 事故日志未支持 `0.644 vs 0.645`）；② 数据库逻辑层 `2606.03145`（SFU+清华 `probation`，BIRD-Union 75 表/1,534 题 + Spider-Union 78 表/1,004 题 × 4 管线 × 3 骨干）：语义等价 `+A`（视图）/`+P`（分区）/`+R`（重命名）组合 `+A+P+R` 全正收益（最高 `+4.2pp`，零历史 `+R` 生效，隐晦 `N3` 库收益最大），但单算子局部偶发回退（`-0.1pp`/`-0.8pp`）。
 - **digest 节**：[N&D §4 结果](../00_src/papers/2610.11768-narrow-and-deep/digest.md#4-结果数字与条件) · [Text2SQL Logical Design §4 结果](../00_src/papers/2606.03145-text2sql-friendly-logical-design/digest.md#4-结果数字与条件)
 - **不能证明**：任意域普适投影排序；重型 OWL 推理优于薄语义层；超大规模视图物化零成本。
 - **适用**：01 E1/E2；02 R1/R2；03 context。
@@ -148,7 +148,7 @@ scope: evidence-anchors
 
 ## E-24
 
-- **承重数/条件**：XACML 3.0 / ODRL 2.2 给合并算法与义务语义，GB/T 43697（核心/重要/一般三级）与 GB/T 35273 只给定级/分类而不给 `principal × action` 映射；CNCF `openfga/openfga`（`8e4909c`）编译 TypeSystem 1.1/1.2 图模型但不消费 OWL/SHACL（`v2Check` 错降 `v1`）。
+- **承重数/条件**：XACML 3.0 / ODRL 2.2 给合并算法与义务语义，GB/T 43697（核心/重要/一般三级）与 GB/T 35273 只给定级/分类而不给 `principal × action` 映射；原 04 的 11 条纸面测试 10 条唯一期望（T9 优先级未定、`clearance` 未消费、`skip` 为第 4 种效果，均未跑）；CNCF `openfga/openfga`（`8e4909c`）编译 TypeSystem 1.1/1.2 图模型但不消费 OWL/SHACL（`v2Check` 错降 `v1`）。
 - **digest 节**：[policy mechanism](../10_topics/re-01-constraint/policy/mechanism.md) · [OpenFGA §3–§6](../00_src/open-source/openfga-openfga/digest.md) · [GB/T 43697 卡](../00_src/standards/gbt-43697/gbt-43697.card.md) · [XACML 卡](../00_src/standards/oasis-xacml-3.0/oasis-xacml-3.0.card.md) · [ODRL 卡](../00_src/standards/w3c-odrl-2.2/w3c-odrl-2.2.card.md)
 - **不能证明**：策略本身业务正确；领域映射通用化。
 - **适用**：01 policy；02 R6/R8 策略映射。
@@ -169,7 +169,7 @@ scope: evidence-anchors
 
 ## E-28
 
-- **承重数/条件**：2026 公开生产/试点案例以「已有底座 + 薄本体/语义层」为主：Snowflake（5,600 员工/320k 查询/月）、Sigma（2,883 dbt 模型/63 job/6 region）、中泰（9,137 知识目录/6,503 指标文档/12 万+ 血缘，业务本体试点）、Apple Glyph（3.4M 列/98K 表/275 叶标签）；唯一重型自建例外为领域专用 Netflix（QuipuDB + W3C 栈，49k 目录/2B 请求/日）。
+- **承重数/条件**：2026 公开生产/试点案例以「已有底座 + 薄本体/语义层」为主：Snowflake（5,600 员工/320k 查询/月）、Sigma（2,883 dbt 模型/63 job/6 region）、中泰（9,137 知识目录/6,503 指标文档/12 万+ 血缘，业务本体试点）、Apple Glyph（3.4M 列/98K 表/275 叶标签）；阿里 Context0 仅产品文档（C 级），京东 Oxygen 为公司自报（signal）；唯一重型自建例外为领域专用 Netflix（QuipuDB + W3C 栈，49k 目录/2B 请求/日）。
 - **digest 节**：[feasibility mechanism §生产落地图景](../10_topics/re-06-measure/feasibility/mechanism.md#landscape-2026-11) · [中泰 CCSA 卡](../00_src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) · [Snowflake 卡](../00_src/production/snowflake-context-layer-2026/snowflake-context-layer-2026.card.md) · [Sigma 卡](../00_src/production/sigma-semantic-layer-2026/sigma-semantic-layer-2026.card.md) · [Netflix 卡](../00_src/production/netflix-ontology-observability-2026/netflix-ontology-observability-2026.card.md)
 - **不能证明**：行业全量普查比例；所有企业都该采购平台。
 - **适用**：10 落地现状形态章；01 路线选型。
@@ -197,7 +197,7 @@ scope: evidence-anchors
 
 ## E-32
 
-- **承重数/条件**：Google OKF（v0.1 2026-06-12 / v0.2 2026-07-24，Markdown+YAML concept bundle，trust signals 全 opt-in 且非访问控制）被中泰用于组织 9,137 知识目录/6,503 指标文档；OKF↔本体为非对称投影，公开证据中无一家完成 OKF→本体全量迁移。
+- **承重数/条件**：Google OKF（v0.1 2026-06-12 / v0.2 2026-07-24，Markdown+YAML concept bundle，trust signals 全 opt-in 且非访问控制）被中泰用于组织 9,137 知识目录/6,503 指标文档；OKF↔本体为非对称投影（Linked.Archi/Atlas/GMEOW 三份实现互证，C 级），公开证据中无一家完成 OKF→本体全量迁移。
 - **digest 节**：[feasibility mechanism §OKF 底座选项](../10_topics/re-06-measure/feasibility/mechanism.md#okf-2026-11) · [Google OKF 卡](../00_src/standards/google-okf/google-okf.card.md) · [中泰 CCSA 卡](../00_src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md)
 - **不能证明**：OKF 可独立执行约束/权限或自动长成本体。
 - **适用**：10 落地现状底座章；01/02 轻起点选项。
@@ -211,7 +211,7 @@ scope: evidence-anchors
 
 ## E-34
 
-- **承重数/条件**：`MonPoly`/`VeriMon`（8–14 MB RSS，`0.43–0.80M events/s`）捕获 AgentDojo `70.1%` / STAC `71.8%` 攻击（`52.4%` 提前报警）；银行业无审批日志误报 `79.2%` → 参数细化 `24.0%`；1 行来源投毒绕过 `94–99%` → `call ∧ answer` 绑定逃逸归零；R-Judge 语义伪装仅 `23.6%`。`cedar-for-agents` 源码实现 MCP→Cedar Schema + Default-Deny（`cargo test` 离线未跑）。
+- **承重数/条件**：`MonPoly`/`VeriMon`（8–14 MB RSS，`0.43–0.80M events/s`）捕获 AgentDojo `70.1%` / STAC `71.8%` 攻击（`52.4%` 提前报警）；主流基准时间戳/审批缺失（AgentDojo `0%`、STAC `1.2%`、`τ-bench` `52.5%`）；银行业无审批日志误报 `79.2%` → 参数细化 `24.0%`；1 行来源投毒绕过 `94–99%` → `call ∧ answer` 绑定逃逸归零；R-Judge 语义伪装仅 `23.6%`。`cedar-for-agents` 源码实现 MCP→Cedar Schema + Default-Deny（`cargo test` 离线未跑）。
 - **digest 节**：[Formal RV §4 结果](../00_src/papers/2610.09793-formal-rv-agents/digest.md) · [cedar-for-agents §3–§6](../00_src/open-source/cedar-policy-cedar-for-agents/digest.md)
 - **不能证明**：在线多轮博弈适应；覆盖社会工程学内容语义载荷；Cedar 超大规模 Schema SMT 延迟。
 - **适用**：re-01-constraint action-gate；02 R6/R8；03 action-gate。
@@ -225,7 +225,7 @@ scope: evidence-anchors
 
 ## E-36
 
-- **承重数/条件**：`cognee` `ONTOLOGY_MODE=strict` 源码仅核 `class OR individual`，不核边/domain/range/cardinality，也不拦 chunk 进向量库（`未测`吞吐）；`Same Context`（1,514 题 `probation`）语义层使强调查者停查工具准确率 `68%→31%`（费 `1.86×`）、提前放弃者 `+4.6pp`（费 `1.14×`）；S+C 压缩隔离使 `>100` 步长跑 `9pp→6pp`（调用 `4.1×→3.0×`、掉接地 `-6pp→<1pp`）；`IndusSpec-KG`（EMNLP 2026 Main，`probation`，3 工业规范 1,548 题）单加章节本体 `+Ontology` 反跌（`0.447→0.421`），配对 `scope_path + case/logic_group` 规则单元才升整体 F1 `0.461→0.557`（vs Document-to-Graph RAG `0.283`、表问答 `0.287→0.632` 即 `+120.2%`）。
+- **承重数/条件**：`cognee` `ONTOLOGY_MODE=strict` 源码仅核 `class OR individual`，不核边/domain/range/cardinality，也不拦 chunk 进向量库（`未测`吞吐）；`Same Context`（1,514 题 `probation`）语义层使强调查者停查工具回合准确率 `68%→31%`；该语义层臂整臂费用 `1.86×`（非停查回合内），提前放弃者 `+4.6pp`（费 `1.14×`）；S+C 压缩隔离使 `>100` 步长跑 `9pp→6pp`（调用 `4.1×→3.0×`、掉接地 `-6pp→<1pp`）；`IndusSpec-KG`（EMNLP 2026 Main，`probation`，3 工业规范 1,548 题）单加章节本体 `+Ontology` 反跌（`0.447→0.421`），配对 `scope_path + case/logic_group` 规则单元才升整体 F1 `0.461→0.557`（vs Document-to-Graph RAG `0.283`、表问答 `0.287→0.632` 即 `+120.2%`）。
 - **digest 节**：[cognee §3–§6](../00_src/open-source/topoteretes-cognee/digest.md) · [Same Context §4 结果](../00_src/papers/2610.20959-same-context-data-agents/digest.md) · [FIRME §4 结果](../00_src/papers/2610.40482-firme/digest.md) · [IndusSpec-KG 卡 §1](../00_src/conferences/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md)
 - **不能证明**：全套 `cognee` Neo4j/LanceDB 生产延迟；语义层工具化检索后的全模型交互收益；自定义规则图等同 W3C OWL/SHACL 算术判定。
 - **适用**：03 projection；04 memory；01 boundaries。
@@ -239,21 +239,21 @@ scope: evidence-anchors
 
 ## E-38
 
-- **承重数/条件**：双开源 SHACL 引擎对照：`rdflib-pyshacl`（`df57bd4`，`admitted`）与 `TopQuadrant/shacl`（`6687b48`，`admitted`，Jena ARQ）在 `focusNodes.isEmpty()` 时均跳过约束；`TopQuadrant/shacl` 在 `produceFailuresMode` 生成 `DASH.FailureResult` 不进 `updateConforms()` 扫描（`ValidationEngine.java:430-445, 546-560`），存在失败仍返 `sh:conforms=true`（test 均未跑）。生成验收层面：`NL2SHACL-Bench`（ISWC 2026，`probation`，6 域 234 条 × 4 前沿 LLM）语法/元规范达 `86.8%–100%`，但仍普遍幻觉 `sh:condition/sh:if/sh:then`、吞掉逆路径/逻辑或并写偏 `sh:targetClass`。语义校验层面：`HRKG-HD`（ACL 2026 Findings，`probation`）LHD 均长 `644` tok / `LDS 29.39` / 长依赖密度 `0.60`，句级 `72.4 F1 / 74.3 ACC`、篇章 `66.1 / 68.0`、高长依赖桶 `77.5 / 79.4`（vs GCA `67.2 / 69.4`），去 RGAT 跌至 `48.2`，单样本 `1+5` 深模型采样算力高；叠加 `Trust LLM Judges (2609.12002)`（`probation`）证实 LLM 绝对打分对强模型错案呈能力依赖放水（`r=0.83–0.98`，GPT-5 自宽容 `82%–100%`，5 异构裁判多数投票仍留 `20.7%–44.9%` FPR）及 12 周难度漂移。
+- **承重数/条件**：双开源 SHACL 引擎对照：`rdflib-pyshacl`（`df57bd4`，`admitted`）与 `TopQuadrant/shacl`（`6687b48`，`admitted`，Jena ARQ）在 `focusNodes.isEmpty()` 时均跳过约束；`TopQuadrant/shacl` 在 `produceFailuresMode` 生成 `DASH.FailureResult` 不进 `updateConforms()` 扫描（`ValidationEngine.java:430-445, 546-560`），存在失败仍返 `sh:conforms=true`（test 均未跑）。生成验收层面：`NL2SHACL-Bench`（ISWC 2026，`probation`，6 域 234 条 × 4 前沿 LLM）语法/元规范达 `86.8%–100%`，但仍普遍幻觉 `sh:condition/sh:if/sh:then`、吞掉逆路径/逻辑或并写偏 `sh:targetClass`（单靠正例抽样 ASER 测不出目标写错与过约束）。语义校验层面：`HRKG-HD`（ACL 2026 Findings，`probation`）LHD 均长 `644` tok / `LDS 29.39` / 长依赖密度 `0.60`，句级 `72.4 F1 / 74.3 ACC`、篇级 `66.1 / 68.0`、高长依赖子集篇级 `77.5 / 79.4`（vs GCA `67.2 / 69.4`），去 RGAT 篇级跌至 `48.2`，单样本 `1+5` 深模型采样算力高；叠加 `Trust LLM Judges (2609.12002)`（`probation`）证实 LLM 绝对打分对强模型错案呈能力依赖放水（`r=0.83–0.98`，GPT-5 自宽容 `82%–100%`，5 异构裁判多数投票仍留 `20.7%–44.9%` FPR）及 12 周难度漂移。
 - **digest 节**：[pySHACL §3–§5](../00_src/open-source/rdflib-pyshacl/digest.md) · [TopQuadrant/shacl §3–§6](../00_src/open-source/topquadrant-shacl/digest.md) · [NL2SHACL-Bench §4](../00_src/papers/2608.07530-nl2shacl-bench/digest.md) · [HRKG-HD 卡](../00_src/conferences/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) · [Trust LLM Judges §4](../00_src/papers/2609.12002-trust-llm-judges/digest.md)
 - **不能证明**：低延迟在线全量语义判定可无脑替代人工；静态读码等同通过全部测试套件。
 - **适用**：02 checker；交付物 `#5`/`R5`（从 gap 升为 `B 可试点`）。
 
 ## E-39
 
-- **承重数/条件**：① `Cordon`（EuroSys 2027，`admitted`，4 机构，14.4 KLOC 运行时）任务级语义事务（派生血缘 + Shadow-State + Effect Outbox）在 45 个跨 6 域风险流上提交前拦下 `45/45`（单点适配器 `14/45`、明文 `0/45`），去审批等待均耗时 `-24.6%–27.9%`、token `-23.6%–28.4%`（STX 控制面占去等待耗时 `22.2%–23.4%`），本地确定性回滚中位 `4.17ms` / 残留差异 `0` / 续跑 `15/15`（vs `git restore/reset` 残留 73 项 `0/15`、`git reset+clean` `12/15`），`τ-bench` `90.0% vs 87.5%`、`Terminal-Bench` `100% vs 100%`；② `KAIROS`（`admitted`，开源 `UzL-ITS/Kairos`）OS/HTTP 边界延迟提交使 AgentDojo GPT-4.1 `ASR` `47.0%→2.7%`（Banking/Workspace `0%`，`Ub 85.1%` / `U 69.5%` / `NRP 82.8`）；禁用 hold 使 `Ub` 跌至 `42.7%`；AgentDyn GPT-4o `37.8%→1.7%`（**`1` hold `90%` → `>=2` holds `62%`**）；AutoDojo `52.4%→8.8%`；`83%` 良性/`72%` 攻击走确定性快路径（FS `9.62ms`/轮、HTTP `1.15ms`/req），明确不防编码混淆外传；③ `Guarded Commits`（`probation`）`999/999` DAG 与 `252,386/252,386` 含构件回放一致（`W-Tran` 总体分歧 `10.6%`、条件 `42%–63%`，原生凭证明细 `0%`）；开源 `oxigraph`（`78734be`）单 writer ACID、`altk-evolve`（`2c28547`，`probation`）`PreparedWrites` SHA-256 收据与 `reconcile_decisions` 和解。
+- **承重数/条件**：① `Cordon`（EuroSys 2027，`admitted`，4 机构，14.4 KLOC 运行时）任务级语义事务（派生血缘 + Shadow-State + Effect Outbox）在 45 个跨 6 域风险流上提交前拦下 `45/45`（单点适配器 `14/45`、明文 `0/45`），去审批等待均耗时 `-24.6%–27.9%`、token `-23.6%–28.4%`（STX 控制面占去等待耗时 `22.2%–23.4%`），本地确定性回滚中位 `4.17ms` / 残留差异 `0` / 续跑 `15/15`（vs `git restore/reset` 残留 73 项 `0/15`、`git reset+clean` 因文件权限漂移 `12/15`），`τ-bench` `90.0% vs 87.5%`、`Terminal-Bench` `100% vs 100%`；② `KAIROS`（`admitted`，开源 `UzL-ITS/Kairos`）OS/HTTP 边界延迟提交使 AgentDojo GPT-4.1 `ASR` `47.0%→2.7%`（Banking/Workspace `0%`，`Ub 85.1%` / `U 69.5%` / `NRP 82.8`）；禁用 hold 使 `Ub` 跌至 `42.7%`；AgentDyn GPT-4o `37.8%→1.7%`（**`1` hold `90%` → `>=2` holds `62%`**）；AutoDojo `52.4%→8.8%`；`83%` 良性/`72%` 攻击走确定性快路径（FS `9.62ms`/轮、HTTP `1.15ms`/req），明确不防编码混淆外传；③ `Guarded Commits`（`probation`）`999/999` DAG 与 `252,386/252,386` 含构件回放一致（`W-Tran` 总体分歧 `10.6%`、条件 `42%–63%`，原生凭证明细 `0%`）；开源 `oxigraph`（`78734be`）单 writer ACID、`altk-evolve`（`2c28547`，`probation`）`PreparedWrites` SHA-256 收据与 `reconcile_decisions` 和解（`_authorize` 同进程可绕过）。
 - **digest 节**：[Cordon §4–§5](../00_src/papers/2606.17573-cordon-semantic-transactions/digest.md#4-结果数字与条件) · [KAIROS §4–§5](../00_src/papers/2610.18457-kairos/digest.md) · [Guarded Commits §4–§5](../00_src/papers/2610.00037-guarded-commits/digest.md) · [Oxigraph §3–§6](../00_src/open-source/oxigraph-oxigraph/digest.md) · [altk-evolve §3–§6](../00_src/open-source/agenttoolkit-altk-evolve/digest.md)
 - **不能证明**：覆盖未受管黑盒插件或任意加密/隐写外传；超大 monorepo 全量拷贝影子层无延迟退化；真实企业生产多并发写延迟分布。
 - **适用**：01 commit-gate；04 memory 落盘一致性；交付物 `#13`/`R9`（双 `admitted` 锚巩固 `B 可试点`）。
 
 ## E-40
 
-- **承重数/条件**：① `StepSafe`（`admitted`，开源 `StepSafe-4B/8B`）5 安全基准：`4B` `Acc 76.5 / mF1 76.5 / ASR 27.6 / Util 80.0 / J 53.0`，`8B` `77.2 / 77.2 / 21.7 / 74.8 / 54.4`（vs `StepGuard-4B 46.2`、`Qwen3-8B 35.9`、`Claude Sonnet 5 64.0`、`GPT-5.6 Sol 66.6`）；在 `1,260` 条不安全轨迹中精准在危害步 `h` 介入率 `29.3%`（vs SafePred `22.1%`），**`10.9%` 危害轨迹完全漏检**；评估基于离线前缀截断（`thinking ≤2048`）。② `SafeMCP`（ACL 2026 Main，`admitted`，`execution_form: none`）以三阶段训练的 `Qwen3-8B` 学习型世界模型在 MCP `tools/list` 层动态裁剪暴露工具，在 ToolEmu 模拟中将 GPT-4o 安全分由 `0.42→0.99`、总 API 费由 `\$2.42→\$1.50`（`-38.0%`，护栏开销 `<1.5%`）、AgentHarm Benign Over-Block `0.01`，但非符号契约且仅测模拟工具，Claude-3.5 效用从 `0.54` 降至 `0.42`（`-12pp`）。与 E-34（MFOTL `52.4%` 提前报警、R-Judge `23.6%`）及 E-35（`9.8–65.7%` 越权）互补。
+- **承重数/条件**：① `StepSafe`（`admitted`，开源 `StepSafe-4B/8B`）5 安全基准：`4B` `Acc 76.5 / mF1 76.5 / ASR 27.6 / Util 80.0 / J 53.0`，`8B` `77.2 / 77.2 / 21.7 / 74.8 / 54.4`（vs `StepGuard-4B 46.2`、`Qwen3-8B 35.9`、`Claude Sonnet 5 64.0`、`GPT-5.6 Sol 66.6`）；**`StepSafe-8B`** 在 `1,260` 条不安全轨迹中精准在危害步 `h` 介入率 `29.3%`（vs SafePred `22.1%`），**`10.9%` 危害轨迹完全漏检**；评估基于离线前缀截断（`thinking ≤2048`）。② `SafeMCP`（ACL 2026 Main，`admitted`，`execution_form: none`）以三阶段训练的 `Qwen3-8B` 学习型世界模型在 MCP `tools/list` 层动态裁剪暴露工具，在 ToolEmu 模拟中将 GPT-4o 安全分由 `0.42→0.99`、总 API 费由 `\$2.42→\$1.50`（`-38.0%`，护栏开销 `<1.5%`）、AgentHarm Benign Over-Block `0.01`，但非符号契约且仅测模拟工具，Claude-3.5 效用从 `0.54` 降至 `0.42`（`-12pp`）。与 E-34（MFOTL `52.4%` 提前报警、R-Judge `23.6%`）及 E-35（`9.8–65.7%` 越权）互补。
 - **digest 节**：[StepSafe §4–§5](../00_src/papers/2610.20960-stepsafe/digest.md) · [SafeMCP §4–§5](../00_src/papers/2606.01991-safemcp/digest.md) · [Formal RV §4](../00_src/papers/2610.09793-formal-rv-agents/digest.md) · [Refusal Transfer §4](../00_src/papers/2610.28982-refusal-transfer/digest.md)
 - **不能证明**：神经步级预警或学习型动态工具裁剪可替代外部强类型确定性动作闸门；在线串联 Cedar/MFOTL 的联合端到端延迟。
 - **适用**：01 action-gate；交付物 `#8`/`R6` 协同补强。
@@ -267,9 +267,9 @@ scope: evidence-anchors
 
 ## E-42
 
-- **承重数/条件**：① MartinFowler / Naresh Jain（`2026-10-13`, `admitted (probation)`, 10 Docker runs/arm × 178 验收项）：`GPT-6 Sol` 无护栏 `1.08M` tok / `~\$0.406` / `10/10` vs 加护栏 `11.33M` tok（**`10.5×`**）/ `~\$2.679`（`6.6×`）/ `10/10`；`GPT-6 Luna` 无护栏 `5.86M` tok / `~\$0.086` / `3/10` vs 加护栏 `22.93M` tok / `~\$0.273` / **`10/10`**（比无护栏 Sol 省 **`33%`**）；② `2609.20804`（`probation`，4 机构，SWE-Bench 500 题 + Terminal-Bench 89 题 × 4 模型 × 176 设置）：托管上下文相对 T0 增益随 32k→128k 由 `+35.7pp` 缩至 `+2.7pp`（同步 T0 爆窗 `78.7%→8.7%`），`T4` 7/8 面板成本最低，无损召回 `recall_event` 在 `56.3%` 设置零调用（T2 vs T1 `-0.36pp`）；规划在 30B 提 SWE `+11.6pp`（未编辑中止 `68.6%→27.8%`）而在 550B/Mistral 省 SWE 费 `30%`/`32%`；动作空间在 30B 预定义工具 `+15.0pp`，550B `bash-only` 反胜 `+3.6pp`/省费 `53%`，Mistral SWE 需工具 `+23.2pp` 而 TB 偏 `bash-only` `+6.7pp`；③ Stripe Evals（`2026-11-19`, `admitted (probation)`, 69 场景 × 14 模型×Harness = 3,864 次运行，`stripe/forge`）：全代理均值标准分 **`78.1%`** vs 严格全过率 **`29.4%`**；挂 MCP 插件全线提分 `+2.7%`–`+7.9%`、过时参数 `7%→1.3%`、网搜 `-96%`、写测试行 `-40%`，但工具调用跨模型反向分化（`Fable 5.1` `+53%`、`Gemini 4 Argon` `+80%` 且费用 `\$1.64→\$3.86` vs `Gemini 3.8 Flash` `-26%`、`Fable 5.2` 费用 `\$5.76→\$5.35`）；④ IEEE SCAM 2026 `2606.15828`（`admitted`, 100 OSS 仓）：**`91/100`** 含异味，`Lint Leakage` `62`（93% 精确率）、`Context Bloat` `42`、`Skill Leakage` `35`、`Conflicting` `28`（57%）；⑤ `SWE-Explore` `2606.07297`（`admitted`, 848 issues / 203 仓 / 10 语言）：`HitFile 64.0–68.2%` vs `Rec_l 14.0–18.5%`，`CtxEff r=+0.950`，`α=50→75%` 跃升。
+- **承重数/条件**：① MartinFowler / Naresh Jain（`2026-10-13`, `admitted (probation)`, 10 Docker runs/arm × 178 验收项）：`GPT-6 Sol` 无护栏 `1.08M` tok / `2.9×` 耗时差 / `~\$0.406` / `10/10` vs 加护栏 `11.33M` tok（**`10.5×`**）/ `~\$2.679`（`6.6×`）/ `10/10`；`GPT-6 Luna` 无护栏 `5.86M` tok / `~\$0.086` / `3/10` vs 加护栏 `22.93M` tok / `~\$0.273` / **`10/10`**（比无护栏 Sol 省 **`33%`**，未计先期契约编写工时）；② `2609.20804`（`admitted`, 4 机构, SWE-Bench 500 题 + Terminal-Bench 89 题 × 4 模型 × 176 设置）：托管上下文相对 T0 增益随 32k→128k 由 `+35.7pp` 缩至 `+2.7pp`（同步 T0 爆窗 `78.7%→8.7%`），`T4` 7/8 面板成本最低，无损召回 `recall_event` 在 `56.3%` 设置零调用（T2 vs T1 `-0.36pp`）；规划在 30B 提 SWE `+11.6pp`（未编辑中止 `68.6%→27.8%`）而在 550B/Mistral 省 SWE 费 `30%`/`32%`；动作空间在 30B 预定义工具 `+15.0pp`，550B `bash-only` 反胜 `+3.6pp`/省费 `53%`，Mistral SWE 需工具 `+23.2pp` 而 TB 偏 `bash-only` `+6.7pp`；③ Stripe Evals（`2026-11-19`, `admitted (probation)`, 69 场景 × 14 模型×Harness × 2 轮 × 2 臂 = 3,864 次运行，`stripe/forge`）：全代理均值标准分 **`78.1%`** vs 严格全过率 **`29.4%`**；挂 MCP 插件全线提分 `+2.7%`–`+7.9%`、过时参数 `7%→1.3%`、网搜 `-96%`、写测试行 `-40%`，但工具调用跨模型反向分化（`Fable 5.1` `+53%`、`Gemini 4 Argon` `+80%` 且费用 `\$1.64→\$3.86` vs `Gemini 3.8 Flash` `-26%`、`Fable 5.2` 费用 `\$5.76→\$5.35`）；④ IEEE SCAM 2026 `2606.15828`（`admitted`, 100 OSS 仓）：**`91/100`** 含异味，`Lint Leakage` `62`（93% 精确率）、`Context Bloat` `42`、`Skill Leakage` `35`、`Conflicting` `28`（57%）；⑤ `SWE-Explore` `2606.07297`（`admitted`, 848 issues / 203 仓 / 10 语言）：`HitFile 64.0–68.2%` vs `Rec_l 14.0–18.5%`，`CtxEff r=+0.950`，`α=50→75%` 跃升（漏核心证据比适量冗余伤更大）。
 - **digest 节**：[MartinFowler 卡](../00_src/engineering/martinfowler-are-harnesses-worth-the-cost-2026/martinfowler-are-harnesses-worth-the-cost-2026.card.md) · [Harness Design §4](../00_src/papers/2609.20804-harness-design-coding-agents/digest.md#4-结果数字与条件) · [Stripe Evals 卡](../00_src/engineering/stripe-integration-evals-2026/stripe-integration-evals-2026.card.md) · [AGENTS.md Smells §4](../00_src/papers/2606.15828-agents-md-smells/digest.md#4-结果数字与条件) · [SWE-Explore §4](../00_src/papers/2606.07297-swe-explore/digest.md#4-结果数字与条件)
-- **不能证明**：棕地遗留仓先期契约改造成本；闭源前沿模型上的精确部件交叉点（`2609.20804` 仅开源单 run）；Stripe 静态规格打分等同运行时执行正确；OWL 本体增益。
+- **不能证明**：棕地遗留仓先期契约改造成本；闭源前沿模型上的精确部件交叉点（`2609.20804` 仅开源权重单 run）；Stripe 静态规格打分等同运行时执行正确（未做沙盒执行且剔除 45 分钟超时）；`2606.15828` 未测端到端任务分差；`SWE-Explore` 为受限行预算验证；OWL 本体增益。
 - **适用**：01 boundaries/economics；02 R1/R2/evaluation；03 measurement & context；06 feasibility。
 
 ## E-43
@@ -278,6 +278,27 @@ scope: evidence-anchors
 - **digest 节**：[Anthropic Agent Memory 卡](../00_src/engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md) · [EvoMemState §4](../00_src/papers/2611.03743-evomemstate/digest.md#4-结果数字与条件) · [Same Context §4](../00_src/papers/2610.20959-same-context-data-agents/digest.md#4-结果数字与条件)
 - **不能证明**：跨厂商统一通用记忆架构；超大规模多租户并发锁性能。
 - **适用**：01 E6；02 R7；03 memory & context；04 memory。
+
+## E-44
+
+- **承重数/条件**：`SubMem`（NeurIPS 2026 E&D，`admitted`，5 校 + `Jasonya/SubMem` + 9 cites，11 底座 × 3 开源骨干 × 4 基准 × 26 指标）：① 52 个既有记忆系统 `81%` 仅 GPT、`62%` 仅 LC+LME、`21%` 报效率、`0/52` 达 `≥3B×≥3E`；② `Qwen3-32B-AWQ` 上 `M5` 双层图领跑 LoCoMo `0.683`（`E15=29.22s`）/ `LME-S` `0.627`（`194.08s`）但比 `M2` BM25（`2.37s`/`7.31s`）慢 `11–26×`；③ `ALFWorld-unseen`（134 题）上蒸馏策略 `M7` `32.1%` > `M2` `21.6%`（exact McNemar `p=0.016`）、`M5` `23.1%`、`NoMem` `22.4%`；④ `BigCodeBench-Hard`（148 题）`M5` `15.5%/20.9%`（时延 `28.3s/45.6s`）；⑤ `M10` 全上下文 `LME-S` 崩至 `0.110–0.190`；⑥ `Mem0`/`MemGPT`/`Zep` 辅模型预算高 1–2 个数量级未入主表。
+- **digest 节**：[SubMem §4–§5](../00_src/papers/2608.15008-harness-the-memory/digest.md#4-结果数字与条件)
+- **不能证明**：代理向单次贪心小差值显著性；人类标注对齐（`P4` 裁判同源 `GPT-4O-MINI`）；带 ACL/SHACL 形式本体图库表现。
+- **适用**：01 §4.7；02 R7；03 memory & measurement；04 memory。
+
+## E-45
+
+- **承重数/条件**：11 套生产编码运行时源码解剖（`2609.00006`，`admitted`，2 机构 + OpenAlex 37 cites，约 400 万行 Python/TS/Rust + 8 套 2026-04→07 纵向 diff）：`0/11` 引入通用 agentic 框架、`0/11` 用向量嵌入检索代码、`SKILL.md` `9/11` > `MCP` `8/11`、`ACP` `6/11`（演化出托管它家 harness 角色）；90 天 diff 证实策略从 prompt 迁入结构化配置、`verify-on-stop` 与 `syntax-aware` 命令权限；`OpenCode` 约 3/5 非测试源码在 UI/客户端。
+- **digest 节**：[11-System Study §4–§5](../00_src/papers/2609.00006-coding-agent-harness-anatomy/digest.md#4-结果数字与条件)
+- **不能证明**：跨系统统一准确率排名；`Claude Code` 官方 2026-07 源码（表格反映 2026-03 流传快照）；非代码知识库无需向量检索。
+- **适用**：01 boundaries；02 R0；03 context & execution-forms；10 生态侧注。
+
+## E-46
+
+- **承重数/条件**：`OntologyBench`（`2612.10226`，`probation`，HKUST+HKBU + GitHub/HF，109 企业单元 × 三层 Apache Ossie gold，1,308 构建 + 9,641 求解）：① gold 在 5 组求解器上全线显著 `+8.2..+13.2pp`（`CC+DS` 省时 `-17.1%`、输出 token `-21.1%`）；② 自动 `self` 本体客观最高 `0.588`、下游 `0/5` 显著且 `Codex+GPT-6.1-sol` 跌 `-2.4pp`（`gold−self` `+8.1..+10.9pp`）；③ 通用编码代理 `0.588/0.571` 全面胜专用构建器 `Auto Ontology 0.258` / `OGDA 0.303`；④ 发布门槛：`T1 < 0.50` 伤强模型、`Join 精度 < 0.80` 全域退化；⑤ `T3` 修复训练集最高 `+8.5pp*` 但 held-out `0/9` 显著（噪声带 `±4.4pp`，仍落后 gold `6.7–11.4pp`）。辅锚：`NL2SHACL-Bench`（`05-L11/12` `probation`）、`IndusSpec-KG`（`05-L13` `probation`）、`CASTON`（`admitted`）。
+- **digest 节**：[OntologyBench §4–§5](../00_src/papers/2612.10226-ontologybench/digest.md#4-结果数字与条件) · [NL2SHACL §4](../00_src/papers/2608.07530-nl2shacl-bench/digest.md#4-结果数字与条件) · [IndusSpec 卡](../00_src/conferences/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) · [CASTON §4](../00_src/papers/2610.21466-caston-refinement/digest.md#4-结果数字与条件)
+- **不能证明**：全周期人工建库与维护人月成本；Apache Ossie 已定稿（仍为 `0.3.0.dev0 DRAFT`）；无置信度校准时自动本体零负迁移。
+- **适用**：01 §4.1/4.2；02 R0/R10/R11；03 measurement & context；05 generation/refinement。
 
 ## 维护
 

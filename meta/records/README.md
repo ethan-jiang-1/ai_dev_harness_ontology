@@ -21,6 +21,8 @@
 | [`2026-11-12-instruction-layer-audit.md`](audits/2026-11-12-instruction-layer-audit.md) | 2026-11-12 指令层结构审计 |
 | [`2026-11-28-source-quality-audit.md`](audits/2026-11-28-source-quality-audit.md) | 2026-11-28 上游源头信噪比清洗与补源审计（tombstone） |
 | [`2026-12-17-progressive-disclosure-audit.md`](audits/2026-12-17-progressive-disclosure-audit.md) | 2026-12-17 渐进披露/入口/加载集审计与修复 |
+| [`2026-12-19-harness-design-i4-citations.md`](audits/2026-12-19-harness-design-i4-citations.md) | 2026-12-19 `2609.20804` 第二独立信号审计（OpenAlex 25 独立引用，I4 过 G3） |
+| [`2026-12-19-rules-to-checks-and-eval-pack.md`](audits/2026-12-19-rules-to-checks-and-eval-pack.md) | 2026-12-19 规则-机检覆盖盘点与端到端 5 题 Fresh-Agent 回归包 |
 
 ## 规则
 

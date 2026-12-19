@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 01 约束派 · 证据源
@@ -31,6 +31,8 @@ updated: 2026-12-17
 | [oxigraph digest](../../00_src/open-source/oxigraph-oxigraph/digest.md) | open-source | 已读代码 | 03/01/04 参照 | [card](../../00_src/open-source/oxigraph-oxigraph/card.md)（provenance）；`admitted`（2,043★）；`Store::snapshot()` + ACID `start_transaction()/commit()` + HTTP `read_only`；无细粒度写前语义授权 |
 | [fluree/db digest](../../00_src/open-source/fluree-db/digest.md) | open-source (`BUSL-1.1`) | 已读代码 | 01-L29, E-20, E-23 | [card](../../00_src/open-source/fluree-db/card.md)（provenance）；`admitted`（v4.2.9, pin `9c67894264`）；Rust 内核级 per-flake Deny-Overrides（绑 subject/object/op/identity，fail-closed）+ W3C SHACL；`is_schema_flake` 读路径默认放行，未跑 `cargo test` |
 | [Cordon digest](../../00_src/papers/2606.17573-cordon-semantic-transactions/digest.md) | paper (EuroSys 2027) | 精读 | 01-L30, E-39 | [card](../../00_src/papers/2606.17573-cordon-semantic-transactions/card.md)（provenance）；`admitted`（EuroSys '27 + 清华/上交/人大/AetherHeart 4 机构）；任务级语义事务（派生血缘 + Shadow-State 4.17ms 零残留回滚 + Effect Outbox）；45/45 提交前拦截 vs 14/45 适配器；未开源代码 |
+| [Coding Agent Harness Anatomy digest](../../00_src/papers/2609.00006-coding-agent-harness-anatomy/digest.md) | preprint (`admitted`) | 精读 | 01 生态参照（`syntax-aware` 授权 / OS 沙盒） | [card](../../00_src/papers/2609.00006-coding-agent-harness-anatomy/card.md)（provenance）；2026-04→07 季度 diff 证实行为策略从 prompt 散文迁入结构化配置；`Claude Code` 项为 2026-03 流传快照 |
+| [A2A Boundary Failures digest](../../00_src/papers/2610.19342-a2a-boundary-failures/digest.md) | preprint (`probation`) | 精读 | 01/access-control 边界尺子 | [card](../../00_src/papers/2610.19342-a2a-boundary-failures/card.md)（provenance）；跨委托人私有状态隔离下的 `C2/C4/C6` 边界故障（主归 06） |
 
 > **本派没有 Commit Boundary 的 E-xx**：`01-L13（已撤回）/01-L14（已撤回）` 只在派内使用。`conclusions` 的 E-05 是 FIRME；Commit Boundary digest 的 `claims: [E-05]` 与 §8 的 E-05 回链都是错挂，**2026-11-09 已回改**（`claims: []`，§8 改为“不挂 E-xx”）。
 >

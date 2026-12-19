@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-29
+updated: 2026-12-19
 rq: [RQ1, RQ2, RQ3, RQ4, RQ5]
 ---
 
@@ -101,11 +101,11 @@ RQ1 与 RQ5 是同一问题的两面：前者问机制，后者问阈值。
 | 子命题 | 当前等级 | 依据 | 主要限定 |
 |---|---|---|---|
 | P1a 价值在约束 | 已核 | E-01、E-34、E-35、E-37、E-39、E-40 | E-35 证实文本拒绝在工具模式下系统崩溃（`9.8–65.7%` 越权，steering 摧毁 `82–90%` 良性调用）；E-34/E-40 证实 MFOTL/Cedar 可确定性拦停且 `StepSafe` 仍漏检 `10.9%`；E-37/E-39 补齐运行期证据图、OS/HTTP 边界延迟提交（KAIROS）与任务级语义事务（Cordon EuroSys '27：45/45 跨步拦截 + 4.17ms 零残留影子回滚，仍受限于受管可观测工具边界与并发 hold≥2 退化） |
-| P1b 薄语义层先起量 | 已核 | E-12、E-36（部分 `probation`） | E-12 现由 `N&D`（单厂 K1 `+54.6pp`）与 `2606.03145`（SFU+清华 BIRD/Spider-Union `+A+P+R` 最高 `+4.2pp`、零历史 `+R` 生效）双域互证（均处 `probation`）；IndusSpec-KG（`probation`）同向示仅加目录层级无规则单元反跌 |
-| P1c 注入增益有条件 | 已核 | E-01、E-12、E-36、E-42、E-43、C-04 | `Same Context` 示静态总结让强调查者停查工具（`68%→31%`）；`E-42`（`AGENTS.md` `91%` 含异味、`62%` 错把 Linter 写进文档；`SWE-Explore` 漏核心行比冗余更致命；`2609.20804` `probation` 示上下文管理主防窄窗溢出且可逆召回 `56.3%` 零调用）；`E-43`（Stainless 纯 Wiki `48%` < 纯 Search `53%`，须 Wiki+Search 协同达 `61%`） |
-| P2 位置/形态改变效果 | 已核 | E-01、E-12、E-17、E-18、E-20、E-23、E-36、E-37、E-38、E-39、E-41、E-42、E-43 | 同一 `engine` 在不同位置语义迥异（`cognee` 实为词表锚定、`pySHACL` & `TopQuadrant/shacl` 空靶默过、`fluree/db` 内核级 Deny-Overrides vs `trustgraph` 后过滤 fail-open、`cedar-for-agents` Default-Deny、`oxigraph` `Store::snapshot()` 不做推理）；提交前语义事务边界（`Cordon` `45/45` vs 单点适配器 `14/45`）与编码 harness 部件（E-42：`GPT-6 Luna` 翻盘 `3/10→10/10` vs `Sol` 零增益涨 `10.5×` token；`2609.20804` `probation` 规划与动作空间在强弱模型间翻转）系统性印证位置与形态决定净收益 |
+| P1b 薄语义层先起量 | 已核 | E-12、E-36、E-46（部分 `probation`） | E-12 现由 `N&D`（单厂 K1 `+54.6pp`）与 `2606.03145`（SFU+清华 BIRD/Spider-Union `+A+P+R` 最高 `+4.2pp`、零历史 `+R` 生效）双域互证；IndusSpec-KG（`probation`）同向示仅加目录层级无规则单元反跌；`E-46`（`OntologyBench` `probation`）进一步证实经物理 `S/M` 验证的 gold 本体跨强弱模型稳提 `+8.2..+13.2pp` |
+| P1c 注入增益有条件 | 已核 | E-01、E-12、E-36、E-42、E-43、E-45、E-46、C-04 | `Same Context` 示静态总结让强调查者停查工具（`68%→31%`）；`E-42`（`AGENTS.md` `91%` 含异味、`62%` 错把 Linter 写进文档；`SWE-Explore` 漏核心行比冗余更致命；`2609.20804` admitted）；`E-43`（Stainless 纯 Wiki `48%` < Search `53%` < Wiki+Search `61%`）；`E-45`（11 套生产编码运行时 `0/11` 向量检索代码）；`E-46`（未接地自动本体 `0/5` 显著且负迁移 `-2.4pp`） |
+| P2 位置/形态改变效果 | 已核 | E-01、E-12、E-17、E-18、E-20、E-23、E-36、E-37、E-38、E-39、E-41、E-42、E-43、E-44、E-45 | 同一 `engine` 语义迥异（`cognee`、`pySHACL`/`TopQuadrant`、`fluree/db` vs `trustgraph`、`cedar-for-agents`、`oxigraph`）；`Cordon`（`45/45` vs `14/45`）；`E-42`（护栏 ROI 跨模型翻转）；`E-44`（`SubMem` NeurIPS '26：11 记忆底座在 QA/规划/代码复用间发生最优翻转，图记忆慢 `11–26×`）；`E-45`（`SKILL.md 9/11 > MCP 8/11`、策略迁出 prompt） |
 | P3a 判定是权衡 | 已核 | E-34、E-38、E-39、E-40、E-42（原 E-15 已撤回） | E-34 补实证安全判定缺审批误拦 `79.2%→24.0%`、结构规则只覆 R-Judge `23.6%`；E-38 补 LLM 绝对裁判能力依赖性放水（`r=0.83–0.98`，5 异构投票仍留 `20.7%–44.9%` FPR）；E-39/E-42 补并发 hold 效用退化与按模型层级翻转的护栏 ROI |
-| P3b 来源各有偏向 | 推测（含 `probation` 补证） | 05-L11/12/13（`probation`）；原 E-02 已撤回 | NL2SHACL-Bench 与 IndusSpec-KG 现为试用期单基准，跨来源同口径对比仍缺 |
+| P3b 来源各有偏向 | 推测（含 `probation` 补证） | 05-L11/12/13/14、E-46（`probation`）；原 E-02 已撤回 | `OntologyBench`（`probation`）补证通用编码代理（`0.588`）全面压过专用工具（`0.258/0.303`）但仍显著落后人工 gold，跨来源同口径漏检/误报对比仍缺 |
 
 **核验过程推翻了两处预期**：
 

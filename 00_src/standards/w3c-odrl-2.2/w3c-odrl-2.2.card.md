@@ -12,6 +12,7 @@ published: 2018-02-15
 influence: W3C Recommendation（2018-02-15），与同日发布的 ODRL Vocabulary & Expression 共同构成 ODRL 2.2，是「内容/数据使用条款」表达最常被引用的标准基线，数据空间与媒体许可多以 ODRL profile 形式挂靠（具体采用清单 待核）
 updates: []
 admission: admitted
+gate: standard-in-force
 gate_checked: 2026-11-11
 impact_evidence: "I1: W3C Recommendation"
 liveness: standard-in-force

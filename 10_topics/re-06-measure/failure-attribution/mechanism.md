@@ -171,3 +171,12 @@ Diagnose the Workflow（Before Blaming the LLM…）把 NL→本体接地 ABox D
   2. **零成本启发初筛**：先跑确定性规则包 `HeuristicAnalyzer` / `core/rules.py`（重复工具调、状态停滞、步数上限、过早宣布成功）。
   3. **按轨迹长度分流触发 `DeepDebug`**：仅对 `>40` 事件且启发式未明确捕获的失败长轨迹启用两轮结构审阅（`8.1K→12.8K` tokens，`1.6×`；Who&When 184 题严格 A+S `21.7%→28.8%`）；`≤40` 步短轨迹或使用顶级长上下文模型（`gemini-3.5-flash`）优先单遍。
   4. **可控局部重跑**：定位到 `(agent_name, step_index, CorrectedAction)` 后交 `RerunWorkflow` 做单次增量重跑（GAIA 73 失败集修回 `13/73`，超越 CRITIC `4/73` / Reflexion `6/73`）；触发外部高风险动作必须经 `assess_rerun_capability` 与 `_requires_approval` / 外部 `re-01-constraint` 策略门放行，脱敏样本入 `Scrubber` / Error Hub（跨组织复利尚 `待证`）。
+
+<a id="a2a-boundary-attribution"></a>
+## 跨委托人私有状态 A2A 失败归因（A2-Failures，06-L30，2026-12-19 `probation`）
+
+> 依据：[A2A Boundary Failures digest](../../../00_src/papers/2610.19342-a2a-boundary-failures/digest.md)（`probation`，5 机构 + HF `a2a-salesforce/a2-failures`，2,500+ 轨迹 / 488 场景 / 8 域）。
+
+- **从单编排器扩到跨边界四维分类**：`D`（发现与委派）、`G`（接地与记录一致性）、`V`（核验）、`C`（操守与忠实度）共 **20 类失败模式**，补齐 `MAST` 假设共享工作空间时看不见的原生故障（`D2/D3`、`G3/G4/G5`、`C4/C6`）。
+- **逐委托人评估协议**：废除单一聚合总分，每个参与代理独立对照自身 `principal` 的保密边界（防 `C2`）、必达节点覆盖率（防 `D1`）与事实依据核验（防 `V1`）；在提交动作前强制断言在途请求 `open_peer_acks == 0`（防 `G2` 抢跑），要求跨方声明携带原始工具输出/哈希血缘与时间戳 `observed_at`（防 `G3/G4/C6`）。
+- **边界**：模型与 harness 未完全解耦，不跨配置横向排名绝对比率；属 `boundary-ruler`，不证明某特定本体机制能消除上述失败。

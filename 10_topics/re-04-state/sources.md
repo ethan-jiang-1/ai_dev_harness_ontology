@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 04 状态派 · 证据源
@@ -21,3 +21,5 @@ updated: 2026-12-17
 | [altk-evolve digest](../../00_src/open-source/agenttoolkit-altk-evolve/digest.md) | open-source (probation) | 已读代码（未跑） | 04-L11, E-39, E-41 | [card](../../00_src/open-source/agenttoolkit-altk-evolve/card.md)；`reconcile_decisions` + `PreparedWrites` SHA-256 收据 + 全局钩子风险；`pytest` 未测 |
 | [oxigraph digest](../../00_src/open-source/oxigraph-oxigraph/digest.md) | open-source | 已读代码（未跑） | 04-L12, E-41 | [card](../../00_src/open-source/oxigraph-oxigraph/card.md)；`admitted`；`Store::snapshot()` 消除多跳查询并发脏读漂移 + `start_transaction()/commit()` |
 | [Anthropic Agent Memory 卡](../../00_src/engineering/anthropic-components-of-agent-memory-2026/anthropic-components-of-agent-memory-2026.card.md) | engineering (`admitted (probation)`) | 精读 | 04-L13, E-43 | Anthropic Engineering（2026-11-06，含全文快照）；Pokémon Red 413 vs 9 文件、Claude Code 200 行/25KB 硬限、Dreaming 核对原始 transcript、Stainless Wiki+Search 61%、多写者分片 57/57 |
+| [Harness the Memory (SubMem) digest](../../00_src/papers/2608.15008-harness-the-memory/digest.md) | paper (NeurIPS 2026 E&D, `admitted`) | 精读 | 04/memory 横评基座（P2 / E-43 参照） | [card](../../00_src/papers/2608.15008-harness-the-memory/card.md)（provenance）；UIC/UW/McGill/MBZUAI/UCLA + `Jasonya/SubMem`；11 底座 × 26 指标统一 harness，双层图 QA/代码领跑但慢 `11–26×`，蒸馏策略 `M7` 在 ALFWorld 压过扁平与图结构 |
+| [Coding Agent Harness Anatomy digest](../../00_src/papers/2609.00006-coding-agent-harness-anatomy/digest.md) | preprint (`admitted`) | 精读 | 04/memory 生态参照（主归 03） | [card](../../00_src/papers/2609.00006-coding-agent-harness-anatomy/card.md)（provenance）；Observation 5（持续记忆取代压缩成上下文前沿）、`lineage compaction` 与 `Active-Memory` 子代理 |

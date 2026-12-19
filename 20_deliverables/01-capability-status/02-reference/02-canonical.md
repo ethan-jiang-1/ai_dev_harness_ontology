@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 parent: ../README.md
 ---
 
@@ -21,7 +21,7 @@ parent: ../README.md
 | 期待 | 9 | X1–X9（[acceptance §6.2](../01-chapters/06-acceptance.md#62-验收规格写-gono-go-前必须量出的九条数据x1x9)） |
 | 知识条件 | 5 | K0–K4；01 主路径 K0–K2；**论文代号，非标准**；见 [K 页](03-k-ladder.md) |
 | 13 个非 gap 行的证据等级 | 已核 9 / 代码 4 | 不含 1 个 withdrawn→gap 行（#14 含 `oxigraph`/`SLB` 已核组件 + 端到端推测；#12 为工程实测） |
-| 跨派结论 basis | 33 活跃（全表 43 条含 10 条撤回） | E-01–E-25、E-27、E-33–E-43；01 主路径只引活跃 E |
+| 跨派结论 basis | 36 活跃（全表 46 条含 10 条撤回） | E-01–E-25、E-27、E-33–E-46；01 主路径只引活跃 E |
 | 反向条目（D 档） | **4** | [boundaries §5.3](../01-chapters/05-boundaries.md#43-反向在已测条件下不要做) |
 | 不能当前提 | **6** | [boundaries §5.2](../01-chapters/05-boundaries.md#42-还不能当工作前提) |
 | 证据边界声明 | **3** | [boundaries §5.4](../01-chapters/05-boundaries.md#44-证据边界) |
@@ -37,12 +37,12 @@ parent: ../README.md
 
 | # | 期待 | 现役门槛 | 出处 | 没过怎么办 |
 |---|---|---|---|---|
-| X1 | 点位语义 vs 原始点位 | 绝对 ≥ 0.90 **或** 相对 ≥ +10pp（预注册二选一，与 02 R1 同一规则） | E-12（`probation`）；本域工程门 | 停在点位语义，不做投影 |
+| X1 | 点位语义 vs 原始点位 | 绝对 ≥ 0.90 **或** 相对 ≥ +10pp（预注册二选一，与 02 R1 同一规则） | E-12（`probation`）；E-46（`OntologyBench` `probation` 印证物理接地门槛）；本域工程门 | 停在点位语义，不做投影 |
 | X2 | 知识投影文本 vs 点位语义 | ≥ +5pp；≤ 60k 字符；强模型不现停查掉准 | E-12 / E-36（`probation`） | 停在点位语义 |
 | X3 | 编译 | `p_h` 的 95% CI 下界 > `p_min = 2% + c/(0.929Q)`；p95 不超预算 | E-08/E-14 | 不编译；先 shadow 量 `p_h`（smoke 100–200，判门 1,600–2,000） |
 | X4 | checker | 结构：双 SHACL + `targeted > 0` + `DASH.FailureResult` 双检（假阴 0）；长依赖语义离线旁路审计 | E-38（`pySHACL`+`TopQuadrant`+`NL2SHACL`/`HRKG-HD`/`2609.12002` `probation`） | 禁单模型裁判托底；停在结构 + 旁路抽检 |
 | X5 | 动作闸 | Cedar Default-Deny + MFOTL 因果绑定 + `approval_id` 防重放 + 审批率 ≤ 15% + `StepSafe`/`SafeMCP` 仅降噪预警（可逆性支留 W-03；原 E-15 已撤回见 W-09） | E-34/E-35/E-40（成本–严苛通过率见 E-42） | 缺审批字段/未绑返值禁硬阻；预警禁替硬闸 |
-| X6 | 记忆 | CMR 或 `Acc@complete` 达标（R7 别名净增益 ≥ +5pp）；merge precision ≥ 90%（工程建议）；索引预算 ≤ ~200 行/25KB + 回溯整合 | E-05/E-17/E-36/E-43 | 回滚别名表，退回精确主标识 |
+| X6 | 记忆 | CMR 或 `Acc@complete` 达标（R7 别名净增益 ≥ +5pp）；merge precision ≥ 90%（工程建议）；索引预算 ≤ ~200 行/25KB + 回溯整合；跨体制必报写/读/管理辅模型 token 与 `E15` | E-05/E-17/E-36/E-43/E-44 | 回滚别名表，退回精确主标识或 `M2` 廉价基线 |
 | X7 | 读路径 | object 方向 0 泄漏；异常 fail-closed；端到端代理回路验证 | E-20/E-23（`trustgraph` + `fluree/db`） | 仅作尽力可见或专用账本内控；不当写授权 |
 | X8 | 写路径 | 进程外 OS/proxy 边界（`KAIROS`）+ SHA-256 收据 + 和解校验；并发 hold `< 2` 告警 | E-39（`Guarded Commits`/`altk-evolve` `probation`） | 并发 hold `≥ 2` 实用率降 `62%` 或属编码外传风险 → 只读影子 |
 | X9 | 确定性 | 组件可锁定（`Store::snapshot()` + 和解 + SLB 基线），缺跨 `N` 次重放通过率曲线 | E-41 | 标 C；先测多轮基线再承诺 |

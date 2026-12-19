@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-19
 rq: [RQ2, RQ4]
 ---
 
@@ -41,7 +41,7 @@ rq: [RQ2, RQ4]
 
 | 候选 | 为什么重要 | 状态 | 下一步 |
 |---|---|---|---|
-| POLAR（2610.08082） | 曾是本派最强证据；未报 false-veto/剪枝率 | 已移出（[tombstone](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082)：单机构） | 方向开放：找报误剪率/剪枝率的过门新源 |
+| POLAR（2610.08082） | 曾是本派最强证据；未报 false-veto/剪枝率 | 已移出（[tombstone](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-08082)：单机构）；**2026-12-19 预警：arXiv 现标 `Accepted Findings of AACL-IJCNLP 2026`（新 `I1` 信号）** | 待 **owner 裁决**是否移出黑名单并重审准入；未裁决前禁读禁引 |
 | Commit Boundary（2610.37407） | 最值得研究的治理命题；仅设计提案 | 已移出（[tombstone](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-37407)：单作者/质量 C） | 找窗口内实现与独立采用 |
 | OntoAct（2610.21983） | 推理期条件验证；动作空间压到概念层 | 已移出（[tombstone](../../meta/records/audits/2026-11-11-source-purge.md#src-2610-21983)：单机构/模拟） | 推理期约束方向待新源 |
 | Agentic Power System（2611.03534） | 真实工业流程的“证据→授权→人决策”链 | 已移出（[tombstone](../../meta/records/audits/2026-11-11-source-purge.md#src-2611-03534)：公司自证） | 找有独立采用的版本 |
@@ -65,6 +65,14 @@ rq: [RQ2, RQ4]
 | Not Self-Decidable（理论边界） | 单靠自然语言/自检不可判定的运行时策略范围 | signal（概念/边界线索，缺开源或实证对照） | 不建卡；可与 Refusal Transfer 互作边界注 |
 | permitio/cedar-agent | HTTP 封装的 Cedar 代理网关 | G1/G2 不过（近 180 天无窗口内活跃维护） | 不建卡（已由官方 `cedar-for-agents` 覆盖） |
 | 历史边界预印本（2605.15184 / 2512.05594） | 早期工具安全策略工作 | G1 不过（首公开早于 2026-06-01） | 不建卡 |
+| `2608.06984` HarnessSafe（2026-08-07） | 328 可执行用例×7 持久载体家族×7 harness（跨会话延迟安全风险） | **待精读入库候选（BUPT+中国电信+BAAI；OpenAlex 15 cites）** | 下一波优先建卡消化，填补持久载体安全分支 |
+| `2609.23498` RAC（2026-09-20） | MCP 多步工作流「授权漂移」运行时一致性检查 | **待精读候选（ICT/UCAS/Fuxi/清华；3 cites）** | 补 `action-gate` 多步授权漂移 |
+| `2611.06682` SecureGARD（2026-11-04） | 动态本体引导工具安全治理（冻结 TBox + 运行态三态裁决） | signal（NUAA+清华+北航+同济；0 cites、无公开仓） | 跟踪顶会录用或开源代码 |
+| `2612.25397` The Name Is Not the Tool（2026-12-15） | MCP 工具名授权过期（`>25%` 变更出现越权 witness；17 防御实测） | signal（Meta 单司 18 作者、0 cites） | 待外部独立信号（`I1–I3`）再考虑入库 |
+| `2612.28569` CapProof（2026-12-17） | 权威洗钱与可消耗能力凭证（proof-carrying auth + ExecutionLease） | signal（西电单校、0 cites） | 待 `I1–I3` 第二信号 |
+| `2612.23811` Certified Wrong（2026-12-15） | 规则漂移下 `verifier complacency` 与 `alarm rubber-stamping`（ASP/SHACL vs Python） | signal（Dassault+UMass，workshop WIP，单合成供应商） | 待非合成扩域或顶会录用；与 `02`/`05` 联动 |
+| `2612.06948` SoK: Security Benchmarking（2026-12-04） | §11.1 `Poppy→A2A→MCP` 多协议链授权/血缘断裂 | T3 雷达（纯综述，不作 E 证据） | 顺藤摸瓜找多协议链实证论文 |
+| `2605.18414v3` Prompts Don't Protect（EMNLP '26 Ind.） | MCP Proxy 双点拦截（`tools/list` + `tools/call`） | G1 边缘（首发 2026-05-18 早于窗，2026-08-27 录用） | 如需破例须 owner 裁决 |
 
 ## 入档判据
 
@@ -80,6 +88,7 @@ rq: [RQ2, RQ4]
 | 2026-11-07 | 首轮外部扫描（web） | 4 个候选；CASEL、Enforced 摘要已读 | CASEL 已落盘/建卡；Enforced 待落盘 |
 | 2026-11-08 | 01 派子主题回写 | 修正 L4/L7/L9/L10/L11 与计数；解除 Commit Boundary 的 E-05 错挂 | 回写 `claims.md`/README；遗留见下 |
 | 2026-11-09 | 开源侧（trustgraph） | 读路径授权有实现、写路径仍无；F5 入档 | 补 fail-open/对象方向验证 |
+| 2026-12-19 | 视野扩展雷达（2026 H2 arXiv） | 识别持久载体安全、MCP 过期授权与多协议链 3 个新分支；预警 `2610.08082`（已移出黑名单，待 owner 重审）录用 AACL Findings | 见 [扩展雷达底稿](../../meta/records/workpapers/2026-12-19-expansion-radar.md) |
 
 ## 本轮计划
 

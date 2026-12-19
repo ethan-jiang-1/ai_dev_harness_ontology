@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-19
 ---
 
 # 03 知识派 · 局部结论
@@ -30,3 +30,4 @@ updated: 2026-11-28
 | 03-L19 | 流行开源仓的编码代理配置文件普遍把确定性规则错写进自然语言上下文：100 个仓库的 `AGENTS.md`/`CLAUDE.md` 中 **`91/100`** 含 ≥1 类配置异味，**`62%` 出现 `Lint Leakage`**（93% 人工核验精确率）、`42%` `Context Bloat`、`35%` `Skill Leakage`、`28%` `Conflicting Instructions`（精确率 57%）；确定性格式/静态检查应下沉给工具而非堆进提示文档 | 已核（同行评审实证） | [AGENTS.md Smells digest](../../00_src/papers/2606.15828-agents-md-smells/digest.md)；**已升 E-42** | IEEE SCAM 2026 Research Track（admitted，UFMG+IFMG + Zenodo 数据）；未测消除异味后的端到端任务分差 |
 | 03-L20 | 编码代理的代码仓探索存在严重「文件命中 vs 行级召回」断层：在 848 issues / 203 仓 / 10 语言（`SWE-Explore`）上，GPT-5.4 通用代理 `HitFile` 达 `64.0–68.2%` 但精确行召回 `Rec_l` 仅 `14.0–18.5%`；下游修复率与上下文效率高度相关（`CtxEff r=+0.950`），且**漏掉核心证据（`α<75%`）比混入适量冗余更具破坏性** | 已核（多语言基准实测） | [SWE-Explore digest](../../00_src/papers/2606.07297-swe-explore/digest.md)；**已升 E-42** | `admitted`（SJTU+CUHK+UIUC + 公开评测仓）；协同 06-L26；受限上下文行预算评测 |
 | 03-L21 | 在关系数据库 Text-to-SQL 中，不改变底层数据语义而叠加薄逻辑层——**抽象视图（`+A`）、工作负载分区（`+P`）、描述性重命名（`+R`）**——组合 `+A+P+R` 跨 BIRD-Union（75 表/1,534 题）与 Spider-Union（78 表/1,004 题）× 4 管线 × 3 骨干全部正收益（最高 `+4.2pp`，隐晦 `N3` 库提升最大，零历史 `+R` 直接有效），为 `E-12` 提供独立于工业单厂的第二域互证；但单个算子仍偶发轻微回退（`-0.1pp`/`-0.8pp`），需按库/模型消融选型 | 已核（论文实测，probation） | [Text2SQL Logical Design digest](../../00_src/papers/2606.03145-text2sql-friendly-logical-design/digest.md)；**双源化 E-12** | SFU+清华 DB 组 `probation`（`execution_form: compiled`）；打破 E-12 `n=1` 工厂孤证脆弱性 |
+| 03-L27 | 11 套生产编码 agent 运行时（约 400 万行 Python/TS/Rust 源码）呈现两个零例外事实：**`0/11` 引入通用智能体框架**（LangChain/LangGraph/AutoGen 等）、**`0/11` 使用向量嵌入检索代码**（清一色手写异步循环 + `ripgrep`/`tree-sitter`/`glob`/自动发现 Markdown）；扩展面上 **`SKILL.md`（`9/11`）反超 `MCP`（`8/11`）**，且 2026-04→07 季度纵向 diff 证实行为策略从 prompt 散文迁入结构化配置与外层退出钩子（如 `verify-on-stop`） | 已核（多系统源码解剖） | [Coding Agent Harness Anatomy digest](../../00_src/papers/2609.00006-coding-agent-harness-anatomy/digest.md)；**已升 E-45** | `admitted`（2 机构 + OpenAlex 37 cites，`execution_form: none`）；限定：`Claude Code` 列为 2026-03 流传快照，非统一准确率基准，不外推至非代码知识库 |

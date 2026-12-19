@@ -10,7 +10,7 @@ updated: 2026-12-17
 ## 1. 动手前：先看现场，不盲目重开
 
 1. **先读 [current.md](../status/current.md#当前目标下一步做什么)、[open-items.md](../status/open-items.md) 与 [meta/plans/](../plans/README.md)**：确认当前主线目标（A 轨/B 轨）、已知债务与唯一现行计划，不另立新计划或重开已标 `completed` 的历史项。
-2. **检查未提交改动（WIP）**：执行 `git status -s`；如看到他人或上一轮的进行中修改，**不要覆盖或回滚**，先沿用现有方向或显式说明冲突。
+2. **检查未提交改动（WIP）与临时副本**：执行 `git status -s`；如看到他人或上一轮的进行中修改，**不要覆盖或回滚**，先沿用现有方向或显式说明冲突。冷读/代理评估产生的临时目录副本（如 reader-proxy pack）一律放在仓外 `/tmp/` 或已列入 `.gitignore` 与 `check_repo.py` 排除集的目录，禁止在仓库根留下会被扫描计数的影子副本。
 3. **局部写、按派写**：改一个派只动该派目录（`README.md` / `claims.md` / `sources.md` / `frontier.md` / 子主题）；只改内容不顺手重排全局结构。
 
 ## 2. 跨层修改原则（判断顺流、证据逆流）
@@ -21,6 +21,6 @@ updated: 2026-12-17
 ## 3. 提交前必须通过的门
 
 1. 过一遍 [gates.md](../rules/gates.md) 的人工语义项（宪章边界、黑名单/准入、干货五问、SCOPE 不越界、§8 交付物体验与一致性）。
-2. 跑只读自检：`python3 meta/tools/check_repo.py`（Checks 1–21），确保 **0 errors / 0 warnings**；新建或修改 SVG 须经实渲目视核验零文字重叠裁切。
+2. 跑只读自检：`python3 meta/tools/check_repo.py`（Checks 1–26），确保 **0 errors / 0 warnings**；新建或修改 SVG 须经实渲目视核验零文字重叠裁切。
 3. 实质性改动同步更新：受影响文档的 `updated`（纯搬家/改链不刷 `updated`）、[state.md](../status/state.md) 的计数与「最后自检」、以及重大结构里程碑到 [state-log.md](../status/state-log.md)。
 4. 计划收口：计划完成后立即将 `plan_status` 改为 `completed`（并移入 `meta/archive/<YYYY-MM>/plans/`），不把待办残留在 `meta/plans/`。

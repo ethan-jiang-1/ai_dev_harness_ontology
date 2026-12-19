@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-29
+updated: 2026-12-19
 quality: A
 enabler: "开源高能力编码权重模型（Nemotron-3 30B/120B/550B、Mistral-3.5-128B）与标准化容器化执行评测框架（Harbor + LangGraph）成熟，使学术界得以在固定循环下对 176 组长视野编码 harness 部件做单变量受控消融与轨迹阶段归因"
 based_on: card.md
@@ -9,7 +9,7 @@ claims: [06-L29, E-42]
 
 # Harness Design for Coding Agents：176 组受控消融证明 Harness 部件无普适最优——上下文管理防爆窗、规划在强弱模型间翻转角色、可逆召回几乎不用
 
-> **自包含**：原文正文（arXiv `2609.20804v1`，2026-09-17，43 页，UMass Amherst / Emory / UNC Charlotte / Zoom，当前属 `admitted (probation)`）已核，不假设读者读过 `card.md` 或原 PDF。
+> **自包含**：原文正文（arXiv `2609.20804v1`，2026-09-17，43 页，UMass Amherst / Emory / UNC Charlotte / Zoom，2026-12-19 起为 `admitted`）已核，不假设读者读过 `card.md` 或原 PDF。
 
 ## 0. 三句话
 
@@ -53,7 +53,7 @@ claims: [06-L29, E-42]
 - **每组仅单次运行（`n=1 run/task`）**：作者在 Limitations（p. 16）明确承认未做多轮重复运行方差估计，且 Terminal-Bench 仅 89 题，多数单格差异未过 McNemar 显著性检验。
 - **动作空间不是纯“工具数量”消融**：预定义工具组打包了写前必读哈希校验与改后 `ruff/pyflakes` 诊断，bash-only 移除了这些钩子；因此 550B 在无这些钩子时仍胜出更令人瞩目，但也不能把 30B/Mistral 的差距全归因给工具个数。
 - **无闭源前沿模型、未跑全因子交叉**：4 个模型均为开源权重（Nemotron-3 族 + Mistral-3.5），且规划/动作空间只在 128k/T4 测过，迁移到 Claude/GPT/Gemini 或非 Python 领域前须重测交叉点。
-- **当前为 `admitted (probation)`**：尚未见顶会录用（I1）或官方开源复现代码仓（I5），6 个月内需跟踪第二独立信号。
+- **2026-12-19 转 `admitted`**：OpenAlex 显示 25 篇独立引用（I4）补足第二独立信号；尚未见顶会录用（I1）或官方开源复现代码仓（I5）。
 
 ## 6. 工程上怎么用（本篇主角）
 
@@ -97,9 +97,9 @@ claims: [06-L29, E-42]
 
 - **证据类型**：跨 4 模型 × 2 基准 × 176 设置的受控部件级消融研究（`harness-evidence`、`execution_form: none`）。
 - **强项**：4 家独立学术与工业研究机构合作（UMass Amherst / Emory / UNC Charlotte / Zoom）、控制变量严谨、样本量充足（SWE-Bench 全量 500 题）、附配对 McNemar+BH 检验与轨迹阶段机理归因。
-- **主要威胁**：每设置单 run（缺多轮方差）、未开源自研 harness 仓、动作空间消融打包了诊断钩子、仅覆盖开源权重模型；当前处 `probation`。
-- **`quality: A` 理由**：多基准、多模型规模阶梯、严谨单因素受控消融与轨迹机制解释；`probation` 仅源于尚未获得第二独立信号（I1 顶会接收或 I5 公开代码）。
-- **引用时必须带上的限定**：`已核（论文，probation，无本体变量）`；仅覆盖 4 个开源模型与编码任务，跨模型/跨任务交叉点不可直接硬套。
+- **主要威胁**：每设置单 run（缺多轮方差）、未开源自研 harness 仓、动作空间消融打包了诊断钩子、仅覆盖开源权重模型；2026-12-19 已转 `admitted`，上述限制仍在。
+- **`quality: A` 理由**：多基准、多模型规模阶梯、严谨单因素受控消融与轨迹机制解释；2026-12-19 已由 25 篇独立引用补足第二独立信号（I4）。
+- **引用时必须带上的限定**：`已核（论文，无本体变量）`；仅覆盖 4 个开源模型与编码任务，跨模型/跨任务交叉点不可直接硬套；单 run/开源权重、未公开代码。
 
 ## 8. 与仓库判断的关系
 

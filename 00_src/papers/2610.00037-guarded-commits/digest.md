@@ -4,8 +4,6 @@ source_type: preprint
 reading: 已消化
 provenance: 原文正文
 updated: 2026-11-14
-admission: admitted (probation)
-gate_checked: 2026-11-14
 published: 2026-09-02
 arxiv: "2610.00037"
 home: 10_topics/re-01-constraint

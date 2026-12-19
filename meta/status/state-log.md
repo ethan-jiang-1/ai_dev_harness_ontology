@@ -8,6 +8,37 @@ updated: 2026-12-19
 > 本页是 [state](./state.md) 的历史日志：逐次改动与**当时的**计数。
 > **这里的数字是快照，不是现行计数**；现行状态看 [current](./current.md) 与 [state](./state.md)。
 
+## 2026-12-19 视野扩展首轮跨层整合（00 → 10 → 20，D-10）
+
+- **授权与跨线轮**：用户委托代理按项目 owner 拍板，登记 [D-10](../records/decisions.md) 并开闭跨线轮 [2026-12-19-expansion-integration](../../10_topics/_rounds/2026-12-19-expansion-integration/README.md)（已关轮）。先闭环已入库 5 份新源，第二波候选留 `frontier.md`；不开第 5 份交付物、`02` 保持 `R0–R12`。
+- **上游判断（`10_topics/`）**：新增 `03-L27`/`04-L14`/`05-L14`/`06-L30` 与 5 处 `mechanism.md` 子节，补强 `00-harness/orchestration.md` 跨委托人边界标尺；晋升 **`E-44`**（`SubMem` `admitted`）、**`E-45`**（11 系统源码解剖 `admitted`）、**`E-46`**（`OntologyBench`+`NL2SHACL`+`IndusSpec` `probation` + `CASTON` `admitted`），`2610.19342` 留 `06-L30` + `Q-02`，`apache-ossie` 留 `trunk.md` `informative` 草案锚；丰富 `C-04`，同步 `evidence-anchors.md`、`objects.md`（`O-N47..49`/`O-R21..22`，总 138/106）与 `THESIS.md`（未改既有 `E/L` 方向与等级）。
+- **交付物融入（`20_deliverables/`）**：定点自然融入 `01`（`04-capabilities`/`05-boundaries`/`01-glossary`/`02-canonical`）、`02`（`R0` `4c`/`R7`/`R10–R11`/`traceability`/`glossary`/`canonical`）、`03`（新增并实渲目视复核 `memory-substrate-reversal.svg`；更新 `01-context`/`02-memory`/`02-execution-forms`/`03-measurement`/`01-ledger`/`03-gaps`）与 `10`（严守 `SCOPE.md`：`06-okf-wiki` 对照 `Apache Ossie` 草案，`11-sources` 保持 A 类生产 8 条并加 `2609.00006` 生态侧注）。
+
+## 2026-12-19 视野扩展雷达（途径 1+2）与 5 份高质量源入库
+
+- **扫描**：按 2026-06-01 窗口直查 arXiv API 并下载精读 18 篇 PDF（5 综述/SoK/源码解剖 + 13 实证）+ 核查 OpenAlex 引用数；核查 `apache/ossie`（含 Incubator 状态页）、`dbt-labs/metricflow`（实读根 `LICENSE` 为 Apache-2.0，纠偏 README 徽章 AGPL-3.0 误标）、`cube-js/cube`、`shopify.engineering`（2026-07-29 全文）及 `openai.com`（实核 2026-02-11 过 G1）。全量底稿见 [2026-12-19 扩展雷达](../records/workpapers/2026-12-19-expansion-radar.md)。
+- **正式入库（5 份）**：`00_src/standards/apache-ossie/`（`admitted` / `informative`）、`2608.15008`（NeurIPS '26 E&D，`admitted`）、`2609.00006`（11 系统源码解剖 + 37 cites，`admitted`）、`2612.10226`（OntologyBench，`probation`）、`2610.19342`（A2-Failures，`probation`）。未改已有 `E/L` 方向与等级；纯综述、单信号（含 Meta `2612.25397`、Shopify Dispatch `2026-07-29`、Dassault+UMass `2612.23811`）全部诚实锁在 `frontier.md`。
+- **存量预警**：`2610.08082`（POLAR，当前黑名单）arXiv 现标 `Accepted Findings of AACL-IJCNLP 2026`（待 owner 裁决是否重审解封）；`2611.03743`（EvoMemState）已于 `2026-12-02` 更新 `v2`。
+
+## 2026-12-19 二轮提拉与独立 Fresh-Agent 复评
+
+- **提拉**：`conclusions.md` 再压至 **`43,961B`（42.9 KB，0 条 >1,400B，单次读取零截断）**；8 张标准卡补齐 `gate: standard-in-force`；`check_repo.py` 增 Checks 25–26（`papers/manifest.md` parity + 标准 `gate:`）；`audit_sources.py` 增 `--source <slug>` 精确波及查询；回归扩至 27 项。
+- **独立复评**：无上下文只读 Fresh-Agent 实跑 5 题包并重打九维（修前均值 **`6.7/10`**，详见 [recheck 底稿](../records/workpapers/2026-12-19-fresh-agent-harness-recheck.md)），揪出并当场修复 `deliv_blast()` 双重计数、`liveness` 年份正则、缺总大小预警、`eval-pack` T1/T4 漂移与 `current.md`/`open-items.md`/`working-agreements.md`/`state.md` 滞后指针及 `04-constraint-r06-r08-r09.md:312` 嵌套反引号。
+- **验证**：`check_repo.py`（Checks 1–26）Exit 0（`0 errors / 0 warnings`，692 md）；`test_check_repo.py` 27/27 OK；`audit_sources.py` 去重准确（`sigma`/`snowflake`/`qcon` 修正为 `10:6f`）。
+
+## 2026-12-19 Harness 基础加固与减熵（P0–P2 落地）
+
+- **计划**：新建并激活 [2026-12-19 Harness 基础加固与减熵计划](../plans/2026-12-19-harness-foundation-uplift.md)（P0–P2 已完成，P3 移交 owner 裁决）。主线紧扣「滚动研究探索 → 信息加工流程 → `20_deliverables/` 最终回报点」。
+- **P0 止血**：修复 [PILOT-CHARTER.md](../../20_deliverables/PILOT-CHARTER.md) 断链；`.reader-proxy-pack/` 加入 `.gitignore` 与 `check_repo.py` 排除集（保留磁盘原件）并写入 `working-agreements.md`；补齐本日志中 `2609.20804` 转正条目。
+- **P1 门禁加固**：修正 `00_src/manifest.md` 两处影子枚举（`discussion`→`engineering`、`spec`→`blog`）；移除 3 篇 `digest.md`（`2610.00037`/`2610.18457`/`2610.20960`）重复 `admission`/`gate_checked`；`check_repo.py` 平铺重构为模块化函数，消除 `quality_score` 静默跳过，新增 Checks 22–24 与 `conclusions.md` 引用注记撤回词守卫；修正 `meta/tools/README.md`；`test_check_repo.py` 扩至 16/16 通过。
+- **P2 减熵与回报半径审计**：`conclusions.md` 5 条最胖行（`E-36`/`E-38`/`E-39`/`E-42`/`E-43`）零信息损失瘦身回归路线 B（`67.6 KB → 61.4 KB`，最长行 `4,175B → 2,177B`）；新增 [audit_sources.py](../tools/audit_sources.py)（`probation` 倒计时 + 交付物影响面 + owner 队列 + lane 容量 + 覆盖度）；新增 [规则-机检覆盖盘点与 5 题 Fresh-Agent 回归包](../records/audits/2026-12-19-rules-to-checks-and-eval-pack.md)。
+- **验证**：`python3 meta/tools/check_repo.py` Exit 0（`0 errors / 0 warnings`，691 md）；`test_check_repo.py` 16/16 OK。
+
+## 2026-12-19 `2609.20804` 转正（I4 独立引用补足）
+
+- **审计**：[2026-12-19 Harness Design 第二独立信号审计](../records/audits/2026-12-19-harness-design-i4-citations.md)（OpenAlex `W7213605503`，`cited_by_count = 25`，25 位不同第一作者、与原 9 位作者/机构零重叠），合并已有 I2（4 独立机构）后满足 CHARTER §4.1 G3。
+- **状态同步**：`2609.20804` 由 `admitted (probation)` 转为 `admitted`（保留 `first_admitted: 2026-11-29`）；论文构成 19 `admitted` + 9 `probation`，全仓 `probation` 18 → 17；E-42 等级与限制不变（单 run / 无沙箱 / 非本体）。
+
 ## 2026-12-19 research harness 质量评估（六维成品 + 入口十维）
 
 - **评估**：落盘 [2026-12-19 harness 质量评估](../records/workpapers/2026-12-19-harness-quality-assessment.md)。以 2026-12-17 最终 v1.3 复评为正式分基线（01=86.4 / 02=85.6 / 03=87.0 / 10=88.6），新增六维成品粗评与入口十维 harness 评估；不改 12 维正式分数、不新增规则。

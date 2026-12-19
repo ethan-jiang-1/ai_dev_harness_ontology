@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 05 生产派 · 证据源
@@ -24,5 +24,7 @@ updated: 2026-12-17
 | [NL2SHACL-Bench digest](../../00_src/papers/2608.07530-nl2shacl-bench/digest.md) | conference (probation) | 精读 | 05-L11 / 05-L12 | [card](../../00_src/papers/2608.07530-nl2shacl-bench/card.md)；ISWC 2026；240 条 6 域 SHACL 生成与三层校验/ASER/LER 基准 |
 | [IndusSpec-KG 材料卡](../../00_src/conferences/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md) | conference (probation) | 精读 | 05-L13 | EMNLP 2026 Main；3 工业规范 1,548 题；作用域路径 + `case/logic_group` 规则图 |
 | [pySHACL digest](../../00_src/open-source/rdflib-pyshacl/digest.md) | open-source | 已读代码（未跑） | 05-L12 / 02-L13 / E-20 | [card](../../00_src/open-source/rdflib-pyshacl/card.md)；W3C SHACL 执行/元验证底座（主归 02，供 05 消费验证） |
+| [OntologyBench digest](../../00_src/papers/2612.10226-ontologybench/digest.md) | preprint (`probation`) | 精读 | 05/generation & refinement（P1b/P3b 补强） | [card](../../00_src/papers/2612.10226-ontologybench/card.md)（provenance）；HKUST+HKBU（109 企业单元 Apache Ossie 三层）；通用编码代理 > 专用工具（`0.588` vs `0.258`），T3 修复 held-out `0/9` 显著泛化 |
+| [Apache Ossie (incubating) 材料卡](../../00_src/standards/apache-ossie/apache-ossie.card.md) | standard (`admitted`, `informative`) | 精读 | 05/representation 格式规范参照 | ASF Incubator 2026-06-22，`0.3.0.dev0 DRAFT` 四层（含 771 行 `ontology.md`）；只定结构/边界，不证效应 |
 
 > 阅读列按各 `card.md` 的 `reading` 填：CASTON/OntoDoc/FIRME/OntoAct/Ontology Catch 为原文精读，SFE-O/Peeling/Evontree/ReX-GG 为摘要级（`provenance: 原文摘要`）；digest 的 E3 吸收深度不改变这个口径。`05-L1` 是政策判断（来源字段要进判定），`05-L8` 记录「偏向标签」的缺口；FIRME/OntoAct 只支撑 lifecycle 的来源落账与准入，不把它们的推理期机制搬进本派。

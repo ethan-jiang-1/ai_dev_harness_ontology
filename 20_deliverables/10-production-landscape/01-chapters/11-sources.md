@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 parent: ../README.md
 ---
 
@@ -25,7 +25,7 @@ parent: ../README.md
 
 **准入自检**：
 
-> 另有 1 张 `admitted` 格式卡（[Google OKF](../../../00_src/standards/google-okf/google-okf.card.md)，见 §11.4）；它不是生产案例，不进上面的生产台账。
+> 另有 2 张 `admitted` 规范卡（[Google OKF](../../../00_src/standards/google-okf/google-okf.card.md) 与 [Apache Ossie (incubating)](../../../00_src/standards/apache-ossie/apache-ossie.card.md) `informative` 草案，见 §11.4）以及 1 篇生态源码解剖侧注（[11 套生产编码运行时解剖](../../../00_src/papers/2609.00006-coding-agent-harness-anatomy/digest.md)：0/11 用向量代码检索与通用框架，SKILL.md 9/11 > MCP 8/11；属非本体运行时参考、且 Claude Code 项为 2026-03 快照）；它们不是企业本体生产案例，均不进上面的 8 条 A 类生产台账。
 
 | 门 | 中泰 QCon | 中泰 CCSA | Snowflake | Sigma | Netflix | Apple Glyph | CoeusBI | UniDataAgent |
 |---|---|---|---|---|---|---|---|---|
@@ -99,6 +99,7 @@ parent: ../README.md
 |---|---|---|---|---|
 | [Google OKF v0.1](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) · [卡](../../../00_src/standards/google-okf/google-okf.card.md) | 2026-06-12 | 官方博客 / `admitted`（定义） | 一概念一 Markdown、路径即身份、YAML 头部只强制 `type`、受 Karpathy LLM Wiki 启发 | 采用/效果；不是标准组织标准 |
 | [Google OKF v0.2](https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals) | 2026-07-24 | 同上 | sources/generated/verified/status/stale_after/attestation 全部 opt-in；`type` 仍唯一必填；“advisory signals, not access control” | 信任信号≠真实性；仍需 producer 审计 |
+| [Apache Ossie (incubating) v0.3.0.dev0](https://github.com/apache/ossie) · [卡](../../../00_src/standards/apache-ossie/apache-ossie.card.md) | 2026-06-22（孵化） | 开放规范草案 / `admitted`（`informative`） | 四层（Model/Relational/Wide Table/Ontology）+ §11 `ai_context` + 非可移植方言隔离；与 OKF 轻格式对照 | 生产定稿、企业采用、效果或 ROI（原文警告勿在生产依赖） |
 | [Google Knowledge Catalog 集成](https://cloud.google.com/blog/products/data-analytics/scale-okf-bundles-across-an-organization-with-knowledge-catalog) | 2026-08-26 | 官方博客 / C（产品能力） | bundle 可映射成 Catalog Entry、继承 IAM；okf Aspect 13 字段（`okf_type` 等，**无 `attestation` 字段**）；Acme 示例 9 leaf/17 entries | 客户采用/规模/效果；示例是合成 |
 | [中泰 CCSA 案例](../../../00_src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | engineering / `admitted` | 用 OKF 组织 9,137 知识目录/6,503 指标文档/12 万+ 血缘；业务本体验证中 | 业务本体全量；成本/准确率；单公司 |
 | [SCIMIN-CRM · Semantic MediaWiki](https://ceur-ws.org/Vol-4293/paper50.pdf) | 2026-10-13 | 会议论文 / `signal`（承建方自述，不入 `00_src/`） | **本体先行**的做法：OWL 本体 + SMW 标注；LLM 候选 + 自动校验 + 专家 HITL + 受控发布 | 独立采用/规模/效果/成本；**不撑任何结论**；不是 OKF 案例；`CRM` = Critical Raw Materials |

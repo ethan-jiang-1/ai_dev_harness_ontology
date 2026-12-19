@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 position: context
-evidence: [E-01, E-08, E-12, E-14, E-36, E-42]
+evidence: [E-01, E-08, E-12, E-14, E-36, E-42, E-45, E-46]
 ---
 
 # context：模型看到什么
@@ -16,7 +16,7 @@ evidence: [E-01, E-08, E-12, E-14, E-36, E-42]
 [示意 · 把整本数据字典塞进提示词后的两极分化]
 弱模型（容易提前放弃查表）：拿到「字段名 + 单位 + 质量码」薄语义，避坑率直接跳涨 +54.6 个百分点。
 强推理模型（本来会老老实实查库）：看了长篇静态语义摘要后产生「说明书里全写明白了」的错觉，
-直接停掉查表工具靠记忆猜答——停查回合的准确率从 68% 暴跌到 31%，费用反而涨到 1.86 倍！
+直接停掉查表工具靠记忆猜答——停查回合的准确率从 68% 暴跌到 31%；而该语义层臂的整臂总费用反而涨到 1.86 倍（不是停查回合内费用）！
 ```
 
 这就是上下文位置最核心的铁律：**这一格没有「违反就拦截」的代码路径**。它只改变模型这一轮「看到什么」，既不跨轮记状态（那是跨轮记忆），也不改造输出结构（那是证据契约），更绝不能替代外部硬闸。
@@ -46,6 +46,8 @@ evidence: [E-01, E-08, E-12, E-14, E-36, E-42]
 - **长视野下静态说明书会反噬强推理模型**：在 1,514 题数据代理长视野对照（`Same Context`，`E-36`，`probation`）中，塞入整段静态语义说明诱使强推理模型过早停查工具，停查回合准确率从 **68% 跌到 31%**、总体调用开销升至 **1.86 倍**；静态语义层只在易提前放弃的弱模型上带来 **+4.6 个百分点** 净增益（开销 1.14 倍）。
 - **导航编译只在命中率跨过盈亏线后省成本**：在强检索框架（`E-01 / E-08 / E-14`）下，导航编译证据充分时省 **91%** token、不充分时多花 **1.9%**（混合均值省 38%），盈亏门槛 `p_min = 2% + c/(0.929Q)`；摘要树、大纲、百科与实体图在 FRAMES 基准上无准确率增益（且原文未测本体变量）。
 - **复杂规范入图必须「作用域 + 规则单元」成对构建**：在 3 部工业规范 1,548 题评测（`IndusSpec-KG`，`E-36`，`probation`）上，成对生成将整体 F1 推至 **0.557**（vs Document-to-Graph RAG 0.283、无本体规则图 0.461）、表格问答暴涨 **+120.2%**；单加目录层次 `+Ontology` 不拆规则单元反从 0.447 跌至 0.421。
+- **生产编码运行时源码收敛于确定性检索与配置化外层控制**：对 11 套一线生产编码运行时（约 400 万行 Python/TS/Rust，含 8 套 2026-04 至 07 的 90 天纵向 diff）的解剖证实，0/11 引入通用智能体框架、0/11 使用向量嵌入检索代码（统一采用 ripgrep、tree-sitter、glob 与约定路径 Markdown），轻量化技能包 SKILL.md（9/11）已反超 MCP（8/11）；策略约束在 90 天内集体从提示词散文迁入结构化配置、语法感知命令授权与退出验证钩子（verify-on-stop）。注意该研究非同基准准确率对比，且 Claude Code 项反映 2026-03 流传快照。
+- **自动生成的语义层须过物理接地校验防强模型误导（OntologyBench，probation）**：109 个 Apache Ossie 三层企业单元闭环实测显示，经 22,368 项可执行校验的 gold 本体在 5 组求解器稳提 +8.2 至 +13.2 个百分点，而未经校验的自动本体 0/5 显著并在 Codex 配 GPT-6.1-sol 上倒跌 -2.4 个百分点（Join 精度低于 0.80 全域退化）。
 
 ### 3.2 拦不住什么与六类失效模式
 
@@ -66,7 +68,9 @@ evidence: [E-01, E-08, E-12, E-14, E-36, E-42]
 | [E-36](../04-evidence/01-ledger.md) | 已核（Same Context / IndusSpec-KG **probation**） | 强模型停查反噬（68%→31%、1.86× 费）、压缩外锁契约与作用域规则图增益 | 全域统一注满说明书有效；自定义规则图等同 OWL/SHACL 算术判定 |
 | [E-08 / E-14](../04-evidence/01-ledger.md) | 已核 | 编译省 token 的条件盈亏公式 | 无条件省钱或提升准确率 |
 | [E-01](../04-evidence/01-ledger.md) | 已核 | 强检索下被测结构化工件无准确率增益 | 本体无增益（原文未测本体） |
+| [E-45](../04-evidence/01-ledger.md) | 已核 | 11 套生产编码运行时 0/11 框架与向量代码检索、SKILL.md 9/11 > MCP 8/11、策略配置化外移 | 同基准准确率排名；Claude Code 2026-07 官方源码；非代码知识库不用向量 |
+| [E-46](../04-evidence/01-ledger.md) | 已核（三锚 **probation**） | gold 三层本体 +8.2–13.2pp、通用编码代理 > 专用工具、Join < 0.80 退化 | 全周期人工建库人月成本；自动本体零负迁移；T3 跨库泛化 |
 
 **可证伪条件**：① 对强调查者改用按需懒加载语义提示后，工具调用率不降且准确率稳定上升 → 细化静态供给粒度边界；② 跨域复现薄语义层 + 投影在答案不直接写在文本里的任务上仍有两位数增益 → 扩大投影适用域；③ 同一份约束写进上下文与编成外部硬闸在高危调用上无差异 → 推翻「供给不承担拒绝逻辑」。
 
-> 上游指针：[projection/mechanism](../../../10_topics/re-03-knowledge/projection/mechanism.md) · [compilation/mechanism](../../../10_topics/re-03-knowledge/compilation/mechanism.md) · [re-03-knowledge](../../../10_topics/re-03-knowledge/README.md) · [结论总表](../../../10_topics/conclusions.md)（E-01 / E-08 / E-12 / E-14 / E-36 / E-42） · 施工配方：[02-knowledge-r01-r03](../../02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)
+> 上游指针：[projection/mechanism](../../../10_topics/re-03-knowledge/projection/mechanism.md) · [compilation/mechanism](../../../10_topics/re-03-knowledge/compilation/mechanism.md) · [querying/mechanism#coding-runtime-anatomy](../../../10_topics/re-03-knowledge/querying/mechanism.md#coding-runtime-anatomy) · [re-03-knowledge](../../../10_topics/re-03-knowledge/README.md) · [结论总表](../../../10_topics/conclusions.md)（E-01 / E-08 / E-12 / E-14 / E-36 / E-42 / E-45 / E-46） · 施工配方：[02-knowledge-r01-r03](../../02-engineering-playbook/02-recipes/02-knowledge-r01-r03.md)

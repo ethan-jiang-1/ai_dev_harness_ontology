@@ -2,6 +2,7 @@
 *.tmp
 .pi/
 .tmp-venv/
+.reader-proxy-pack/
 
 __pycache__/
 *.pyc

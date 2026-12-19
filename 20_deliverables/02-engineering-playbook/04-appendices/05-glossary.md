@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-19
 parent: ../README.md
 ---
 
@@ -23,6 +23,7 @@ parent: ../README.md
 | 规则 / target | `N: W3C SHACL-AF` | 规则与 target 机制；不是执行点 |
 | 推理 / profile / 查询重写 | `N: W3C OWL 2 Profiles` | profile 语义与规则表；不证明推理效果 |
 | 策略表达 / 判定架构 / 数据契约 | `N: W3C ODRL 2.2` / `N: OASIS XACML 3.0` / `N: ODCS v3.1.0` | 写法 / 架构 / contract 字段；都不含执行点 |
+| 语义层交换规范（孵化草案） | `N(informative): Apache Ossie 0.3.0.dev0` | 四层草案（Model/Relational/Wide Table/Ontology）；原文警告勿在生产依赖，不撑效果 |
 | 接缝 / 执行形态 / 动作闸 / 读路径 / 落盘 | `local` | 本仓库工作词；现役锚点见 [02-traceability](02-traceability.md) |
 | 论文条件 K0–K4 | `local`（论文条件，非术语） | 五个实验条件编号；不是行业标准 |
 
@@ -88,7 +89,7 @@ parent: ../README.md
 | `O-T01`–`O-T17` | 停线表、契约与跨基准对照锚（含 2026 新增 `VeriGraph` / `GraphRail` / 双 SHACL / `KAIROS`） |
 | `O-F01`–`O-F10` | 公式与推导锚（如编译盈亏平衡 `p_min`；历史已撤回项随源停用） |
 | `O-C01`–`O-C24` | 全仓 17 个开源项目代码锚（含 `cedar-for-agents` / `pySHACL` / `TopQuadrant` / `cognee` / `openfga` / `oxigraph` / `altk-evolve`） |
-| `O-N01`–`O-N38` | 一手论文承重数字锚（历史已撤回项随源停用，现存详见 `10_topics/objects.md`） |
+| `O-N01`–`O-N49` | 一手论文承重数字锚（历史已撤回项随源停用，现存详见 `10_topics/objects.md`） |
 
 ## 6. 证据等级与诚实开关
 

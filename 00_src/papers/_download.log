@@ -27,3 +27,8 @@ OK    2609.01780  200  1467501B  kgvoyager
 OK    2606.17573  200  2025472B  cordon-semantic-transactions
 OK    2609.20804  200  7334912B  harness-design-coding-agents
 DONE
+# 2026-12-19 expansion radar (G1 >= 2026-06-01, Q1-Q4)
+OK    2608.15008  200  3133171B  harness-the-memory
+OK    2609.00006  200  963456B  coding-agent-harness-anatomy
+OK    2612.10226  200  874828B  ontologybench
+OK    2610.19342  200  745398B  a2a-boundary-failures

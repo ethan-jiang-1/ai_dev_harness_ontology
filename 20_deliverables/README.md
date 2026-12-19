@@ -131,7 +131,7 @@ updated: 2026-12-17
 
 - [EXECUTIVE-BRIEF.md](./EXECUTIVE-BRIEF.md)：两页决策简报；owner / 许可 / 外部验证状态均为 TBD。
 - [OWNER-VALIDATION-PACK.md](./OWNER-VALIDATION-PACK.md)：外部冷读 10 题、反馈表、outcome 指标与外部验证待办。
-- [PILOT-CHARTER.md](./PILOT-CHARTER.md)：窄试点章程（R1 + R10 优先，R5/R6/R9 只 shadow），含 9–15 人日、宿主集成 checklist、样本量下限与停线。
+- [PILOT-CHARTER.md](./PILOT-CHARTER.md)：窄试点章程（本次只 fund R1 + R10；R5/R6/R9 shadow 属下一道门），含 9–16 人日、宿主集成 checklist、样本量下限与停线。
 
 > 这三个文件是 owner 发起的验证/试点工具，不进入四份手册的编号结构；不代表已有人类验证或真实试点。
 

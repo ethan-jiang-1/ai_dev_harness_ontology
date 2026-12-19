@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-11
+updated: 2026-12-19
 ---
 
 # 规范主干：标准能定义什么，不能定义什么
@@ -70,7 +70,7 @@ updated: 2026-11-11
 这些词**没有** normative 锚，当前只能标 `local`：
 
 - 知识图谱（实例层）——本仓库只作描述词；
-- 语义层——没有标准定义；
+- 语义层——尚无定稿 `normative` 强制标准（2026-12-19 补入 [Apache Ossie (incubating) v0.3.0.dev0](../00_src/standards/apache-ossie/apache-ossie.card.md) 作为 `standing: informative` 孵化期草案锚，待 `0.3.0` 定稿与双引擎一致性实测后再评估升级）；
 - 成熟度——没有标准分级；EKGF 已判 `excluded`；
 - 知识层级 / K0–K4——论文实验条件，不是标准；
 - 接地（grounding）/ 接地等级——没有标准；E-03 已撤回；

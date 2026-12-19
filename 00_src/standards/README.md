@@ -1,12 +1,12 @@
 ---
-updated: 2026-11-28
+updated: 2026-12-19
 ---
 
 # 00_src/standards：规范性标准与开放格式（N 层）
 
 > **证据天花板（N 层 · `standing: normative`）**：本 lane 收录现行国际/国家标准（W3C、OASIS、ISO/IEC、OMG、TC260、Linux Foundation ODCS）与开放知识格式规范（Google OKF）。**规范只定义术语、语法、合规性与边界，永远不能拿来证明“有效”或替代实证测量。** 横切总览见 [10_topics/trunk.md](../../10_topics/trunk.md)。
 
-## 已入档（11 份）
+## 已入档（12 份）
 
 | 标准 / 规范 | 机构 | 读深 | 落点 | 卡 |
 |---|---|---|---|---|
@@ -21,3 +21,4 @@ updated: 2026-11-28
 | GB/T 43697-2024 数据分类分级规则 | SAMR / TC260 | 摘要级 | `E-22/E-24` | [card](./gbt-43697/gbt-43697.card.md) |
 | GB/T 35273-2020 个人信息安全规范 | SAMR / TC260 | 摘要级 | `E-24` | [card](./gbt-35273/gbt-35273.card.md) |
 | Google Open Knowledge Format (OKF v0.1/v0.2) | Google Cloud | 精读 | `E-32` 轻底座定义 | [card](./google-okf/google-okf.card.md) |
+| Apache Ossie (incubating) v0.3.0.dev0 | ASF Incubator | 精读（DRAFT，`informative`） | `trunk` / `05` / `03` 语义层交换四层格式 | [card](./apache-ossie/apache-ossie.card.md) |

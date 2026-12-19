@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 rq: [RQ3]
 ---
 
@@ -39,7 +39,7 @@ rq: [RQ3]
 | 候选 | 为什么重要 | 状态 | 下一步 |
 |---|---|---|---|
 | FIRME（2610.40482） | 跨期身份 + 来源/时间；克制用法 | 已入档 | 回正文核状态机与“印证条件” |
-| EvoMemState（2611.03743） | 关系状态 + 推理状态两层 | 已入档 | 补“检索完整性/grounded 准确率”数字 |
+| EvoMemState（2611.03743） | 关系状态 + 推理状态两层 | 已入档；**2026-12-19 预警：arXiv 已于 `2026-12-02` 更新 `v2`** | 补“检索完整性/grounded 准确率”数字并核 v1→v2 delta |
 | Selective Forgetting（2608.28978） | 图式长期 agent 记忆；**阴性结果**：LongMemEval 上 KG 记忆不如扁平向量（F1 0.417 vs 0.468，CI 不跨零）；forgetting 剪枝有效 | signal（G3 无独立采用、G5 代码无 license） | 与 E-01 怀疑立场一致；不建卡，作「KG 记忆未必更优」边界线索 |
 | 记忆一致性基准 | RQ3 的度量载体 | 待扫描 | 用检索式 5 |
 | 冲突处理线 | 阻塞 vs 标注 | 待扫描 | 用检索式 4 |
@@ -54,6 +54,9 @@ rq: [RQ3]
 | **AgentToolkit/altk-evolve（2c28547）** | 演进记忆状态防篡改对账、`PreparedWrites` SHA-256 收据与全局钩子风险 | **已入库（probation，已读代码，E-41）** | 补第二独立采用；关联 IBM 单企论文 `2609.08832`（G2 单企业信号，不单建论文目录） |
 | **oxigraph/oxigraph（78734be）** | 无锁 `Store::snapshot()` 读隔离与 ACID 图更新事务 | **已入库（admitted，已读代码，E-41）** | 与上游包络/账本适配器测端到端组合开销 |
 | **Anthropic Engineering: Components of Agent Memory（2026-11-06）** | 长视野记忆硬上限（200 行/25KB）、Dreaming 核对原始轨迹验毒、Wiki+Search 协同与多写者分片 | **已入档（admitted (probation)，04-L13 / E-43）** | 追踪更大题量独立复现与跨组织多写者冲突基准 |
+| **Harness the Memory / SubMem（2608.15008，NeurIPS '26 E&D）** | 11 记忆底座 × 26 指标统一 harness 横评（图记忆慢 `11–26×`；策略蒸馏 `M7` 在 ALFWorld 翻转领先） | **已入档（admitted，见 [digest](../../00_src/papers/2608.15008-harness-the-memory/digest.md)）** | 后续补 `04-Lxx` 并追踪带 ACL/SHACL 图库扩评 |
+| `2610.35089` Learning to Remember（2026-10-26） | 记忆机制三轴综述（非参数 / 参数 / 演化） | T3 雷达（纯综述，不作 E 证据） | 对照核查记忆子分支覆盖度 |
+| `2609.23315` Graph Memory: At What Cost?（2026-09-20） | 1.02M 节点图引擎查询/写入/更新代价横评 | 待核摘要后决定（cs.DB 工程成本对照） | 若含真实图库 ACL/更新实证再入队 |
 
 ## 入档判据
 
@@ -67,6 +70,7 @@ rq: [RQ3]
 |---|---|---|---|
 | 2026-11-07 | 本地 20 篇复筛 | FIRME 的“不做推理”已修正；“状态机”仍缺出处 | 回正文 + 候选队列 |
 | 2026-11-07 | 首轮外部扫描（web） | 4 个候选；APEX-MEM 摘要已读 | 入队；top 1 待落盘/建卡 |
+| 2026-12-19 | 视野扩展雷达（2026 H2 arXiv） | 入库 `2608.15008`（NeurIPS '26 E&D）；预警 `2611.03743v2` 更新 | 见 [扩展雷达底稿](../../meta/records/workpapers/2026-12-19-expansion-radar.md) |
 
 ## 本轮计划
 

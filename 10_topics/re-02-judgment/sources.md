@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 02 判定派 · 证据源
@@ -21,3 +21,4 @@ updated: 2026-12-17
 | [GraphRail digest](../../00_src/papers/2611.06662-graphrail/digest.md) | preprint (probation) | 精读 | 02-L15, E-37 | [card](../../00_src/papers/2611.06662-graphrail/card.md)（provenance）；SNU+Korea Univ.；0.5B/4B 抽三图+六态确定性规则表，揭 EM 正解轨迹含 19.6–55.1% 中间错 |
 | [TopQuadrant/shacl digest](../../00_src/open-source/topquadrant-shacl/digest.md) | open-source | 已读代码（未跑） | 02-L16, E-20, E-38 | [card](../../00_src/open-source/topquadrant-shacl/card.md)（provenance）；`admitted` Jena SHACL 参考引擎（248★）；`focusNodes.isEmpty()` 同构假 pass + `DASH.FailureResult` 静默放行陷阱 |
 | [HRKG-HD (ACL 2026 Findings)](../../00_src/conferences/acl-2026-hrkg-hd/acl-2026-hrkg-hd.card.md) | paper (probation) | 精读 | 02-L17, E-38 | 自包含卡（`00_src/conferences/acl-2026-hrkg-hd/`）；NUDT ACL Findings；LHD 长依赖 644 tokens/LDS 29.39；HRKG+RGAT+RV 篇级 F1 66.1（长依赖 77.5），多轮高延迟 |
+| [A2A Boundary Failures digest](../../00_src/papers/2610.19342-a2a-boundary-failures/digest.md) | preprint (`probation`) | 精读 | 02/evidence 边界尺子 | [card](../../00_src/papers/2610.19342-a2a-boundary-failures/card.md)（provenance）；无代理主动核验对端陈述（`V1`），强制要求跨方证据血缘（主归 06） |

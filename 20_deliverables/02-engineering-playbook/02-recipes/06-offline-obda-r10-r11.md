@@ -1,8 +1,8 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-19
 parent: ../README.md
-basis: E-20/E-38；execution-forms 代码核对
+basis: E-20/E-38/E-46；execution-forms 代码核对；Apache Ossie informative 草案
 ---
 
 # R10–R11 · 离线校验与 OBDA：不在实时控制回路里的成熟执行（A 可先落地）
@@ -133,6 +133,7 @@ basis: E-20/E-38；execution-forms 代码核对
 2. **保留生成的原生 SQL 与查询计划**：上线前打开 SQL 调试日志，核对重写后的 SQL 与手写基线结果一致、无笛卡尔积爆炸。
 3. **强制做「去本体公理」消融对照**：同一批查询分别跑「映射 + 本体公理」与「仅映射无公理」——如果仅靠映射就能查出完全相同的结果，**严禁宣称本体产生了独立贡献**。
 4. **停线**：映射校验失败、与手写 SQL 结果不一致、查询重写超时、或业务提出 DL 推理 / 事务写入需求 → 立刻停用 OBDA 路线，改走原生存储与独立写闸。
+5. **三层语义模型与物理接地发布门（OntologyBench 实证，probation；Apache Ossie informative 草案对齐）**：若采用物理层 S（解析/粒度/Join/指标）、概念层 O（实体/值类型/关系）、映射层 M 三层格式（参考孵化期草案 Apache Ossie 0.3.0.dev0，注意其明确警告请勿在生产依赖该版本 schema），初稿优先交给能写脚本跑自检的通用编码代理而非纯提示词专用构建器（109 单元实测得分 0.588/0.571 vs 0.258/0.303）。挂载给下游求解器前必卡物理门槛：解析列值恢复 ≥ 90%、最小唯一粒度核验通过、Join 精度 ≥ 0.80 且综合客观分 ≥ 0.50（未达标者须标待核假设或回退裸数据，防止强模型在 Codex 配 GPT-6.1-sol 上出现 -2.4 个百分点负迁移）；若开展失败反馈修复，必须严格隔离未见库回归集（Cross-Unit held-out）并扣除 ±4.4 个百分点单次重跑噪声带，不可拿训练集涨分当泛化证据。
 
 ---
 
@@ -144,6 +145,6 @@ basis: E-20/E-38；execution-forms 代码核对
 | **`rdflib/pySHACL` + `TopQuadrant/shacl`** | 两套独立开源 W3C SHACL 核心/SPARQL 校验引擎，分别支持 `SHACL-SHACL` 元校验与完整 DASH 报告（原单人项目 `open-ontologies` 已于 2026-11-28 清退） | 仅作离线/CI 或旁路结构规则门，**非单次写授权**；双引擎均存在 `focusNodes` 为空时跳过约束直接返回 `conforms=true` 的陷阱，且 `TopQuadrant` 异常生成的 `DASH.FailureResult` 不翻转总布尔值；必须解析完整结构化报告并强制校验命中数 > 0 |
 | **`ontop`** | `QuestQueryProcessor` 构造期做 `saturatedTBox` 饱和，`reformulateIntoNativeQuery` 执行 `rewrite → unfold → SQL` 并由 `QuestStatement` 只读执行（最小 H2 示例已通） | 仅限 OWL 2 QL 只读查询；无法证明本体独立于映射的贡献（缺消融）；大规模生产并发延迟与代理集成吞吐未测 |
 
-**出处（可选上游）**：[execution-forms 代码核对](../../../10_topics/execution-forms.md#代码级核对2026-11-09) · [结论总表](../../../10_topics/conclusions.md)（E-20 / E-38） · [04-artifact-pack](../04-appendices/04-artifact-pack.md)
+**出处（可选上游）**：[execution-forms 代码核对](../../../10_topics/execution-forms.md#代码级核对2026-11-09) · [物理接地门](../../../10_topics/re-05-produce/generation/mechanism.md#physical-grounding-gate) · [T3 泛化边界](../../../10_topics/re-05-produce/refinement/mechanism.md#t3-generalization-boundary) · [结论总表](../../../10_topics/conclusions.md)（E-20 / E-38 / E-46） · [04-artifact-pack](../04-appendices/04-artifact-pack.md)
 
 > 回 [recipes 索引](README.md) ｜ 回 [02 目录](../README.md)

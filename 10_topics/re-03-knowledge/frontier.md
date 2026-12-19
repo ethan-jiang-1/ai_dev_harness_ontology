@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-19
 rq: [RQ1, RQ5]
 ---
 
@@ -55,7 +55,12 @@ rq: [RQ1, RQ5]
 | **AGENTS.md Smells（2606.15828，IEEE SCAM 2026）** | 100 OSS 仓 `AGENTS.md` 六类配置异味实证（91% 含异味、62% `Lint Leakage`） | **已入档（admitted，03-L19 / E-42）** | 追踪后续消除异味对端到端任务分差的受控实验 |
 | **SWE-Explore（2606.07297）** | 848 issues / 203 仓 / 10 语言代码仓探索基准（文件命中 vs 行召回） | **已入档（admitted，03-L20 / 06-L26 / E-42）** | 对比静态索引/知识图谱与动态定位器（CoSIL）的组合增益 |
 | **Text2SQL Logical Design（2606.03145）** | BIRD/Spider-Union 语义等价逻辑层 `+A/+P/+R` 最高 +4.2pp，双源化 E-12 | **已入档（probation，03-L21 / E-12）** | 等满 6 个月追踪顶会录用/代码公开以转正 |
-| Wavestone / Enterprise Context（2609.00006） / GATE（2606.05634） / EvoOntology（2609.15779） / Schema-Aware RAG（2611.29916） | 企业上下文供给、门控路由与演化本体线索 | **signal（2026-11-28 扫描）** | 未达多机构/顶会/强外部采纳门槛，仅留检索观察 |
+| Wavestone / Enterprise Context（2609.00006） / GATE（2606.05634） / EvoOntology（2609.15779） / Schema-Aware RAG（2611.29916） | 企业上下文供给、门控路由与演化本体线索 | **`2609.00006` 已入库（admitted，OpenAlex 37 cites）**；其余仍为 signal | `2609.00006` 见 [digest](../../00_src/papers/2609.00006-coding-agent-harness-anatomy/digest.md)；其余继续观察 |
+| **Apache Ossie (incubating)** | ASF 孵化四层语义交换规范（含 `ai_context` 与 Layer 4 Ontology） | **已入库（`standards/`，`admitted` / `informative`）** | 跟踪 `0.3.0` 定稿与双引擎导出一致性 |
+| `dbt-labs/metricflow` / `cube-js/cube` | 开源语义层经 MCP 暴露确定性指标（注：MetricFlow 根目录 LICENSE 实为 Apache-2.0，README 徽章误标 AGPL-3.0） | 待 pin commit 读源码（`03/supply` 对照） | 核 MCP 工具实现与 compile-time ACL |
+| `2610.36114` Context Is a Pipeline（2026-10-26） | 窗口仅用 5.75% 时字符串硬截断毁掉 34.2% 工具返回 JSON | **待入库候选（Brock+Ottawa+Zenodo，2 cites）** | 下波入 `probation` 补 `03`/`06` 管线损耗 |
+| `2612.29384` Self-Induced Livelock（2026-12-17） | 压缩丢文件诱发确定性活锁（60/62 预注册，Hermes 单次 `132M` token） | signal（CMU+SFSU、0 cites，复现包待公开） | 跟踪复现包与引用后升入库 |
+| `2606.20683` From QA to Task Completion（2026-06-14） | 全景 harness 综述（OpenAlex 43 cites），定位 `00-harness` 对照 | T3 雷达（纯综述，不作 E 证据） | 仅作分支查漏，核实早期 `2605.29682` 等均过窗 |
 | 历史上下文预印本（2603.25764） | 早期图上知识供给试验 | G1 不过（2026-03 首公开） | 不建卡 |
 
 ## 入档判据
@@ -70,6 +75,7 @@ rq: [RQ1, RQ5]
 |---|---|---|---|
 | 2026-11-07 | 本地 20 篇复筛 | C-04 是最大张力；投影粒度无对照 | 两条进候选队列 |
 | 2026-11-07 | 首轮外部扫描（web） | 4 个候选；Grep 摘要已读 | 入队；top 1 待落盘/建卡 |
+| 2026-12-19 | 视野扩展雷达（途径 1+2） | 入库 `2609.00006` + `apache-ossie`；新增 `2610.36114`、`2612.29384`、MetricFlow/Cube MCP 线索 | 见 [扩展雷达底稿](../../meta/records/workpapers/2026-12-19-expansion-radar.md) |
 
 ## 本轮计划
 

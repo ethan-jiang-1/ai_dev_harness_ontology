@@ -183,6 +183,17 @@ updated: 2026-11-12
 - **假设层是不可逆瓶颈。** OntoDoc 假设层漏掉的关键事实后面拿不回来（作者自述）；重写 prompt 即丢前提。
 - **变更频率可能吃掉收益。** 增量重生成只有 OntoDoc 明确未实现，其余未报道；频繁变更时维护成本可能吃掉全部节省（`推测`，无增量成本数据）。
 
+<a id="physical-grounding-gate"></a>
+## 物理接地闭环与自动构建红线（2026-12-19 增补，E-46 / 05-L14）
+
+> 依据：[OntologyBench digest](../../../00_src/papers/2612.10226-ontologybench/digest.md)（`probation`，HKUST+HKBU + GitHub/HF；109 企业数据单元 × 三层 [Apache Ossie](../../../00_src/standards/apache-ossie/apache-ossie.card.md) 格式）、[NL2SHACL-Bench digest](../../../00_src/papers/2608.07530-nl2shacl-bench/digest.md)（`probation`）与 [IndusSpec-KG 卡](../../../00_src/conferences/emnlp-2026-indusspec-kg/emnlp-2026-indusspec-kg.card.md)（`probation`）。
+
+- **分层先于概念修饰（S/M → O）**：自动建本体必须先把物理语义层 `S`（文件解析、最小唯一粒度、Join 基数/类型、业务指标）与映射层 `M` 做成可执行验证，再扩概念层 `O`。`OntologyBench` 中 22,368 项可执行检查 100% 通过的人工验证 gold 本体在 5 组求解器上全线显著提分 **`+8.2..+13.2pp`**（`CC+DS` 省时 `-17.1%`、省输出 token `-21.1%`）；未经物理接地的 `self` 自动本体客观最高仅 **`0.588`**、下游 `0/5` 显著且在 `Codex+GPT-6.1-sol` 负迁移 **`-2.4pp`**。
+- **构建器选型**：能写代码并反复自检的通用编码代理（`CC+Opus 5.5` **`0.588`** / `Codex+GPT-6.1-sol` `0.571`）全面优于专用建本体工具（`Auto Ontology` `0.258` / `OGDA` `0.303`）。
+- **三道发布硬红线（论文实测门槛，换域重标）**：① 解析行一致且列值恢复率 `≥90%`；② 综合客观 `T1 ≥ 0.50`（低于此线伤强模型）；③ **`Join` 精度 `≥ 0.80`**（低于此线全域退化）。未过门槛的声明必须带 `confidence` 标为「待核假设」，禁作权威事实注入下游；SHACL 产物叠加 `Vocab-VR` + `SHACL2FOL` 检非标词与过约束（`05-L12`）；规范规则图须配对 `scope_path + case/logic_group`（`05-L13`）。
+- **幂等与回滚**：幂等键 `(unit_id, source_snapshot_hash, builder_version)`；Join 精度跌破 `0.80` 或无超噪声带正增益即回退上版已验证模型或 `none`。
+- **边界**：三篇新源均处 `probation`；未测人工构建与维护 gold 本体全周期人月成本；Apache Ossie 仍为 `0.3.0.dev0 DRAFT`（`informative`）。
+
 ## 关联
 
 - [OntoDoc digest](../../../meta/records/audits/2026-11-11-source-purge.md#src-2611-01276)

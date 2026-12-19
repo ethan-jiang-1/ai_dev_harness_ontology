@@ -12,6 +12,7 @@ published: 2025-12-08
 influence: LF AI & Data（Bitol）托管的开放 data contract 标准，v3.1.0 于 2025-12-08 批准（APPROVED）；data contract 类工具/平台互操作的参照之一（采用面未核，见待核末条）
 updates: []
 admission: admitted
+gate: standard-in-force
 gate_checked: 2026-11-11
 impact_evidence: "I1: LF AI & Data / Bitol approved"
 liveness: standard-in-force

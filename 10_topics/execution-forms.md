@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-29
+updated: 2026-12-19
 rq: [RQ1, RQ2, RQ5]
 ---
 
@@ -31,9 +31,9 @@ rq: [RQ1, RQ2, RQ5]
 
 `engine` 是统称：代码核对发现它至少覆盖 OWL 2 QL 查询重写（ontop）、应用层 SHACL-AF 策略后过滤（trustgraph）、Rust 内核级 per-flake Deny-Overrides + W3C SHACL（`fluree/db`，`BUSL-1.1`）、SHACL 校验（semantica / pySHACL / TopQuadrant-shacl）与无推理 RDF 事务存储（oxigraph）等不同语义（原 `open-ontologies` 已于 2026-11-28 移出作历史参考）。计数时不要把它们合成一个「强执行」。
 
-## 45 个来源的判定（2026-11-29 对账：28 论文 + 17 开源）
+## 49 个来源的判定（2026-12-19 对账：32 论文 + 17 开源）
 
-计数：`engine` 9（2 论文 + 7 开源） / `compiled` 15（10 论文 + 5 开源） / `context` 5（4 论文 + 1 开源） / `label` 1 / `none` 15（11 论文 + 4 开源）。与 [state](../meta/status/state.md) 一致。注：非 arXiv 顶会与一线工程实证卡（`00_src/conferences/` 与 `00_src/engineering/`：`IndusSpec-KG`、`HRKG-HD`、`MartinFowler`、`Anthropic`、`Stripe Evals` 等）属材料卡 lane，未单列在本 45 篇 `execution_form` 字段内；2026-11-11 与 2026-11-28 移出源的形态判定随源撤回，见 [2026-11-11 清除审计](../meta/records/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/records/audits/2026-11-28-source-quality-audit.md)，不再列。
+计数：`engine` 9（2 论文 + 7 开源） / `compiled` 16（11 论文 + 5 开源） / `context` 6（5 论文 + 1 开源） / `label` 1 / `none` 17（13 论文 + 4 开源）。与 [state](../meta/status/state.md) 一致。注：非 arXiv 顶会与一线工程实证卡（`00_src/conferences/` 与 `00_src/engineering/`：`IndusSpec-KG`、`HRKG-HD`、`MartinFowler`、`Anthropic`、`Stripe Evals` 等）与规范卡（`apache-ossie` 等）属材料卡 lane，未单列在本 49 篇 `execution_form` 字段内；2026-11-11 与 2026-11-28 移出源的形态判定随源撤回，见 [2026-11-11 清除审计](../meta/records/audits/2026-11-11-source-purge.md) 与 [2026-11-28 质量审计](../meta/records/audits/2026-11-28-source-quality-audit.md)，不再列。
 
 | 来源 | 形态 | 依据（digest） | 备注 |
 |---|---|---|---|
@@ -61,14 +61,16 @@ rq: [RQ1, RQ2, RQ5]
 | FIRME | `compiled` | product–topic 本体 + registry/规则融合 | 记忆对齐 |
 | EvoMemState | `compiled` | 本体引导 relational state + 策略 | 记忆状态 |
 | semantica | `compiled` | 本体 `to_shacl` → pyshacl | 离线/CLI；checker 组件 |
+| OntologyBench (2612.10226) | `compiled` | 三层 Apache Ossie 格式（S/O/M）可执行验证 + 下游求解对比 | `05/generation` & `05/refinement`（`probation`）；gold `+8.2..+13.2pp`、self 易负迁移 |
 | N&D | `context` | 本体塔投影成约 45k 字符文本进 prompt | 供给（`probation`） |
 | AGENTS.md Smells (2606.15828) | `context` | 100 OSS 仓 `AGENTS.md`/`CLAUDE.md` 上下文配置异味挖掘 | `03/projection`（IEEE SCAM 2026）；`91%` 含异味、`62%` `Lint Leakage` |
 | Same Context (2610.20959) | `context` | 离线语义层总结+画像投影进上下文 & 压缩窗外豁免 | `03`/`04`（`probation`）；防强调查者惰性与长循环 |
 | AgentDebugX 论文 (2607.18754) | `context` | `AgentTrajectory` + 19 类分类表结构化引导 `DeepDebug` | `06` 归因基准与修复提示 |
 | AgentDebugX 代码 | `context` | `taxonomy.py` + `core/rules.py` + `DiagnosePipeline` | `06` 开源实现（含局部启发规则） |
+| Harness the Memory (2608.15008) | `context` | 统一受控 harness 内切换 11 类记忆底座（含扁平/图/蒸馏/激活） | `04/memory` & `06/metrics`（NeurIPS '26 E&D）；最优底座随任务体制翻转 |
 | Glyph | `label` | 列描述 + 敏感本体打标；不产策略判定 | 标签/治理 |
 | SWE-Explore (2606.07297) | `none` | 848 issues / 203 仓 / 10 语言代码仓探索基准（文件命中 vs 行召回） | `03/querying` & `06/metrics` harness 证据 |
-| Harness Design (2609.20804) | `none` | 176 组受控编码 harness 部件消融（上下文管理 / 规划 / 动作空间），无本体变量 | `06/feasibility`（`probation`）harness 部件角色翻转实证 |
+| Harness Design (2609.20804) | `none` | 176 组受控编码 harness 部件消融（上下文管理 / 规划 / 动作空间），无本体变量 | `06/feasibility` harness 部件角色翻转实证 |
 | SafeMCP (2606.01991) | `none` | `Qwen3-8B` 学习型世界模型动态工具裁剪（非符号本体契约） | 仿真安全对照基线 |
 | Trust LLM Judges (2609.12002) | `none` | 测 LLM 裁判对强模型错案的能力依赖性放水（`r=0.83–0.98`）与 12 周漂移 | `re-02-judgment`（`probation`）边界证据 |
 | Refusal Transfer (2610.28982) | `none` | 测文本拒答向工具模式迁移的系统失败 | `re-01-constraint` 存在论证标尺 |
@@ -82,6 +84,8 @@ rq: [RQ1, RQ2, RQ5]
 | OPA | `none` | 通用策略引擎；Rego 不是本体 | 工程线 |
 | Great Expectations | `none` | 数据质量断言；非本体 | 输出校验 |
 | OpenLineage | `none` | lineage 元数据；非本体执行 | 治理 |
+| Coding Agent Harness Anatomy (2609.00006) | `none` | 11 套生产编码运行时源码解剖（0/11 框架、0/11 向量检索代码、SKILL.md 9/11） | `03/querying` 生态参照（无 OWL/SHACL 本体变量） |
+| A2A Boundary Failures (2610.19342) | `none` | 2,500+ 跨委托人私有状态 A2A 轨迹分类（20 模式 `A2-Failures`） | `06/failure-attribution` & `00-harness/orchestration` 边界尺子（`probation`） |
 
 > 初判来自各 digest 的 §3/§4/§8；与卡片 `execution_form` 保持一致。改一档要同时改卡、本页与 digest 的判定段。4 个开源项目已在 pin commit 上做代码级核对，见下节。
 

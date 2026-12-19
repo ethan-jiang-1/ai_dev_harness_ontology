@@ -11,6 +11,8 @@ updated: 2026-12-19
 
 | 文件 | 对应交付物 | 说明 | 性质 |
 |---|---|---|---|
+| [2026-12-19-expansion-radar.md](2026-12-19-expansion-radar.md) | 全仓 · 视野扩展 | **2026-12-19 扩展雷达底稿**：途径 1（18 篇 2026 H2 arXiv PDF 全文核验）+ 途径 2（Apache Ossie / MetricFlow / Cube / Shopify Dispatch 等）；识别 6 个新子分支，记录 5 份入库 + 15 项 `frontier` 线索 + 无关/过窗放弃清单 + 2 条存量预警 | 参考（扩展雷达） |
+| [2026-12-19-fresh-agent-harness-recheck.md](2026-12-19-fresh-agent-harness-recheck.md) | 全仓 · harness | **独立 Fresh-Agent 五题回归与九维复评**：修前实测均值 `6.7/10`（agent proxy），揪出 `audit_sources.py` 双重计数/日期正则与跨文档漂移并记录修复 | 参考（独立复评） |
 | [2026-12-19-harness-quality-assessment.md](2026-12-19-harness-quality-assessment.md) | 全仓 · harness | **六维成品粗评 + 入口十维 harness 评估**：交付物官方分仍为 2026-12-17 v1.3；入口/信息流/可追溯强，独立证据与外部验证为瓶颈；不替代正式评分 | 参考（harness 评估） |
 | [2026-12-17-harness-quality-review.md](2026-12-17-harness-quality-review.md) | 全仓 · harness | **五视角评估基线**：交付物 v1.3 独立复评（01=86.4 / 02=82.0 / 03=84.6 / 10=88.6）、证据/流程/买方结论、评分不可复算与 QA 盲区 | 参考（评分基线） |
 | [2026-12-17-quality-review-final.md](2026-12-17-quality-review-final.md) | 01–03 / 10 | **最终独立代理复评（v1.3 十二维）**：01=86.4 / 02=85.6 / 03=87.0 / 10=88.6，G1–G5 全过；外部验证仍未做 | 参考（评分收口） |

@@ -12,6 +12,7 @@ published: 2017-07-20
 influence: W3C Recommendation；SHACL Core 是 RDF 图约束的事实标准，pyshacl / TopBraid / Jena 等实现与 W3C data-shapes test suite 均以它为基线（实现清单与通过率 待核）
 updates: []
 admission: admitted
+gate: standard-in-force
 gate_checked: 2026-11-28
 impact_evidence: "I1: W3C Recommendation; active implementations"
 liveness: standard-in-force

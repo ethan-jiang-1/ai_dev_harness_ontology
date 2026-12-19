@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 section: evidence-ledger
-evidence: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17, E-18, E-19, E-20, E-21, E-22, E-23, E-24, E-25, E-27, E-33, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, E-42, E-43, C-03, C-04]
+evidence: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17, E-18, E-19, E-20, E-21, E-22, E-23, E-24, E-25, E-27, E-33, E-34, E-35, E-36, E-37, E-38, E-39, E-40, E-41, E-42, E-43, E-44, E-45, E-46, C-03, C-04]
 ---
 
 # 证据台账：每条结论支持哪个位置与边界
@@ -14,8 +14,8 @@ evidence: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-1
 
 | 位置 | 现役主证据 | 边界与辅助证据 | 历史撤回（停用） |
 |---|---|---|---|
-| **context** | E-12（双域同向）、E-14 | E-01、E-08、E-36、E-42（AGENTS.md 异味 / SWE-Explore） | — |
-| **memory** | E-05、E-17、E-36、E-43 | E-18（probation，运行噪声） | — |
+| **context** | E-12（双域同向）、E-14 | E-01、E-08、E-36、E-42（AGENTS.md 异味 / SWE-Explore）、E-45（11 套生产运行时）、E-46（`probation` 物理接地） | — |
+| **memory** | E-05、E-17、E-36、E-43、E-44 | E-18（probation，运行噪声） | — |
 | **evidence** | **E-37**（VeriGraph + GraphRail `probation`） | E-01（强检索边界） | 原 E-03（W-02，已接替） |
 | **checker** | **E-20、E-25、E-27、E-38**（双 SHACL + NL2SHACL/HRKG-HD/裁判放水 `probation`） | E-33（离线轨迹归因） | 原 E-02（W-01，已接替） |
 | **action** | **E-34、E-35、E-40**（Cedar + MFOTL + 拒答失效 + StepSafe + SafeMCP） | **E-42**（非本体护栏 ROI 与严苛通过率悬崖） | 原 E-04/E-13/E-15/E-16（W-03/W-04/W-09） |
@@ -48,10 +48,13 @@ evidence: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-1
 | **E-37** | 已核（GraphRail **probation**） | `VeriGraph` 类型化证据图+轨迹 SFT 达 73.68 / GR 87.61%（去轨迹 SFT 跌至 37.78 却呈伪高 GR 95.01%）；`GraphRail` 在 Search-R1 的 EM 判对输出（每基准 500 条人工标注子集）中抓出 19.6%–55.1% 隐性冲突，但直连 ReAct 重生成反跌 3.0pp（Search-R1/ReSearch 为 +4.2–7.6pp） | evidence | 开放长文域泛化、在线重生成普适净收益 |
 | **E-38** | 已核 / 代码（NL2SHACL / HRKG-HD / 2609.12002 **probation**） | 双 SHACL 引擎同存空目标默过，`TopQuadrant` `DASH.FailureResult` 不反转 `conforms`；`NL2SHACL-Bench` 语法 86.8%–100% 仍幻觉 `sh:condition` 与漂移 `targetClass`；`HRKG-HD` 长依赖 72.4 F1 但单条 1+5 采样；`2609.12002` 证 LLM 裁判对强模型错案系统放水（r=0.83–0.98，GPT-5 自宽容 82%–100%，5 裁判 MV 仍留 20.7%–44.9% FPR）与 12 周难度漂移 | checker | 在线低延迟语义阻断、单/多 LLM 裁判托底零漏放 |
 | **E-39** | 已核 / 代码（Guarded Commits / altk-evolve **probation**） | `Cordon`（EuroSys '27）任务级语义事务（派生血缘 + 影子态 + 发件箱）在 45 风险流提交前拦截 45/45（单点适配器 14/45）、本地回滚中位 4.17ms 零残留续跑 15/15（vs Git 残留 73 项 0/15）；`KAIROS` 进程外边界将 AgentDojo ASR 47.0%→2.7%（FS 9.62ms / HTTP 1.15ms），禁用 hold 实用率跌至 42.7%，AgentDyn（GPT-4o）并发挂起 ≥2 实用率 90%→62% 且盲于混淆外传；`Guarded Commits` 999/999 回放一致（任务转移门控分歧 42%–63%、原生凭证明细 0%）；`oxigraph` ACID；`altk-evolve` `_authorize` 同进程可绕过 | commit | 未受管黑盒插件与混淆外传防护、大仓 CoW 并发压测、生产级长期误挂起率 |
-| **E-40** | 已核 | 学习型前置守卫与外部确定性硬闸不可互替：`StepSafe` 精准危害步仅 29.3%、全程漏检 10.9%（ASR 21.7%–27.6%）；`SafeMCP`（ACL 2026，`Qwen3-8B` 学习型世界模型动态工具裁剪）在 ToolEmu 模拟将 GPT-4o 安全分 0.42→0.99、费 -38.0%（误杀 0.01），但非符号本体契约且仅测仿真、强模型 Claude-3.5 效用降 12pp | action 时机与前置降噪层 | 独立阻断不可逆动作、替代外部符号授权 |
+| **E-40** | 已核 | 学习型前置守卫与外部确定性硬闸不可互替：`StepSafe-8B` 精准危害步仅 29.3%、全程漏检 10.9%（ASR 21.7%–27.6%）；`SafeMCP`（ACL 2026，`Qwen3-8B` 学习型世界模型动态工具裁剪）在 ToolEmu 模拟将 GPT-4o 安全分 0.42→0.99、费 -38.0%（误杀 0.01），但非符号本体契约且仅测仿真、强模型 Claude-3.5 效用降 12pp | action 时机与前置降噪层 | 独立阻断不可逆动作、替代外部符号授权 |
 | **E-41** | 已核 / 代码（altk-evolve **probation**） | 读快照（`oxigraph`）与和解（`altk-evolve`）已就位，结合 SLB 证明锁终态无法保可重放；端到端多轮重放对比实证仍为空白 | determinism | 跨运行确定性已可落地 |
-| **E-42** | 已核（工程实测 + 论文；MartinFowler/Stripe Evals 工程卡 2026-12-17 G3 重裁为 **probation**；`2609.20804` **probation**） | 编码代理护栏与通用部件成本–严苛通过率前沿：重型护栏救弱模型（3/10→10/10）却令强模型耗 10.5× token 零增量；`2609.20804` 176 组受控消融证实上下文管理主防窄窗溢出（32k→128k 增益 +35.7→+2.7pp）、无损召回 56.3% 零调用（-0.36pp）、规划与动作空间随模型强弱翻转（550B 规划省 30%、bash-only 省 53%）；Stripe Evals 3,864 次运行均分 78.1% vs 严苛通过 29.4%（插件引跨模型工具调用 +53%/+80% vs -26%）；91% 开源 `AGENTS.md` 含异味需把确定规则下沉工具；`SWE-Explore` 证 `CtxEff r=+0.950` 与文件/行定位落差 | action / context / measurement 参照 | 本体专属净增益、闭源多 run 交叉点、生产人工审批疲劳 |
+| **E-42** | 已核（工程实测 + 论文；MartinFowler/Stripe Evals 工程卡 2026-12-17 G3 重裁为 **probation**） | 编码代理护栏与通用部件成本–严苛通过率前沿：重型护栏救弱模型（3/10→10/10）却令强模型耗 10.5× token 零增量；`2609.20804` 176 组受控消融证实上下文管理主防窄窗溢出（32k→128k 增益 +35.7→+2.7pp）、无损召回 56.3% 零调用（-0.36pp）、规划与动作空间随模型强弱翻转（550B 规划省 30%、bash-only 省 53%）；Stripe Evals 3,864 次运行均分 78.1% vs 严苛通过 29.4%（插件引跨模型工具调用 +53%/+80% vs -26%）；91% 开源 `AGENTS.md` 含异味需把确定规则下沉工具；`SWE-Explore` 证 `CtxEff r=+0.950` 与文件/行定位落差 | action / context / measurement 参照 | 本体专属净增益、闭源多 run 交叉点、生产人工审批疲劳 |
 | **E-43** | 已核（工程实证；Anthropic Agent Memory 工程卡 2026-12-17 G3 重裁为 **probation**） | 生产级编码代理记忆工程边界（Anthropic 2026-11-06）：常驻记忆索引须限额约 200 行 / 25KB 防稀释；后台整合（Dreaming）须对照原始对话记录防静默幻觉漂移；Wiki+检索达 61% 胜无结构记忆；多代理须按单写者分片维护 | memory | 跨组织通用阈值、替代外置公理校验 |
+| **E-44** | 已核（NeurIPS '26 E&D） | `SubMem` 11 底座 × 3 开源骨干 × 26 指标：52 既有系统仅 21% 报效率、0/52 达 ≥3B×≥3E；`M5` 双层图领跑 QA（0.683/0.627）但比 `M2` 慢 11–26×；`ALFWorld` 上 `M7` 32.1% 胜 `M2` 21.6%（p=0.016）；`BigCodeBench-Hard` 上 `M5` 15.5%/20.9%；`M10` 长窗崩至 0.110–0.190 | memory / measurement | 形式本体图库表现、代理向多次重复显著性、人类对齐裁判 |
+| **E-45** | 已核 | 11 套生产编码运行时源码解剖（~400 万行）：0/11 通用框架、0/11 向量代码检索、`SKILL.md` 9/11 > `MCP` 8/11、`ACP` 6/11，90 天 diff 示策略迁入配置与退出钩子 | context / execution-forms | 同基准准确率对比、Claude Code 官方 2026-07 源码、非代码库无需向量 |
+| **E-46** | 已核（三锚 **probation** + `CASTON` `admitted`） | `OntologyBench` 109 企业单元（Apache Ossie 三层）：gold +8.2–13.2pp（`CC+DS` 省时 -17.1%）、自动 `self` 0/5 显著（`-2.4pp`）、通用编码代理 0.588/0.571 > 专用 0.258/0.303、`T1<0.50`/`Join<0.80` 退化、`T3` 未见集 0/9 显著（噪声 ±4.4pp） | context / generation / measurement | 人工建库全周期人月、Apache Ossie 正式定稿、自动本体零负迁移 |
 | **C-03 / C-04** | 冲突（非等级） | 按机制类型选尺（任务账 vs 风险账）；强检索无增益与薄投影增益因投影对象不同而并存 | measurement / context | 已裁决结论 |
 
 ## 3. 历史撤回与接替清单（全仓统一 W 表）

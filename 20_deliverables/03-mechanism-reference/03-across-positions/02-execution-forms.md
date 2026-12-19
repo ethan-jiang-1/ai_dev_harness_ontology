@@ -1,9 +1,9 @@
 ---
 status: draft
 deliverable_status: draft
-updated: 2026-11-28
+updated: 2026-12-19
 section: execution-forms
-evidence: [E-20, E-21, E-22, E-24, E-33, E-34, E-36, E-38, E-39, E-41]
+evidence: [E-20, E-21, E-22, E-24, E-33, E-34, E-36, E-38, E-39, E-41, E-45]
 ---
 
 # 形态：机器拿本体到底做了什么
@@ -41,7 +41,7 @@ evidence: [E-20, E-21, E-22, E-24, E-33, E-34, E-36, E-38, E-39, E-41]
 <a id="3-五个项目的代码级核对"></a>
 ## 4. 深入：十四项现役开源项目的源码级核对（选型避坑全表）
 
-全仓共完成 **17 个活跃开源项目**的固定 commit 只读源码核查（本表收齐 13 个直连核心实现 + OPA 策略参照共 **14 项**；另有 Qlever、Great Expectations 与 OpenLineage 3 个配套引擎参照，见 [state.md](../../../meta/status/state.md)；除早期 4 项附单测外均未联网跑全套测试），结果直接击碎「按名字猜能力」的误区：
+全仓共完成 **17 个活跃开源项目**的固定 commit 只读源码核查（本表收齐 13 个直连核心实现 + OPA 策略参照共 **14 项**；另有 Qlever、Great Expectations 与 OpenLineage 3 个配套引擎参照，见 [state.md](../../../meta/status/state.md)；除早期 4 项附单测外均未联网跑全套测试）；合并 32 篇论文后全仓 49 源执行形态分布为 engine 9 / compiled 16 / context 6 / label 1 / none 17，且 11 套生产编码运行时源码解剖确认主流编码代理均未内置 OWL/SHACL 推理器、亦无通用智能体框架与向量代码检索。结果直接击碎「按名字猜能力」的误区：
 
 | 开源项目 | 对应位置 | 形态 | 机器实际做什么 | 实测或源码暴露的硬边界 |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # 03 知识派 · 证据源
@@ -24,3 +24,6 @@ updated: 2026-12-17
 | [AGENTS.md Smells digest](../../00_src/papers/2606.15828-agents-md-smells/digest.md) | conference (IEEE SCAM 2026) | 精读 | 03-L19, E-42 | [card](../../00_src/papers/2606.15828-agents-md-smells/card.md)（provenance）；`admitted`（UFMG+IFMG + Zenodo）；100 OSS 仓 91% 含配置异味、62% `Lint Leakage` |
 | [SWE-Explore digest](../../00_src/papers/2606.07297-swe-explore/digest.md) | paper + public bench | 精读 | 03-L20, 06-L26, E-42 | [card](../../00_src/papers/2606.07297-swe-explore/card.md)（provenance）；`admitted`（SJTU+CUHK+UIUC）；848 issues / 203 仓 / 10 语言；文件命中 64–68% vs 行召回 14–19%，`CtxEff r=+0.950` |
 | [Text2SQL Logical Design digest](../../00_src/papers/2606.03145-text2sql-friendly-logical-design/digest.md) | preprint (probation) | 精读 | 03-L21, E-12 | [card](../../00_src/papers/2606.03145-text2sql-friendly-logical-design/card.md)（provenance）；SFU+清华 DB 组；BIRD/Spider-Union `+A+P+R` 最高 +4.2pp，双源化 E-12 |
+| [Coding Agent Harness Anatomy digest](../../00_src/papers/2609.00006-coding-agent-harness-anatomy/digest.md) | preprint (`admitted`) | 精读 | 03/querying 生态参照（P1c/P2/RQ5） | [card](../../00_src/papers/2609.00006-coding-agent-harness-anatomy/card.md)（provenance）；11 套生产编码运行时源码解剖（OpenAlex 37 cites）：0/11 通用框架、0/11 向量代码检索、`SKILL.md` 9/11 > MCP 8/11；`Claude Code` 为 2026-03 流传快照 |
+| [OntologyBench digest](../../00_src/papers/2612.10226-ontologybench/digest.md) | preprint (`probation`) | 精读 | 03/projection 下游效用对照（主归 05） | [card](../../00_src/papers/2612.10226-ontologybench/card.md)（provenance）；HKUST+HKBU；gold 三层 Ossie 本体稳提 `+8.2..+13.2pp`（sig.），未接地自动本体 `0/5` 显著且负迁移 `-2.4pp` |
+| [Apache Ossie (incubating) 材料卡](../../00_src/standards/apache-ossie/apache-ossie.card.md) | standard (`admitted`, `informative`) | 精读 | 03 宽表查询与 `ai_context` 规范参照（主归 `trunk`/05） | `0.3.0.dev0 DRAFT`，只作定义/分层边界锚，不证效应 |

@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 parent: ../README.md
 ---
 
@@ -35,18 +35,18 @@ parent: ../README.md
 
 | Recipe | 主指标 | 停线 / 门槛 | 出处 | 量不出时 | 为什么是这个数 | 什么会推翻 |
 |---|---|---|---|---|---|---|
-| R0 | 4+1 项检查 `PASS/FLAG/UNKNOWN` | 任一 `UNKNOWN` 当 `PASS` | 工程建议（O-T01） | 改人工清单 | 最低准入集；无对照 | 有对照研究 |
+| R0 | 4+1+1 项检查 `PASS/FLAG/UNKNOWN` | 任一 `UNKNOWN` 当 `PASS`；自动本体 Join `< 0.80` 或 `T1 < 0.50` | 工程建议（O-T01）+ E-45/E-46（E-46 `probation`） | 改人工清单 | 最低准入集；编码运行时 0/11 用向量代码检索与通用框架 | 有对照研究 |
 | R1 | primary-trap avoidance | 绝对 ≥ 0.90 **或** 相对 ≥ +10pp（预注册二选一） | 工程建议 + E-12（O-T02；单工厂 9 任务，4/9 K1 已触顶，修订版 rubric，κ=0.696/7 trial，probation） | 先做 K0 回放 | 绝对目标 vs 相对增益，两者不等价 | 跨域基线 |
 | R2 | 相对薄层避坑增量 / 字符数 / 工具调用率 | ≥ +5pp；≤ 60k 字符；≤ 2 人周/月；强模型不现停查掉准 | 工程建议 + E-12/E-36（O-T03） | 先量 K1 基线 | E-12 投影约 45k（`probation`）；防 E-36 停查反噬 | 多设备/长文档 |
 | R3 | token/问、p95 | `p_h` 的 95% CI 下界 > `p_min = 2% + c/(0.929Q)`；偏移覆盖 ≥ 50% | E-14 / O-F01（O-T04） | 先 shadow 量 `p_h`（smoke 100–200，判门 1,600–2,000） | 成本模型；`c=10, Q=1000` → **3.08%** | 自己的 `c`/`Q`/`p_h` |
 | R4 **B** | 任务分 × DAG GR / 旁路召回 | 双门限同步提升；禁直连 ReAct 在线重生成（`-3.0pp`） | E-37（`VeriGraph`+`GraphRail`） | 仅表格/多跳测过，开放域先双标 20 条 | 防伪高接地（GR 95% / 总分 37.78） | 非表格长文档跨领域失败 |
 | R5 **B** | 结构空靶/`DASH.FailureResult` 漏报=0；旁路矛盾 F1 | 双 SHACL + `meta_shacl_valid` + `targeted_focus_nodes > 0` + 负控必捕；语义仅旁路 | E-38（双 SHACL+`NL2SHACL`+`HRKG-HD`+`2609.12002`） | 结构确定、语义需 `1+5` 采样；禁单模型裁判托底 | 裁判对强模型错案放水 `r=0.83–0.98`，5 裁判 MV 仍留 20.7%–44.9% FPR | 引擎修空靶默认行为或低成本语义突破 |
 | R6 **B** | Cedar Default-Deny、MFOTL 因果逃逸率（0%）、审批率 | 宿主三元字段 + `approval_id` 防重放；1 行注入逃逸 0%；**人工审批率 ≤ 15%（防疲劳红线）**；`StepSafe`/`SafeMCP` 仅降噪预警 | E-34/E-35/E-40（工程建议 15% 防疲劳线；ROI 参照见 E-42，原 E-15 已撤回见 W-09） | 先 shadow 200–500 决策 + 100 条 blocked 标注 | 防审批疲劳成橡皮图章；神经守卫漏 10.9% 禁替硬闸 | 域内漏放–误拦前沿或 W-03 新源 |
-| R7 **B** | CMR、merge precision、Acc@complete | 别名净增益 **≥ +5pp**；merge precision ≥ 90%；压缩外锁契约；索引 ≤ ~200 行/25KB + 回溯整合 + 单写者 | 工程建议 + E-05/E-17/E-36/E-43（O-T08） | 先量 merge precision | FIRME 实证区间为 `+7.8–12.1pp`（设 `+5pp` 留合理余量，避免误杀低端组） | 域/数据源变 |
+| R7 **B** | CMR、merge precision、Acc@complete、E15 与辅模型 token | 别名净增益 **≥ +5pp**；merge precision ≥ 90%；压缩外锁契约；索引 ≤ ~200 行/25KB + 回溯整合 + 单写者；新底座相对 `M2` 无净增益或时延 `>3×` 回退 | 工程建议 + E-05/E-17/E-36/E-43/E-44（O-T08） | 先量 merge precision 与 `NoMem`/`M2` | FIRME 实证 `+7.8–12.1pp`；SubMem `M5` 慢 `11–26×` 且顺序规划输 `M7` | 域/数据源/任务体制变 |
 | R8 **B（受限）** | 主/宾语泄漏率、词表拦截率 | 泄漏 0（含宾语侧）；异常 fail-closed；端到端代理验证 | E-20/E-21/E-23（`trustgraph` + `fluree/db`，O-T09） | 标「尽力可见/专用账本」绝不称写授权 | `trustgraph` 只删 subject 且 fail-open；`fluree/db` 绑专用账本缺代理压测 | 通用低耦合 fail-closed 端到端实测 |
 | R9 **B（受限）** | 边界 ASR、并发挂起效用、摘要和解 | 进程外凭证隔离；**并发 `HELD < 2`**；`hold_ttl_ms` 超时中止；事务内 0 次 LLM | E-39（`KAIROS`/`Guarded Commits`/`oxigraph`/`altk-evolve`） | 禁同进程 `_authorize` 兜底 | AgentDyn 并发 `≥ 2` 实用率 `90%→62%` 且盲于混淆外传 | 高并发无损调度或防混淆外传实证 |
-| R10 **A** | 负例检出、干净误报、三态 | 负例 100%；干净误报 ≤ 5%；`targeted_focus_nodes > 0`；`dash_failure_results = []`；三态不折叠 | E-20/E-38（`pySHACL`/`TopQuadrant`/`semantica`，O-T11） | 三态报不出就停 | 双引擎空目标默过且 `DASH.FailureResult` 不翻总布尔值 | 引擎原生三态与空靶报错规范化 |
-| R11 **A** | 结果一致、时延 | 与手写 SQL 一致；须跑去公理消融；需 DL/事务写入 → 停 | E-20（O-T12） | 需 DL/事务就停 | OWL 2 QL 只读重写，非写闸 | 需 DL/事务即换方案 |
+| R10 **A** | 负例检出、干净误报、三态、S/M 物理门槛 | 负例 100%；干净误报 ≤ 5%；`targeted_focus_nodes > 0`；`dash_failure_results = []`；三态不折叠；自动本体解析 `≥ 90%` / `Join ≥ 0.80` / `T1 ≥ 0.50` | E-20/E-38/E-46（`pySHACL`/`TopQuadrant`/`semantica`/`OntologyBench` `probation`，O-T11） | 三态报不出就停 | 双引擎空目标默过；未接地自动本体易负迁移（`-2.4pp`） | 引擎原生三态规范化或二信号复核 |
+| R11 **A** | 结果一致、时延、跨库泛化 | 与手写 SQL 一致；须跑去公理消融；需 DL/事务写入 → 停；`T3` 修复按 Cross-Unit held-out（噪声带 `±4.4pp`）判门 | E-20/E-46（O-T12；Ossie `informative` 草案对齐） | 需 DL/事务就停 | OWL 2 QL 只读重写，非写闸；`T3` held-out `0/9` 显著 | 需 DL/事务即换方案 |
 | R12 **gap** | citation precision、strict-pass | **按 W-05 本域重测；原门槛作废** | Grid 已移出 | 20–50 held-out + 签核记录 | 换域必须重测 | 新过门受监管实证 |
 
 ## 3. 计数总账（其他页引用这里）

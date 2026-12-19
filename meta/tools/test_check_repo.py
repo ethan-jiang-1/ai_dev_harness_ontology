@@ -207,6 +207,149 @@ class SeededFaultTests(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0, proc.stdout)
         self.assertIn("loading.md links archived material as a loading path", proc.stdout + proc.stderr)
 
+    def test_manifest_source_type_must_match_schema_and_card(self) -> None:
+        rel = "00_src/manifest.md"
+        self._mutate(rel, "| `standards` | Google OKF v0.1 / v0.2 | 2026-06 / 07 | `blog` |", "| `standards` | Google OKF v0.1 / v0.2 | 2026-06 / 07 | `spec` |")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("invalid source_type 'spec'", proc.stdout + proc.stderr)
+
+    def test_digest_must_not_duplicate_admission(self) -> None:
+        rel = "00_src/papers/2610.00037-guarded-commits/digest.md"
+        self._mutate(rel, "updated: 2026-11-14\n", "updated: 2026-11-14\nadmission: admitted (probation)\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("digest duplicates card admission field(s)", proc.stdout + proc.stderr)
+
+    def test_probation_expiry_detection(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, str(self.copy / "meta/tools/check_repo.py"), "--today", "2027-05-12"],
+            cwd=self.copy,
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("probation expired on 2027-05-11", proc.stdout + proc.stderr)
+        self.assertIn("probation expiring soon on 2027-05-14", proc.stdout + proc.stderr)
+
+    def test_conclusions_blockquote_guards_withdrawn_id(self) -> None:
+        rel = "10_topics/conclusions.md"
+        self._original(rel)
+        p = self.copy / rel
+        _atomic_write(p, p.read_text(encoding="utf-8") + "\n> E-06 的论文发现是「已核」。\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("uncaveated withdrawn ['E-06'] in 10_topics/conclusions.md", proc.stdout + proc.stderr)
+
+    def test_quality_score_import_error_fails_loudly(self) -> None:
+        rel = "meta/tools/quality_score.py"
+        self._original(rel)
+        _atomic_write(self.copy / rel, "raise RuntimeError('seed broken helper')\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("quality_score helper unavailable", proc.stdout + proc.stderr)
+
+    def test_broken_relative_link_error(self) -> None:
+        rel = "20_deliverables/START.md"
+        self._original(rel)
+        p = self.copy / rel
+        _atomic_write(p, p.read_text(encoding="utf-8") + "\n[seed](./does-not-exist-seed.md)\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("broken link: 20_deliverables/START.md -> ./does-not-exist-seed.md", proc.stdout + proc.stderr)
+
+    def test_bad_frontmatter_enum_error(self) -> None:
+        rel = "00_src/standards/google-okf/google-okf.card.md"
+        self._mutate(rel, "source_type: blog\n", "source_type: invalid_enum_seed\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("bad source_type 'invalid_enum_seed'", proc.stdout + proc.stderr)
+
+    def test_undefined_e_id_error(self) -> None:
+        rel = "20_deliverables/START.md"
+        self._original(rel)
+        p = self.copy / rel
+        _atomic_write(p, p.read_text(encoding="utf-8") + "\nSeed ref E-99.\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("undefined E-99: 20_deliverables/START.md", proc.stdout + proc.stderr)
+
+    def test_oss_missing_commit_pin_error(self) -> None:
+        rel = "00_src/open-source/oxigraph-oxigraph/card.md"
+        self._original(rel)
+        p = self.copy / rel
+        txt = re.sub(r"^commit:.*\n", "", p.read_text(encoding="utf-8"), count=1, flags=re.M)
+        _atomic_write(p, txt)
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("no commit pin: 00_src/open-source/oxigraph-oxigraph/card.md", proc.stdout + proc.stderr)
+
+    def test_invalid_json_block_error(self) -> None:
+        rel = "20_deliverables/02-engineering-playbook/01-chapters/04-approach.md"
+        self._original(rel)
+        p = self.copy / rel
+        _atomic_write(p, p.read_text(encoding="utf-8") + "\n```json\n{bad json}\n```\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("invalid ```json block", proc.stdout + proc.stderr)
+
+    def test_agents_line_bloat_error(self) -> None:
+        rel = "20_deliverables/AGENTS.md"
+        self._original(rel)
+        p = self.copy / rel
+        _atomic_write(p, p.read_text(encoding="utf-8") + "\n" + "\n".join(f"seed {i}" for i in range(60)) + "\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("instruction gatekeeper bloat", proc.stdout + proc.stderr)
+
+    def test_papers_manifest_admission_mismatch_error(self) -> None:
+        rel = "00_src/papers/manifest.md"
+        self._mutate(rel, "| 2 | admitted | 2609.10430 |", "| 2 | admitted (probation) | 2609.10430 |")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("papers/manifest.md admission 'admitted (probation)' != card admission 'admitted'", proc.stdout + proc.stderr)
+
+    def test_standard_missing_gate_error(self) -> None:
+        rel = "00_src/standards/w3c-shacl/w3c-shacl.card.md"
+        self._mutate(rel, "gate: standard-in-force\n", "")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("standard card missing gate: standard-in-force", proc.stdout + proc.stderr)
+
+    def test_invalid_svg_xml_error(self) -> None:
+        rel = "20_deliverables/_figures/three-layers.svg"
+        self._original(rel)
+        _atomic_write(self.copy / rel, "<svg><unclosed></svg>\n")
+        proc = self._run()
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("invalid svg xml", proc.stdout + proc.stderr)
+
+    def test_audit_sources_blast_mode(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, str(self.copy / "meta/tools/audit_sources.py"), "--source", "2610.11768"],
+            cwd=self.copy,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("Blast Radius: `papers/2610.11768-narrow-and-deep`", proc.stdout)
+        self.assertIn("`20_deliverables/` files impacted:", proc.stdout)
+
+    def test_audit_sources_dedup_and_liveness_cutoff(self) -> None:
+        sys.path.insert(0, str(REPO / "meta/tools"))
+        import audit_sources
+        blast = audit_sources.deliv_blast(
+            {"E-12", "E-36"},
+            {
+                "E-12": {"01": {"a.md", "b.md"}},
+                "E-36": {"01": {"b.md", "c.md"}},
+            },
+        )
+        self.assertEqual(blast, "01:3f")
+        self.assertFalse(audit_sources.has_recent_liveness_date("2025-12 release"))
+        self.assertFalse(audit_sources.has_recent_liveness_date("standard-in-force"))
+        self.assertTrue(audit_sources.has_recent_liveness_date("v0.2 2026-07-24"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

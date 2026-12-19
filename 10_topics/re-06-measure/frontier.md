@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-17
+updated: 2026-12-19
 rq: [RQ4]
 ---
 
@@ -53,6 +53,9 @@ rq: [RQ4]
 | Intention-behavior consistency failure attribution | 多 agent 失败归因 | 待扫描 | 读摘要 |
 | Look Before You Leap / Falsification-Based Opt | 运行期归因与反事实证伪验证 | **signal（待核 G1/G3）** | 候选观察；待补独立代码/基准信号后再决定是否建卡 |
 | Towards Outcome-Oriented, Task-Agnostic Evaluation（2511.08242） | 任务无关的结果导向评估 | G1 不过（2025-11 首公开） | 不建卡 |
+| **A2A Boundary Failures（2610.19342）** | 2,500+ 跨委托人私有状态 A2A 轨迹 / 20 模式 `A2-Failures`，填 `00-harness/orchestration` 空白 | **已入档（admitted (probation)，见 [digest](../../00_src/papers/2610.19342-a2a-boundary-failures/digest.md)）** | 追踪顶会录用/引用转正；补显式共享契约干预实验 |
+| **Shopify Engineering: Outlasts the Model（2026-07-29）** | 80+ 应用含 Core Rails 单体、300+ 确认漏洞、全扫 `$50–$300`/增量 `$5–$50`、集成测试预言机与跨模型验证（披露 30+ 候选全被证伪） | **signal（`shopify.engineering`，按 D-09 纪律不扩单信号例外）** | 补到独立 `I1–I3` 或线程级社区印证后立即入 `00_src/engineering/` |
+| `2611.41327` What Does Tool Ablation Measure?（2026-11-30） | 指出工具消融混杂「动作效果」与「观测视角」 | 待读正文核 G3 | 关注 Text-to-SQL 工具消融方法论 |
 
 ## 入档判据
 
@@ -66,6 +69,7 @@ rq: [RQ4]
 |---|---|---|---|
 | 2026-11-07 | 本地 20 篇复筛 | C-03 仍是最强判断；缺“机制→尺子”对照表 | 先做表，再扫外部 |
 | 2026-11-07 | 首轮外部扫描（web） | 4 个候选；Agents Are Systems、AgentDebugX 摘要已读 | Agents 已落盘/建卡；AgentDebugX 待落盘 |
+| 2026-12-19 | 视野扩展雷达（途径 1+2） | 入库 `2610.19342`；记录 Shopify Dispatch（2026-07-29）`signal`；核出 OpenAI `harness-engineering`（2026-02-11）过 G1 放弃 | 见 [扩展雷达底稿](../../meta/records/workpapers/2026-12-19-expansion-radar.md) |
 
 ## 本轮计划
 

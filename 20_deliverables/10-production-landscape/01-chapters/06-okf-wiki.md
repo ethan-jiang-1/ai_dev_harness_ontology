@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-19
 parent: ../README.md
 ---
 
@@ -155,6 +155,8 @@ Google 2026-08-26 的博客（[原文](https://cloud.google.com/blog/products/da
 - **“先 OKF、后本体”是设计建议，不是观测路径**：Linked.Archi 说 “Most organizations will not choose once… start with OKF-style markdown… then promote the specific, high-value domains”；这是 C 级框架作者的判断，不是迁移完成记录。中泰的方向与它一致，但中泰自己也还没走完。
 - **可行的组合是“OKF 捕获/交换 + 本体推理/治理”**：这是三份实现与本页分析的共同指向（`推测`，设计判断）；它要求你在**起步建档期（W1）**就定义“哪些概念/关系会进本体、谁负责、用什么约束”，而不是等文档堆到几万份再回头补。
 
+**与结构化多厂商规范草案的对照（Apache Ossie，incubating）**：除了 Google OKF 这条轻量 Markdown 路线，2026-06-22 进入 Apache Incubator 的 **Apache Ossie**（前身 Open Semantic Interchange，当前仍为 `0.3.0.dev0 DRAFT` / `informative`，原文明确警告请勿在生产依赖）代表了相反的重结构路线——用 JSON/YAML 四层规范覆盖 Model Definition（含 §11 AI 上下文与不可移植方言隔离）、Relational SQL Measures、Wide Table 查询接口与独立 Ontology 层（EntityType/ValueType/mappings）。两者定位互补而不互斥：OKF 降低人和智能体读写的知识组织门槛，Ossie 瞄准跨工具可移植指标与实体映射；**但截至 2026-12-19，两者均不是已定稿的行业强制标准，Ossie 草案本身也不构成生产采用或 ROI 证据**。
+
 <a id="4b6-什么时候才值得上本体3-条信号设计判据推测"></a>
 ## 6.6 什么时候才值得上本体：3 条信号（设计判据，`推测`）
 
@@ -186,6 +188,7 @@ Google 2026-08-26 的博客（[原文](https://cloud.google.com/blog/products/da
 | 证据 | 日期 | 等级 | 能证明 | 不能证明 |
 |---|---|---|---|---|
 | [Google OKF 规范 v0.1/v0.2](../../../00_src/standards/google-okf/google-okf.card.md) | 2026-06-12 / 07-24 | `admitted`（定义） | 格式、字段、non-goals、词频；不是本体/语义层 | 采用、效果、迁移 |
+| [Apache Ossie (incubating) v0.3.0.dev0](../../../00_src/standards/apache-ossie/apache-ossie.card.md) | 2026-06-22（孵化） | `admitted`（`informative` 草案） | 四层语义交换结构、§11 `ai_context`、非可移植方言隔离 | 生产定稿、企业采用、效果或 ROI |
 | [中泰 CCSA TC601](../../../00_src/production/modb-2026-zhongtai-ontology/modb-2026-zhongtai-ontology.card.md) | 2026-10-15 | `admitted` / A 类 | OKF 承载 9,137 知识目录；业务本体在验证 | 本体全量、成本、准确率 |
 | [SCIMIN/SMW 论文](https://ceur-ws.org/Vol-4293/paper50.pdf) | 2026-10-13 | `signal`（承建方自述；不入 `00_src/`） | 有一篇会议论文描述“本体先行的 wiki”做法 | 采用、规模、效果、成本；**不撑本页任何判断** |
 | [Knowledge Catalog 集成](https://cloud.google.com/blog/products/data-analytics/scale-okf-bundles-across-an-organization-with-knowledge-catalog) | 2026-08-26 | C（产品能力） | bundle→Entry、IAM、13 字段；示例是合成 | 客户采用、规模、效果 |

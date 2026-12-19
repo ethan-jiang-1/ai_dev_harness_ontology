@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-14
+updated: 2026-12-19
 rq: [RQ2, RQ3]
 ---
 
@@ -55,6 +55,12 @@ rq: [RQ2, RQ3]
 | IndusSpec-KG（EMNLP 2026 Main） | 工业规范作用域路径 + `case/logic_group` 规则图 | **已入库（admitted probation）** | 归档为 `05-L13`；待满 6 月转正 |
 | EvoOntology / OntoCast | LLM 本体增量生成与多策略演化 | **signal（待核 G2/G3）** | 候选观察，补独立代码/基准引用信号后再建卡 |
 | ERA-SHACL-Benchmark | 铁路域 SHACL 验证基准 | G1/G2 不过 | 不建卡 |
+| **OntologyBench（2612.10226）** | 109 企业单元 Apache Ossie 三层（S/O/M）T1/T2/T3 闭环基准（gold `+8.2..+13.2pp`、T3 held-out `0/9` 显著） | **已入库（admitted (probation)，见 [digest](../../00_src/papers/2612.10226-ontologybench/digest.md)）** | 跟踪顶会录用/引用转正；补建库人月成本账本 |
+| **Apache Ossie (incubating)** | 语义层 + Ontology 四层交换规范（`0.3.0.dev0 DRAFT`） | **已入库（`standards/`，`admitted` / `informative`）** | 追踪 `0.3.0` 正式版发布与多引擎互操作 |
+| `2610.14224` Harness²（2026-10-09） | 开放世界递归自演化 harness（Propose-Probe-Compose） | **待精读候选（Northwestern+Google Cloud，OpenAlex 40 cites）** | 新支「自演化/递归 harness」首推精读 |
+| `2610.18813` Self-Evolving Agent Harness（2026-10-13） | 持续 PAC 学习与新独立验证集准入规则（`zgcagi/Harness-RSI`） | **待精读候选（中关村+USTC，OpenAlex 10 cites）** | 与 `Harness²` 并列建自演化防漂移对照 |
+| `2611.37168` RSI Roadmap（2026-11-27） | 递归自我改进综述（区分「更强代理」与「更强改进器」） | T3 雷达（纯综述，不作 E 证据） | 自演化子方向坐标系参考 |
+| `2611.27734` AutoOntologyBench / `2610.23317` AgentOnto / `2612.18321` TAME | 自动本体工程与可验证治理线索 | 待读正文核 G3 | 先核 `I1–I5` 独立信号 |
 
 ## 入档判据
 
@@ -69,6 +75,7 @@ rq: [RQ2, RQ3]
 | 2026-11-07 | 本地 20 篇复筛 | CASTON 规模小；SFE-O 执行缺口；Peeling 未测下游 | 三条进候选队列头 |
 | 2026-11-07 | 首轮外部扫描（web） | 4 个候选；KROMA 摘要已读 | 入队；top 1 待落盘/建卡 |
 | 2026-11-08 | 四子主题 G-X 回写 | generation 6F/6G、refinement 6F/4G、representation 4F/5G、lifecycle 3+4F/3G；来源偏向标签降为 `推测`，medium 改为「不是全 mixed」 | 父页已回写；按本轮计划 1–2 补缺口 |
+| 2026-12-19 | 视野扩展雷达（途径 1+2） | 入库 `2612.10226` + `apache-ossie`；识别「自演化/递归 harness」新支（`2610.14224`/`2610.18813`/`2611.37168`） | 见 [扩展雷达底稿](../../meta/records/workpapers/2026-12-19-expansion-radar.md) |
 
 ## 本轮计划
 

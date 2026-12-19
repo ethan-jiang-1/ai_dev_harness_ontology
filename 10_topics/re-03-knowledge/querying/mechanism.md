@@ -61,3 +61,14 @@ question
 2. 固定执行器与 snapshot（Qlever/Oxigraph），记录 `endpoint/snapshot/version`。
 3. 空结果分因（coverage/query/data）；不要只报 execution accuracy。
 4. 记录 gate 的 trigger/FPR/recall 与 correction 的配对样本；没有配对就不报净收益。
+
+<a id="coding-runtime-anatomy"></a>
+## 6. 生产编码运行时生态对照与外层循环（2026-12-19，E-45 / 03-L27）
+
+> 依据：[Coding Agent Harness Anatomy digest](../../../00_src/papers/2609.00006-coding-agent-harness-anatomy/digest.md)（`admitted`，OpenAlex 37 cites；限定：`Claude Code` 列来自 2026-03 流传快照，非统一准确率基准）。
+
+- **检索与循环基线**：11 套生产编码运行时（约 400 万行 Python/TS/Rust）中 **`0/11`** 引入通用智能体框架（LangChain/LangGraph/AutoGen 等）、**`0/11`** 用向量嵌入检索代码；清一色手写轻量异步循环 + `ripgrep`/`tree-sitter`/`glob`/自动发现 Markdown。
+- **扩展协议与配置外移**：`SKILL.md` 采纳率（**`9/11`**）反超 `MCP`（**`8/11`**）；`ACP` 出现在 `6/11` 系统并演化出托管竞品 harness 的第三角色。2026-04→07 季度纵向 diff（8 套重钉系统）显示行为策略正从 prompt 散文迁入结构化配置与 AST 语法感知命令权限（如 `OpenCode`）。
+- **外层验证循环（`loop engineering`）**：把内层动作-观测循环包进确定性退出门（如 `Hermes` `verify-on-stop` 否决过早退出、`OpenHands` `/goal`），连续否决超预算（如 `N=3`，`推测`）即转人工，防止无限自旋。
+- **工程落地顺序**：① 先写 ~100 行手写循环 + 确定性结构检索（不默认上框架与向量库）；② 能力规范落 `SKILL.md`，远程工具与权限代理再上 `MCP`；③ 高危命令改 AST 语法解析授权，收口挂 `verify-on-stop` 退出拦截。
+- **边界**：不涵盖 OWL/SHACL 本体推理引擎，也不外推为「非代码长程企业知识库无需向量检索」。

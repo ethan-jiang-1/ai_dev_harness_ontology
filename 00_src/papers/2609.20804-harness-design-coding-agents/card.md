@@ -3,13 +3,13 @@ status: draft
 source_type: preprint
 reading: 精读
 provenance: 原文正文
-updated: 2026-12-17
-admission: admitted (probation)
-gate_checked: 2026-11-29
+updated: 2026-12-19
+admission: admitted
+gate_checked: 2026-12-19
 first_admitted: 2026-11-29
 published: 2026-09-17
-liveness: arXiv v1 (2026-09-17) + HN technical discussion & Hugging Face Papers (2026-09/10)
-impact_evidence: "I2: 4 independent institutions (UMass Amherst, Emory University, UNC Charlotte, Zoom Video Communications; Hamed Zamani & Fei Liu groups) with 176-setting 2-benchmark controlled ablation; I4: Hacker News technical thread & HF Papers (pending 2nd independent I1/I3/I5 signal within 6-month probation window until 2027-05-29)"
+liveness: arXiv v1 (2026-09-17) + HN technical discussion & Hugging Face Papers (2026-09/10) + OpenAlex 25 independent citations (2026-12-19)
+impact_evidence: "I2: 4 independent institutions (UMass Amherst, Emory University, UNC Charlotte, Zoom Video Communications; Hamed Zamani & Fei Liu groups) with 176-setting 2-benchmark controlled ablation; I4: 25 independent citations (OpenAlex W7213605503, 2026-12-19; 25 distinct first authors, 40 institutions, no overlap with original 9 authors) — second independent signal, G3 pass; 2026-12-19 upgraded from admitted (probation) to admitted"
 provenance_type: academic
 region: US (UMass Amherst / Emory / UNC Charlotte / Zoom)
 venue: arXiv preprint
@@ -37,7 +37,7 @@ updates:
 # An Empirical Study of Harness Design for Coding Agents · 来源卡
 
 > **这是来源卡，不是消化正文。** 机制、数字、局限与工程配方全部在同目录 [`digest.md`](./digest.md)；下游默认只读 digest。
-> **试用期注（CHARTER §4.4.3）**：本文发表不足 6 个月（`2026-09-17`），具备强 4 机构 I2 与 176 组双基准受控消融，但尚未确认顶会接收（I1）或官方公开复现代码仓（I5），按宪章诚实标 `admitted (probation)`，2027-05-29 前复核转正或退场。
+> **转正注（2026-12-19）**：本文 2026-11-29 按 CHARTER §4.4.3 以 `admitted (probation)` 入池（当时缺第二独立信号）。2026-12-19 复核 OpenAlex：25 篇独立引用（25 位不同第一作者、40 个机构、与原 9 位作者无重叠）满足 I4 的「≥10 个独立引用」；与 I2 合并过 G3，转 `admitted`。仍未确认顶会接收（I1）或公开复现代码（I5）；单 run、开源权重等限制仍在。详见 [I4 引用审计](../../../meta/records/audits/2026-12-19-harness-design-i4-citations.md)。
 
 ## 一句话（作者主张）
 
